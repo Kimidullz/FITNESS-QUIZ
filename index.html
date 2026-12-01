@@ -20,7 +20,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230B0B0B'/%3E%3Cpath d='M38 64 64 30v14L52 64z' fill='%23E30613'/%3E%3Cpath d='M50 64 64 46v10l-6 8z' fill='%23FFD200'/%3E%3Ctext x='8' y='40' font-family='Arial Black,Arial' font-weight='900' font-style='italic' font-size='20' fill='%23fff'%3EWDT%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <!-- Scroll Craft engine (nateherkai/scroll-craft 75d81f7), copied unedited -->
 <style>
   :root{
@@ -803,6 +803,117 @@
     .js-on .rv{opacity:1;transform:none}
     .js-on .p-kgbar i{transform:none}
   }
+  /* ===================== UNSLOP LAYER (1 Dec 2026) =====================
+     Polish pass with heydamir/unslop (CC BY 4.0, Damir Sokolovsky @heydamir).
+     Direction: direct, warm, gritty. World: a gym floor at night and a Malaysian rice plate.
+     Brand kept: WDT black, red #e30613 for the main action, yellow #ffd200, Anton italic headlines.
+     Moments: Kimi's 84 > 60 > 70 kg scale card and the client results rail.
+     Signature: the slanted red/yellow WDT stripe, only in front of section labels.
+     What goes: colour glows and washes, grain, looping shine/pulse/float/spin, tracked uppercase labels,
+     800 weights, odd spacing, emoji in the interface, small low-contrast grey text. */
+  :root{--p-ease:cubic-bezier(.22,1,.36,1);--p-mute:#aaa59d;--u-r:12px}
+  body::after{content:none}
+  .p-hero::before,.p-final::before,.spot::after{content:none}
+
+  /* one easing, no loops, no flying in */
+  .pbtn-main::before,.pbtn-main::after,.as-float::before{content:none;animation:none}
+  .p-chip,.p-live i,.offer.p-gold::before{animation:none}
+  .js-on .p-h1{animation:pup .5s var(--p-ease) both}
+  @keyframes pup{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .js-on .rv{transform:translateY(8px);transition:opacity .45s var(--p-ease),transform .45s var(--p-ease)}
+  .p-photo img,.p-photo:hover img{transform:scale(1.04);transition:none}
+  .p-rail .tcard:hover img{transform:none}
+  @media (hover:hover){
+    .p-how article:hover{transform:none;background:var(--p-ink2)}
+    .kit-steps a:hover{transform:none}
+    .pbtn-main:hover{transform:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+    .pbtn:hover .arr{transform:translateX(2px)}
+  }
+  .fr-tile{transition:border-color .16s var(--p-ease),background-color .16s var(--p-ease)}
+  .fr-tile:hover,.fr-tile:focus-visible{transform:none;background:var(--p-ink3);border-color:#3a3a40}
+  .p-ripple{display:none}
+
+  /* the two moving strips stand still: results wrap, the hashtag sits as one line */
+  .p-track{animation:none;width:auto;flex-wrap:wrap;justify-content:center;gap:12px 32px;padding-inline:20px}
+  .p-track span{font-size:20px;gap:32px}
+  .p-track span:nth-child(3),.p-track span:nth-child(4),.p-track span:nth-child(n+7){display:none}
+  .p-track span:nth-child(6)::after{content:none}
+  .p-outline .row{animation:none;width:auto;justify-content:center}
+  .p-outline .row span+span{display:none}
+  .p-outline span{padding-right:0;font-size:clamp(34px,10vw,128px)}
+
+  /* colour: red only on the main action, no coloured shadows, no hue-to-hue gradients */
+  .hub-assess,.top-cta,.pbtn-main,.btn,.as-float,.wa-float{box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}
+  .btn.ghost,.btn.jump,.btn.off{box-shadow:none}
+  .hub-assess small{color:#fff}
+  .p-bar{background:var(--p-gold)}
+  .p-kgbar i{background:var(--p-gold)}
+  .offer.p-gold{padding:0;background:var(--p-ink2);border:1px solid rgba(255,210,0,.55)}
+  .offer.p-gold::before{content:none}
+  .offer.p-gold>.p-gold-in{background:transparent;border-radius:inherit}
+  .p-photo{box-shadow:none}
+  .p-chip{background:#161618;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;border-color:var(--p-line)}
+  .p-live{backdrop-filter:none;background:#161618}
+  .card,.calc,.offer,.cc{box-shadow:none}
+  .fr-ic,.hub-assess .fr-ic{background:var(--p-ink3);color:var(--p-paper);width:40px;height:40px;border-radius:8px}
+  .hub-assess .fr-ic{background:rgba(255,255,255,.16);color:#fff}
+  .fr-ic svg{width:20px;height:20px;stroke-width:1.5}
+  .checks li::before{background-color:transparent;border:1px solid rgba(255,210,0,.4)}
+
+  /* type: section labels in sentence case with the WDT stripe, weights 400 to 600 */
+  .p-eyebrow,.eyebrow{font:600 14px/1.3 var(--p-body);letter-spacing:0;text-transform:none;color:var(--p-gold);gap:12px}
+  .p-eyebrow::before,.eyebrow::before{width:16px;height:12px;background:linear-gradient(90deg,var(--p-red) 0 50%,var(--p-gold) 50%);transform:skewX(-24deg)}
+  .p-vs .k,.otag,.cc .role,.p-live,.p-cmp .tg,.p-steps-kg,.olabel,.p-num small{font-family:var(--p-body);letter-spacing:0;text-transform:none}
+  .p-vs .k{font-size:13px;font-weight:500}
+  .otag{font-size:13px;font-weight:600;padding:4px 12px}
+  .cc .role{font-size:13px;font-weight:500;color:var(--p-mute);margin-top:4px}
+  .p-live{font-size:12px;font-weight:600}
+  .p-cmp .tg{font-size:12px;font-weight:600;padding:4px 8px}
+  .p-steps-kg{font-size:13px}
+  .p-num small{font-size:16px;font-weight:600}
+  .olabel{font-size:13px;font-weight:600;color:var(--p-mute)}
+  .pbtn{font-weight:600}
+  .top-free,.top-cta,.btn{font-weight:600}
+  .p-how h3,.fr-tile b,.hub-assess b{font-weight:600}
+  .p-vs .v{font-weight:600}
+  .logo{font-weight:600;letter-spacing:.08em}
+  .logo small{letter-spacing:0;font-size:12px}
+
+  /* readable small text for older readers */
+  .p-fine,.tnote{font-size:13px;color:var(--p-mute)}
+  .fr-tile small,.p-chip small,.p-photo figcaption small{font-size:13px}
+  .fr-more{font-size:14px}
+  .fr-more a{font-size:14px;line-height:32px}
+  .p-cmp .cover{font-size:clamp(14px,3.6vw,18px);place-items:center start;padding-left:12px;white-space:nowrap}
+
+  /* spacing on the 4px grid, one radius per kind */
+  .fr-grid{gap:12px}
+  @media(min-width:860px){.fr-grid{gap:12px}}
+  .fr-tile{padding:16px;gap:12px;border-radius:16px}
+  .hub-assess{padding:16px;gap:12px;border-radius:16px}
+  .pbtn{--h:52px;padding:0 24px;border-radius:var(--u-r)}
+  .pbtn .arr{width:28px;height:28px;border-radius:8px}
+  .btn,.offer .btn,.top-cta,.as-float{border-radius:var(--u-r)!important}
+  .top-free{border-radius:var(--u-r);height:36px}
+  .top-cta{padding:8px 16px}
+  .p-how article{padding:24px;border-radius:16px}
+  .p-vs>div{padding:20px;border-radius:16px}
+  .faq details{border-radius:16px;padding:0 20px}
+  .kit-steps a{border-radius:16px;padding:16px}
+  .card,.calc,.offer,.cc{border-radius:20px}
+  .offer.p-gold>.p-gold-in{padding:28px 24px}
+  .p-scale{padding:28px 24px;border-radius:20px}
+  .p-cmp{border-radius:12px}
+  .p-photo{border-radius:20px}
+  .p-chip{border-radius:12px}
+  .p-chip img{border-radius:8px}
+  .p-strip{padding-block:16px}
+  .p-h1.hub-h1{margin:16px 0 20px}
+
+  /* coaches: two matching cards, no empty band next to Kimi */
+  .coaches{align-items:stretch;gap:16px}
+  .cc .ba.one img{aspect-ratio:4/5;object-fit:cover;object-position:50% 12%}
+  .cc .ba.kimi img{object-position:50% 40%}
 </style>
 </head>
 <body>
@@ -1136,6 +1247,8 @@
       </div>
       <div class="coaches">
         <article class="cc">
+          <div class="ba one kimi"><figure><img src="img/kimi-after.jpg" alt="Coach Kimi now, deadlifting at 70 kg" width="600" height="600" loading="lazy"></figure></div>
+          <div class="ba-stats"><div><b>84 → 70 KG</b><span data-t="kimiCard"></span></div></div>
           <div class="body">
             <div class="who-row"><img class="avatar" src="img/kimi.jpg" alt="" width="160" height="240" loading="lazy"><div><h3>Coach Kimi</h3>
             <div class="role" data-t="kimiRole"></div></div></div>
@@ -1261,13 +1374,13 @@ const TXT = {
     calErrFill:"Please fill in gender, age, height and weight.", calErrAge:"This calculator is for adults 18 and over.",
     calErrRange:"Please check your height and weight.", calErrPreg:"Your needs are different while pregnant or breastfeeding, so this calculator isn't right for you. Please check with your doctor or midwife first.", calPregWa:"Questions about the program for mums? WhatsApp Coach Zara →", calPregMsg:"Hi Coach Zara! I'd like to ask about the program for pregnant or breastfeeding mums.", calErrUnder:"Your BMI is under 18.5, so a fat loss plan isn't right for you. Pick \"Gain weight\" above, or see your doctor first.", calHigher:"Your target is above this ~%K kcal plan: add 1 snack or 1 cup of rice for every ~250 kcal extra.",
     kitEyebrow:"Free 7-Day Starter Kit",
-    kitH:"Try it first. <em>Feel the difference yourself.</em>",
+    kitH:"Try it first. <em>Feel the difference yourself</em>",
     kit1:"<strong>2-minute quiz</strong>Find the habit holding you back most",
     kit2:"<strong>Free meal plan</strong>Menu, 8 recipes, eating out, grocery list + 7-day tracker",
     kit3:"<strong>Online body assessment</strong>Weight lost vs fat lost: know the difference",
     kitNote:"All of this is free. The full program, from RM259 a month: a plan built for your body, a coach who checks your progress every week, and supplements, all included.",
     kitDay:"Your kit: day %D of 7. Measured your waist on day 1? Write it on page 8. Your Day 7 check-in will appear here. The full program starts from RM259 a month, supplements included.",
-    kitDone:"7 days done! <a href='#hari7'>Send your Day 7 result →</a> The full program starts from RM259 a month, supplements included.",
+    kitDone:"7 days done. <a href='#hari7'>Send your Day 7 result →</a> The full program starts from RM259 a month, supplements included.",
     h7Eyebrow:"Day 7 check-in",
     h7H:"7 days done. <em>What changed?</em>",
     h7Lede:"Fill in what you have (all optional) and send it to a coach on WhatsApp. Free.",
@@ -1288,7 +1401,7 @@ const TXT = {
     h7L:["Waist","Ticks","Energy","Night hunger","Name","Plan"],
     resKalori:"Not ready to chat yet? Get the free meal plan first →",
     calRem:"📅 Set a Day 7 reminder in my calendar",
-    calWa:"💬 Want a coach to follow up for 7 days? WhatsApp %C →", calWaMsg:"Hi %C! I just got the free ~%K kcal meal plan (%G). Can you follow up with me for the next 7 days?", calWaG:["lose fat","gain weight"],
+    calWa:"Want a coach to follow up for 7 days? WhatsApp %C →", calWaMsg:"Hi %C! I just got the free ~%K kcal meal plan (%G). Can you follow up with me for the next 7 days?", calWaG:["lose fat","gain weight"],
     calStart:"<b>Start today:</b> measure your waist (morning, before eating, at belly-button level) and write it on page 8. Measure again on Day 7.",
     calInApp:'Opened from TikTok/Instagram? If the PDF doesn\'t open, tap ⋯ at the top and choose "Open in browser".',
     calNextP2:"Your quiz result is ready. Pick a coach and WhatsApp for a free consultation.", calNextBtn2:"See my result →",
@@ -1354,8 +1467,8 @@ const TXT = {
     kimiRole:"Online fitness coach · for men and women",
     kimiP1:"\"After lockdown I was skinny fat. Dieting harder wasn't the answer: I ate enough protein and lifted weights. Now I'm 70 kg at 19% body fat.\"",
     kimiP2:"\"Now I help busy working adults do the same with a plan that fits real life: rice, eating out, long shifts and all.\"",
-    zaraCard:"from 35 weeks pregnant to 55 days after giving birth",
-    zaraRole:"Online fitness coach · for women and mums",
+    zaraCard:"from 35 weeks pregnant to 55 days after giving birth", kimiCard:"60 kg skinny fat on the way, now 19% body fat",
+    zaraRole:"Online fitness coach · for working women",
     zaraP1:"\"56 kg at 35 weeks pregnant, 47 kg 55 days after giving birth, by eating well and staying safely active.\"",
     zaraP2:"\"Prefer a female coach? I'm here.\"",
     coachNote:"Coaches' own journeys. Results vary from person to person.",
@@ -1384,15 +1497,15 @@ const TXT = {
       ["What happens in the first month?","Week 1: your coach goes through your habits and food, sets your calories and protein, and gives you a meal and workout plan that fits your schedule. Every week: a check-in on your weight, measurements and how the week went, and the plan is adjusted. Every day: you can WhatsApp your coach with questions (what to order, missed a workout, a bad day) and get a reply within 1 hour (8am to 10pm)."],
       ["What if it doesn't work for me?","If your weight hasn't moved after 2 weeks, we look at what isn't working together and change the plan. We don't blame you. If something doesn't fit your life (work, family, food you love), tell your coach at the weekly check-in and the plan is changed with you. Most people who struggle just need a smaller first step, and that's your coach's job."]
     ],
-    finalH:"Know your body first. <em>It's free.</em>",
-    assessBtnS:"Free body assessment", heroKitBtn:"Free 7-day starter kit", hubKicker:"Coach Kimi &amp; Coach Zara · all free", hubH:"All <em>free.</em> Pick one.", hubAssessH:"Free body assessment", hubAssessP:"Losing weight isn't the same as losing fat. Know your body first. A coach replies within 1 hour.", frEyebrow:"Free for you", frBtn:"See everything free", frH:"Start free. Pick one.", frMore:"More free guides:", frQuizH:"Quiz: your program plan", frQuizP:"2 minutes \u00b7 why your weight won't drop + a 3-day plan", frPlanH:"Free meal plan", frPlanP:"Calorie calculator + PDF menu", frCalH:"Food calories", frCalP:"120 Malaysian foods", frSemakH:"Check yesterday's food", frSemakP:"See what to change today", frWorkH:"7-day home workout", frWorkP:"20 minutes, no gym", frWomenH:"Working women", frWomenP:"Fat loss guides from Coach Zara", navFree:"Free", chip1:"Eka · still ate rice", heroPhotoCap:"Husband-and-wife online coaches · Malaysia", heroLive:"Replies 8am-10pm",
+    finalH:"Know your body first. <em>It's free</em>",
+    assessBtnS:"Free body assessment", heroKitBtn:"Free 7-day starter kit", hubKicker:"Coach Kimi &amp; Coach Zara · all free", hubH:"All <em>free.</em> Pick one", hubAssessH:"Free body assessment", hubAssessP:"Losing weight isn't the same as losing fat. Know your body first. A coach replies within 1 hour.", frEyebrow:"Free for you", frBtn:"See everything free", frH:"Start free. Pick one.", frMore:"More free guides:", frQuizH:"Quiz: your program plan", frQuizP:"2 minutes \u00b7 why your weight won't drop + a 3-day plan", frPlanH:"Free meal plan", frPlanP:"Calorie calculator + PDF menu", frCalH:"Food calories", frCalP:"120 Malaysian foods", frSemakH:"Check yesterday's food", frSemakP:"See what to change today", frWorkH:"7-day home workout", frWorkP:"20 minutes, no gym", frWomenH:"Working women", frWomenP:"Fat loss guides from Coach Zara", navFree:"Free", chip1:"Eka · still ate rice", heroPhotoCap:"Husband-and-wife online coaches · Malaysia", heroLive:"Replies 8am-10pm",
     stripTeam:"Team client", stripRice:"Still eating rice",
     storyQ:"I was 84 kg. Got down to 60 kg but <em>skinny fat</em>. Now 70 kg, and stronger.", kgStart:"Start", kgNow:"Now · 19% fat", kgBefore:"Before", kgNow2:"Now",
-    vsEyebrow:"Why this is different", vsH:"Usual diet vs <em>our way.</em>", vsA:"Usual diet", vsB:"The ARAMI way",
+    vsEyebrow:"Why this is different", vsH:"Usual diet vs <em>our way</em>", vsA:"Usual diet", vsB:"The ARAMI way",
     vsK:["Food","Rice","When hungry","Exercise","When stuck","After 3 months"],
     vsAL:["Counting calories alone","Cut it out completely","Just hold on","1-2 hours at the gym","Give up","Weight comes back"],
     vsBL:["Plan built on Malaysian food","Still fine, with the right portion","Protein + the right snacks","20-30 minutes at home","Coach adjusts that week's plan","Habits that last"],
-    howEyebrow:"How it works", howH:"3 steps. <em>No pressure.</em>",
+    howEyebrow:"How it works", howH:"3 steps. <em>No pressure</em>",
     how1H:"Free body check", how1P:"Fill in the online body assessment. Your coach looks at your body and habits.",
     how2H:"15-30 minute call", how2P:"Talk about what's holding you back most and a plan that fits your work and budget.",
     how3H:"Your coach, every week", how3P:"Weekly check-ins, daily questions on WhatsApp, and your plan adjusted to your progress.",
@@ -1468,13 +1581,13 @@ const TXT = {
     calErrFill:"Sila isi jantina, umur, tinggi dan berat.", calErrAge:"Kalkulator ini untuk dewasa 18 tahun ke atas.",
     calErrRange:"Sila semak tinggi dan berat anda.", calErrPreg:"Keperluan anda berbeza semasa mengandung atau menyusu, jadi kalkulator ini tak sesuai. Sila rujuk doktor atau bidan anda dulu.", calPregWa:"Nak tanya pasal program untuk ibu? WhatsApp Coach Zara →", calPregMsg:"Hi Coach Zara! Saya nak tanya pasal program untuk ibu mengandung atau menyusu.", calErrUnder:"BMI anda bawah 18.5, jadi pelan turun lemak tak sesuai. Pilih \"Naik berat\" di atas, atau jumpa doktor dulu.", calHigher:"Sasaran anda lebih tinggi dari pelan ~%K kcal ini: tambah 1 snek atau 1 cawan nasi untuk setiap ~250 kcal lebih.",
     kitEyebrow:"Kit Mula 7 Hari · Percuma",
-    kitH:"Cuba dulu. <em>Rasa sendiri.</em>",
+    kitH:"Cuba dulu. <em>Rasa sendiri</em>",
     kit1:"<strong>Kuiz 2 minit</strong>Tahu tabiat mana yang paling menghalang anda",
     kit2:"<strong>Meal plan percuma</strong>Menu, 8 resipi, makan luar, senarai barang + tracker 7 hari",
     kit3:"<strong>Online body assessment</strong>Tahu beza turun berat dengan turun lemak",
     kitNote:"Semua ni percuma. Program penuh dari RM259 sebulan: pelan ikut badan anda, coach yang semak progress anda setiap minggu, dan supplement, semua termasuk.",
     kitDay:"Kit anda: Hari %D daripada 7. Dah ukur pinggang Hari 1? Tulis di muka surat 8. Borang Hari 7 akan keluar di sini. Program penuh bermula dari RM259 sebulan, termasuk supplement.",
-    kitDone:"Dah 7 hari! <a href='#hari7'>Hantar result Hari 7 anda →</a> Program penuh bermula dari RM259 sebulan, termasuk supplement.",
+    kitDone:"Dah 7 hari. <a href='#hari7'>Hantar result Hari 7 anda →</a> Program penuh bermula dari RM259 sebulan, termasuk supplement.",
     h7Eyebrow:"Semakan Hari 7",
     h7H:"Dah 7 hari. <em>Apa yang berubah?</em>",
     h7Lede:"Isi yang mana ada (tak perlu isi semua), lepas tu hantar ke coach di WhatsApp. Percuma.",
@@ -1495,7 +1608,7 @@ const TXT = {
     h7L:["Pinggang","Tick","Tenaga","Lapar malam","Nama","Pelan"],
     resKalori:"Belum sedia nak chat? Ambil meal plan percuma dulu →",
     calRem:"📅 Set peringatan Hari 7 di kalendar",
-    calWa:"💬 Nak coach follow-up 7 hari? WhatsApp %C →", calWaMsg:"Hi %C! Saya baru ambil meal plan percuma ~%K kcal (%G). Boleh follow-up saya 7 hari ni?", calWaG:["turun lemak","naik berat"],
+    calWa:"Nak coach follow-up 7 hari? WhatsApp %C →", calWaMsg:"Hi %C! Saya baru ambil meal plan percuma ~%K kcal (%G). Boleh follow-up saya 7 hari ni?", calWaG:["turun lemak","naik berat"],
     calStart:"<b>Mula hari ni:</b> ukur pinggang (pagi, sebelum makan, paras pusat) dan tulis di muka surat 8. Hari 7 nanti ukur lagi.",
     calInApp:'Buka dari TikTok/Instagram? Kalau PDF tak keluar, tekan ⋯ di atas dan pilih "Buka dalam browser".',
     calNextP2:"Result kuiz anda dah siap. Pilih coach dan WhatsApp untuk consultation percuma.", calNextBtn2:"Lihat result saya →",
@@ -1561,8 +1674,8 @@ const TXT = {
     kimiRole:"Online fitness coach · untuk lelaki dan perempuan",
     kimiP1:"\"Lepas PKP saya jadi skinny fat. Bukan diet lebih ketat jawapannya: saya makan protein cukup dan angkat beban. Sekarang 70 kg, lemak badan 19%.\"",
     kimiP2:"\"Sekarang saya bantu orang bekerja yang sibuk buat perkara yang sama, dengan pelan yang ikut kehidupan sebenar: makan nasi, makan di luar, kerja syif panjang.\"",
-    zaraCard:"dari 35 minggu mengandung ke 55 hari selepas bersalin",
-    zaraRole:"Online fitness coach · untuk wanita dan ibu",
+    zaraCard:"dari 35 minggu mengandung ke 55 hari selepas bersalin", kimiCard:"sempat 60 kg skinny fat, kini lemak badan 19%",
+    zaraRole:"Online fitness coach · untuk wanita bekerja",
     zaraP1:"\"56 kg masa mengandung 35 minggu, 47 kg 55 hari selepas bersalin, dengan makan betul dan aktif secara selamat.\"",
     zaraP2:"\"Lebih selesa dengan coach perempuan? Saya ada.\"",
     coachNote:"Perjalanan coach sendiri. Result berbeza mengikut individu.",
@@ -1591,15 +1704,15 @@ const TXT = {
       ["Apa jadi dalam bulan pertama?","Minggu 1: coach semak tabiat dan makan anda, tetapkan kalori dan protein, dan bagi pelan makan dan senaman ikut jadual anda. Setiap minggu: check-in berat, ukuran dan macam mana minggu anda, dan pelan diubah ikut progress. Setiap hari: anda boleh WhatsApp coach bila ada soalan (nak order apa, terlepas senaman, hari yang teruk) dan dapat balasan dalam masa 1 jam (8 pagi hingga 10 malam)."],
       ["Kalau tak menjadi untuk saya macam mana?","Kalau berat tak bergerak selepas 2 minggu, kita semak bersama apa yang tak kena dan ubah pelan, bukan salahkan anda. Kalau ada yang tak sesuai dengan hidup anda (kerja, keluarga, makanan kegemaran), beritahu coach masa check-in mingguan dan pelan diubah bersama anda. Kebanyakan yang susah cuma perlukan langkah pertama yang lebih kecil, dan itu kerja coach."]
     ],
-    finalH:"Kenal badan anda dulu. <em>Percuma.</em>",
-    assessBtnS:"Semak badan PERCUMA", heroKitBtn:"Kit Mula 7 Hari percuma", hubKicker:"Coach Kimi &amp; Coach Zara · semua percuma", hubH:"Semua <em>percuma.</em> Pilih satu.", hubAssessH:"Semak badan PERCUMA", hubAssessP:"Turun berat tak sama dengan turun lemak. Kenal badan anda dulu. Coach balas dalam 1 jam.", frEyebrow:"Percuma untuk anda", frBtn:"Lihat semua yang percuma", frH:"Mula percuma. Pilih satu.", frMore:"Lagi panduan percuma:", frQuizH:"Kuiz: pelan program anda", frQuizP:"2 minit \u00b7 kenapa berat tak turun + pelan 3 hari", frPlanH:"Meal plan percuma", frPlanP:"Kalkulator kalori + menu PDF", frCalH:"Kalori makanan", frCalP:"120 makanan Malaysia", frSemakH:"Semak makan semalam", frSemakP:"Tahu apa nak ubah hari ni", frWorkH:"Workout 7 hari", frWorkP:"20 minit, tak perlu gym", frWomenH:"Wanita bekerja", frWomenP:"Panduan turun lemak dari Coach Zara", navFree:"Percuma", chip1:"Eka · masih makan nasi", heroPhotoCap:"Pasangan coach online · Malaysia", heroLive:"Balas 8am-10pm",
+    finalH:"Kenal badan anda dulu. <em>Percuma</em>",
+    assessBtnS:"Semak badan PERCUMA", heroKitBtn:"Kit Mula 7 Hari percuma", hubKicker:"Coach Kimi &amp; Coach Zara · semua percuma", hubH:"Semua <em>percuma.</em> Pilih satu", hubAssessH:"Semak badan PERCUMA", hubAssessP:"Turun berat tak sama dengan turun lemak. Kenal badan anda dulu. Coach balas dalam 1 jam.", frEyebrow:"Percuma untuk anda", frBtn:"Lihat semua yang percuma", frH:"Mula percuma. Pilih satu.", frMore:"Lagi panduan percuma:", frQuizH:"Kuiz: pelan program anda", frQuizP:"2 minit \u00b7 kenapa berat tak turun + pelan 3 hari", frPlanH:"Meal plan percuma", frPlanP:"Kalkulator kalori + menu PDF", frCalH:"Kalori makanan", frCalP:"120 makanan Malaysia", frSemakH:"Semak makan semalam", frSemakP:"Tahu apa nak ubah hari ni", frWorkH:"Workout 7 hari", frWorkP:"20 minit, tak perlu gym", frWomenH:"Wanita bekerja", frWomenP:"Panduan turun lemak dari Coach Zara", navFree:"Percuma", chip1:"Eka · masih makan nasi", heroPhotoCap:"Pasangan coach online · Malaysia", heroLive:"Balas 8am-10pm",
     stripTeam:"Klien team", stripRice:"Masih makan nasi",
     storyQ:"Saya pernah 84 kg. Turun ke 60 kg tapi <em>skinny fat</em>. Sekarang 70 kg, lebih kuat.", kgStart:"Mula", kgNow:"Sekarang · 19% lemak", kgBefore:"Dulu", kgNow2:"Sekarang",
-    vsEyebrow:"Kenapa cara ni lain", vsH:"Diet biasa vs <em>cara kami.</em>", vsA:"Diet biasa", vsB:"Cara ARAMI",
+    vsEyebrow:"Kenapa cara ni lain", vsH:"Diet biasa vs <em>cara kami</em>", vsA:"Diet biasa", vsB:"Cara ARAMI",
     vsK:["Makan","Nasi","Bila lapar","Senaman","Bila stuck","Lepas 3 bulan"],
     vsAL:["Kira kalori sorang-sorang","Kena buang terus","Tahan je","Gym 1-2 jam","Give up","Naik balik"],
     vsBL:["Pelan ikut makanan Malaysia","Masih boleh, ikut porsi","Protein + snek yang betul","20-30 minit di rumah","Coach laras pelan minggu tu","Tabiat kekal"],
-    howEyebrow:"Cara ia berjalan", howH:"3 langkah. <em>Tiada paksaan.</em>",
+    howEyebrow:"Cara ia berjalan", howH:"3 langkah. <em>Tiada paksaan</em>",
     how1H:"Semak badan percuma", how1P:"Isi body assessment online. Coach tengok keadaan badan dan tabiat anda.",
     how2H:"Call 15-30 minit", how2P:"Bincang apa yang paling menghalang anda dan pelan yang sesuai dengan kerja dan bajet.",
     how3H:"Coach teman setiap minggu", how3P:"Check-in mingguan, soalan harian di WhatsApp, pelan dilaras ikut progress.",
