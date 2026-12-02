@@ -2,7 +2,7 @@
  "slug": "laksam",
  "name_en": "Laksam",
  "serving_en": "1 bowl",
- "intro": "A bowl of laksam has an estimated 420 kcal. Most of the calories come from the rolled rice flour laksam and the thick fish and coconut milk kuah.",
+ "intro": "A bowl of laksam has an estimated 450 kcal. Most of the calories come from the rolled rice flour laksam and the thick fish and coconut milk kuah.",
  "breakdown": [
   {
    "part": "Rolled laksam, 1 bowl",
@@ -39,7 +39,7 @@
  ],
  "swap": {
   "name": "Laksa Penang (asam laksa)",
-  "kcal": 380,
+  "kcal": 450,
   "why": "The sour fish-based kuah has no santan, so it's lower in fat but still full of flavour."
  },
  "faq": [
