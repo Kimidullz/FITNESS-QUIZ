@@ -1977,6 +1977,426 @@
    "cat": "snek",
    "serving": "1 cawan",
    "kcal": 110
+  },
+  {
+   "slug": "kuih-bangkit",
+   "name": "Kuih bangkit",
+   "cat": "kuih",
+   "serving": "5 biji",
+   "kcal": 120
+  },
+  {
+   "slug": "kuih-kapit",
+   "name": "Kuih kapit (kuih sapit)",
+   "cat": "kuih",
+   "serving": "5 keping",
+   "kcal": 150
+  },
+  {
+   "slug": "tart-nanas",
+   "name": "Tart nanas",
+   "cat": "kuih",
+   "serving": "2 biji",
+   "kcal": 180
+  },
+  {
+   "slug": "biskut-almond-london",
+   "name": "Biskut almond london",
+   "cat": "kuih",
+   "serving": "3 biji",
+   "kcal": 160
+  },
+  {
+   "slug": "dodol",
+   "name": "Dodol",
+   "cat": "kuih",
+   "serving": "2 potong",
+   "kcal": 160
+  },
+  {
+   "slug": "kek-buah",
+   "name": "Kek buah (fruit cake)",
+   "cat": "kuih",
+   "serving": "1 hiris",
+   "kcal": 350
+  },
+  {
+   "slug": "ketupat-palas",
+   "name": "Ketupat palas",
+   "cat": "nasi",
+   "serving": "2 biji",
+   "kcal": 260
+  },
+  {
+   "slug": "lemang-dengan-rendang",
+   "name": "Lemang dengan rendang daging",
+   "cat": "nasi",
+   "serving": "2 potong lemang + rendang",
+   "kcal": 560
+  },
+  {
+   "slug": "rendang-ayam",
+   "name": "Rendang ayam",
+   "cat": "nasi",
+   "serving": "1 ketul + kuah",
+   "kcal": 320
+  },
+  {
+   "slug": "yee-sang",
+   "name": "Yee sang (bahagian seorang)",
+   "cat": "barat",
+   "serving": "1 bahagian",
+   "kcal": 230
+  },
+  {
+   "slug": "limau-mandarin",
+   "name": "Limau mandarin",
+   "cat": "buah",
+   "serving": "1 biji",
+   "kcal": 50
+  },
+  {
+   "slug": "kuih-loyang",
+   "name": "Kuih loyang (kuih ros)",
+   "cat": "kuih",
+   "serving": "5 keping",
+   "kcal": 200
+  },
+  {
+   "slug": "ladu",
+   "name": "Ladu (laddu)",
+   "cat": "kuih",
+   "serving": "2 biji",
+   "kcal": 280
+  },
+  {
+   "slug": "kek-batik",
+   "name": "Kek batik",
+   "cat": "kuih",
+   "serving": "1 hiris",
+   "kcal": 300
+  },
+  {
+   "slug": "ayam-panggang-krismas",
+   "name": "Ayam panggang dengan kentang dan sayur (hidangan Krismas)",
+   "cat": "barat",
+   "serving": "1 pinggan",
+   "kcal": 650
+  },
+  {
+   "slug": "log-cake",
+   "name": "Log cake (kek Krismas)",
+   "cat": "kuih",
+   "serving": "1 hiris",
+   "kcal": 380
+  },
+  {
+   "slug": "biskut-semperit",
+   "name": "Biskut semperit",
+   "cat": "kuih",
+   "serving": "5 biji",
+   "kcal": 150
+  },
+  {
+   "slug": "kuih-makmur",
+   "name": "Kuih makmur",
+   "cat": "kuih",
+   "serving": "2 biji",
+   "kcal": 180
+  },
+  {
+   "slug": "kuih-bakul-goreng",
+   "name": "Kuih bakul goreng (nian gao)",
+   "cat": "kuih",
+   "serving": "2 keping",
+   "kcal": 250
+  },
+  {
+   "slug": "roti-tampal",
+   "name": "Roti tampal",
+   "cat": "mamak",
+   "serving": "1 keping",
+   "kcal": 380
+  },
+  {
+   "slug": "teh-tarik-kurang-manis",
+   "name": "Teh tarik kurang manis",
+   "cat": "minuman",
+   "serving": "1 gelas",
+   "kcal": 90
+  },
+  {
+   "slug": "horlicks-ais",
+   "name": "Horlicks ais",
+   "cat": "minuman",
+   "serving": "1 gelas",
+   "kcal": 220
+  },
+  {
+   "slug": "milo-panas",
+   "name": "Milo panas",
+   "cat": "minuman",
+   "serving": "1 cawan",
+   "kcal": 180
+  },
+  {
+   "slug": "roti-pisang",
+   "name": "Roti pisang",
+   "cat": "mamak",
+   "serving": "1 keping",
+   "kcal": 380
+  },
+  {
+   "slug": "ayam-goreng-mamak",
+   "name": "Ayam goreng mamak",
+   "cat": "mamak",
+   "serving": "1 ketul",
+   "kcal": 290
+  },
+  {
+   "slug": "sup-tulang",
+   "name": "Sup tulang",
+   "cat": "mamak",
+   "serving": "1 mangkuk",
+   "kcal": 400
+  },
+  {
+   "slug": "maggi-tom-yam",
+   "name": "Maggi tom yam",
+   "cat": "mee",
+   "serving": "1 pinggan",
+   "kcal": 450
+  },
+  {
+   "slug": "chicken-wings",
+   "name": "Chicken wings goreng",
+   "cat": "barat",
+   "serving": "6 ketul",
+   "kcal": 480
+  },
+  {
+   "slug": "sandwich-ayam-6-inci",
+   "name": "Sandwich ayam 6 inci (kedai sandwich)",
+   "cat": "barat",
+   "serving": "1 sandwich",
+   "kcal": 400
+  },
+  {
+   "slug": "nasi-ayam-geprek",
+   "name": "Nasi ayam geprek",
+   "cat": "nasi",
+   "serving": "1 pinggan",
+   "kcal": 750
+  },
+  {
+   "slug": "tteokbokki",
+   "name": "Tteokbokki",
+   "cat": "barat",
+   "serving": "1 pinggan",
+   "kcal": 450
+  },
+  {
+   "slug": "ramyeon",
+   "name": "Ramyeon (mi Korea)",
+   "cat": "mee",
+   "serving": "1 bungkus",
+   "kcal": 500
+  },
+  {
+   "slug": "mala-xiang-guo",
+   "name": "Mala xiang guo (mangkuk seorang)",
+   "cat": "mee",
+   "serving": "1 mangkuk",
+   "kcal": 800
+  },
+  {
+   "slug": "onigiri-tuna-mayo",
+   "name": "Onigiri tuna mayo",
+   "cat": "snek",
+   "serving": "1 biji",
+   "kcal": 200
+  },
+  {
+   "slug": "chicken-katsu-don",
+   "name": "Chicken katsu don",
+   "cat": "nasi",
+   "serving": "1 mangkuk",
+   "kcal": 800
+  },
+  {
+   "slug": "kek-pisang",
+   "name": "Kek pisang",
+   "cat": "kuih",
+   "serving": "1 hiris",
+   "kcal": 280
+  },
+  {
+   "slug": "croissant",
+   "name": "Croissant",
+   "cat": "sarapan",
+   "serving": "1 biji",
+   "kcal": 270
+  },
+  {
+   "slug": "pancake-dengan-sirap",
+   "name": "Pancake dengan sirap",
+   "cat": "sarapan",
+   "serving": "2 keping",
+   "kcal": 380
+  },
+  {
+   "slug": "smoothie-bowl",
+   "name": "Smoothie bowl",
+   "cat": "snek",
+   "serving": "1 mangkuk",
+   "kcal": 350
+  },
+  {
+   "slug": "nasi-goreng-tom-yam",
+   "name": "Nasi goreng tom yam",
+   "cat": "nasi",
+   "serving": "1 pinggan",
+   "kcal": 700
+  },
+  {
+   "slug": "nasi-padang",
+   "name": "Nasi padang",
+   "cat": "nasi",
+   "serving": "1 pinggan",
+   "kcal": 750
+  },
+  {
+   "slug": "soto-ayam",
+   "name": "Soto ayam",
+   "cat": "mee",
+   "serving": "1 mangkuk",
+   "kcal": 380
+  },
+  {
+   "slug": "mee-siam",
+   "name": "Mee siam",
+   "cat": "mee",
+   "serving": "1 pinggan",
+   "kcal": 500
+  },
+  {
+   "slug": "cucur-badak",
+   "name": "Cucur badak",
+   "cat": "kuih",
+   "serving": "1 biji",
+   "kcal": 180
+  },
+  {
+   "slug": "putu-mayam",
+   "name": "Putu mayam dengan gula dan kelapa",
+   "cat": "sarapan",
+   "serving": "3 keping",
+   "kcal": 350
+  },
+  {
+   "slug": "kuih-akok",
+   "name": "Kuih akok",
+   "cat": "kuih",
+   "serving": "2 biji",
+   "kcal": 160
+  },
+  {
+   "slug": "kuih-lopes",
+   "name": "Kuih lopes dengan gula melaka",
+   "cat": "kuih",
+   "serving": "2 keping",
+   "kcal": 260
+  },
+  {
+   "slug": "matcha-latte",
+   "name": "Matcha latte ais",
+   "cat": "minuman",
+   "serving": "1 cawan sederhana",
+   "kcal": 250
+  },
+  {
+   "slug": "spanish-latte",
+   "name": "Spanish latte ais",
+   "cat": "minuman",
+   "serving": "1 cawan sederhana",
+   "kcal": 280
+  },
+  {
+   "slug": "susu-kurma",
+   "name": "Susu kurma",
+   "cat": "minuman",
+   "serving": "1 gelas",
+   "kcal": 220
+  },
+  {
+   "slug": "ayam-golek",
+   "name": "Ayam golek",
+   "cat": "nasi",
+   "serving": "1/4 ekor",
+   "kcal": 450
+  },
+  {
+   "slug": "sotong-goreng-tepung",
+   "name": "Sotong goreng tepung",
+   "cat": "snek",
+   "serving": "1 pinggan kecil",
+   "kcal": 350
+  },
+  {
+   "slug": "otak-otak",
+   "name": "Otak-otak",
+   "cat": "snek",
+   "serving": "3 keping",
+   "kcal": 150
+  },
+  {
+   "slug": "cucur-jagung",
+   "name": "Cucur jagung",
+   "cat": "snek",
+   "serving": "3 biji",
+   "kcal": 230
+  },
+  {
+   "slug": "kek-red-velvet",
+   "name": "Kek red velvet",
+   "cat": "kuih",
+   "serving": "1 hiris",
+   "kcal": 420
+  },
+  {
+   "slug": "biskut-chocolate-chip",
+   "name": "Biskut chocolate chip",
+   "cat": "snek",
+   "serving": "3 keping",
+   "kcal": 150
+  },
+  {
+   "slug": "jagung-cawan",
+   "name": "Jagung cawan (mentega + susu)",
+   "cat": "snek",
+   "serving": "1 cawan",
+   "kcal": 200
+  },
+  {
+   "slug": "nasi-kerabu-daging-bakar",
+   "name": "Nasi kerabu daging bakar",
+   "cat": "nasi",
+   "serving": "1 pinggan",
+   "kcal": 650
+  },
+  {
+   "slug": "bubur-pulut-hitam",
+   "name": "Bubur pulut hitam",
+   "cat": "kuih",
+   "serving": "1 mangkuk",
+   "kcal": 280
+  },
+  {
+   "slug": "kuih-tart-telur",
+   "name": "Tart telur (egg tart)",
+   "cat": "kuih",
+   "serving": "1 biji",
+   "kcal": 200
   }
  ]
 }
