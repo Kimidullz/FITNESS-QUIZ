@@ -116,6 +116,24 @@
   details[open] summary::after{content:"\2212"}
   details p{padding:0 0 1.1rem;color:var(--sc-ink-soft)}
   .note{margin-top:1.4rem;font-weight:800}
+  /* how you earn: two ways, ladder, disclaimer */
+  .earn__lede{max-width:56ch;color:var(--sc-ink-soft);margin-bottom:1.2rem}
+  .ways{display:grid;gap:1rem;max-width:760px}
+  @media (min-width:640px){.ways{grid-template-columns:1fr 1fr}}
+  .way{border:1px solid var(--sc-hairline);border-top:4px solid var(--sc-accent);border-radius:6px;padding:1.1rem 1.1rem 1.2rem;background:rgba(255,255,255,.03)}
+  .way+.way{border-top-color:var(--red)}
+  .way__k{font:800 var(--sc-t-xs)/1.3 var(--sc-font-text);letter-spacing:.14em;text-transform:uppercase;color:var(--sc-ink-soft)}
+  .way .way__n{font-size:clamp(2.6rem,6vw,4rem);line-height:1;margin:.35rem 0 .3rem;color:var(--sc-ink)}
+  .way__t{font-weight:800;margin-bottom:.5rem}
+  .way p{color:var(--sc-ink-soft);font-size:var(--sc-t-sm);line-height:1.5}
+  .way ul{margin:.7rem 0 0;padding:0;list-style:none;font-size:var(--sc-t-sm)}
+  .way li{display:flex;justify-content:space-between;gap:1rem;padding:.4rem 0;border-top:1px solid var(--sc-hairline)}
+  .way li b{white-space:nowrap;color:var(--sc-accent)}
+  .ladder{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1.4rem;max-width:760px}
+  .ladder span{font:700 var(--sc-t-xs)/1 var(--sc-font-text);padding:.55rem .7rem;border:1px solid var(--sc-hairline);border-radius:99px;color:var(--sc-ink)}
+  .ladder span.on{background:var(--sc-accent);color:var(--sc-accent-ink);border-color:var(--sc-accent)}
+  .ex{max-width:56ch;margin-top:1.2rem;padding-left:14px;border-left:3px solid var(--sc-accent);font-weight:600;font-size:var(--sc-t-sm)}
+  .earn__disc{max-width:62ch;margin-top:1.2rem;font-size:var(--sc-t-xs);line-height:1.55;color:var(--sc-ink-soft)}
 
   /* act 5: the quiet close */
   .close{max-width:34rem}
@@ -235,6 +253,7 @@
       <div>
         <div class="block" id="what" data-sc-in data-sc-stagger="70"></div>
         <div class="block" id="why" data-sc-in data-sc-stagger="70"></div>
+        <div class="block" id="earn" data-sc-in data-sc-stagger="70"></div>
         <div class="block" id="faq" data-sc-in data-sc-stagger="50"></div>
       </div>
     </div>
@@ -268,7 +287,7 @@
 <script>
 const WA = "60127040268";   // Coach Kimi answers side income chats
 // Types from the WDT 8.0 recruiting prompt (Coach Ben's flow): pressure, gap question, pitch, next exposure, two time options.
-// Public rules: no income figures or promises, no health claims, 18+ only, cost explained on Zoom (no RM here).
+// Public rules: no RM income figures or promises (the "How you earn" block shows only the marketing plan's percentages + disclaimer), no health claims, 18+ only, cost explained on Zoom (no RM here).
 const T = {
 ms:{
   kicker:"Peluang pendapatan sampingan", h1:"Tambah, bukan ganti.",
@@ -281,6 +300,18 @@ ms:{
   vlabel1:"Apa coach buat", unmute:"Tekan untuk bunyi", vlabel2:"Mula di sini: apa itu peluang ni?",
   vnote:"Video 80 saat: apa yang coach dapat dalam app (meal plan, resipi, senarai barang dapur, workout).",
   vnote2:"Video 4 minit dari Jorge, pengasas WeDoTransformations (sari kata Bahasa Melayu): apa itu WDT, kenapa Herbalife, dan cara coach dapat pendapatan. Angka dalam video dalam USD; untuk Malaysia, kami terangkan dalam Zoom. Keputusan setiap orang berbeza dan bergantung pada usaha.",
+  earnT:"Macam mana coach dapat pendapatan",
+  earnLede:"Gambaran umum pelan pemasaran Herbalife. Ada dua cara utama: dari klien program anda, dan dari pasukan coach yang anda bimbing.",
+  earn:[
+    {k:"1 · Komisen program & produk", n:"25%–50%", t:"Dari klien anda sendiri",
+     p:"Klien sertai program coaching anda, dan supplement dalam program itu anda dapat dengan harga diskaun. Beza antara harga runcit dan harga anda ialah untung anda.",
+     li:[["Mula","25%"],["Naik ikut jualan anda","35% · 42%"],["Supervisor","50%"]]},
+    {k:"2 · Komisen pasukan", n:"hingga 25%", t:"Dari coach yang anda bimbing",
+     p:"Bila anda bantu orang lain jadi coach, anda dapat komisen dari jualan produk pasukan anda. Bukan dari yuran ajak orang masuk.",
+     li:[["Untung borong","7%–25%"],["Royalti","hingga 5%"],["Bonus bulanan (pemimpin)","2%–7%"],["Bonus tahunan","1%"]]}],
+  ladderT:"Tangga kejayaan:", ladder:["Distributor","Supervisor","World Team","GET Team","Millionaire Team","President's Team"],
+  ex:"Contoh mudah: produk bernilai RM100 harga runcit = untung RM25 pada 25%, sehingga RM50 pada 50%.",
+  earnDisc:"Peratus di atas ialah kadar dalam pelan pemasaran Herbalife, bukan jaminan pendapatan. Pendapatan sebenar bergantung pada usaha, masa dan jualan setiap orang, dan ramai ahli dapat sedikit atau tiada pendapatan. Untuk data purata, lihat Statement of Average Gross Compensation di Herbalife.com.my. Butiran penuh dan kos permulaan diterangkan dalam Zoom.",
   whatT:"Apa ni sebenarnya?", whyT:"Kenapa bisnes ini", faqT:"Soalan biasa",
   what:["Anda jadi coach: bantu klien dengan meal plan, workout dan follow-up.","Meal plan, resipi dan workout dah ada dalam app. Anda tak perlu buat sendiri.","Kami ajar step by step, dari cara coach klien sampai cara kongsi perjalanan anda sendiri.","Pendapatan datang dari jualan produk kepada klien dan dari pasukan yang anda bina, bukan dari ajak orang masuk."],
   why:[["Kesihatan, keperluan yang terus bertambah","Makin ramai orang nak turun berat dan jaga makan, dan mereka perlukan bimbingan."],
@@ -367,6 +398,18 @@ en:{
   vlabel1:"What coaches do", unmute:"Tap for sound", vlabel2:"Start here: what is this opportunity?",
   vnote:"80-second video (Malay captions): what coaches get in the app (meal plans, recipes, grocery lists, workouts).",
   vnote2:"4-minute video from Jorge, founder of WeDoTransformations (Malay captions): what WDT is, why Herbalife, and how coaches earn. Figures are in USD; for Malaysia we explain on Zoom. Results vary and depend on effort.",
+  earnT:"How coaches earn",
+  earnLede:"A general overview of the Herbalife marketing plan. There are two main ways: from your own program clients, and from the team of coaches you mentor.",
+  earn:[
+    {k:"1 · Program & product commission", n:"25%–50%", t:"From your own clients",
+     p:"Clients join your coaching program, and you get the supplements in that program at a discount. The gap between the retail price and your price is your profit.",
+     li:[["Start","25%"],["Grows with your sales","35% · 42%"],["Supervisor","50%"]]},
+    {k:"2 · Team commission", n:"up to 25%", t:"From the coaches you mentor",
+     p:"When you help others become coaches, you earn a commission on your team's product sales. Not from fees for signing people up.",
+     li:[["Wholesale profit","7%–25%"],["Royalty","up to 5%"],["Monthly bonus (leaders)","2%–7%"],["Annual bonus","1%"]]}],
+  ladderT:"Success ladder:", ladder:["Distributor","Supervisor","World Team","GET Team","Millionaire Team","President's Team"],
+  ex:"Simple example: RM100 of product at retail price = RM25 profit at 25%, up to RM50 at 50%.",
+  earnDisc:"The percentages above are rates in the Herbalife marketing plan, not an income guarantee. Actual income depends on each person's effort, time and sales, and many members earn little or nothing. For average figures, see the Statement of Average Gross Compensation at Herbalife.com.my. Full details and the starting cost are explained on Zoom.",
   whatT:"So what is this, actually?", whyT:"Why this business", faqT:"Common questions",
   what:["You become a coach: help clients with meal plans, workouts and follow-up.","Meal plans, recipes and workouts are already in the app. You don't make them yourself.","We teach you step by step, from coaching clients to sharing your own journey.","Income comes from product sales to clients and from the team you build, not from signing people up."],
   why:[["Health is a growing need","More and more people want to lose weight and eat better, and they need guidance."],
@@ -460,6 +503,9 @@ $("home").href = $("logo").href = lang === "en" ? "./?lang=en" : "./";
 $("types").innerHTML = L.types.map(t => `<button type="button" data-k="${t.k}" aria-pressed="false">${esc(t.s)}</button>`).join('<span class="sep" aria-hidden="true">+</span>');
 $("what").innerHTML = `<h2 class="pf h2">${esc(L.whatT)}</h2>` + L.what.map(x => `<p class="item">${esc(x)}</p>`).join("");
 $("why").innerHTML = `<h2 class="pf h2">${esc(L.whyT)}</h2>` + L.why.map(([b, s]) => `<p class="item"><b>${esc(b)}</b><span>${esc(s)}</span></p>`).join("") + `<p class="pf motto">Help One. Transform One. Build One.</p>`;
+$("earn").innerHTML = `<h2 class="pf h2">${esc(L.earnT)}</h2><p class="earn__lede">${esc(L.earnLede)}</p><div class="ways">` +
+  L.earn.map(w => `<div class="way"><p class="way__k">${esc(w.k)}</p><p class="pf way__n">${esc(w.n)}</p><p class="way__t">${esc(w.t)}</p><p>${esc(w.p)}</p><ul>${w.li.map(([a, b]) => `<li><span>${esc(a)}</span><b>${esc(b)}</b></li>`).join("")}</ul></div>`).join("") +
+  `</div><p class="ex">${esc(L.ex)}</p><p class="earn__lede" style="margin:1.4rem 0 0">${esc(L.ladderT)}</p><div class="ladder">${L.ladder.map((x, i) => `<span>${esc(x)}</span>`).join("")}</div><p class="earn__disc">${esc(L.earnDisc)}</p>`;
 $("faq").innerHTML = `<h2 class="pf h2">${esc(L.faqT)}</h2>` + L.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("") + `<p class="note">${esc(L.noGuarantee)}</p>`;
 
 // The signature: write every [data-rw] line for the chosen type. Animated lines wipe out, swap, wipe back in.
