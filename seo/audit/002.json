@@ -1,0 +1,46 @@
+{
+ "files": [
+  "data/betik.json",
+  "data/bihun-goreng-singapore.json",
+  "data/bihun-sup.json",
+  "data/biskut-almond-london.json",
+  "data/biskut-chocolate-chip.json",
+  "data/biskut-krim.json",
+  "data/biskut-marie.json",
+  "data/biskut-semperit.json",
+  "data/bubble-tea-brown-sugar.json",
+  "data/bubble-tea.json",
+  "data/bubur-ayam.json",
+  "data/bubur-jagung.json"
+ ],
+ "issues": [
+  {
+   "file": "data/betik.json",
+   "field": "faq[0].a",
+   "severity": "low",
+   "problem": "The answer implies papaya helps constipation and aids digestion without solid evidence, which reads as a health benefit claim.",
+   "fix": "Betik ada serat, jadi ia boleh jadi sebahagian pilihan buah harian. Minum air kosong yang cukup juga penting untuk pencernaan."
+  },
+  {
+   "file": "data/biskut-chocolate-chip.json",
+   "field": "variants[1]",
+   "severity": "medium",
+   "problem": "Calorie figures conflict: 3 small pieces are 150 kcal (about 50 each), but 10 small 'raya' pieces are listed at 300 kcal (about 30 each).",
+   "fix": "Biskut raya chocolate chip kecil (10 biji) — 500 kcal, or recheck the per-piece estimate so it matches the 3-piece intro (about 50 kcal per small piece)."
+  },
+  {
+   "file": "data/bubble-tea.json",
+   "field": "intro",
+   "severity": "medium",
+   "problem": "The intro calls the drink a 'cawan besar', but the site listing and check note define the base serving as a regular 500 ml cup, so the size description contradicts the 350 kcal figure's basis.",
+   "fix": "Satu cawan biasa (500 ml) bubble tea susu dengan gula biasa ada anggaran 350 kcal."
+  },
+  {
+   "file": "data/bubble-tea.json",
+   "field": "check_note",
+   "severity": "low",
+   "problem": "Internal note is written in English on a BM page, and it describes size-based calorie ranges that should be reflected in the copy instead.",
+   "fix": "Remove this internal note from the public page or rewrite it in BM, e.g. 'Cawan 700 ml dengan gula penuh dan mutiara boleh mencecah 400-500 kcal.'"
+  }
+ ]
+}

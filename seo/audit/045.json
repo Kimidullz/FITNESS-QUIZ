@@ -1,0 +1,32 @@
+{
+ "files": [
+  "data-en/nasi-bubur-lambuk.json",
+  "data-en/nasi-bujang.json",
+  "data-en/nasi-campur.json",
+  "data-en/nasi-dagang.json",
+  "data-en/nasi-daging.json",
+  "data-en/nasi-goreng-cina.json",
+  "data-en/nasi-goreng-daging-merah.json",
+  "data-en/nasi-goreng-ikan-masin.json",
+  "data-en/nasi-goreng-kampung.json",
+  "data-en/nasi-goreng-mamak.json",
+  "data-en/nasi-goreng-pattaya.json",
+  "data-en/nasi-goreng-tom-yam.json"
+ ],
+ "issues": [
+  {
+   "file": "data-en/nasi-goreng-ikan-masin.json",
+   "field": "intro",
+   "severity": "medium",
+   "problem": "The intro has a garbled calorie phrase ('about 650 kcal less 30, around 620 kcal') that reads like an editing leftover.",
+   "fix": "A plate of nasi goreng ikan masin has about 620 kcal (estimate). Most of the calories come from the rice and cooking oil. The ikan masin itself adds only a little."
+  },
+  {
+   "file": "data-en/nasi-goreng-mamak.json",
+   "field": "faq[0].a",
+   "severity": "low",
+   "problem": "The answer repeats 'curry' in one sentence, which reads as garbled text.",
+   "fix": "Nasi goreng mamak is usually redder and spicier, made with chilli sauce and soy sauce, sometimes with curry powder."
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "files": [
+  "wanita/protein-untuk-wanita.json",
+  "wanita/puasa-sunat-turun-berat.json",
+  "wanita/rutin-pagi-wanita-bekerja.json",
+  "wanita/senaman-sebelum-atau-lepas-kerja.json",
+  "wanita/skip-sarapan-turun-berat.json",
+  "wanita/snek-pejabat-sihat.json",
+  "wanita/stress-kerja-makan-banyak.json",
+  "wanita/tiada-masa-bersenam.json",
+  "wanita/tidur-tak-cukup-berat-naik.json",
+  "wanita/umur-30-an-metabolisme.json",
+  "wanita/umur-40-an-berat-naik.json",
+  "wanita/wfh-berat-naik.json"
+ ],
+ "issues": [
+  {
+   "file": "wanita/tiada-masa-bersenam.json",
+   "field": "intro",
+   "severity": "medium",
+   "problem": "The intro promises that a realistic loss of 0.5 to 1 kg a week can be achieved, which reads as a result promise.",
+   "fix": "Gabungkan dengan pemakanan yang terkawal, dan anggaran kadar turun berat yang realistik ialah sekitar 0.5 hingga 1 kg seminggu bagi kebanyakan orang. Hasil setiap orang berbeza."
+  },
+  {
+   "file": "wanita/umur-40-an-berat-naik.json",
+   "field": "intro",
+   "severity": "low",
+   "problem": "The opening sentence \"Anda tak bayangkan benda ni\" is garbled and does not make sense in context.",
+   "fix": "Mungkin anda tak sangka, tapi ramai wanita 40-an rasa berat lebih mudah naik walaupun makan sama."
+  }
+ ]
+}

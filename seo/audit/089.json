@@ -1,0 +1,17 @@
+{
+ "files": [
+  "en/over-50/otot-hilang-lepas-50.json",
+  "en/over-50/sakit-lutut-bersenam.json",
+  "en/over-50/senaman-kerusi.json",
+  "en/over-50/turun-berat-umur-50.json"
+ ],
+ "issues": [
+  {
+   "file": "en/over-50/senaman-kerusi.json",
+   "field": "sections[2].p",
+   "severity": "low",
+   "problem": "The main section is labelled 10 minutes, but doing 5 moves twice at 1 minute each plus 30-second rests comes to about 14 to 15 minutes, so the timing contradicts the 15-minute total.",
+   "fix": "Do each move for about 1 minute, rest 30 seconds, then repeat all of them once more. Note: the main section takes about 15 minutes with rests, so the full routine is about 20 minutes, or drop to one round (about 8 minutes including rests) to keep the 15-minute total."
+  }
+ ]
+}

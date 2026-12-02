@@ -1,0 +1,25 @@
+{
+ "files": [
+  "banding/char-kuey-teow-vs-kuey-teow-sup.json",
+  "banding/chicken-chop-dengan-kentang-vs-spaghetti-bolognese.json",
+  "banding/donut-gula-vs-apam-balik.json",
+  "banding/durian-vs-mangga.json",
+  "banding/jus-oren-vs-minuman-bergas.json",
+  "banding/karipap-vs-popia-goreng.json",
+  "banding/kentang-goreng-vs-nugget-ayam.json",
+  "banding/kerepek-ubi-vs-kacang-tanah.json",
+  "banding/keropok-lekor-vs-pisang-goreng.json",
+  "banding/kuih-seri-muka-vs-kuih-lapis.json",
+  "banding/laksa-penang-vs-laksa-kari.json",
+  "banding/mee-goreng-mamak-vs-maggi-goreng.json"
+ ],
+ "issues": [
+  {
+   "file": "banding/durian-vs-mangga.json",
+   "field": "tip",
+   "severity": "low",
+   "problem": "The sentence 'kurangkan nasi di makan sebelumnya' is garbled BM and hard to read.",
+   "fix": "Kurangkan nasi semasa makan sebelum makan durian."
+  }
+ ]
+}

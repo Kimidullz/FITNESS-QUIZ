@@ -1,0 +1,32 @@
+{
+ "files": [
+  "data/nasi-arab-mandy-ayam.json",
+  "data/nasi-ayam-geprek.json",
+  "data/nasi-ayam-hainan-panggang.json",
+  "data/nasi-ayam-penyet.json",
+  "data/nasi-ayam.json",
+  "data/nasi-beriani-kambing.json",
+  "data/nasi-briyani-ayam.json",
+  "data/nasi-bubur-lambuk.json",
+  "data/nasi-bujang.json",
+  "data/nasi-campur.json",
+  "data/nasi-dagang.json",
+  "data/nasi-daging.json"
+ ],
+ "issues": [
+  {
+   "file": "data/nasi-briyani-ayam.json",
+   "field": "variants[2].kcal",
+   "severity": "high",
+   "problem": "The variant 'Tambah telur rebus' is listed at 80 kcal, which is the add-on alone, not the plate total. It contradicts the 750 kcal base and the other variants, which are all plate totals.",
+   "fix": "830"
+  },
+  {
+   "file": "data/nasi-campur.json",
+   "field": "faq[2].q",
+   "severity": "low",
+   "problem": "English word 'dinner' appears in a BM page.",
+   "fix": "Boleh tak bawa nasi campur ke pejabat untuk makan malam?"
+  }
+ ]
+}

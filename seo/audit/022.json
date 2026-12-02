@@ -1,0 +1,25 @@
+{
+ "files": [
+  "data/roti-canai-banjir.json",
+  "data/roti-canai-kosong.json",
+  "data/roti-jala-dengan-kari-ayam.json",
+  "data/roti-john.json",
+  "data/roti-nan-dengan-ayam-butter.json",
+  "data/roti-pisang.json",
+  "data/roti-planta.json",
+  "data/roti-putih.json",
+  "data/roti-sardin.json",
+  "data/roti-sosej.json",
+  "data/roti-tampal.json",
+  "data/roti-telur.json"
+ ],
+ "issues": [
+  {
+   "file": "data/roti-telur.json",
+   "field": "variants[2]",
+   "severity": "low",
+   "problem": "The variant 'Roti sardin' is listed at 450 kcal, but the roti-sardin page gives 480 kcal per keping and 450 kcal only without kuah, so the two pages don't match.",
+   "fix": "Rename to 'Roti telur + sardin' and set kcal to about 510 (400 + about 110 for sardin), or confirm the figure and label it clearly as the tanpa kuah version."
+  }
+ ]
+}

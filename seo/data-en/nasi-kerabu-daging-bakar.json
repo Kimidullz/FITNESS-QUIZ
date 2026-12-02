@@ -1,0 +1,67 @@
+{
+ "slug": "nasi-kerabu-daging-bakar",
+ "name_en": "Nasi kerabu daging bakar",
+ "serving_en": "1 plate",
+ "intro": "One plate of nasi kerabu daging bakar has about 650 kcal (estimate). Most of the calories come from the blue rice, the fatty grilled beef and the kerisik or coconut sambal.",
+ "breakdown": [
+  {
+   "part": "Blue rice, 1.5 cups",
+   "kcal": 300
+  },
+  {
+   "part": "Grilled beef (~100 g)",
+   "kcal": 200
+  },
+  {
+   "part": "Kerisik / coconut sambal",
+   "kcal": 110
+  },
+  {
+   "part": "Ulam, budu & sambal",
+   "kcal": 40
+  }
+ ],
+ "variants": [
+  {
+   "name": "Nasi kerabu ayam percik",
+   "kcal": 700
+  },
+  {
+   "name": "Nasi kerabu ikan bakar",
+   "kcal": 580
+  },
+  {
+   "name": "Nasi kerabu ayam goreng",
+   "kcal": 800
+  },
+  {
+   "name": "Add 1 solok lada",
+   "kcal": 150
+  }
+ ],
+ "diet": "Yes, nasi kerabu is actually one of the more balanced rice dishes. It has plenty of ulam, protein from the beef, and rice. But the rice and kerisik portions are usually big, and solok lada or keropok add calories fast. Make it your main lunch and keep dinner lighter.",
+ "tips": [
+  "Ask for half rice and extra ulam. Sellers are usually okay with it.",
+  "Go easy on the kerisik or coconut sambal. Take budu and sambal just for taste.",
+  "Skip the solok lada and keropok, and pick leaner beef."
+ ],
+ "swap": {
+  "name": "Nasi kerabu ikan bakar, half rice, extra ulam",
+  "kcal": 450,
+  "why": "Grilled fish has less fat than grilled beef, and less rice saves ~150 kcal. Still enough protein, and the ulam fills you up."
+ },
+ "faq": [
+  {
+   "q": "Why is nasi kerabu blue?",
+   "a": "The blue comes from bunga telang (butterfly pea flower), soaked or cooked with the rice. It's a natural colouring."
+  },
+  {
+   "q": "What ulam usually comes with nasi kerabu?",
+   "a": "Usually daun kesum, kacang botol, taugeh, cucumber, daun kaduk, serai and finely sliced bunga kantan."
+  },
+  {
+   "q": "Which state is nasi kerabu from?",
+   "a": "Nasi kerabu is closely linked to Kelantan and Terengganu, but now you can easily find it all over Malaysia."
+  }
+ ]
+}

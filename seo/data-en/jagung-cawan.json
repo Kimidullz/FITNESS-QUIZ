@@ -1,0 +1,63 @@
+{
+ "slug": "jagung-cawan",
+ "name_en": "Jagung cawan (corn in a cup, butter + milk)",
+ "serving_en": "1 cup",
+ "intro": "One cup of jagung cawan with butter and milk has about 200 kcal (estimate). Most of the calories come from the sweet corn itself, followed by the butter and condensed milk on top.",
+ "breakdown": [
+  {
+   "part": "Sweet corn, 1 cup (~150 g)",
+   "kcal": 110
+  },
+  {
+   "part": "Butter, 1-2 tsp",
+   "kcal": 45
+  },
+  {
+   "part": "Sweetened condensed milk, 1 tbsp",
+   "kcal": 45
+  }
+ ],
+ "variants": [
+  {
+   "name": "Plain jagung cawan (no butter & milk)",
+   "kcal": 120
+  },
+  {
+   "name": "Jagung cawan with cheese",
+   "kcal": 270
+  },
+  {
+   "name": "Large jagung cawan",
+   "kcal": 300
+  },
+  {
+   "name": "1 boiled corn on the cob",
+   "kcal": 100
+  }
+ ],
+ "diet": "Yes, jagung cawan is quite a light snack compared to many kuih or fried snacks. Corn has fibre that keeps you full a bit longer. What pushes the calories up is butter, condensed milk and cheese. Ask for less topping and it makes a good tea-time snack while dieting.",
+ "tips": [
+  "Ask for 'butter sikit, susu sikit', or choose evaporated milk over condensed milk.",
+  "Skip the cheese if it's your daily snack.",
+  "Choose the small size and drink plain water, not a sweet drink."
+ ],
+ "swap": {
+  "name": "1 boiled corn on the cob, no butter",
+  "kcal": 100,
+  "why": "You still get the natural sweetness of corn, without added fat and sugar. Half the calories."
+ },
+ "faq": [
+  {
+   "q": "Is corn a carb or a vegetable?",
+   "a": "Sweet corn is closer to a carb because of its starch. So count it as a carb source, not as your vegetables."
+  },
+  {
+   "q": "Is jagung cawan okay for people with diabetes?",
+   "a": "Corn has natural sugar, and condensed milk adds more. If you have blood sugar issues, take a small size without condensed milk and check with your doctor."
+  },
+  {
+   "q": "Can I make jagung cawan at home?",
+   "a": "Yes. Use canned or boiled frozen corn, add a little butter and a pinch of salt. You control the toppings yourself."
+  }
+ ]
+}

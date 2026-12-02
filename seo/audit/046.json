@@ -1,0 +1,46 @@
+{
+ "files": [
+  "data-en/nasi-goreng-usa.json",
+  "data-en/nasi-impit-dengan-kuah-kacang.json",
+  "data-en/nasi-kandar-ayam-goreng.json",
+  "data-en/nasi-kandar.json",
+  "data-en/nasi-kerabu-ayam-percik.json",
+  "data-en/nasi-kerabu-daging-bakar.json",
+  "data-en/nasi-kerabu.json",
+  "data-en/nasi-kunyit-dengan-ayam.json",
+  "data-en/nasi-lemak-ayam-berempah.json",
+  "data-en/nasi-lemak-ayam-goreng.json",
+  "data-en/nasi-lemak-biasa.json",
+  "data-en/nasi-lemak-kukus-ayam.json"
+ ],
+ "issues": [
+  {
+   "file": "data-en/nasi-kandar.json",
+   "field": "variants[2]",
+   "severity": "medium",
+   "problem": "The 'Add telur dadar' entry shows 150 kcal, which looks like an add-on amount, while the other variants show full plate totals.",
+   "fix": "{\"name\": \"Add telur dadar (total about 900 kcal)\", \"kcal\": 900}"
+  },
+  {
+   "file": "data-en/nasi-kandar-ayam-goreng.json",
+   "field": "faq[0].a",
+   "severity": "low",
+   "problem": "The phrase 'Last time' is a garbled translation that makes the origin story unclear.",
+   "fix": "Long ago, Mamak hawkers in Penang carried (mengandar) the rice and dishes in containers on a pole over their shoulders. The name stuck."
+  },
+  {
+   "file": "data-en/nasi-kandar.json",
+   "field": "faq[0].a",
+   "severity": "low",
+   "problem": "The phrase 'Last time' is a garbled translation that makes the origin story unclear.",
+   "fix": "Long ago, sellers carried rice and dishes in baskets hung on a pole over their shoulder (mengandar). The name stuck, especially in Penang."
+  },
+  {
+   "file": "data-en/nasi-lemak-ayam-berempah.json",
+   "field": "diet",
+   "severity": "low",
+   "problem": "'you can still lose weight' reads as a promise of results, which the rules do not allow.",
+   "fix": "If you have it once or twice a week and keep your other meals that day lighter, it can still fit into your plan."
+  }
+ ]
+}

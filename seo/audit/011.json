@@ -1,0 +1,25 @@
+{
+ "files": [
+  "data/kuih-koci.json",
+  "data/kuih-kosui.json",
+  "data/kuih-lapis.json",
+  "data/kuih-lopes.json",
+  "data/kuih-loyang.json",
+  "data/kuih-makmur.json",
+  "data/kuih-seri-muka.json",
+  "data/kuih-talam.json",
+  "data/kuih-tart-telur.json",
+  "data/kurma.json",
+  "data/ladu.json",
+  "data/laksa-johor.json"
+ ],
+ "issues": [
+  {
+   "file": "data/kuih-talam.json",
+   "field": "variants[2]",
+   "severity": "low",
+   "problem": "The talam page lists seri muka at 200 kcal per potong, but the seri muka page gives 150 kcal per potong for the standard serving.",
+   "fix": "Seri muka (1 potong, saiz biasa) 150 kcal, or label it as a larger piece (about 200 kcal) to match the seri muka page."
+  }
+ ]
+}

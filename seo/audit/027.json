@@ -1,0 +1,32 @@
+{
+ "files": [
+  "data/tempe-goreng.json",
+  "data/tepung-pelita.json",
+  "data/thosai-kosong.json",
+  "data/tom-yam-campur-dengan-nasi.json",
+  "data/tosai-masala.json",
+  "data/tosai-rava.json",
+  "data/tosai-telur.json",
+  "data/tteokbokki.json",
+  "data/ubi-kayu-rebus.json",
+  "data/ulam-dengan-sambal-belacan.json",
+  "data/waffle-dengan-aiskrim.json",
+  "data/wantan-mee-kering.json"
+ ],
+ "issues": [
+  {
+   "file": "data/tosai-masala.json",
+   "field": "breakdown[0].kcal and variants[0].kcal",
+   "severity": "medium",
+   "problem": "Plain tosai is 150 kcal in the breakdown but 180 kcal in the variants list, so the same item has two different numbers on the same page.",
+   "fix": "Set one value for plain tosai, for example 150 kcal in both the breakdown and the variants list, or 180 kcal in both, and adjust the intro total to match."
+  },
+  {
+   "file": "data/tosai-telur.json",
+   "field": "breakdown[0].kcal and variants[0].kcal",
+   "severity": "medium",
+   "problem": "Plain tosai is 150 kcal in the breakdown but 180 kcal in the variants list and the swap ('Tosai kosong + telur rebus' = 250), so the numbers do not reconcile with the 280 kcal total.",
+   "fix": "Use one value for tosai kosong across the page. With 150 kcal, the swap should read about 225 kcal, and the variants list should show 150 kcal for Tosai kosong."
+  }
+ ]
+}

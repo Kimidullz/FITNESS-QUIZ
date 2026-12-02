@@ -1,0 +1,25 @@
+{
+ "files": [
+  "data-en/chicken-wings.json",
+  "data-en/ciku.json",
+  "data-en/coklat-susu.json",
+  "data-en/croissant.json",
+  "data-en/cucur-badak.json",
+  "data-en/cucur-jagung.json",
+  "data-en/cucur-udang.json",
+  "data-en/curry-mee-kering.json",
+  "data-en/daging-masak-kicap.json",
+  "data-en/dal.json",
+  "data-en/dim-sum-siew-mai.json",
+  "data-en/dodol.json"
+ ],
+ "issues": [
+  {
+   "file": "data-en/curry-mee-kering.json",
+   "field": "variants[3].kcal",
+   "severity": "medium",
+   "problem": "The 'Mee hoon only' variant is 580 kcal, only 20 kcal less than the full 600 kcal plate, even though the breakdown removes about 340 kcal of curry sauce, tau pok, chicken and sambal.",
+   "fix": "280"
+  }
+ ]
+}

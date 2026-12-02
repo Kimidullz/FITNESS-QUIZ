@@ -1,0 +1,53 @@
+{
+ "files": [
+  "data/jagung-rebus.json",
+  "data/jambu-batu.json",
+  "data/jeli.json",
+  "data/jus-epal-hijau.json",
+  "data/jus-oren.json",
+  "data/jus-tembikai.json",
+  "data/kacang-campur.json",
+  "data/kacang-putih.json",
+  "data/kacang-tanah.json",
+  "data/kangkung-belacan.json",
+  "data/kari-ayam.json",
+  "data/kari-ikan.json"
+ ],
+ "issues": [
+  {
+   "file": "data/jambu-batu.json",
+   "field": "intro / swap / check",
+   "severity": "high",
+   "problem": "The page gives 70 kcal for one jambu batu, but its own variant lists a seedless large one at 200 kcal, and the check note says typical Malaysian ones weigh 250-350 g (~170-240 kcal). The headline number undercounts a typical serving by well over 30%.",
+   "fix": "Label the serving clearly, e.g. intro: \"Sebiji jambu batu kecil (~100 g) ada anggaran 70 kcal. Jambu batu besar tanpa biji (250-350 g) boleh cecah anggaran 170-240 kcal.\" Set swap kcal and variant kcal to match the labelled serving."
+  },
+  {
+   "file": "data/jambu-batu.json",
+   "field": "fat_g / breakdown[2]",
+   "severity": "low",
+   "problem": "fat_g is 1 (about 9 kcal), but the breakdown lists fat as 6 kcal, so the two numbers do not match.",
+   "fix": "Make fat_g and the breakdown agree, e.g. fat_g: 1 with a breakdown fat value of about 9 kcal, or fat_g: 0.7 for 6 kcal."
+  },
+  {
+   "file": "data/jeli.json",
+   "field": "diet",
+   "severity": "low",
+   "problem": "The text says jelly has no protein, but protein_g is 1 g on the same page.",
+   "fix": "Ganti \"tak ada protein atau serat\" dengan \"hampir tak ada protein atau serat\"."
+  },
+  {
+   "file": "data/jeli.json",
+   "field": "diet",
+   "severity": "low",
+   "problem": "\"tak akan rosakkan progress\" is an outcome promise about weight progress that the page cannot back up.",
+   "fix": "Ubah kepada: \"Satu cawan jeli boleh dimasukkan dalam makanan harian, asalkan kalorinya dikira.\""
+  },
+  {
+   "file": "data/kacang-putih.json",
+   "field": "faq[1].a",
+   "severity": "low",
+   "problem": "The answer says the fibre and protein \"membantu\" for people with diabetes, which reads as an implied health benefit claim.",
+   "fix": "Ganti dengan: \"Ia ada serat dan protein, tapi masih ada karbohidrat dan garam. Kawal saiz paket dan rujuk doktor atau pakar diet untuk nasihat yang sesuai dengan keadaan anda.\""
+  }
+ ]
+}

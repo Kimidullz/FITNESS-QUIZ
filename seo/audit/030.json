@@ -1,0 +1,32 @@
+{
+ "files": [
+  "data-en/ayam-masak-merah.json",
+  "data-en/ayam-panggang-krismas.json",
+  "data-en/ayam-percik.json",
+  "data-en/ayam-tandoori-dengan-naan.json",
+  "data-en/badam.json",
+  "data-en/betik.json",
+  "data-en/bihun-goreng-singapore.json",
+  "data-en/bihun-sup.json",
+  "data-en/biskut-almond-london.json",
+  "data-en/biskut-chocolate-chip.json",
+  "data-en/biskut-krim.json",
+  "data-en/biskut-marie.json"
+ ],
+ "issues": [
+  {
+   "file": "data-en/badam.json",
+   "field": "variants[1].kcal",
+   "severity": "medium",
+   "problem": "Chocolate-coated almonds at 160 kcal per 30 g is lower than plain almonds (170 kcal) and implausible, since the coating adds sugar and fat.",
+   "fix": "Set to about 200 kcal (anggaran), e.g. \"Chocolate-coated almonds 30 g\" kcal 200."
+  },
+  {
+   "file": "data-en/biskut-chocolate-chip.json",
+   "field": "variants[1]",
+   "severity": "low",
+   "problem": "Small raya cookies at 300 kcal for 10 pieces (about 30 each) conflicts with the main intro, where 3 small cookies are 150 kcal (about 50 each).",
+   "fix": "Check the piece count or the kcal figure so the small-cookie values match, e.g. 10 small raya cookies about 500 kcal, or change the variant to a per-piece figure."
+  }
+ ]
+}

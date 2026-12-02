@@ -1,0 +1,39 @@
+{
+ "files": [
+  "data-en/nasi-lemak-mamak.json",
+  "data-en/nasi-lemak-rendang-daging.json",
+  "data-en/nasi-lemak-sotong.json",
+  "data-en/nasi-minyak.json",
+  "data-en/nasi-padang.json",
+  "data-en/nasi-paprik-ayam.json",
+  "data-en/nasi-putih.json",
+  "data-en/nasi-tomato-dengan-ayam-masak-merah.json",
+  "data-en/nasi-ulam.json",
+  "data-en/nescafe-tarik.json",
+  "data-en/neslo-ais.json",
+  "data-en/nugget-ayam.json"
+ ],
+ "issues": [
+  {
+   "file": "data-en/nasi-minyak.json",
+   "field": "variants[3].kcal",
+   "severity": "low",
+   "problem": "The 1-cup nasi minyak figure (300 kcal) does not match the 1-cup nasi minyak figure on the nasi-putih page (350 kcal).",
+   "fix": "Align both pages to one estimate, e.g. nasi minyak 1 cup about 300-350 kcal (anggaran), and use the same figure on both pages."
+  },
+  {
+   "file": "data-en/nasi-putih.json",
+   "field": "variants[3].kcal",
+   "severity": "low",
+   "problem": "Nasi minyak 1 cup is listed at 350 kcal, but the nasi-minyak page lists 1 cup only at 300 kcal.",
+   "fix": "Use the same nasi minyak 1-cup estimate on both pages, for example 300 kcal (anggaran)."
+  },
+  {
+   "file": "data-en/nasi-padang.json",
+   "field": "diet",
+   "severity": "low",
+   "problem": "Saying one plate is 'close to half' of a woman's daily needs overstates it; 750 kcal is roughly 35-45% of a typical 1600-2000 kcal day.",
+   "fix": "Just know that one full plate is already a big chunk of many women's daily calories (anggaran, around 35-45%)."
+  }
+ ]
+}

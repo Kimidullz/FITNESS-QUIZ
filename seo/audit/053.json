@@ -1,0 +1,25 @@
+{
+ "files": [
+  "data-en/spanish-latte.json",
+  "data-en/sup-ayam.json",
+  "data-en/sup-cendawan-dengan-roti.json",
+  "data-en/sup-kambing.json",
+  "data-en/sup-sayur.json",
+  "data-en/sup-tulang.json",
+  "data-en/sushi.json",
+  "data-en/susu-kotak-coklat.json",
+  "data-en/susu-kurma.json",
+  "data-en/susu-segar-rendah-lemak.json",
+  "data-en/tart-nanas.json",
+  "data-en/tauge-goreng.json"
+ ],
+ "issues": [
+  {
+   "file": "data-en/tart-nanas.json",
+   "field": "diet",
+   "severity": "low",
+   "problem": "The phrase \"Yes, can, but\" is garbled English that reads as a broken sentence.",
+   "fix": "Yes, you can, but this is one of the most calorie-dense raya cookies."
+  }
+ ]
+}

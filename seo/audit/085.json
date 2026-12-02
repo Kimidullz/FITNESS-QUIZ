@@ -1,0 +1,39 @@
+{
+ "files": [
+  "en/compare/nasi-goreng-kampung-vs-nasi-goreng-pattaya.json",
+  "en/compare/nasi-kandar-vs-nasi-briyani-ayam.json",
+  "en/compare/nasi-lemak-ayam-goreng-vs-nasi-ayam.json",
+  "en/compare/nasi-lemak-biasa-vs-mee-hoon-goreng.json",
+  "en/compare/nasi-lemak-biasa-vs-roti-canai-kosong.json",
+  "en/compare/nasi-putih-vs-nasi-goreng-kampung.json",
+  "en/compare/neslo-ais-vs-milo-ais.json",
+  "en/compare/pisang-goreng-vs-cucur-udang.json",
+  "en/compare/pisang-vs-epal.json",
+  "en/compare/pizza-vs-burger-daging.json",
+  "en/compare/roti-bakar-kaya-mentega-vs-oat-dengan-susu.json",
+  "en/compare/roti-canai-kosong-vs-thosai-kosong.json"
+ ],
+ "issues": [
+  {
+   "file": "en/compare/pizza-vs-burger-daging.json",
+   "field": "why[0]",
+   "severity": "medium",
+   "problem": "A regular beef burger at about 300 kcal looks low for a typical Malaysian beef burger, which is usually closer to 400-500 kcal, so the 'same calories' claim may be off by more than 30%.",
+   "fix": "Calories are close: about 300 kcal for 1 slice of pizza and about 400-450 kcal (anggaran) for 1 regular beef burger. Check the burger figure before publishing, and update the verdict and 'Same calories' wording if it changes."
+  },
+  {
+   "file": "en/compare/nasi-lemak-biasa-vs-roti-canai-kosong.json",
+   "field": "verdict",
+   "severity": "low",
+   "problem": "The verdict calls 400 kcal versus 300 kcal 'slightly more calories', but that is about a third more, which contradicts the 'why' section's framing.",
+   "fix": "Plain nasi lemak is better for weight loss. It has more calories (about 400 kcal vs 300 kcal), but more protein and keeps you fuller, so you're less likely to eat more."
+  },
+  {
+   "file": "en/compare/roti-canai-kosong-vs-thosai-kosong.json",
+   "field": "verdict",
+   "severity": "low",
+   "problem": "Thosai at about 170 kcal versus roti canai at about 300 kcal is about 43% fewer calories, not 'almost half', so the wording overstates the gap.",
+   "fix": "Thosai kosong wins for weight loss. It has about 40% fewer calories than roti canai (anggaran 170 vs 300 kcal) and much less fat."
+  }
+ ]
+}

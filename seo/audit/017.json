@@ -1,0 +1,32 @@
+{
+ "files": [
+  "data/nasi-goreng-cina.json",
+  "data/nasi-goreng-daging-merah.json",
+  "data/nasi-goreng-ikan-masin.json",
+  "data/nasi-goreng-kampung.json",
+  "data/nasi-goreng-mamak.json",
+  "data/nasi-goreng-pattaya.json",
+  "data/nasi-goreng-tom-yam.json",
+  "data/nasi-goreng-usa.json",
+  "data/nasi-impit-dengan-kuah-kacang.json",
+  "data/nasi-kandar-ayam-goreng.json",
+  "data/nasi-kandar.json",
+  "data/nasi-kerabu-ayam-percik.json"
+ ],
+ "issues": [
+  {
+   "file": "data/nasi-kandar.json",
+   "field": "variants[2]",
+   "severity": "high",
+   "problem": "The variant 'Tambah telur dadar' shows 150 kcal, which is far below the base plate of 750 kcal. Other variants are full-plate totals, so this figure is wrong.",
+   "fix": "900"
+  },
+  {
+   "file": "data/nasi-goreng-daging-merah.json",
+   "field": "diet",
+   "severity": "medium",
+   "problem": "The claim 'Sekali-sekali, ia tak akan rosakkan progress' is an absolute promise about results.",
+   "fix": "Boleh makan sekali-sekala, asalkan waktu makan lain lebih ringan dan jumlah kalori harian tetap terkawal."
+  }
+ ]
+}

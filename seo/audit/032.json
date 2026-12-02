@@ -1,0 +1,32 @@
+{
+ "files": [
+  "data-en/caramel-macchiato.json",
+  "data-en/carbonara.json",
+  "data-en/cempedak-goreng.json",
+  "data-en/cendol.json",
+  "data-en/cereal-dengan-susu-penuh.json",
+  "data-en/char-kuey-teow.json",
+  "data-en/cheese-naan.json",
+  "data-en/cheesecake.json",
+  "data-en/chicken-chop-dengan-kentang.json",
+  "data-en/chicken-grill-dengan-salad.json",
+  "data-en/chicken-katsu-don.json",
+  "data-en/chicken-rice-bowl-jepun.json"
+ ],
+ "issues": [
+  {
+   "file": "data-en/chicken-grill-dengan-salad.json",
+   "field": "intro",
+   "severity": "medium",
+   "problem": "The intro contains garbled self-correction text ('about 850... no, about 450 kcal') that should not appear on a published page.",
+   "fix": "One plate of skinless grilled chicken with salad is about 450 kcal (estimate). Most of the calories come from the chicken, followed by the dressing and sauce."
+  },
+  {
+   "file": "data-en/cereal-dengan-susu-penuh.json",
+   "field": "diet",
+   "severity": "medium",
+   "problem": "The page says the cereal is 'totally fine for weight loss', which is an unsupported weight-loss claim about a specific food.",
+   "fix": "Yes, cereal with milk is a quick breakfast for busy people. But many of us pour more than the serving on the box without realising. Most cereals are also low in protein and high in sugar, so you get hungry fast. Measure your portion and add protein to stay fuller for longer."
+  }
+ ]
+}

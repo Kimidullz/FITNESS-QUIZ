@@ -1,0 +1,32 @@
+{
+ "files": [
+  "data/laksa-kari.json",
+  "data/laksa-penang.json",
+  "data/laksam.json",
+  "data/lamb-chop-dengan-kentang.json",
+  "data/langsat.json",
+  "data/lemang-dengan-rendang.json",
+  "data/lempeng-kelapa-dengan-sambal.json",
+  "data/lepat-pisang.json",
+  "data/limau-mandarin.json",
+  "data/limau-suam.json",
+  "data/log-cake.json",
+  "data/lontong.json"
+ ],
+ "issues": [
+  {
+   "file": "data/laksam.json",
+   "field": "swap",
+   "severity": "medium",
+   "problem": "The swap is Laksa Penang at 380 kcal, but the laksa-penang page lists Laksa Penang at 450 kcal per mangkuk.",
+   "fix": "Set swap.kcal to 450 (or change the swap to the 380 kcal asam laksa smaller-portion option and name it that way), and make the saving match the difference."
+  },
+  {
+   "file": "data/lamb-chop-dengan-kentang.json",
+   "field": "diet",
+   "severity": "low",
+   "problem": "Saying 850 kcal is nearly half of a typical woman's daily needs overstates it; 850 kcal is closer to half to over half of a typical 1,400-1,600 kcal weight-loss target, so the wording is loose.",
+   "fix": "Boleh, tapi anggap ini hidangan sekali-sekala, bukan menu mingguan. 850 kcal tu hampir separuh atau lebih daripada jumlah kalori harian yang sesuai untuk turun berat. Proteinnya tinggi, jadi ia mengenyangkan. Kalau makan malam ni, buat sarapan dan makan tengah hari lebih ringan dan tinggi protein."
+  }
+ ]
+}

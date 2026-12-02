@@ -1,0 +1,25 @@
+{
+ "files": [
+  "data/nasi-kerabu-daging-bakar.json",
+  "data/nasi-kerabu.json",
+  "data/nasi-kunyit-dengan-ayam.json",
+  "data/nasi-lemak-ayam-berempah.json",
+  "data/nasi-lemak-ayam-goreng.json",
+  "data/nasi-lemak-biasa.json",
+  "data/nasi-lemak-kukus-ayam.json",
+  "data/nasi-lemak-mamak.json",
+  "data/nasi-lemak-rendang-daging.json",
+  "data/nasi-lemak-sotong.json",
+  "data/nasi-minyak.json",
+  "data/nasi-padang.json"
+ ],
+ "issues": [
+  {
+   "file": "data/nasi-lemak-ayam-berempah.json",
+   "field": "diet",
+   "severity": "low",
+   "problem": "The text says that eating it once or twice a week means weight 'masih boleh turun', which reads as a promise of results.",
+   "fix": "Ganti dengan: Kalau makan sekali dua seminggu dan hidangan lain hari tu lebih ringan, ia lebih senang dikawal dalam pelan turun berat anda."
+  }
+ ]
+}

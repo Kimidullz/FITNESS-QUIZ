@@ -1,0 +1,32 @@
+{
+ "files": [
+  "en/compare/bubble-tea-vs-kopi-latte.json",
+  "en/compare/burger-ayam-vs-burger-daging.json",
+  "en/compare/cendol-vs-ais-kacang.json",
+  "en/compare/char-kuey-teow-vs-kuey-teow-sup.json",
+  "en/compare/chicken-chop-dengan-kentang-vs-spaghetti-bolognese.json",
+  "en/compare/donut-gula-vs-apam-balik.json",
+  "en/compare/durian-vs-mangga.json",
+  "en/compare/jus-oren-vs-minuman-bergas.json",
+  "en/compare/karipap-vs-popia-goreng.json",
+  "en/compare/kentang-goreng-vs-nugget-ayam.json",
+  "en/compare/kerepek-ubi-vs-kacang-tanah.json",
+  "en/compare/keropok-lekor-vs-pisang-goreng.json"
+ ],
+ "issues": [
+  {
+   "file": "en/compare/durian-vs-mangga.json",
+   "field": "why[0]",
+   "severity": "medium",
+   "problem": "'Ulas' are the edible flesh segments of durian, not seeds, so calling them seeds is a factual error.",
+   "fix": "1 mango is an estimated 200 kcal, 4 ulas (flesh segments, not seeds) of durian an estimated 260 kcal."
+  },
+  {
+   "file": "en/compare/durian-vs-mangga.json",
+   "field": "why[0]",
+   "severity": "medium",
+   "problem": "4 ulas is roughly 100 g of durian flesh, about 130-160 kcal. The stated 260 kcal is well over the ~30% tolerance, and it also drives the verdict that mango has fewer calories.",
+   "fix": "Recheck the durian estimate (about 150 kcal for 4 ulas) and then rewrite the verdict and the 'Mango is easier to control' point to match the corrected numbers."
+  }
+ ]
+}

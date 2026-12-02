@@ -1,0 +1,53 @@
+{
+ "files": [
+  "data/pan-mee-sup.json",
+  "data/pancake-dengan-sirap.json",
+  "data/pasembur.json",
+  "data/pau-ayam.json",
+  "data/pau-kaya.json",
+  "data/pengat-pisang.json",
+  "data/pisang-goreng.json",
+  "data/pisang.json",
+  "data/pizza.json",
+  "data/popcorn.json",
+  "data/popia-goreng.json",
+  "data/protein-bar.json"
+ ],
+ "issues": [
+  {
+   "file": "data/pengat-pisang.json",
+   "field": "swap.kcal",
+   "severity": "medium",
+   "problem": "The swap 'Pisang rebus 2 biji' is 180 kcal, but this page's breakdown gives the pisang part alone as 120 kcal, and the swap removes the santan and gula melaka.",
+   "fix": "Set swap.kcal to 120, or relabel the swap so its portion matches the breakdown."
+  },
+  {
+   "file": "data/pisang.json",
+   "field": "variants[2].kcal",
+   "severity": "medium",
+   "problem": "'Pisang goreng (1 keping)' is listed at 150 kcal, but the pisang-goreng page gives 1 keping as 100 kcal (2 keping = 200 kcal), a difference of about 50%.",
+   "fix": "Align with the pisang-goreng page: 'Pisang goreng (1 keping)' kcal 100, or state the different keping size on this page."
+  },
+  {
+   "file": "data/popcorn.json",
+   "field": "intro",
+   "severity": "medium",
+   "problem": "The intro says most calories come from oil or butter, but the breakdown shows jagung popcorn (200 kcal) is larger than oil/butter (150 kcal).",
+   "fix": "Sebiji bekas popcorn wayang saiz sederhana memberi anggaran 400 kcal. Kebanyakan kalori datang daripada jagung, diikuti minyak atau mentega yang digunakan untuk memasak dan perisa."
+  },
+  {
+   "file": "data/pisang.json",
+   "field": "diet",
+   "severity": "medium",
+   "problem": "The text says banana is 'memang sesuai masa nak turun berat', a weight-loss claim about a food that implies a result.",
+   "fix": "Boleh, pisang sesuai dimasukkan dalam pelan makan anda. Ia ringan, mudah dibawa dan bagi tenaga, contohnya sebelum bersenam. Tiada makanan yang buat gemuk sendirian, pisang pun sama. Cuma kira ia sebagai snek, dan berhati-hati dengan versi goreng."
+  },
+  {
+   "file": "data/pau-ayam.json",
+   "field": "swap.why",
+   "severity": "low",
+   "problem": "'Protein naik hampir dua kali ganda' overstates the change: 11 g protein plus about 6 g from an egg is roughly 1.5 times, not double.",
+   "fix": "Protein naik lebih kurang 50%, kalori masih sederhana."
+  }
+ ]
+}

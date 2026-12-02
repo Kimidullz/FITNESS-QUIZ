@@ -1,0 +1,17 @@
+{
+ "files": [
+  "en/compare/roti-putih-vs-capati.json",
+  "en/compare/roti-telur-vs-roti-planta.json",
+  "en/compare/roti-tisu-vs-roti-canai-kosong.json",
+  "en/compare/satay-ayam-vs-ayam-goreng.json",
+  "en/compare/shawarma-ayam-vs-burger-ayam.json",
+  "en/compare/sirap-bandung-vs-teh-ais-limau.json",
+  "en/compare/teh-tarik-vs-kopi-o.json",
+  "en/compare/teh-tarik-vs-teh-o-ais.json",
+  "en/compare/tosai-masala-vs-thosai-kosong.json",
+  "en/compare/wantan-mee-kering-vs-pan-mee-sup.json",
+  "en/eat-out/7-eleven.json",
+  "en/eat-out/bazar-ramadan.json"
+ ],
+ "issues": []
+}

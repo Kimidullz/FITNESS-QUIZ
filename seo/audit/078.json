@@ -1,0 +1,32 @@
+{
+ "files": [
+  "en/men/lelaki-bekal-ke-pejabat.json",
+  "en/men/lelaki-tak-suka-salad.json",
+  "en/men/lingkar-pinggang-lelaki.json",
+  "en/men/makan-lewat-malam-lelaki.json",
+  "en/men/makan-mamak-malam-turun-berat.json",
+  "en/men/nasi-kandar-dan-perut.json",
+  "en/men/perut-buncit-lelaki-pejabat.json",
+  "en/men/protein-lelaki-turun-lemak.json",
+  "en/men/skinny-fat-lelaki.json",
+  "en/men/teh-tarik-setiap-hari.json",
+  "en/men/tidur-lewat-kerja-awal.json",
+  "en/year-end/azam-tahun-baru-turun-berat.json"
+ ],
+ "issues": [
+  {
+   "file": "en/men/makan-mamak-malam-turun-berat.json",
+   "field": "faq[0].a",
+   "severity": "medium",
+   "problem": "It says roti canai and nasi lemak have roughly the same calories, but the same page gives roti canai as about 300 kcal, while a typical nasi lemak with egg and sambal is around 500-650 kcal.",
+   "fix": "Both can fit into your eating, but nasi lemak usually has more calories than one roti canai, around 500-650 kcal versus about 300 kcal for a plain roti canai. What matters more is taking just one and making sure there is protein like egg or chicken."
+  },
+  {
+   "file": "en/men/teh-tarik-setiap-hari.json",
+   "field": "sections[0].p",
+   "severity": "low",
+   "problem": "It gives 100-150 kcal per glass of teh tarik, while other pages on the same site give 150-200 kcal for the same drink, so the site's numbers contradict each other.",
+   "fix": "A regular glass of teh tarik at a mamak is an estimated 150 to 200 calories, depending on the condensed milk and sugar. If you have 3 glasses a day, that's an estimated 450 to 600 calories."
+  }
+ ]
+}

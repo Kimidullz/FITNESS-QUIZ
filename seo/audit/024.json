@@ -1,0 +1,25 @@
+{
+ "files": [
+  "data/sirap-bandung.json",
+  "data/smoothie-bowl.json",
+  "data/smoothie-mangga.json",
+  "data/sosej-ayam.json",
+  "data/soto-ayam.json",
+  "data/sotong-goreng-tepung.json",
+  "data/spaghetti-bolognese.json",
+  "data/spanish-latte.json",
+  "data/sup-ayam.json",
+  "data/sup-cendawan-dengan-roti.json",
+  "data/sup-kambing.json",
+  "data/sup-sayur.json"
+ ],
+ "issues": [
+  {
+   "file": "data/sirap-bandung.json",
+   "field": "faq[0].a",
+   "severity": "low",
+   "problem": "The answer states with certainty that the name is not from Bandung city, but the origin of the name is not firmly established.",
+   "fix": "'Bandung' merujuk kepada campuran dua benda, iaitu sirap dan susu. Asal usul nama ini tidak pasti, jadi elok jangan anggap ia pasti dari mana-mana tempat."
+  }
+ ]
+}

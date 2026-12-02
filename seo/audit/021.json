@@ -1,0 +1,17 @@
+{
+ "files": [
+  "data/pulut-kuning-dengan-rendang.json",
+  "data/pulut-panggang.json",
+  "data/puri-dengan-kari-kentang.json",
+  "data/putu-mayam.json",
+  "data/rambutan.json",
+  "data/ramen.json",
+  "data/ramyeon.json",
+  "data/rendang-ayam.json",
+  "data/rendang-daging.json",
+  "data/roti-bakar-coklat.json",
+  "data/roti-bakar-kaya-mentega.json",
+  "data/roti-bom.json"
+ ],
+ "issues": []
+}

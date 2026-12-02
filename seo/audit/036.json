@@ -1,0 +1,39 @@
+{
+ "files": [
+  "data-en/kacang-putih.json",
+  "data-en/kacang-tanah.json",
+  "data-en/kangkung-belacan.json",
+  "data-en/kari-ayam.json",
+  "data-en/kari-ikan.json",
+  "data-en/karipap.json",
+  "data-en/kaya-toast-set.json",
+  "data-en/kebab-ayam.json",
+  "data-en/kek-batik.json",
+  "data-en/kek-buah.json",
+  "data-en/kek-cawan.json",
+  "data-en/kek-coklat.json"
+ ],
+ "issues": [
+  {
+   "file": "data-en/kangkung-belacan.json",
+   "field": "intro",
+   "severity": "medium",
+   "problem": "The intro says almost all calories come from the oil, but the breakdown shows oil is 70 of 120 kcal (about 58%), with the rest from kangkung and belacan.",
+   "fix": "More than half of the calories come from the cooking oil. Kangkung itself is very low in calories."
+  },
+  {
+   "file": "data-en/kek-buah.json",
+   "field": "faq[1].a",
+   "severity": "medium",
+   "problem": "States as fact that most fruit cakes in Malaysia use orange juice, tea or apple juice, with no source. This is a halal-relevant claim presented with certainty.",
+   "fix": "Some fruit cakes are soaked in alcohol, so check the label or ask the seller about the ingredients used."
+  },
+  {
+   "file": "data-en/kacang-putih.json",
+   "field": "intro",
+   "severity": "low",
+   "problem": "Says the calories come especially from peanuts, but the breakdown gives fried peanuts and crispy chickpeas the same 70 kcal each.",
+   "fix": "Most of the calories come from the fried nuts and beans, with peanuts and crispy chickpeas each giving about 70 kcal."
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "files": [
+  "data/nasi-paprik-ayam.json",
+  "data/nasi-putih.json",
+  "data/nasi-tomato-dengan-ayam-masak-merah.json",
+  "data/nasi-ulam.json",
+  "data/nescafe-tarik.json",
+  "data/neslo-ais.json",
+  "data/nugget-ayam.json",
+  "data/oat-dengan-susu.json",
+  "data/onde-onde.json",
+  "data/onigiri-tuna-mayo.json",
+  "data/oren.json",
+  "data/otak-otak.json"
+ ],
+ "issues": [
+  {
+   "file": "data/nasi-tomato-dengan-ayam-masak-merah.json",
+   "field": "swap.why",
+   "severity": "medium",
+   "problem": "The claim that skin alone is about 200 kcal is overstated and contradicts the swap total, which is a drop of 180 kcal from the rice cut and skin removal together.",
+   "fix": "Kurang nasi dan kulit ayam, kalori turun hampir 180 kcal, protein masih tinggi."
+  },
+  {
+   "file": "data/neslo-ais.json",
+   "field": "variants[1]",
+   "severity": "low",
+   "problem": "The 'kosong' variant at 60 kcal equals the malt powder alone in the breakdown, which is hard to square with the milk and sugar being removed, so the figure is unclear.",
+   "fix": "Semak semula anggaran neslo kosong supaya sepadan dengan breakdown (serbuk coklat malt sahaja sekitar 60 kcal, kopi tambah sedikit)."
+  }
+ ]
+}

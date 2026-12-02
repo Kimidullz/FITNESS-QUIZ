@@ -1,0 +1,32 @@
+{
+ "files": [
+  "data/mac-and-cheese.json",
+  "data/maggi-goreng.json",
+  "data/maggi-sup-ayam.json",
+  "data/maggi-tom-yam.json",
+  "data/mala-xiang-guo.json",
+  "data/mangga.json",
+  "data/manggis.json",
+  "data/matcha-latte.json",
+  "data/mee-bandung.json",
+  "data/mee-calong.json",
+  "data/mee-goreng-basah.json",
+  "data/mee-goreng-mamak.json"
+ ],
+ "issues": [
+  {
+   "file": "data/maggi-sup-ayam.json",
+   "field": "faq[1].a",
+   "severity": "low",
+   "problem": "The answer claims sup ayam with rice or porridge is 'lebih berkhasiat' for recovery, a health claim with no support.",
+   "fix": "Ramai suka sebab hangat dan senang makan. Untuk badan rasa lebih bertenaga, tambah sayur dan protein. Kalau sakit berterusan, rujuk doktor."
+  },
+  {
+   "file": "data/manggis.json",
+   "field": "faq[1].a",
+   "severity": "low",
+   "problem": "It states with certainty that the calyx-count trick works for most fruit, which is untrue; it is at most a loose rule for mangosteen.",
+   "fix": "Ya, bilangan kelopak kecil di bahagian bawah biasanya sama dengan bilangan ulas di dalam manggis, tetapi ini tidak berlaku untuk semua buah."
+  }
+ ]
+}

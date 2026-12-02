@@ -1,0 +1,39 @@
+{
+ "files": [
+  "data-en/telur-masin.json",
+  "data-en/telur-puyuh-rebus.json",
+  "data-en/telur-rebus.json",
+  "data-en/telur-separuh-masak.json",
+  "data-en/tembikai.json",
+  "data-en/tempe-goreng.json",
+  "data-en/tepung-pelita.json",
+  "data-en/thosai-kosong.json",
+  "data-en/tom-yam-campur-dengan-nasi.json",
+  "data-en/tosai-masala.json",
+  "data-en/tosai-rava.json",
+  "data-en/tosai-telur.json"
+ ],
+ "issues": [
+  {
+   "file": "data-en/tembikai.json",
+   "field": "variants[4]",
+   "severity": "medium",
+   "problem": "The last variant has an empty name with 0 kcal, which is garbled data that would show as a blank row on the page.",
+   "fix": "Remove the variants[4] entry, or give it a real name and a kcal value (for example, 'Watermelon with salt, 1 slice')."
+  },
+  {
+   "file": "data-en/telur-rebus.json",
+   "field": "variants[3]",
+   "severity": "low",
+   "problem": "The salted egg value (90 kcal) does not match the site listing for telur masin (120 kcal per egg), so the same food shows two different numbers.",
+   "fix": "Change the kcal value to 120 to match telur-masin.json, e.g. {\"name\": \"Telur masin (salted egg), 1 egg\", \"kcal\": 120}."
+  },
+  {
+   "file": "data-en/tosai-telur.json",
+   "field": "variants[3]",
+   "severity": "low",
+   "problem": "Tosai masala is listed as 400 kcal here, but tosai-masala.json gives 350 kcal for the same item.",
+   "fix": "Change the kcal value to 350 to match tosai-masala.json, e.g. {\"name\": \"Tosai masala\", \"kcal\": 350}."
+  }
+ ]
+}

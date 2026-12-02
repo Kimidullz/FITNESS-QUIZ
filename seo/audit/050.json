@@ -1,0 +1,39 @@
+{
+ "files": [
+  "data-en/rendang-ayam.json",
+  "data-en/rendang-daging.json",
+  "data-en/roti-bakar-coklat.json",
+  "data-en/roti-bakar-kaya-mentega.json",
+  "data-en/roti-bom.json",
+  "data-en/roti-canai-banjir.json",
+  "data-en/roti-canai-kosong.json",
+  "data-en/roti-jala-dengan-kari-ayam.json",
+  "data-en/roti-john.json",
+  "data-en/roti-nan-dengan-ayam-butter.json",
+  "data-en/roti-pisang.json",
+  "data-en/roti-planta.json"
+ ],
+ "issues": [
+  {
+   "file": "data-en/rendang-ayam.json",
+   "field": "intro",
+   "severity": "medium",
+   "problem": "The intro says most calories come from the chicken skin, but the breakdown puts the whole chicken at 170 kcal and the skin is only about 60 kcal (per the tips), so the claim contradicts the numbers.",
+   "fix": "One piece of rendang ayam with gravy has about 320 kcal (estimate). Most of the calories come from the chicken, plus the santan and kerisik in the gravy."
+  },
+  {
+   "file": "data-en/roti-nan-dengan-ayam-butter.json",
+   "field": "intro",
+   "severity": "low",
+   "problem": "The intro says most calories come from the butter gravy, but the naan (280 kcal) is the largest single item in the breakdown, bigger than the gravy (250 kcal).",
+   "fix": "A set of naan with butter chicken is about 750 kcal (estimate). Most of the calories come from the naan and the rich butter and cream gravy."
+  },
+  {
+   "file": "data-en/roti-bom.json",
+   "field": "swap.kcal",
+   "severity": "low",
+   "problem": "The swap for roti canai kosong + kuah dal is listed at 330 kcal, but the roti canai kosong page gives the same combination as 360 kcal.",
+   "fix": "360"
+  }
+ ]
+}
