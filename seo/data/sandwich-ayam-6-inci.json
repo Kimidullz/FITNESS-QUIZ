@@ -1,0 +1,74 @@
+{
+ "slug": "sandwich-ayam-6-inci",
+ "intro": "Satu sandwich ayam 6 inci ada anggaran 400 kcal. Kebanyakan kalori datang daripada roti, diikuti sos dan keju.",
+ "protein_g": 25,
+ "carbs_g": 45,
+ "fat_g": 13,
+ "breakdown": [
+  {
+   "part": "Roti 6 inci",
+   "kcal": 200
+  },
+  {
+   "part": "Ayam",
+   "kcal": 90
+  },
+  {
+   "part": "Sos (mayo atau sos manis)",
+   "kcal": 60
+  },
+  {
+   "part": "Keju",
+   "kcal": 40
+  },
+  {
+   "part": "Sayur",
+   "kcal": 10
+  }
+ ],
+ "variants": [
+  {
+   "name": "Tanpa keju, sos rendah lemak",
+   "kcal": 320
+  },
+  {
+   "name": "Extra mayo dan keju",
+   "kcal": 480
+  },
+  {
+   "name": "Ayam teriyaki",
+   "kcal": 420
+  },
+  {
+   "name": "Saiz 12 inci",
+   "kcal": 800
+  }
+ ],
+ "diet": "Boleh, malah ia pilihan yang agak mudah dikawal. Protein okay dan anda boleh pilih sendiri isi dan sos. Yang buat kalori naik ialah sos berkrim, keju double dan set dengan kuki serta air manis.",
+ "tips": [
+  "Pilih sos mustard atau sos cili, kurangkan mayo.",
+  "Minta sayur penuh untuk lebih kenyang.",
+  "Minta ayam double kalau nak protein tinggi."
+ ],
+ "swap": {
+  "name": "Salad ayam dengan sos di tepi",
+  "kcal": 250,
+  "why": "Isi protein sama tanpa roti, sesuai kalau dah makan nasi tengah hari."
+ },
+ "faq": [
+  {
+   "q": "Roti mana paling sesuai untuk diet?",
+   "a": "Roti gandum atau multigrain biasanya lebih banyak serat, walaupun kalori hampir sama dengan roti putih."
+  },
+  {
+   "q": "Sos mana yang paling rendah kalori?",
+   "a": "Mustard, sos cili dan cuka biasanya lebih rendah berbanding mayo atau sos ranch."
+  },
+  {
+   "q": "Sandwich sesuai untuk sarapan?",
+   "a": "Sesuai, terutama dengan telur atau ayam supaya ada protein untuk kenyang lama."
+  }
+ ],
+ "check": "",
+ "problems": []
+}

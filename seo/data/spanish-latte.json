@@ -1,0 +1,70 @@
+{
+ "slug": "spanish-latte",
+ "intro": "Secawan Spanish latte ais saiz sederhana ada anggaran 280 kcal. Kebanyakan kalori datang dari susu pekat manis dan susu penuh krim, bukan dari kopinya.",
+ "protein_g": 9,
+ "carbs_g": 38,
+ "fat_g": 10,
+ "breakdown": [
+  {
+   "part": "Susu penuh krim (~180 ml)",
+   "kcal": 115
+  },
+  {
+   "part": "Susu pekat manis (~2 sudu besar)",
+   "kcal": 130
+  },
+  {
+   "part": "Sirap gula tambahan (kalau ada)",
+   "kcal": 30
+  },
+  {
+   "part": "Espresso 2 shot",
+   "kcal": 5
+  }
+ ],
+ "variants": [
+  {
+   "name": "Spanish latte saiz besar",
+   "kcal": 380
+  },
+  {
+   "name": "Spanish latte dengan susu oat",
+   "kcal": 290
+  },
+  {
+   "name": "Spanish latte kurang manis",
+   "kcal": 220
+  },
+  {
+   "name": "Latte ais biasa tanpa gula",
+   "kcal": 130
+  }
+ ],
+ "diet": "Boleh, tapi kira dia macam snek, bukan sekadar air. 280 kcal tu hampir sama dengan sepinggan kecil nasi. Kalau minum setiap hari, ia senang buat kalori harian terlebih tanpa sedar. Pilih saiz kecil, minta kurang manis, dan jadikan ia treat beberapa kali seminggu.",
+ "tips": [
+  "Minta 'kurang manis' atau separuh susu pekat. Boleh jimat 50-80 kcal.",
+  "Ambil saiz kecil atau sederhana, jangan upsize.",
+  "Jangan pair dengan kek atau pastri. Kalau lapar, makan telur rebus atau buah."
+ ],
+ "swap": {
+  "name": "Latte ais tanpa gula",
+  "kcal": 130,
+  "why": "Masih dapat rasa kopi susu dan protein dari susu, tapi kalori hampir separuh sebab tiada susu pekat manis."
+ },
+ "faq": [
+  {
+   "q": "Apa beza Spanish latte dengan latte biasa?",
+   "a": "Spanish latte guna susu pekat manis untuk rasa lemak manis. Latte biasa cuma espresso dan susu segar tanpa gula."
+  },
+  {
+   "q": "Spanish latte ada kafein banyak tak?",
+   "a": "Biasanya ada 1-2 shot espresso, lebih kurang 60-130 mg kafein. Kalau sensitif, elak minum lewat petang."
+  },
+  {
+   "q": "Boleh buat Spanish latte sendiri kat rumah?",
+   "a": "Boleh. Bancuh kopi pekat, tambah susu segar dan sikit susu pekat. Bila buat sendiri, senang kawal berapa banyak manis."
+  }
+ ],
+ "check": "",
+ "problems": []
+}

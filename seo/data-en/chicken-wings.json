@@ -1,0 +1,67 @@
+{
+ "slug": "chicken-wings",
+ "name_en": "Fried chicken wings",
+ "serving_en": "6 pieces",
+ "intro": "Six fried chicken wings have an estimated 480 kcal. Most of the calories come from the wing skin, flour coating and frying oil.",
+ "breakdown": [
+  {
+   "part": "Wing meat",
+   "kcal": 210
+  },
+  {
+   "part": "Skin",
+   "kcal": 150
+  },
+  {
+   "part": "Flour coating",
+   "kcal": 50
+  },
+  {
+   "part": "Absorbed oil",
+   "kcal": 70
+  }
+ ],
+ "variants": [
+  {
+   "name": "Honey glazed or sweet sauce",
+   "kcal": 580
+  },
+  {
+   "name": "Spicy sauce coated",
+   "kcal": 550
+  },
+  {
+   "name": "Grilled or air fryer",
+   "kcal": 380
+  },
+  {
+   "name": "With french fries",
+   "kcal": 780
+  }
+ ],
+ "diet": "Yes. Chicken wings give good protein, but wings do have a lot of skin and fat. The issue is usually not the wings themselves, but the sweet sauce and fries that come with them. Share with friends if you order a big platter.",
+ "tips": [
+  "Choose grilled, or go without the sweet sauce.",
+  "Ask for sauce on the side and just dip a little.",
+  "Swap fries for a small coleslaw or salad."
+ ],
+ "swap": {
+  "name": "Grilled chicken breast",
+  "kcal": 250,
+  "why": "Higher protein with much less fat."
+ },
+ "faq": [
+  {
+   "q": "What's the difference between a drummette and a flat?",
+   "a": "The drummette is the part of the wing that looks like a mini drumstick. The flat is the flat middle part."
+  },
+  {
+   "q": "How do I make crispy wings in the air fryer?",
+   "a": "Pat the wings dry with tissue, marinate, then cook at 180°C for 20 minutes, flipping halfway."
+  },
+  {
+   "q": "Are wings good for a high-protein diet?",
+   "a": "They can be, but skinless breast or thigh gives you more protein for the same calories."
+  }
+ ]
+}

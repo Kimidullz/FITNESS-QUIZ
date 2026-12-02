@@ -1,0 +1,66 @@
+{
+ "slug": "kuih-makmur",
+ "intro": "2 biji kuih makmur ada anggaran 180 kcal. Kalori banyak datang dari minyak sapi atau mentega dalam doh, serta gula aising yang ditabur atas.",
+ "protein_g": 2,
+ "carbs_g": 20,
+ "fat_g": 10,
+ "breakdown": [
+  {
+   "part": "Minyak sapi / mentega dalam doh",
+   "kcal": 80
+  },
+  {
+   "part": "Tepung gandum",
+   "kcal": 60
+  },
+  {
+   "part": "Inti kacang tanah",
+   "kcal": 25
+  },
+  {
+   "part": "Gula aising salutan",
+   "kcal": 15
+  }
+ ],
+ "variants": [
+  {
+   "name": "Kuih makmur 1 biji",
+   "kcal": 90
+  },
+  {
+   "name": "Kuih makmur inti kacang (2 biji)",
+   "kcal": 190
+  },
+  {
+   "name": "Kuih makmur tanpa gula aising (2 biji)",
+   "kcal": 165
+  }
+ ],
+ "diet": "Boleh, cuma ini kuih yang padat kalori untuk saiznya. 2 biji sama macam separuh pinggan nasi dari segi kalori. Nikmati masa raya atau jamuan, tapi tak perlu jadi snek harian. Pastikan makan utama hari tu cukup protein dan sayur.",
+ "tips": [
+  "Hadkan 1 hingga 2 biji setiap kali beraya.",
+  "Tepuk perlahan gula aising yang berlebihan sebelum makan.",
+  "Minum air kosong atau teh O tanpa gula bersama kuih ni."
+ ],
+ "swap": {
+  "name": "Kurma 2 biji",
+  "kcal": 45,
+  "why": "Masih manis, tapi kalori jauh lebih rendah dan ada serat."
+ },
+ "faq": [
+  {
+   "q": "Kuih makmur asal dari mana?",
+   "a": "Ia kuih tradisional Melayu yang popular masa Hari Raya, dengan pengaruh kuih Timur Tengah seperti ma'amoul."
+  },
+  {
+   "q": "Kenapa kuih makmur cepat hancur?",
+   "a": "Doh tinggi lemak dan tak ada telur. Sebab tu ia lembut dan rapuh."
+  },
+  {
+   "q": "Inti kuih makmur biasanya apa?",
+   "a": "Paling biasa kacang tanah tumbuk dengan gula. Ada juga versi tanpa inti."
+  }
+ ],
+ "check": "",
+ "problems": []
+}

@@ -1,0 +1,70 @@
+{
+ "slug": "maggi-tom-yam",
+ "intro": "Sepinggan maggi tom yam ada anggaran 450 kcal. Kebanyakan kalori datang daripada mi segera itu sendiri, yang sudah digoreng sebelum dibungkus.",
+ "protein_g": 16,
+ "carbs_g": 55,
+ "fat_g": 18,
+ "breakdown": [
+  {
+   "part": "Mi segera 1 bungkus",
+   "kcal": 280
+  },
+  {
+   "part": "Perencah tom yam dan minyak",
+   "kcal": 60
+  },
+  {
+   "part": "Telur",
+   "kcal": 70
+  },
+  {
+   "part": "Ayam, seafood dan sayur",
+   "kcal": 40
+  }
+ ],
+ "variants": [
+  {
+   "name": "Maggi goreng mamak",
+   "kcal": 550
+  },
+  {
+   "name": "Tambah telur mata",
+   "kcal": 540
+  },
+  {
+   "name": "Maggi tom yam seafood",
+   "kcal": 500
+  },
+  {
+   "name": "Double maggi",
+   "kcal": 750
+  }
+ ],
+ "diet": "Boleh, sesekali. Maggi tom yam tinggi karbohidrat dan rendah protein, jadi cepat rasa lapar semula. Ia juga biasanya tinggi garam. Kalau nak makan, tambah protein dan sayur supaya lebih seimbang.",
+ "tips": [
+  "Minta tambah ayam, udang atau telur rebus untuk protein lebih.",
+  "Minta lebih sayur seperti sawi atau kobis.",
+  "Tak perlu habiskan semua kuah untuk kurangkan garam."
+ ],
+ "swap": {
+  "name": "Tom yam campur dengan nasi separuh",
+  "kcal": 400,
+  "why": "Lebih banyak protein dan sayur, rasa tom yam pun sama."
+ },
+ "faq": [
+  {
+   "q": "Maggi tom yam mamak guna perencah apa?",
+   "a": "Kebanyakan kedai guna pes tom yam sendiri bersama atau tanpa perencah dalam bungkusan."
+  },
+  {
+   "q": "Kenapa maggi cepat buat lapar balik?",
+   "a": "Kerana ia kebanyakannya karbohidrat dengan protein dan serat yang sedikit."
+  },
+  {
+   "q": "Boleh masak versi lebih sihat kat rumah?",
+   "a": "Boleh. Guna separuh perencah, tambah telur, ayam dan sayur banyak."
+  }
+ ],
+ "check": "",
+ "problems": []
+}

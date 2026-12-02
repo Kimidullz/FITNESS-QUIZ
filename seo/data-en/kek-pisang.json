@@ -1,0 +1,59 @@
+{
+ "slug": "kek-pisang",
+ "name_en": "Kek pisang (banana cake)",
+ "serving_en": "1 slice",
+ "intro": "One slice of banana cake has about 280 kcal (estimate). Most of the calories come from the flour, sugar and butter or oil in the batter.",
+ "breakdown": [
+  {
+   "part": "Flour & sugar",
+   "kcal": 150
+  },
+  {
+   "part": "Butter / oil",
+   "kcal": 100
+  },
+  {
+   "part": "Banana & egg",
+   "kcal": 30
+  }
+ ],
+ "variants": [
+  {
+   "name": "Chocolate chip banana cake",
+   "kcal": 340
+  },
+  {
+   "name": "Steamed banana cake",
+   "kcal": 230
+  },
+  {
+   "name": "Walnut banana cake",
+   "kcal": 320
+  }
+ ],
+ "diet": "Yes. One slice with your afternoon kopi or teh can fit your budget. What to watch is the slice size and how many slices a day. Banana cake is still cake even with fruit inside, so treat it as a treat.",
+ "tips": [
+  "Cut thin slices and keep the rest in a container, don't eat straight from the tin.",
+  "Have your kopi or teh without sugar so you don't stack more sugar.",
+  "Baking at home? Cut the sugar by 1/3, ripe bananas are sweet enough."
+ ],
+ "swap": {
+  "name": "1 banana + a small handful of nuts",
+  "kcal": 200,
+  "why": "You still get the sweet banana taste, with more fibre and you stay full longer."
+ },
+ "faq": [
+  {
+   "q": "Why use very ripe bananas?",
+   "a": "Bananas with black spots are sweeter and softer. The cake turns out moister and more fragrant."
+  },
+  {
+   "q": "How long does banana cake keep?",
+   "a": "Usually 2 to 3 days in a covered container at room temperature, or about a week in the fridge."
+  },
+  {
+   "q": "Which banana is best for cake?",
+   "a": "Many people use pisang emas or pisang berangan for the strong aroma. Most important is that the bananas are really ripe."
+  }
+ ]
+}

@@ -1,0 +1,67 @@
+{
+ "slug": "tteokbokki",
+ "name_en": "Tteokbokki",
+ "serving_en": "1 plate",
+ "intro": "A plate of tteokbokki has about 450 kcal (estimate). Most of the calories come from the rice cakes (tteok) and the sweet gochujang sauce.",
+ "breakdown": [
+  {
+   "part": "Rice cakes (tteok)",
+   "kcal": 300
+  },
+  {
+   "part": "Gochujang sauce and sugar",
+   "kcal": 90
+  },
+  {
+   "part": "Fish cake (odeng)",
+   "kcal": 50
+  },
+  {
+   "part": "Oil and spring onion",
+   "kcal": 10
+  }
+ ],
+ "variants": [
+  {
+   "name": "Cheese tteokbokki",
+   "kcal": 600
+  },
+  {
+   "name": "Rabokki (with ramyeon)",
+   "kcal": 700
+  },
+  {
+   "name": "Add a boiled egg",
+   "kcal": 520
+  },
+  {
+   "name": "Rose tteokbokki (cream sauce)",
+   "kcal": 650
+  }
+ ],
+ "diet": "Yes, as an occasional treat or for sharing. Tteokbokki is almost all carbs with very little protein. So it's easy to eat a lot, but you won't stay full for long. Share one plate and add some protein on the side.",
+ "tips": [
+  "Share one plate with a friend as a snack.",
+  "Add a boiled egg or extra fish cake for protein.",
+  "Skip the cheese or cream sauce versions if you want to save calories."
+ ],
+ "swap": {
+  "name": "Egg and vegetable kimbap, half a roll",
+  "kcal": 250,
+  "why": "Still Korean flavours, with veg and egg, and the portion is easier to control."
+ },
+ "faq": [
+  {
+   "q": "What is tteokbokki made of?",
+   "a": "Chewy rice cakes cooked in a sweet and spicy gochujang sauce, usually with fish cake."
+  },
+  {
+   "q": "Is tteokbokki very spicy?",
+   "a": "Depends on the shop. Some do a mild version, some are really spicy."
+  },
+  {
+   "q": "Can I make tteokbokki at home?",
+   "a": "Yes. Frozen tteok and gochujang are sold at Korean grocery stores and big supermarkets."
+  }
+ ]
+}

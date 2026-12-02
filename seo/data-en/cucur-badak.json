@@ -1,0 +1,59 @@
+{
+ "slug": "cucur-badak",
+ "name_en": "Cucur badak",
+ "serving_en": "1 piece",
+ "intro": "One cucur badak is roughly 180 kcal (estimate). Most of the calories come from the sweet potato and flour dough and the frying oil, plus the spicy coconut filling.",
+ "breakdown": [
+  {
+   "part": "Sweet potato (keledek) and flour dough",
+   "kcal": 90
+  },
+  {
+   "part": "Coconut and dried shrimp filling",
+   "kcal": 50
+  },
+  {
+   "part": "Oil absorbed during frying",
+   "kcal": 40
+  }
+ ],
+ "variants": [
+  {
+   "name": "Small cucur badak (kenduri size)",
+   "kcal": 120
+  },
+  {
+   "name": "Large stall-size cucur badak",
+   "kcal": 250
+  },
+  {
+   "name": "Dipped in chilli sauce",
+   "kcal": 200
+  }
+ ],
+ "diet": "Yes, one cucur badak is still okay in a weight loss plan. The problem is it's small and tasty, so it's easy to eat three or four with teh tarik. It's also low in protein, so it doesn't keep you full for long. Take one and pair it with an unsweetened drink.",
+ "tips": [
+  "Take just one and eat it slowly.",
+  "Put it on a tissue first to soak up the extra oil.",
+  "Pair it with a boiled egg or kopi O kosong, not sweet teh tarik."
+ ],
+ "swap": {
+  "name": "1 medium boiled sweet potato (keledek rebus)",
+  "kcal": 110,
+  "why": "You still get the sweetness of keledek, but without the frying oil."
+ },
+ "faq": [
+  {
+   "q": "Why is it called cucur badak?",
+   "a": "Many say it's because it's round, big and rough-looking like a rhino (badak). It's a traditional kuih popular for afternoon tea."
+  },
+  {
+   "q": "What is cucur badak made of?",
+   "a": "Sweet potato dough mixed with flour, filled with grated coconut cooked with dried shrimp and chilli, then deep-fried."
+  },
+  {
+   "q": "Can I make cucur badak in an air fryer?",
+   "a": "Yes, brush a little oil on the outside and cook until golden. It's less crispy, but uses much less oil."
+  }
+ ]
+}

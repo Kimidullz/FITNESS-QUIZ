@@ -1,0 +1,62 @@
+{
+ "slug": "ketupat-palas",
+ "intro": "2 biji ketupat palas ada anggaran 260 kcal. Kalori kebanyakannya datang daripada pulut, dengan sedikit lemak daripada santan.",
+ "protein_g": 4,
+ "carbs_g": 44,
+ "fat_g": 8,
+ "breakdown": [
+  {
+   "part": "Beras pulut (masak)",
+   "kcal": 180
+  },
+  {
+   "part": "Santan",
+   "kcal": 70
+  },
+  {
+   "part": "Garam & sedikit gula",
+   "kcal": 10
+  }
+ ],
+ "variants": [
+  {
+   "name": "Ketupat palas 2 biji + rendang ayam",
+   "kcal": 440
+  },
+  {
+   "name": "Ketupat palas 2 biji + serunding 2 sudu",
+   "kcal": 360
+  },
+  {
+   "name": "Ketupat nasi (daun kelapa) 2 biji",
+   "kcal": 180
+  }
+ ],
+ "diet": "Boleh, anggap ia macam nasi pulut. 2 biji lebih kurang sama dengan satu cawan nasi lemak. Yang selalu buat kalori melonjak ialah lauk di sebelahnya, terutama rendang dan kuah bersantan. Ambil 2 biji dan pilih lauk yang lebih banyak daging, kurang kuah.",
+ "tips": [
+  "Hadkan kepada 2 biji, dan jadikan ia 'nasi' untuk hidangan itu, bukan tambahan kepada nasi.",
+  "Pilih lauk berprotein seperti ayam atau daging dan kurangkan kuah santan.",
+  "Tambah timun, salad atau sayur lodeh (sayur lebih, kuah kurang) di pinggan."
+ ],
+ "swap": {
+  "name": "Ketupat nasi 2 biji",
+  "kcal": 180,
+  "why": "Diperbuat daripada beras biasa tanpa santan, jadi lebih rendah kalori dan lemak."
+ },
+ "faq": [
+  {
+   "q": "Apa beza ketupat palas dan ketupat nasi?",
+   "a": "Ketupat palas guna pulut dan santan, dibalut daun palas berbentuk segi tiga. Ketupat nasi guna beras biasa dalam anyaman daun kelapa."
+  },
+  {
+   "q": "Ketupat palas tahan berapa lama?",
+   "a": "Pada suhu bilik biasanya 1-2 hari. Dalam peti sejuk boleh beberapa hari, panaskan semula dengan kukus."
+  },
+  {
+   "q": "Ketupat palas sedap dimakan dengan apa?",
+   "a": "Biasanya dengan rendang, serunding atau kuah kacang. Ada juga yang makan begitu sahaja kerana sudah lemak masin."
+  }
+ ],
+ "check": "",
+ "problems": []
+}

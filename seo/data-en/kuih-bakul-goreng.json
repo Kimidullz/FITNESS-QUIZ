@@ -1,0 +1,67 @@
+{
+ "slug": "kuih-bakul-goreng",
+ "name_en": "Fried kuih bakul (nian gao)",
+ "serving_en": "2 pieces",
+ "intro": "2 pieces of fried kuih bakul have an estimated 250 kcal. The calories come from the sugary kuih bakul, plus the batter and frying oil.",
+ "breakdown": [
+  {
+   "part": "Kuih bakul (glutinous rice flour & sugar)",
+   "kcal": 120
+  },
+  {
+   "part": "Oil absorbed while frying",
+   "kcal": 70
+  },
+  {
+   "part": "Batter",
+   "kcal": 40
+  },
+  {
+   "part": "Sweet potato / yam (if any)",
+   "kcal": 20
+  }
+ ],
+ "variants": [
+  {
+   "name": "Fried kuih bakul with yam (2 pieces)",
+   "kcal": 280
+  },
+  {
+   "name": "Fried kuih bakul with sweet potato (2 pieces)",
+   "kcal": 270
+  },
+  {
+   "name": "Steamed kuih bakul, not fried (2 pieces)",
+   "kcal": 150
+  },
+  {
+   "name": "Fried kuih bakul 1 piece",
+   "kcal": 125
+  }
+ ],
+ "diet": "Yes, as an occasional snack. It's high in sugar and oil but low in protein, so it won't keep you full for long. 1 to 2 pieces are okay if you cut back on rice or sweet drinks that day. It's usually a Chinese New Year treat, so just enjoy it with some control.",
+ "tips": [
+  "Share a plate with friends and take just 1 piece.",
+  "Press with kitchen paper to soak up extra oil.",
+  "If making it yourself, steam it or pan-fry it without batter, or use an air fryer."
+ ],
+ "swap": {
+  "name": "Steamed kuih bakul 2 pieces",
+  "kcal": 150,
+  "why": "Same sweet, chewy taste, without the frying oil and batter."
+ },
+ "faq": [
+  {
+   "q": "Why is kuih bakul eaten during Chinese New Year?",
+   "a": "Nian gao symbolises 'rising higher' every year. It stands for prosperity and progress."
+  },
+  {
+   "q": "Is kuih bakul halal?",
+   "a": "The basic ingredients are glutinous rice flour and sugar. But check the source and halal logo if buying from a shop."
+  },
+  {
+   "q": "How do I fry kuih bakul so it doesn't stick?",
+   "a": "Use kuih bakul that has hardened a bit, slice it thin, and sandwich it between sweet potato or yam before dipping in batter."
+  }
+ ]
+}

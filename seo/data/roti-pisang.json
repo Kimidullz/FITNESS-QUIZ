@@ -1,0 +1,70 @@
+{
+ "slug": "roti-pisang",
+ "intro": "1 keping roti pisang ada anggaran 380 kcal. Kalori datang dari doh roti canai yang berminyak, pisang, serta gula atau susu pekat yang ditabur atas.",
+ "protein_g": 8,
+ "carbs_g": 50,
+ "fat_g": 16,
+ "breakdown": [
+  {
+   "part": "Doh roti canai",
+   "kcal": 200
+  },
+  {
+   "part": "Minyak / marjerin masa masak",
+   "kcal": 80
+  },
+  {
+   "part": "Pisang 1 biji",
+   "kcal": 60
+  },
+  {
+   "part": "Gula / susu pekat manis atas",
+   "kcal": 40
+  }
+ ],
+ "variants": [
+  {
+   "name": "Roti pisang + susu pekat lebih",
+   "kcal": 430
+  },
+  {
+   "name": "Roti pisang telur",
+   "kcal": 455
+  },
+  {
+   "name": "Roti pisang coklat / Nutella",
+   "kcal": 480
+  },
+  {
+   "name": "Roti pisang tanpa gula tabur",
+   "kcal": 340
+  }
+ ],
+ "diet": "Boleh, tapi anggap ia sebagai pencuci mulut atau snek, bukan makan utama. Proteinnya rendah, gulanya tinggi, jadi cepat lapar balik. Kalau teringin, kongsi sekeping dengan kawan. Jangan pasangkan dengan teh tarik manis.",
+ "tips": [
+  "Minta 'tak payah letak gula' atau 'susu pekat sikit je'.",
+  "Kongsi 1 keping berdua masa lepak di mamak.",
+  "Pilih roti pisang telur kalau nak lebih protein dan kenyang lebih lama."
+ ],
+ "swap": {
+  "name": "Pisang 1 biji + telur rebus 2 biji",
+  "kcal": 215,
+  "why": "Masih ada manis pisang, dengan protein lebih dan tanpa minyak doh."
+ },
+ "faq": [
+  {
+   "q": "Roti pisang guna pisang apa?",
+   "a": "Kebanyakan kedai guna pisang berangan atau pisang emas yang manis dan lembut."
+  },
+  {
+   "q": "Roti pisang makan dengan kuah ke?",
+   "a": "Biasanya tidak. Ia dimakan dengan gula atau susu pekat manis sebagai pencuci mulut."
+  },
+  {
+   "q": "Boleh buat roti pisang di rumah?",
+   "a": "Boleh guna roti canai sejuk beku. Letak hirisan pisang, lipat, dan masak atas kuali leper dengan sedikit minyak."
+  }
+ ],
+ "check": "",
+ "problems": []
+}

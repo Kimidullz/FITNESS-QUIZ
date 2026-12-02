@@ -1,0 +1,67 @@
+{
+ "slug": "roti-pisang",
+ "name_en": "Roti pisang (banana roti)",
+ "serving_en": "1 piece",
+ "intro": "1 piece of roti pisang has an estimated 380 kcal. The calories come from the oily roti canai dough, the banana, and the sugar or condensed milk on top.",
+ "breakdown": [
+  {
+   "part": "Roti canai dough",
+   "kcal": 200
+  },
+  {
+   "part": "Oil / margarine for cooking",
+   "kcal": 80
+  },
+  {
+   "part": "1 banana",
+   "kcal": 60
+  },
+  {
+   "part": "Sugar / condensed milk on top",
+   "kcal": 40
+  }
+ ],
+ "variants": [
+  {
+   "name": "Roti pisang + extra condensed milk",
+   "kcal": 430
+  },
+  {
+   "name": "Roti pisang telur",
+   "kcal": 455
+  },
+  {
+   "name": "Roti pisang chocolate / Nutella",
+   "kcal": 480
+  },
+  {
+   "name": "Roti pisang without sugar on top",
+   "kcal": 340
+  }
+ ],
+ "diet": "Yes, but treat it as a dessert or snack, not a main meal. It's low in protein and high in sugar, so you'll get hungry again fast. If you're craving it, share one piece with a friend. And don't pair it with a sweet teh tarik.",
+ "tips": [
+  "Ask for 'no sugar' or 'susu pekat sikit je'.",
+  "Share 1 piece between two when you lepak at the mamak.",
+  "Choose roti pisang telur if you want more protein and to stay full longer."
+ ],
+ "swap": {
+  "name": "1 banana + 2 boiled eggs",
+  "kcal": 215,
+  "why": "You still get the sweetness of banana, with more protein and no oily dough."
+ },
+ "faq": [
+  {
+   "q": "What banana is used in roti pisang?",
+   "a": "Most shops use pisang berangan or pisang emas, which are sweet and soft."
+  },
+  {
+   "q": "Is roti pisang eaten with curry?",
+   "a": "Usually not. It's eaten with sugar or condensed milk as a dessert."
+  },
+  {
+   "q": "Can I make roti pisang at home?",
+   "a": "Yes, using frozen roti canai. Add sliced banana, fold it, and cook on a flat pan with a little oil."
+  }
+ ]
+}

@@ -1,0 +1,67 @@
+{
+ "slug": "nasi-ayam-geprek",
+ "name_en": "Nasi ayam geprek",
+ "serving_en": "1 plate",
+ "intro": "A plate of nasi ayam geprek has an estimated 750 kcal. Most of the calories come from the battered fried chicken, the rice and the oil in the sambal.",
+ "breakdown": [
+  {
+   "part": "White rice, 1.5 cups",
+   "kcal": 300
+  },
+  {
+   "part": "Battered fried chicken",
+   "kcal": 300
+  },
+  {
+   "part": "Oily sambal geprek",
+   "kcal": 100
+  },
+  {
+   "part": "Ulam, cucumber and soup",
+   "kcal": 50
+  }
+ ],
+ "variants": [
+  {
+   "name": "Add mozzarella cheese",
+   "kcal": 870
+  },
+  {
+   "name": "Add fried egg",
+   "kcal": 840
+  },
+  {
+   "name": "Half rice",
+   "kcal": 600
+  },
+  {
+   "name": "Ayam geprek without rice",
+   "kcal": 450
+  }
+ ],
+ "diet": "Yes, but this is quite a heavy meal. One plate already takes up almost half of many people's daily calorie budget. If you want it, go lighter on your other meals that day. Also make sure your drink isn't sweet.",
+ "tips": [
+  "Ask for half rice or share the rice.",
+  "No need to finish all the sambal oil at the bottom of the plate.",
+  "Skip the cheese topping, add ulam or cucumber instead."
+ ],
+ "swap": {
+  "name": "Nasi ayam penyet bakar, half rice",
+  "kcal": 500,
+  "why": "You still get the spicy sambal, but grilled chicken has less oil and flour."
+ },
+ "faq": [
+  {
+   "q": "What does 'geprek' mean?",
+   "a": "Geprek means smashed or pounded. The battered fried chicken is smashed together with sambal."
+  },
+  {
+   "q": "What's the difference between ayam geprek and ayam penyet?",
+   "a": "Ayam geprek usually uses crispy battered fried chicken. Ayam penyet uses regular fried chicken without a thick flour coating."
+  },
+  {
+   "q": "Can I choose the spice level?",
+   "a": "Most shops let you choose your spice level based on how many chillies you want."
+  }
+ ]
+}

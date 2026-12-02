@@ -1,0 +1,59 @@
+{
+ "slug": "croissant",
+ "name_en": "Croissant",
+ "serving_en": "1 piece",
+ "intro": "One croissant has about 270 kcal (estimate). Most of the calories come from the butter folded into the dough in layers.",
+ "breakdown": [
+  {
+   "part": "Butter in the dough layers",
+   "kcal": 120
+  },
+  {
+   "part": "Wheat flour",
+   "kcal": 130
+  },
+  {
+   "part": "Sugar, milk & egg",
+   "kcal": 20
+  }
+ ],
+ "variants": [
+  {
+   "name": "Chocolate croissant (pain au chocolat)",
+   "kcal": 330
+  },
+  {
+   "name": "Almond croissant",
+   "kcal": 420
+  },
+  {
+   "name": "Chicken & cheese croissant sandwich",
+   "kcal": 450
+  }
+ ],
+ "diet": "Yes, but a croissant isn't very filling for its calories. Low protein and high fat, so you get hungry fast. If you want one, pair it with protein. A plain croissant is easier to manage than almond or filled ones.",
+ "tips": [
+  "Pick a plain croissant, skip almond or cream-filled ones.",
+  "Pair with eggs or a less-sweet latte for extra protein.",
+  "Share half with a friend or your partner when you lepak at a cafe."
+ ],
+ "swap": {
+  "name": "Wholemeal bread + 2 scrambled eggs",
+  "kcal": 300,
+  "why": "Almost the same calories but much more protein, so you stay fuller."
+ },
+ "faq": [
+  {
+   "q": "Why is a croissant so flaky?",
+   "a": "The dough is folded with butter many times. When baked, steam from the butter puffs up the layers and makes them crispy."
+  },
+  {
+   "q": "How do I reheat yesterday's croissant?",
+   "a": "Put it in the oven or air fryer for about 3 to 5 minutes. It'll crisp up again, unlike in the microwave."
+  },
+  {
+   "q": "Butter croissant vs margarine croissant, what's the difference?",
+   "a": "Butter croissants smell better and taste richer. Margarine ones are usually cheaper, but calories are about the same."
+  }
+ ]
+}

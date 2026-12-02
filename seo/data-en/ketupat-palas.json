@@ -1,0 +1,59 @@
+{
+ "slug": "ketupat-palas",
+ "name_en": "Ketupat palas",
+ "serving_en": "2 pieces",
+ "intro": "2 pieces of ketupat palas have about 260 kcal (estimate). Most of the calories come from glutinous rice, with a bit of fat from santan.",
+ "breakdown": [
+  {
+   "part": "Glutinous rice (cooked)",
+   "kcal": 180
+  },
+  {
+   "part": "Santan",
+   "kcal": 70
+  },
+  {
+   "part": "Salt & a little sugar",
+   "kcal": 10
+  }
+ ],
+ "variants": [
+  {
+   "name": "Ketupat palas, 2 pieces + rendang ayam",
+   "kcal": 440
+  },
+  {
+   "name": "Ketupat palas, 2 pieces + 2 tbsp serunding",
+   "kcal": 360
+  },
+  {
+   "name": "Ketupat nasi (coconut leaf), 2 pieces",
+   "kcal": 180
+  }
+ ],
+ "diet": "Yes, can. Think of it like pulut rice. 2 pieces is roughly one cup of nasi lemak. What usually makes the calories jump is the lauk on the side, especially rendang and santan-based gravy. Take 2 pieces and choose more meat, less gravy.",
+ "tips": [
+  "Limit to 2 pieces and treat it as your 'rice' for that meal, not on top of rice.",
+  "Pick protein lauk like chicken or beef and go easy on the santan gravy.",
+  "Add cucumber, salad or sayur lodeh (more veg, less gravy) to your plate."
+ ],
+ "swap": {
+  "name": "Ketupat nasi, 2 pieces",
+  "kcal": 180,
+  "why": "Made from regular rice without santan, so it's lower in calories and fat."
+ },
+ "faq": [
+  {
+   "q": "What's the difference between ketupat palas and ketupat nasi?",
+   "a": "Ketupat palas uses glutinous rice and santan, wrapped in palas leaves in a triangle shape. Ketupat nasi uses regular rice in woven coconut leaves."
+  },
+  {
+   "q": "How long does ketupat palas last?",
+   "a": "Usually 1-2 days at room temperature. A few days in the fridge. Reheat by steaming."
+  },
+  {
+   "q": "What goes well with ketupat palas?",
+   "a": "Usually rendang, serunding or peanut sauce. Some people eat it plain because it's already rich and savoury."
+  }
+ ]
+}

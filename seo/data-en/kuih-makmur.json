@@ -1,0 +1,63 @@
+{
+ "slug": "kuih-makmur",
+ "name_en": "Kuih makmur",
+ "serving_en": "2 pieces",
+ "intro": "2 pieces of kuih makmur have an estimated 180 kcal. Many of the calories come from the ghee or butter in the dough, plus the icing sugar dusted on top.",
+ "breakdown": [
+  {
+   "part": "Ghee / butter in dough",
+   "kcal": 80
+  },
+  {
+   "part": "Wheat flour",
+   "kcal": 60
+  },
+  {
+   "part": "Peanut filling",
+   "kcal": 25
+  },
+  {
+   "part": "Icing sugar coating",
+   "kcal": 15
+  }
+ ],
+ "variants": [
+  {
+   "name": "Kuih makmur 1 piece",
+   "kcal": 90
+  },
+  {
+   "name": "Kuih makmur with peanut filling (2 pieces)",
+   "kcal": 190
+  },
+  {
+   "name": "Kuih makmur without icing sugar (2 pieces)",
+   "kcal": 165
+  }
+ ],
+ "diet": "Yes, it's just a calorie-dense cookie for its size. 2 pieces are about the same calories as half a plate of rice. Enjoy it during raya or open houses, but it doesn't need to be a daily snack. Make sure your main meals that day have enough protein and vegetables.",
+ "tips": [
+  "Limit to 1 or 2 pieces each time you go beraya.",
+  "Gently tap off extra icing sugar before eating.",
+  "Drink plain water or unsweetened teh O with it."
+ ],
+ "swap": {
+  "name": "2 dates (kurma)",
+  "kcal": 45,
+  "why": "Still sweet, but far fewer calories and with fibre."
+ },
+ "faq": [
+  {
+   "q": "Where does kuih makmur come from?",
+   "a": "It's a traditional Malay cookie popular during Hari Raya, influenced by Middle Eastern cookies like ma'amoul."
+  },
+  {
+   "q": "Why does kuih makmur crumble so easily?",
+   "a": "The dough is high in fat and has no egg. That's why it's soft and crumbly."
+  },
+  {
+   "q": "What's the usual filling for kuih makmur?",
+   "a": "Most commonly ground peanuts with sugar. There are also versions without filling."
+  }
+ ]
+}

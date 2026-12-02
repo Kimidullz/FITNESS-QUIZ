@@ -1,0 +1,66 @@
+{
+ "slug": "teh-tarik-kurang-manis",
+ "intro": "1 gelas teh tarik kurang manis ada anggaran 90 kcal. Kalori datang dari susu pekat manis dan susu sejat, walaupun gulanya dah dikurangkan.",
+ "protein_g": 3,
+ "carbs_g": 13,
+ "fat_g": 3,
+ "breakdown": [
+  {
+   "part": "Susu pekat manis (dikurangkan)",
+   "kcal": 60
+  },
+  {
+   "part": "Susu sejat",
+   "kcal": 25
+  },
+  {
+   "part": "Teh",
+   "kcal": 5
+  }
+ ],
+ "variants": [
+  {
+   "name": "Teh tarik biasa",
+   "kcal": 150
+  },
+  {
+   "name": "Teh tarik kosong (tanpa gula, susu sejat)",
+   "kcal": 50
+  },
+  {
+   "name": "Teh tarik ais kurang manis",
+   "kcal": 95
+  },
+  {
+   "name": "Teh O kosong",
+   "kcal": 5
+  }
+ ],
+ "diet": "Boleh, dan ini pilihan bagus kalau anda tak boleh tinggal teh tarik. Berbanding teh tarik biasa, anda jimat lebih kurang 60 kcal setiap gelas. Kalau minum 2 gelas sehari, beza tu besar dalam sebulan. Cuma ingat, 'kurang manis' setiap kedai tak sama, jadi ia anggaran je.",
+ "tips": [
+  "Cakap 'kurang manis' atau 'suku manis' setiap kali order.",
+  "Hadkan kepada 1 gelas sehari, gelas kedua tukar ke teh O kosong.",
+  "Bila dah biasa, cuba teh tarik kosong yang guna susu sejat je."
+ ],
+ "swap": {
+  "name": "Teh C kosong (susu sejat, tanpa gula)",
+  "kcal": 45,
+  "why": "Masih berkrim dan berasa susu, tapi hampir separuh kalori."
+ },
+ "faq": [
+  {
+   "q": "Kenapa teh tarik ditarik?",
+   "a": "Untuk sejukkan sikit, campurkan susu dengan teh, dan hasilkan buih di atas. Ia juga jadi persembahan di kedai mamak."
+  },
+  {
+   "q": "Apa beza teh tarik dengan teh susu biasa?",
+   "a": "Teh tarik guna teh pekat dan susu pekat manis, kemudian ditarik. Teh susu biasa tak semestinya ditarik dan boleh guna susu segar."
+  },
+  {
+   "q": "Teh tarik ada kafein banyak ke?",
+   "a": "Ada, lebih kurang sama atau sikit kurang dari secawan kopi. Elak minum lewat malam kalau susah tidur."
+  }
+ ],
+ "check": "",
+ "problems": []
+}

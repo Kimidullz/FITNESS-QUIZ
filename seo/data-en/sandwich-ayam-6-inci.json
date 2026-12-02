@@ -1,0 +1,71 @@
+{
+ "slug": "sandwich-ayam-6-inci",
+ "name_en": "6-inch chicken sandwich (sandwich shop)",
+ "serving_en": "1 sandwich",
+ "intro": "One 6-inch chicken sandwich has an estimated 400 kcal. Most of the calories come from the bread, followed by the sauce and cheese.",
+ "breakdown": [
+  {
+   "part": "6-inch bread",
+   "kcal": 200
+  },
+  {
+   "part": "Chicken",
+   "kcal": 90
+  },
+  {
+   "part": "Sauce (mayo or sweet sauce)",
+   "kcal": 60
+  },
+  {
+   "part": "Cheese",
+   "kcal": 40
+  },
+  {
+   "part": "Vegetables",
+   "kcal": 10
+  }
+ ],
+ "variants": [
+  {
+   "name": "No cheese, low-fat sauce",
+   "kcal": 320
+  },
+  {
+   "name": "Extra mayo and cheese",
+   "kcal": 480
+  },
+  {
+   "name": "Chicken teriyaki",
+   "kcal": 420
+  },
+  {
+   "name": "12-inch size",
+   "kcal": 800
+  }
+ ],
+ "diet": "Yes, and it's actually quite an easy option to control. The protein is okay and you get to choose your own fillings and sauce. What pushes calories up is creamy sauces, double cheese, and the set with cookies and a sweet drink.",
+ "tips": [
+  "Choose mustard or chilli sauce, and go easy on the mayo.",
+  "Ask for all the vegetables so you feel fuller.",
+  "Ask for double chicken if you want more protein."
+ ],
+ "swap": {
+  "name": "Chicken salad with sauce on the side",
+  "kcal": 250,
+  "why": "Same protein filling without the bread, good if you already had rice for lunch."
+ },
+ "faq": [
+  {
+   "q": "Which bread is best for a diet?",
+   "a": "Wheat or multigrain bread usually has more fibre, even though the calories are about the same as white bread."
+  },
+  {
+   "q": "Which sauce is lowest in calories?",
+   "a": "Mustard, chilli sauce and vinegar are usually lower than mayo or ranch."
+  },
+  {
+   "q": "Is a sandwich good for breakfast?",
+   "a": "Yes, especially with egg or chicken so you get protein to stay full longer."
+  }
+ ]
+}

@@ -1,0 +1,63 @@
+{
+ "slug": "kek-buah",
+ "name_en": "Fruit cake (kek buah)",
+ "serving_en": "1 slice",
+ "intro": "1 slice of fruit cake has about 350 kcal (estimate). The calories come from butter, sugar and flour, plus dried fruit that's dense in natural sugar.",
+ "breakdown": [
+  {
+   "part": "Dried fruit & candied orange peel",
+   "kcal": 120
+  },
+  {
+   "part": "Butter",
+   "kcal": 110
+  },
+  {
+   "part": "Sugar & flour",
+   "kcal": 100
+  },
+  {
+   "part": "Egg",
+   "kcal": 20
+  }
+ ],
+ "variants": [
+  {
+   "name": "Thin slice (half)",
+   "kcal": 175
+  },
+  {
+   "name": "With marzipan & icing",
+   "kcal": 470
+  },
+  {
+   "name": "Homemade less-sugar fruit cake",
+   "kcal": 280
+  }
+ ],
+ "diet": "Yes, can, but fruit cake is denser than it looks. A normal slice is almost the same as a small plate of rice with lauk. Take a thin slice and treat it as dessert, not an extra snack. Sharing with your partner is fine too.",
+ "tips": [
+  "Ask for or cut a thin slice, about half the normal size.",
+  "Remove the icing or marzipan layer if there is one.",
+  "Have it with kopi O or plain tea, not a sweet drink."
+ ],
+ "swap": {
+  "name": "Thin slice of fruit cake + 1 apple",
+  "kcal": 250,
+  "why": "You still get the cake, but the apple adds fibre and keeps you fuller with fewer calories."
+ },
+ "faq": [
+  {
+   "q": "How long does fruit cake last?",
+   "a": "Fruit cake that's been soaked and wrapped well can last a few weeks. Even longer in the fridge."
+  },
+  {
+   "q": "Does fruit cake contain alcohol?",
+   "a": "Western versions are sometimes soaked in brandy or rum. Most fruit cakes in Malaysia use orange juice, tea or apple juice. Check the label or ask the seller."
+  },
+  {
+   "q": "Why does fruit cake need to bake so long?",
+   "a": "The batter is packed with fruit, so it's baked at a low temperature for a long time to cook evenly without burning outside."
+  }
+ ]
+}

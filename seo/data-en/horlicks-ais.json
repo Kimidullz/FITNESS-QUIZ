@@ -1,0 +1,63 @@
+{
+ "slug": "horlicks-ais",
+ "name_en": "Horlicks ais (iced Horlicks)",
+ "serving_en": "1 glass",
+ "intro": "1 glass of Horlicks ais has an estimated 220 kcal. Most of the calories come from the malt powder and the condensed milk added at the shop.",
+ "breakdown": [
+  {
+   "part": "Malted drink powder (3 tablespoons)",
+   "kcal": 110
+  },
+  {
+   "part": "Sweetened condensed milk",
+   "kcal": 90
+  },
+  {
+   "part": "Evaporated milk",
+   "kcal": 20
+  }
+ ],
+ "variants": [
+  {
+   "name": "Horlicks ais kurang manis",
+   "kcal": 170
+  },
+  {
+   "name": "Hot Horlicks",
+   "kcal": 200
+  },
+  {
+   "name": "Horlicks dinosaur (extra powder on top)",
+   "kcal": 290
+  },
+  {
+   "name": "Horlicks kosong (no condensed milk)",
+   "kcal": 130
+  }
+ ],
+ "diet": "Yes, but count it as a snack, not just a drink. 220 kcal is like one big curry puff plus a bit more. If you're trying to lose weight, once in a while is okay. For daily drinking, go for less sweet or a smaller glass.",
+ "tips": [
+  "Order 'kurang manis' or ask for no condensed milk.",
+  "Skip the 'dinosaur' version with extra powder sprinkled on top.",
+  "Have it with your meal, not as an extra after a heavy meal."
+ ],
+ "swap": {
+  "name": "Horlicks ais kosong (powder + a little evaporated milk)",
+  "kcal": 130,
+  "why": "You still get the malt taste, with almost 100 kcal less from sugar."
+ },
+ "faq": [
+  {
+   "q": "What's the difference between Horlicks and Milo?",
+   "a": "Both are malted drinks. Horlicks tastes more milky and malty, while Milo has a chocolate taste."
+  },
+  {
+   "q": "Why does Horlicks ais from the shop taste better than homemade?",
+   "a": "Shops usually use more powder and condensed milk, and mix it with hot water first before adding ice."
+  },
+  {
+   "q": "Is Horlicks good for a night drink?",
+   "a": "Many people like the hot version at night because it feels comforting. Just remember it still has sugar."
+  }
+ ]
+}

@@ -1,0 +1,70 @@
+{
+ "slug": "mee-siam",
+ "intro": "Sepinggan mee siam goreng memberi anggaran 500 kcal. Kebanyakan kalori datang daripada bihun dan minyak goreng, diikuti telur dan sambal.",
+ "protein_g": 16,
+ "carbs_g": 70,
+ "fat_g": 17,
+ "breakdown": [
+  {
+   "part": "Bihun goreng 1.5 cawan termasuk minyak",
+   "kcal": 300
+  },
+  {
+   "part": "Telur dadar atau telur rebus",
+   "kcal": 80
+  },
+  {
+   "part": "Udang kecil dan tauhu",
+   "kcal": 60
+  },
+  {
+   "part": "Sambal dan cili boh",
+   "kcal": 60
+  }
+ ],
+ "variants": [
+  {
+   "name": "Mee siam berkuah (gaya Singapura)",
+   "kcal": 450
+  },
+  {
+   "name": "Tambah telur mata goreng",
+   "kcal": 590
+  },
+  {
+   "name": "Tambah ayam goreng 1 ketul",
+   "kcal": 770
+  },
+  {
+   "name": "Porsi kecil bungkus kenduri",
+   "kcal": 300
+  }
+ ],
+ "diet": "Boleh, mee siam masih boleh dimakan masa nak turun berat. Ia tinggi karbohidrat dan agak rendah protein, jadi senang lapar semula. Lebih baik tambah protein dan sayur supaya lebih kenyang. Jaga porsi dan jangan jadikan ia menu harian.",
+ "tips": [
+  "Minta kurang minyak masa order di gerai.",
+  "Tambah telur rebus atau ayam bakar untuk protein.",
+  "Minta taugeh dan kucai lebih untuk pinggan nampak penuh."
+ ],
+ "swap": {
+  "name": "Mee siam separuh porsi + 2 biji telur rebus + taugeh lebih",
+  "kcal": 400,
+  "why": "Kurang karbohidrat dan minyak, tapi protein lebih tinggi supaya kenyang lebih lama."
+ },
+ "faq": [
+  {
+   "q": "Mee siam asal dari Thailand ke?",
+   "a": "Walaupun namanya 'siam', mee siam popular di Malaysia dan Singapura dengan gaya tempatan. Ada versi goreng kering dan versi berkuah."
+  },
+  {
+   "q": "Boleh simpan mee siam goreng untuk esok?",
+   "a": "Boleh, simpan dalam peti sejuk dalam bekas bertutup dan habiskan dalam sehari dua. Panaskan betul-betul sebelum makan."
+  },
+  {
+   "q": "Mee siam sesuai untuk sarapan?",
+   "a": "Sesuai, cuma tambah telur supaya ada protein. Sarapan yang ada protein biasanya buat kita kurang lapar sebelum tengah hari."
+  }
+ ],
+ "check": "",
+ "problems": []
+}

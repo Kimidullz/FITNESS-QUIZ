@@ -1,0 +1,58 @@
+{
+ "slug": "kek-red-velvet",
+ "intro": "Sehiris kek red velvet ada anggaran 420 kcal. Kalori datang dari kek yang manis dan frosting cream cheese yang tinggi lemak dan gula.",
+ "protein_g": 5,
+ "carbs_g": 50,
+ "fat_g": 22,
+ "breakdown": [
+  {
+   "part": "Kek span red velvet",
+   "kcal": 230
+  },
+  {
+   "part": "Frosting cream cheese",
+   "kcal": 190
+  }
+ ],
+ "variants": [
+  {
+   "name": "Hirisan kafe yang besar",
+   "kcal": 550
+  },
+  {
+   "name": "Cupcake red velvet",
+   "kcal": 280
+  },
+  {
+   "name": "Separuh hiris (kongsi)",
+   "kcal": 210
+  }
+ ],
+ "diet": "Boleh, kek pun boleh masuk dalam diet. Kuncinya ialah kekerapan dan saiz. Sehiris hampir sama kalori dengan sepinggan nasi berlauk, tapi kurang kenyang. Nikmati masa majlis atau weekend, kongsi kalau boleh.",
+ "tips": [
+  "Kongsi sehiris dengan pasangan atau kawan.",
+  "Kikis sebahagian frosting tebal di tepi.",
+  "Pair dengan kopi O atau teh O kosong, bukan minuman manis."
+ ],
+ "swap": {
+  "name": "Cupcake red velvet kecil",
+  "kcal": 200,
+  "why": "Dapat rasa yang sama dalam porsi lebih kecil, senang kawal."
+ },
+ "faq": [
+  {
+   "q": "Kenapa kek red velvet berwarna merah?",
+   "a": "Kebanyakan kek hari ini guna pewarna makanan merah. Dulu warna kemerahan datang dari tindak balas koko dengan buttermilk."
+  },
+  {
+   "q": "Red velvet ni rasa coklat ke?",
+   "a": "Rasa koko yang ringan, sedikit masam dari buttermilk, dan lemak dari frosting cream cheese."
+  },
+  {
+   "q": "Kek red velvet perlu simpan dalam peti sejuk?",
+   "a": "Ya, sebab frosting cream cheese mudah rosak. Keluarkan 15-20 minit sebelum makan supaya lebih lembut."
+  }
+ ],
+ "check": "",
+ "problems": []
+}

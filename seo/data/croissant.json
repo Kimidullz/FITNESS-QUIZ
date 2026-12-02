@@ -1,0 +1,62 @@
+{
+ "slug": "croissant",
+ "intro": "Satu biji croissant ada anggaran 270 kcal. Kebanyakan kalori datang daripada mentega yang dilipat berlapis-lapis dalam doh.",
+ "protein_g": 5,
+ "carbs_g": 30,
+ "fat_g": 14,
+ "breakdown": [
+  {
+   "part": "Mentega dalam lapisan doh",
+   "kcal": 120
+  },
+  {
+   "part": "Tepung gandum",
+   "kcal": 130
+  },
+  {
+   "part": "Gula, susu & telur",
+   "kcal": 20
+  }
+ ],
+ "variants": [
+  {
+   "name": "Croissant coklat (pain au chocolat)",
+   "kcal": 330
+  },
+  {
+   "name": "Croissant almond",
+   "kcal": 420
+  },
+  {
+   "name": "Croissant sandwich ayam & keju",
+   "kcal": 450
+  }
+ ],
+ "diet": "Boleh, tapi croissant kurang mengenyangkan untuk kalorinya. Protein rendah dan lemak tinggi, jadi cepat lapar. Kalau nak makan, gandingkan dengan protein. Croissant kosong lebih mudah dikawal berbanding versi almond atau berinti.",
+ "tips": [
+  "Pilih croissant kosong, elak versi almond atau berinti krim.",
+  "Gandingkan dengan telur atau latte kurang manis untuk tambah protein.",
+  "Kongsi separuh dengan rakan atau pasangan bila lepak kafe."
+ ],
+ "swap": {
+  "name": "Roti gandum penuh + 2 telur hancur",
+  "kcal": 300,
+  "why": "Kalori hampir sama tapi protein jauh lebih tinggi dan lebih kenyang."
+ },
+ "faq": [
+  {
+   "q": "Kenapa croissant berlapis-lapis?",
+   "a": "Doh dilipat dengan mentega berulang kali. Bila dibakar, wap mentega mengembangkan lapisan jadi rangup."
+  },
+  {
+   "q": "Macam mana nak panaskan croissant semalam?",
+   "a": "Masukkan dalam oven atau air fryer sekitar 3 hingga 5 minit. Ia akan rangup semula, berbeza dengan microwave."
+  },
+  {
+   "q": "Croissant mentega dan croissant marjerin, apa beza?",
+   "a": "Croissant mentega lebih wangi dan rasa kaya. Versi marjerin biasanya lebih murah tapi kalori lebih kurang sama."
+  }
+ ],
+ "check": "",
+ "problems": []
+}

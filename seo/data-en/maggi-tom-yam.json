@@ -1,0 +1,67 @@
+{
+ "slug": "maggi-tom-yam",
+ "name_en": "Maggi tom yam",
+ "serving_en": "1 plate",
+ "intro": "A plate of Maggi tom yam has an estimated 450 kcal. Most of the calories come from the instant noodles themselves, which are already fried before packing.",
+ "breakdown": [
+  {
+   "part": "Instant noodles, 1 packet",
+   "kcal": 280
+  },
+  {
+   "part": "Tom yam seasoning and oil",
+   "kcal": 60
+  },
+  {
+   "part": "Egg",
+   "kcal": 70
+  },
+  {
+   "part": "Chicken, seafood and vegetables",
+   "kcal": 40
+  }
+ ],
+ "variants": [
+  {
+   "name": "Maggi goreng mamak",
+   "kcal": 550
+  },
+  {
+   "name": "Add telur mata (fried egg)",
+   "kcal": 540
+  },
+  {
+   "name": "Seafood Maggi tom yam",
+   "kcal": 500
+  },
+  {
+   "name": "Double Maggi",
+   "kcal": 750
+  }
+ ],
+ "diet": "Yes, once in a while. Maggi tom yam is high in carbs and low in protein, so you get hungry again quickly. It's also usually high in salt. If you want it, add protein and vegetables to make it more balanced.",
+ "tips": [
+  "Ask to add chicken, prawns or a boiled egg for more protein.",
+  "Ask for more vegetables like sawi or cabbage.",
+  "No need to finish all the soup, to cut down on salt."
+ ],
+ "swap": {
+  "name": "Tom yam campur with half rice",
+  "kcal": 400,
+  "why": "More protein and vegetables, and the same tom yam taste."
+ },
+ "faq": [
+  {
+   "q": "What seasoning does the mamak use for Maggi tom yam?",
+   "a": "Most shops use their own tom yam paste, with or without the seasoning from the packet."
+  },
+  {
+   "q": "Why does Maggi make me hungry again so fast?",
+   "a": "Because it's mostly carbs, with very little protein and fibre."
+  },
+  {
+   "q": "Can I cook a healthier version at home?",
+   "a": "Yes. Use half the seasoning, and add egg, chicken and lots of vegetables."
+  }
+ ]
+}

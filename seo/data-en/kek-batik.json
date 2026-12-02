@@ -1,0 +1,63 @@
+{
+ "slug": "kek-batik",
+ "name_en": "Kek batik",
+ "serving_en": "1 slice",
+ "intro": "One slice of kek batik has an estimated 300 kcal. Most calories come from the biscuits, butter and sweetened condensed milk.",
+ "breakdown": [
+  {
+   "part": "Marie biscuits",
+   "kcal": 110
+  },
+  {
+   "part": "Butter",
+   "kcal": 90
+  },
+  {
+   "part": "Sweetened condensed milk",
+   "kcal": 60
+  },
+  {
+   "part": "Cocoa powder & egg",
+   "kcal": 40
+  }
+ ],
+ "variants": [
+  {
+   "name": "Thin slice (half)",
+   "kcal": 150
+  },
+  {
+   "name": "Kek batik with ganache topping",
+   "kcal": 380
+  },
+  {
+   "name": "Kek batik with cheese layer",
+   "kcal": 400
+  }
+ ],
+ "diet": "Yes, kek batik doesn't have to be the enemy. It's high in calories for a small slice, so slice size matters most. Take a thin slice and enjoy it slowly with an unsweetened drink. At parties, have it as dessert, not as a snack all day.",
+ "tips": [
+  "Cut a thin slice, about two fingers thick.",
+  "Have it with kopi O kosong or plain tea.",
+  "If making it yourself, use less condensed milk and unsweetened cocoa."
+ ],
+ "swap": {
+  "name": "Thin slice kek batik + watermelon",
+  "kcal": 190,
+  "why": "You still get the chocolate taste, and the fruit adds volume and water so you feel more satisfied."
+ },
+ "faq": [
+  {
+   "q": "Does kek batik need to be baked?",
+   "a": "No. It's a no-bake cake, just chilled in the fridge until firm."
+  },
+  {
+   "q": "How long does kek batik last?",
+   "a": "In the fridge, usually 5-7 days in a covered container."
+  },
+  {
+   "q": "Why is my kek batik too soft?",
+   "a": "Usually too much liquid or not chilled long enough. Keep it in the fridge for at least 4 hours."
+  }
+ ]
+}

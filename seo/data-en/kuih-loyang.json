@@ -1,0 +1,63 @@
+{
+ "slug": "kuih-loyang",
+ "name_en": "Kuih loyang (kuih ros / rose cookies)",
+ "serving_en": "5 pieces",
+ "intro": "Five pieces of kuih loyang have an estimated 200 kcal, about 40 kcal each. Most calories come from the flour and the oil absorbed during frying.",
+ "breakdown": [
+  {
+   "part": "Rice flour & wheat flour",
+   "kcal": 80
+  },
+  {
+   "part": "Oil absorbed while frying",
+   "kcal": 80
+  },
+  {
+   "part": "Sugar",
+   "kcal": 25
+  },
+  {
+   "part": "Egg & coconut milk",
+   "kcal": 15
+  }
+ ],
+ "variants": [
+  {
+   "name": "1 piece kuih loyang",
+   "kcal": 40
+  },
+  {
+   "name": "10 pieces kuih loyang",
+   "kcal": 400
+  },
+  {
+   "name": "Kuih loyang with sesame seeds (5 pieces)",
+   "kcal": 220
+  }
+ ],
+ "diet": "Yes, no need to avoid kuih loyang during raya. The problem is it's light and crispy, so it's easy to finish a whole jar without noticing. Set your number first, say 3-5 pieces, and put them on a small plate. Then close the jar and enjoy slowly.",
+ "tips": [
+  "Take your kuih on a small plate, don't eat straight from the jar.",
+  "Drink plain tea or coffee, not sweet drinks, with your kuih.",
+  "When visiting during raya, pick only 2-3 types of kuih instead of trying everything."
+ ],
+ "swap": {
+  "name": "3 pieces kuih loyang + 1 mandarin orange",
+  "kcal": 170,
+  "why": "You still get that crispy raya cookie taste, and the fruit adds fibre and keeps you fuller."
+ },
+ "faq": [
+  {
+   "q": "Why is kuih loyang called kuih ros?",
+   "a": "The mould is shaped like a rose. It's dipped in batter and fried straight away."
+  },
+  {
+   "q": "Why isn't my kuih loyang crispy?",
+   "a": "Usually the batter is too thick or the oil isn't hot enough. Store in an airtight jar to keep it crispy."
+  },
+  {
+   "q": "How long does kuih loyang last?",
+   "a": "In an airtight jar, it can last 2-3 weeks and stay crispy."
+  }
+ ]
+}

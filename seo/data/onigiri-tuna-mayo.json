@@ -1,0 +1,62 @@
+{
+ "slug": "onigiri-tuna-mayo",
+ "intro": "Satu biji onigiri tuna mayo ada anggaran 200 kcal. Kebanyakan kalori datang daripada nasi, diikuti mayonis dalam inti tuna.",
+ "protein_g": 7,
+ "carbs_g": 34,
+ "fat_g": 4,
+ "breakdown": [
+  {
+   "part": "Nasi Jepun (~100 g)",
+   "kcal": 150
+  },
+  {
+   "part": "Inti tuna mayo",
+   "kcal": 45
+  },
+  {
+   "part": "Nori (rumpai laut)",
+   "kcal": 5
+  }
+ ],
+ "variants": [
+  {
+   "name": "Onigiri salmon",
+   "kcal": 180
+  },
+  {
+   "name": "Onigiri ayam teriyaki",
+   "kcal": 210
+  },
+  {
+   "name": "2 biji onigiri tuna mayo",
+   "kcal": 400
+  }
+ ],
+ "diet": "Boleh, ini antara snek atau sarapan ringan yang senang dikawal. Saiznya kecil dan kalori jelas. Cuma protein agak rendah, jadi cepat lapar semula. Gandingkan dengan sumber protein supaya kenyang lebih lama.",
+ "tips": [
+  "Gandingkan dengan telur rebus atau susu kotak tanpa gula untuk tambah protein.",
+  "Pilih satu biji sahaja dan tambah salad atau buah, bukan dua biji onigiri.",
+  "Pilih teh hijau tanpa gula atau air kosong, elak minuman manis dari peti sejuk."
+ ],
+ "swap": {
+  "name": "Onigiri salmon + 1 telur rebus",
+  "kcal": 250,
+  "why": "Kalori naik sikit tapi protein hampir dua kali ganda, jadi lebih kenyang."
+ },
+ "faq": [
+  {
+   "q": "Macam mana nak buka plastik onigiri dengan betul?",
+   "a": "Tarik jalur nombor 1 di tengah ke bawah, kemudian tarik bahagian 2 dan 3 ke tepi. Nori akan kekal rangup dan membalut nasi."
+  },
+  {
+   "q": "Onigiri kedai serbaneka boleh tahan berapa lama?",
+   "a": "Ikut tarikh luput pada label dan simpan dalam peti sejuk. Sebaiknya makan pada hari yang sama dibeli."
+  },
+  {
+   "q": "Onigiri sesuai untuk sarapan?",
+   "a": "Sesuai sebagai sarapan ringan. Tambah telur atau susu supaya ada protein dan anda tak lapar sebelum tengah hari."
+  }
+ ],
+ "check": "",
+ "problems": []
+}

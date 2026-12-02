@@ -1,0 +1,70 @@
+{
+ "slug": "sotong-goreng-tepung",
+ "intro": "Sepinggan kecil sotong goreng tepung ada anggaran 350 kcal. Kebanyakan kalori datang dari tepung salutan dan minyak yang diserap masa menggoreng.",
+ "protein_g": 18,
+ "carbs_g": 30,
+ "fat_g": 18,
+ "breakdown": [
+  {
+   "part": "Sotong (~120 g)",
+   "kcal": 100
+  },
+  {
+   "part": "Tepung salutan",
+   "kcal": 110
+  },
+  {
+   "part": "Minyak serapan",
+   "kcal": 110
+  },
+  {
+   "part": "Sos cili (2 sudu besar)",
+   "kcal": 30
+  }
+ ],
+ "variants": [
+  {
+   "name": "Sotong goreng tepung pinggan besar (kongsi)",
+   "kcal": 650
+  },
+  {
+   "name": "Sotong bakar",
+   "kcal": 180
+  },
+  {
+   "name": "Sotong goreng kunyit",
+   "kcal": 250
+  },
+  {
+   "name": "Sotong celup tepung dengan mayonis",
+   "kcal": 450
+  }
+ ],
+ "diet": "Boleh, terutama kalau makan berkongsi. Sotong sendiri rendah kalori dan tinggi protein. Yang buat kalori naik ialah tepung dan minyak. Kongsi pinggan, ambil beberapa ketul sahaja, dan pilih lauk lain yang tak bergoreng.",
+ "tips": [
+  "Kongsi sepinggan dengan kawan atau family. Ambil 4-5 ketul sahaja.",
+  "Celup sos cili sikit, elak sos mayonis.",
+  "Order juga sayur atau tomyam jernih supaya kenyang tanpa tambah banyak minyak."
+ ],
+ "swap": {
+  "name": "Sotong bakar",
+  "kcal": 180,
+  "why": "Protein sotong sama, tapi tiada tepung dan minyak goreng, jadi kalori hampir separuh."
+ },
+ "faq": [
+  {
+   "q": "Kenapa sotong goreng tepung jadi liat?",
+   "a": "Biasanya sebab terlebih masak. Sotong perlu digoreng sekejap dalam minyak panas supaya kekal lembut."
+  },
+  {
+   "q": "Macam mana nak buat salutan tepung rangup?",
+   "a": "Ramai campur tepung beras dan tepung jagung. Goreng dalam minyak yang betul-betul panas dan jangan terlalu padat dalam kuali."
+  },
+  {
+   "q": "Sotong tinggi kolesterol ke?",
+   "a": "Sotong memang ada kolesterol semula jadi. Kalau ada masalah kesihatan, berbincang dengan doktor tentang kekerapan makan."
+  }
+ ],
+ "check": "",
+ "problems": []
+}

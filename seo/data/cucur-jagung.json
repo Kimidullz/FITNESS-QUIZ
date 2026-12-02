@@ -1,0 +1,66 @@
+{
+ "slug": "cucur-jagung",
+ "intro": "Tiga biji cucur jagung ada anggaran 230 kcal. Hampir separuh kalori datang dari minyak goreng, selebihnya dari tepung dan jagung.",
+ "protein_g": 4,
+ "carbs_g": 28,
+ "fat_g": 11,
+ "breakdown": [
+  {
+   "part": "Minyak serapan",
+   "kcal": 100
+  },
+  {
+   "part": "Tepung gandum",
+   "kcal": 80
+  },
+  {
+   "part": "Jagung manis",
+   "kcal": 40
+  },
+  {
+   "part": "Bawang dan udang kering",
+   "kcal": 10
+  }
+ ],
+ "variants": [
+  {
+   "name": "Cucur jagung 5 biji",
+   "kcal": 380
+  },
+  {
+   "name": "Cucur jagung dengan sos cili",
+   "kcal": 260
+  },
+  {
+   "name": "Cucur jagung air fryer",
+   "kcal": 160
+  }
+ ],
+ "diet": "Boleh, sebagai snek petang sekali-sekala. Cucur rendah protein, jadi ia tak buat kenyang lama. Kalau makan dengan teh tarik, kalori naik cepat. Ambil 2-3 biji dan pair dengan minuman tanpa gula.",
+ "tips": [
+  "Ambil 2-3 biji, letak dalam piring, jangan makan terus dari plastik.",
+  "Tekan dengan tisu dapur untuk buang lebihan minyak.",
+  "Minum teh O kosong atau kopi O kurang manis, bukan teh tarik."
+ ],
+ "swap": {
+  "name": "Jagung rebus 1 tongkol",
+  "kcal": 120,
+  "why": "Rasa jagung manis sama, lebih banyak serat, tanpa minyak goreng."
+ },
+ "faq": [
+  {
+   "q": "Kenapa cucur jagung jadi berminyak?",
+   "a": "Selalunya sebab minyak tak cukup panas. Adunan serap minyak lebih banyak bila digoreng dalam minyak suam."
+  },
+  {
+   "q": "Boleh guna jagung tin untuk cucur?",
+   "a": "Boleh. Toskan air sampai kering supaya adunan tak terlalu cair."
+  },
+  {
+   "q": "Boleh buat cucur jagung dalam air fryer?",
+   "a": "Boleh. Adunan perlu lebih pekat, letak atas kertas pembakar dan sapu sedikit minyak."
+  }
+ ],
+ "check": "",
+ "problems": []
+}

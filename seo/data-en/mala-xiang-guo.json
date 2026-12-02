@@ -1,0 +1,63 @@
+{
+ "slug": "mala-xiang-guo",
+ "name_en": "Mala xiang guo (single bowl)",
+ "serving_en": "1 bowl",
+ "intro": "A single-person bowl of mala xiang guo has about 800 kcal (estimate). Most of the calories come from the mala oil and sauce coating everything, not the veg.",
+ "breakdown": [
+  {
+   "part": "Mala oil & sauce (absorbed by ingredients)",
+   "kcal": 350
+  },
+  {
+   "part": "Meat, fish balls & sausage",
+   "kcal": 200
+  },
+  {
+   "part": "Instant noodles / tang hoon",
+   "kcal": 150
+  },
+  {
+   "part": "Vegetables, mushrooms & tofu",
+   "kcal": 100
+  }
+ ],
+ "variants": [
+  {
+   "name": "Add 1 cup white rice",
+   "kcal": 200
+  },
+  {
+   "name": "Lots of veg & tofu, no noodles",
+   "kcal": 600
+  },
+  {
+   "name": "Add luncheon meat & fuchuk",
+   "kcal": 1050
+  }
+ ],
+ "diet": "Yes, but make it an occasional meal, not a weekly thing. The main issue isn't the ingredients, it's all the oil and the heavier picks. If you choose smart, one bowl can still fit your daily budget. Balance it with lighter meals the rest of the day.",
+ "tips": [
+  "Load up on veg, mushrooms and tofu, go easy on sausage, balls and luncheon meat.",
+  "Ask for less oil or 'small' spice level, since that usually means less oil too.",
+  "Pick one carb only: noodles OR rice, not both."
+ ],
+ "swap": {
+  "name": "Mala tang (mala soup) with lots of veg & chicken",
+  "kcal": 500,
+  "why": "The soup version isn't fried in loads of oil, so it's much lower in calories but still has that mala kick."
+ },
+ "faq": [
+  {
+   "q": "What's the difference between mala xiang guo and mala tang?",
+   "a": "Mala xiang guo is the dry stir-fried version with mala oil. Mala tang is the soup version. Xiang guo is usually oilier and higher in calories."
+  },
+  {
+   "q": "Why is mala priced by weight?",
+   "a": "Most shops weigh the raw ingredients you pick. Things like meat and balls are heavier, so the price and calories both go up."
+  },
+  {
+   "q": "Mala is too spicy for me, can I ask for less?",
+   "a": "Yes. Most shops have levels like not spicy, small, medium and spicy. Pick what you can handle."
+  }
+ ]
+}

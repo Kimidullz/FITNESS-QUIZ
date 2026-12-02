@@ -1,0 +1,63 @@
+{
+ "slug": "milo-panas",
+ "name_en": "Milo panas (hot Milo)",
+ "serving_en": "1 cup",
+ "intro": "1 cup of hot Milo has an estimated 180 kcal. The calories come from the Milo powder plus the condensed milk or sugar added.",
+ "breakdown": [
+  {
+   "part": "Chocolate malt drink powder (3 tablespoons)",
+   "kcal": 100
+  },
+  {
+   "part": "Sweetened condensed milk",
+   "kcal": 65
+  },
+  {
+   "part": "Evaporated milk",
+   "kcal": 15
+  }
+ ],
+ "variants": [
+  {
+   "name": "Milo panas kurang manis",
+   "kcal": 140
+  },
+  {
+   "name": "Milo ais",
+   "kcal": 200
+  },
+  {
+   "name": "Milo dinosaur",
+   "kcal": 300
+  },
+  {
+   "name": "Milo O kosong (powder + water)",
+   "kcal": 100
+  }
+ ],
+ "diet": "Yes. A cup of hot Milo can still fit into your daily calorie budget. What pushes it up is the condensed milk and how often you drink it. If you have 2 to 3 cups a day, try cutting down to 1 and go less sweet.",
+ "tips": [
+  "Make it at home with 2 scoops of powder and low-fat milk, no added sugar.",
+  "At the shop, order 'Milo kurang manis' or 'Milo O'.",
+  "Pair it with a boiled egg or wholemeal bread for a more filling breakfast."
+ ],
+ "swap": {
+  "name": "Milo O kosong",
+  "kcal": 100,
+  "why": "You still get the chocolate malt taste, without the calories from condensed milk."
+ },
+ "faq": [
+  {
+   "q": "Is hot Milo okay for breakfast?",
+   "a": "Yes, but it's not a complete breakfast. Add some protein like eggs so you stay full longer."
+  },
+  {
+   "q": "Does Milo have caffeine?",
+   "a": "A little, from the cocoa. But much less than coffee or tea."
+  },
+  {
+   "q": "Why is Milo from the shop thicker?",
+   "a": "Shops usually add more powder and condensed milk, and mix it in very hot water so it dissolves fully."
+  }
+ ]
+}

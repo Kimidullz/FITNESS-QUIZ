@@ -1,0 +1,67 @@
+{
+ "slug": "ladu",
+ "name_en": "Ladu (laddu)",
+ "serving_en": "2 pieces",
+ "intro": "Two ladu have an estimated 280 kcal, about 140 kcal each. Most calories come from ghee and sugar.",
+ "breakdown": [
+  {
+   "part": "Chickpea flour (besan)",
+   "kcal": 100
+  },
+  {
+   "part": "Ghee",
+   "kcal": 110
+  },
+  {
+   "part": "Sugar",
+   "kcal": 60
+  },
+  {
+   "part": "Cashews & raisins",
+   "kcal": 10
+  }
+ ],
+ "variants": [
+  {
+   "name": "1 ladu",
+   "kcal": 140
+  },
+  {
+   "name": "Motichoor ladu (2 pieces)",
+   "kcal": 300
+  },
+  {
+   "name": "Rava ladu (2 pieces)",
+   "kcal": 260
+  },
+  {
+   "name": "Coconut ladu (2 pieces)",
+   "kcal": 240
+  }
+ ],
+ "diet": "Yes, ladu is part of Deepavali celebrations. It's calorie-dense because of the ghee and sugar, so even one is like a full snack. Enjoy 1 slowly, especially if there's lots of muruku and other sweets at home. Keep your main meals full of protein and vegetables.",
+ "tips": [
+  "Take 1 first and wait 10 minutes before taking another.",
+  "Share half with your partner or kids.",
+  "Choose smaller ladu when buying or making your own."
+ ],
+ "swap": {
+  "name": "1 ladu + a glass of unsweetened tea",
+  "kcal": 140,
+  "why": "You still get the Deepavali sweetness at half the calories, and the tea helps you feel satisfied."
+ },
+ "faq": [
+  {
+   "q": "What is ladu made of?",
+   "a": "Regular ladu uses chickpea flour (besan), ghee and sugar. There are also rava (semolina), coconut and motichoor versions."
+  },
+  {
+   "q": "How long does ladu last?",
+   "a": "Besan ladu usually lasts 1-2 weeks in an airtight container at room temperature."
+  },
+  {
+   "q": "What's the difference between motichoor ladu and regular ladu?",
+   "a": "Motichoor is made from tiny fried boondi pearls soaked in syrup, so it's softer and sweeter."
+  }
+ ]
+}

@@ -1,0 +1,63 @@
+{
+ "slug": "limau-mandarin",
+ "name_en": "Mandarin orange (limau mandarin)",
+ "serving_en": "1 fruit",
+ "intro": "One medium mandarin orange has an estimated 50 kcal. Almost all of it comes from the fruit's natural sugar.",
+ "breakdown": [
+  {
+   "part": "Natural fruit sugar",
+   "kcal": 40
+  },
+  {
+   "part": "Fibre & pith",
+   "kcal": 5
+  },
+  {
+   "part": "Protein & others",
+   "kcal": 5
+  }
+ ],
+ "variants": [
+  {
+   "name": "Large mandarin orange",
+   "kcal": 70
+  },
+  {
+   "name": "2 mandarin oranges",
+   "kcal": 100
+  },
+  {
+   "name": "Canned mandarin in syrup (1/2 cup)",
+   "kcal": 80
+  },
+  {
+   "name": "Orange juice, 1 glass (added sugar)",
+   "kcal": 110
+  }
+ ],
+ "diet": "Definitely! Mandarin oranges are low in calories and have fibre and water, so they make a great snack. During Chinese New Year, they are a lighter choice than cookies and kacang. But if you eat 6-7 a day, the calories still add up, so count them too.",
+ "tips": [
+  "Swap one festive cookie for one mandarin orange and save over 100 kcal.",
+  "Eat the fruit, not the juice, so you get the fibre and feel fuller.",
+  "Pair it with a small handful of nuts or a boiled egg for a more filling snack."
+ ],
+ "swap": {
+  "name": "Mandarin orange + 1 boiled egg",
+  "kcal": 120,
+  "why": "The added protein makes your afternoon snack more filling, so you don't get hungry so fast."
+ },
+ "faq": [
+  {
+   "q": "Why are mandarin oranges a must during Chinese New Year?",
+   "a": "The Cantonese name sounds like 'gold', so it symbolises wealth and good luck. People exchange two oranges when visiting."
+  },
+  {
+   "q": "How many mandarin oranges a day is okay?",
+   "a": "For most people, 2-3 a day is perfectly okay. If you have a specific health condition, ask your doctor."
+  },
+  {
+   "q": "How do I pick sweet mandarin oranges?",
+   "a": "Choose ones that feel heavy for their size, with shiny skin that isn't too soft."
+  }
+ ]
+}

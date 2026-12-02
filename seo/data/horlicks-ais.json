@@ -1,0 +1,66 @@
+{
+ "slug": "horlicks-ais",
+ "intro": "1 gelas Horlicks ais ada anggaran 220 kcal. Kebanyakan kalori datang dari serbuk malt dan susu pekat manis yang ditambah di kedai.",
+ "protein_g": 6,
+ "carbs_g": 36,
+ "fat_g": 6,
+ "breakdown": [
+  {
+   "part": "Serbuk minuman malt (3 sudu besar)",
+   "kcal": 110
+  },
+  {
+   "part": "Susu pekat manis",
+   "kcal": 90
+  },
+  {
+   "part": "Susu sejat",
+   "kcal": 20
+  }
+ ],
+ "variants": [
+  {
+   "name": "Horlicks ais kurang manis",
+   "kcal": 170
+  },
+  {
+   "name": "Horlicks panas",
+   "kcal": 200
+  },
+  {
+   "name": "Horlicks dinosaur (serbuk tambahan atas)",
+   "kcal": 290
+  },
+  {
+   "name": "Horlicks kosong (tanpa susu pekat)",
+   "kcal": 130
+  }
+ ],
+ "diet": "Boleh, tapi kira ia sebagai snek, bukan sekadar air. 220 kcal sama macam sebiji karipap besar campur sikit lagi. Kalau anda nak turun berat, sekali-sekala okay. Untuk harian, pilih versi kurang manis atau gelas kecil.",
+ "tips": [
+  "Order 'kurang manis' atau minta tanpa susu pekat.",
+  "Elak versi 'dinosaur' yang ditabur serbuk tambahan.",
+  "Minum masa makan, jangan jadikan tambahan selepas makan berat."
+ ],
+ "swap": {
+  "name": "Horlicks ais kosong (serbuk + susu sejat sikit)",
+  "kcal": 130,
+  "why": "Rasa malt masih ada, tapi kurang hampir 100 kcal dari gula."
+ },
+ "faq": [
+  {
+   "q": "Apa beza Horlicks dengan Milo?",
+   "a": "Kedua-dua minuman malt. Horlicks lebih rasa susu dan malt, Milo ada rasa coklat."
+  },
+  {
+   "q": "Kenapa Horlicks ais kedai lebih sedap dari buat sendiri?",
+   "a": "Kedai biasanya guna lebih serbuk dan susu pekat manis, serta bancuh dengan air panas dulu sebelum letak ais."
+  },
+  {
+   "q": "Horlicks sesuai untuk minum malam?",
+   "a": "Ramai suka minum versi panas waktu malam sebab rasanya menenangkan. Cuma ingat ia tetap ada gula."
+  }
+ ],
+ "check": "",
+ "problems": []
+}

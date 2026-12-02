@@ -1,0 +1,59 @@
+{
+ "slug": "pancake-dengan-sirap",
+ "name_en": "Pancakes with syrup",
+ "serving_en": "2 pieces",
+ "intro": "Two pancakes with syrup have about 380 kcal (estimate). Most of the calories come from the batter, then the syrup and butter on top.",
+ "breakdown": [
+  {
+   "part": "2 pancakes",
+   "kcal": 240
+  },
+  {
+   "part": "Syrup (2 tablespoons)",
+   "kcal": 110
+  },
+  {
+   "part": "Butter on top",
+   "kcal": 30
+  }
+ ],
+ "variants": [
+  {
+   "name": "3 pancakes with syrup & butter",
+   "kcal": 540
+  },
+  {
+   "name": "Pancakes + ice cream",
+   "kcal": 520
+  },
+  {
+   "name": "Pancakes + eggs & chicken bacon",
+   "kcal": 600
+  }
+ ],
+ "diet": "Yes, especially as a weekend breakfast. The thing is, it's high in carbs and low in protein, so you may get hungry fast. Control the syrup and add protein on the side. That makes it more balanced.",
+ "tips": [
+  "Ask for syrup on the side and use only half.",
+  "Add eggs or yogurt on the side for protein.",
+  "Swap some of the syrup for fresh fruit like banana or strawberries."
+ ],
+ "swap": {
+  "name": "2 pancakes + fruit + yogurt, a little syrup",
+  "kcal": 330,
+  "why": "Less added sugar, more protein and fibre."
+ },
+ "faq": [
+  {
+   "q": "Why do my pancakes turn out hard or flat?",
+   "a": "Usually because the batter was mixed too long. Just mix until combined, small lumps are okay."
+  },
+  {
+   "q": "Maple syrup vs regular pancake syrup, what's the difference?",
+   "a": "Pure maple syrup comes from maple trees. Regular pancake syrup is mostly flavoured sugar syrup. Calories are about the same."
+  },
+  {
+   "q": "Can I make pancake batter the night before?",
+   "a": "Yes, keep it in the fridge. The pancakes may be a bit less fluffy, so stir gently before using."
+  }
+ ]
+}

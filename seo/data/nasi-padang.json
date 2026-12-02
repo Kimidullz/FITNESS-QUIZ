@@ -1,0 +1,74 @@
+{
+ "slug": "nasi-padang",
+ "intro": "Sepinggan nasi padang memberi anggaran 750 kcal. Kebanyakan kalori datang daripada nasi yang banyak, lauk bersantan seperti rendang dan gulai, serta minyak dalam sambal.",
+ "protein_g": 30,
+ "carbs_g": 85,
+ "fat_g": 32,
+ "breakdown": [
+  {
+   "part": "Nasi putih 1.5 cawan",
+   "kcal": 300
+  },
+  {
+   "part": "Rendang daging 1 ketul",
+   "kcal": 200
+  },
+  {
+   "part": "Gulai nangka atau sayur lodeh",
+   "kcal": 120
+  },
+  {
+   "part": "Kuah gulai yang disiram atas nasi",
+   "kcal": 80
+  },
+  {
+   "part": "Sambal ijo atau sambal berminyak",
+   "kcal": 50
+  }
+ ],
+ "variants": [
+  {
+   "name": "Dengan ayam pop atau ayam bakar (ganti rendang)",
+   "kcal": 680
+  },
+  {
+   "name": "Dengan ayam goreng berempah",
+   "kcal": 800
+  },
+  {
+   "name": "Tambah begedil 1 biji",
+   "kcal": 830
+  },
+  {
+   "name": "Tambah kerupuk kulit atau keropok",
+   "kcal": 820
+  }
+ ],
+ "diet": "Boleh, nasi padang masih boleh masuk dalam plan turun berat. Cuma, satu pinggan penuh dah hampir separuh keperluan kalori harian ramai wanita. Kuncinya ialah kawal nasi, pilih satu lauk protein dan kurangkan kuah. Jadikan ia makan tengah hari yang padu, kemudian makan malam yang lebih ringan.",
+ "tips": [
+  "Minta nasi separuh dan tambah sayur seperti daun ubi rebus atau terung.",
+  "Pilih ayam pop atau ayam bakar untuk protein tinggi dengan minyak lebih sikit.",
+  "Minta kuah diletak tepi, bukan disiram atas nasi."
+ ],
+ "swap": {
+  "name": "Nasi separuh + ayam bakar + daun ubi rebus + sambal sikit",
+  "kcal": 480,
+  "why": "Masih rasa nasi padang, tapi kurang santan dan nasi, protein kekal tinggi."
+ },
+ "faq": [
+  {
+   "q": "Apa beza nasi padang dengan nasi campur biasa?",
+   "a": "Nasi padang berasal dari Minangkabau. Lauknya lebih banyak bersantan dan berempah, macam rendang, gulai dan sambal ijo."
+  },
+  {
+   "q": "Lauk nasi padang mana yang paling tinggi protein?",
+   "a": "Ayam bakar, ayam pop dan rendang daging antara yang paling tinggi protein. Ayam bakar biasanya kurang lemak berbanding rendang."
+  },
+  {
+   "q": "Rendang lebih sihat dari gulai ke?",
+   "a": "Rendang dimasak lebih lama sampai kering, jadi santannya lebih pekat per suapan. Gulai berkuah, jadi kalau ambil isi sahaja tanpa banyak kuah, ia boleh jadi lebih ringan."
+  }
+ ],
+ "check": "",
+ "problems": []
+}

@@ -1,0 +1,66 @@
+{
+ "slug": "kek-batik",
+ "intro": "Satu hiris kek batik ada anggaran 300 kcal. Kebanyakan kalori datang dari biskut, mentega dan susu pekat manis.",
+ "protein_g": 4,
+ "carbs_g": 36,
+ "fat_g": 16,
+ "breakdown": [
+  {
+   "part": "Biskut Marie",
+   "kcal": 110
+  },
+  {
+   "part": "Mentega",
+   "kcal": 90
+  },
+  {
+   "part": "Susu pekat manis",
+   "kcal": 60
+  },
+  {
+   "part": "Serbuk koko & telur",
+   "kcal": 40
+  }
+ ],
+ "variants": [
+  {
+   "name": "Hiris nipis (separuh)",
+   "kcal": 150
+  },
+  {
+   "name": "Kek batik dengan topping ganache",
+   "kcal": 380
+  },
+  {
+   "name": "Kek batik lapisan cheese",
+   "kcal": 400
+  }
+ ],
+ "diet": "Boleh, kek batik tak perlu jadi musuh. Ia tinggi kalori dalam hirisan kecil, jadi saiz hiris paling penting. Ambil hiris nipis dan nikmati dengan perlahan bersama minuman tanpa gula. Kalau ada majlis, jadikan ia pencuci mulut, bukan snek sepanjang hari.",
+ "tips": [
+  "Potong hiris nipis, lebih kurang setebal dua jari.",
+  "Minum kopi o kosong atau teh kosong bersama kek.",
+  "Kalau buat sendiri, kurangkan susu pekat dan guna koko tanpa gula."
+ ],
+ "swap": {
+  "name": "Kek batik hiris nipis + buah tembikai",
+  "kcal": 190,
+  "why": "Rasa coklat masih ada, buah tambah isi dan air supaya lebih puas."
+ },
+ "faq": [
+  {
+   "q": "Kek batik perlu dibakar ke?",
+   "a": "Tak perlu. Ia kek tanpa bakar, cuma disejukkan dalam peti sejuk sampai keras."
+  },
+  {
+   "q": "Kek batik tahan berapa lama?",
+   "a": "Dalam peti sejuk, biasanya tahan 5-7 hari dalam bekas bertutup."
+  },
+  {
+   "q": "Kenapa kek batik saya terlalu lembik?",
+   "a": "Biasanya sebab cecair terlalu banyak atau tak cukup lama disejukkan. Simpan sekurang-kurangnya 4 jam dalam peti sejuk."
+  }
+ ],
+ "check": "",
+ "problems": []
+}

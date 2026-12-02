@@ -1,0 +1,63 @@
+{
+ "slug": "rendang-ayam",
+ "name_en": "Rendang ayam (chicken rendang)",
+ "serving_en": "1 piece + gravy",
+ "intro": "One piece of rendang ayam with gravy has about 320 kcal (estimate). Most of the calories come from the chicken skin, plus the santan and kerisik in the gravy.",
+ "breakdown": [
+  {
+   "part": "Chicken, 1 piece (with skin)",
+   "kcal": 170
+  },
+  {
+   "part": "Santan & kerisik gravy",
+   "kcal": 120
+  },
+  {
+   "part": "Oil for frying the spices",
+   "kcal": 30
+  }
+ ],
+ "variants": [
+  {
+   "name": "Rendang ayam without skin",
+   "kcal": 260
+  },
+  {
+   "name": "Rendang ayam + 1 cup white rice",
+   "kcal": 560
+  },
+  {
+   "name": "Rendang ayam + 6 pieces ketupat",
+   "kcal": 480
+  },
+  {
+   "name": "Beef rendang, 1 serving",
+   "kcal": 350
+  }
+ ],
+ "diet": "Yes, rendang ayam can fit into a weight loss plan. Chicken gives good protein to keep you full longer. What you need to watch is the gravy and the carbs you pair it with, because santan and kerisik add calories fast. Take 1 piece, a little gravy, and balance it with vegetables.",
+ "tips": [
+  "Remove the chicken skin before eating. Saves about 60 kcal.",
+  "Take only 1-2 spoons of gravy. Don't flood your rice.",
+  "Pair with ulam or lightly stir-fried veg so your plate is more filling."
+ ],
+ "swap": {
+  "name": "Ayam masak kicap (1 piece, skinless)",
+  "kcal": 220,
+  "why": "Still tasty and flavourful, but no santan or kerisik, so much lower in fat."
+ },
+ "faq": [
+  {
+   "q": "How long does rendang ayam last in the fridge?",
+   "a": "Usually 3-4 days in a covered container in the fridge. Reheat until piping hot before eating."
+  },
+  {
+   "q": "Why does rendang taste better the next day?",
+   "a": "The spices and kerisik have more time to soak into the chicken. The gravy also gets thicker."
+  },
+  {
+   "q": "What's the difference between rendang and chicken curry?",
+   "a": "Rendang is cooked longer until the gravy is dry and thick, and uses kerisik. Curry has more gravy and usually no kerisik."
+  }
+ ]
+}

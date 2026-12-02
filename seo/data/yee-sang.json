@@ -1,0 +1,70 @@
+{
+ "slug": "yee-sang",
+ "intro": "Satu bahagian yee sang untuk seorang ada anggaran 230 kcal. Kalori paling banyak datang dari sos plum yang manis dan keropok goreng rangup.",
+ "protein_g": 6,
+ "carbs_g": 32,
+ "fat_g": 9,
+ "breakdown": [
+  {
+   "part": "Sayur & buah parut (lobak, timun, pomelo)",
+   "kcal": 25
+  },
+  {
+   "part": "Keropok & kerepek goreng",
+   "kcal": 70
+  },
+  {
+   "part": "Sos plum & gula",
+   "kcal": 75
+  },
+  {
+   "part": "Kacang, bijan & minyak",
+   "kcal": 40
+  },
+  {
+   "part": "Hirisan ikan salmon mentah",
+   "kcal": 20
+  }
+ ],
+ "variants": [
+  {
+   "name": "Yee sang dengan salmon lebih",
+   "kcal": 280
+  },
+  {
+   "name": "Yee sang abalone",
+   "kcal": 270
+  },
+  {
+   "name": "Yee sang tanpa keropok, sos separuh",
+   "kcal": 150
+  }
+ ],
+ "diet": "Boleh, yee sang setahun sekali memang tak perlu risau. Ia penuh sayur parut, jadi sebenarnya agak ringan. Yang buat kalori naik ialah sos plum dan keropok goreng. Nikmati lou hei dengan keluarga, cuma ambil sos ikut rasa, bukan ikut pinggan.",
+ "tips": [
+  "Minta sos plum separuh atau letak di tepi.",
+  "Ambil lebih sayur parut dan salmon, kurangkan keropok.",
+  "Pilih yee sang salmon atau abalone untuk tambah protein."
+ ],
+ "swap": {
+  "name": "Salad sayur parut dengan salmon dan sos limau",
+  "kcal": 150,
+  "why": "Masih segar dan rangup, tapi tiada keropok goreng dan sos manis yang tinggi gula."
+ },
+ "faq": [
+  {
+   "q": "Bila orang makan yee sang?",
+   "a": "Biasanya sepanjang musim Tahun Baru Cina, terutamanya hari ke-7 (Renri) sampai Chap Goh Mei."
+  },
+  {
+   "q": "Apa maksud lou hei?",
+   "a": "Lou hei bermaksud 'gaul tinggi'. Semua orang angkat bahan tinggi-tinggi sambil ucap harapan untuk tahun yang baik."
+  },
+  {
+   "q": "Selamat ke makan ikan mentah dalam yee sang?",
+   "a": "Restoran biasanya guna salmon gred sashimi. Kalau mengandung atau risau, pilih versi abalone atau tanpa ikan mentah."
+  }
+ ],
+ "check": "",
+ "problems": []
+}

@@ -1,0 +1,66 @@
+{
+ "slug": "mala-xiang-guo",
+ "intro": "Satu mangkuk mala xiang guo seorang ada anggaran 800 kcal. Kebanyakan kalori datang daripada minyak mala dan sos yang menyaluti semua bahan, bukan sayur.",
+ "protein_g": 35,
+ "carbs_g": 60,
+ "fat_g": 47,
+ "breakdown": [
+  {
+   "part": "Minyak mala & sos (diserap bahan)",
+   "kcal": 350
+  },
+  {
+   "part": "Daging, bebola ikan & sosej",
+   "kcal": 200
+  },
+  {
+   "part": "Mi segera / tang hoon",
+   "kcal": 150
+  },
+  {
+   "part": "Sayur, cendawan & tauhu",
+   "kcal": 100
+  }
+ ],
+ "variants": [
+  {
+   "name": "Tambah nasi putih 1 cawan",
+   "kcal": 200
+  },
+  {
+   "name": "Versi banyak sayur & tauhu, tanpa mi",
+   "kcal": 600
+  },
+  {
+   "name": "Tambah luncheon meat & fuchuk",
+   "kcal": 1050
+  }
+ ],
+ "diet": "Boleh, tapi jadikan ia makan sekali-sekala, bukan menu mingguan. Masalah utama bukan bahannya, tapi minyak yang banyak dan pilihan bahan yang berat. Kalau pilih bijak, satu mangkuk masih boleh muat dalam bajet harian. Imbangkan dengan makan yang lebih ringan pada waktu lain hari itu.",
+ "tips": [
+  "Ambil banyak sayur, cendawan dan tauhu, kurangkan sosej, bebola dan luncheon meat.",
+  "Minta kurang minyak atau tahap pedas 'kecil' sebab biasanya minyak pun kurang.",
+  "Pilih satu sumber karbo sahaja: mi ATAU nasi, jangan dua-dua."
+ ],
+ "swap": {
+  "name": "Mala tang (sup mala) dengan banyak sayur & ayam",
+  "kcal": 500,
+  "why": "Versi sup tak digoreng dengan minyak banyak, jadi kalori jauh lebih rendah tapi rasa mala masih ada."
+ },
+ "faq": [
+  {
+   "q": "Apa beza mala xiang guo dan mala tang?",
+   "a": "Mala xiang guo ialah versi goreng kering dengan minyak mala. Mala tang pula versi sup. Xiang guo biasanya lebih berminyak dan lebih tinggi kalori."
+  },
+  {
+   "q": "Kenapa harga mala ikut berat?",
+   "a": "Kebanyakan kedai timbang bahan mentah yang anda pilih. Bahan seperti daging dan bebola lebih berat, jadi harga dan kalori sama-sama naik."
+  },
+  {
+   "q": "Mala tu terlalu pedas, boleh minta kurang?",
+   "a": "Boleh. Kebanyakan kedai ada tahap pedas seperti tak pedas, kecil, sederhana dan pedas. Pilih ikut tahan anda."
+  }
+ ],
+ "check": "",
+ "problems": []
+}

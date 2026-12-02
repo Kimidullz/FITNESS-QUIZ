@@ -1,0 +1,62 @@
+{
+ "slug": "ayam-golek",
+ "intro": "Suku ekor ayam golek ada anggaran 450 kcal. Kebanyakan kalori datang dari kulit ayam dan kuah golek yang berlemak manis.",
+ "protein_g": 38,
+ "carbs_g": 12,
+ "fat_g": 28,
+ "breakdown": [
+  {
+   "part": "Daging ayam 1/4 ekor",
+   "kcal": 260
+  },
+  {
+   "part": "Kulit ayam",
+   "kcal": 110
+  },
+  {
+   "part": "Kuah atau sos golek (santan, gula)",
+   "kcal": 80
+  }
+ ],
+ "variants": [
+  {
+   "name": "Ayam golek bahagian dada tanpa kulit",
+   "kcal": 300
+  },
+  {
+   "name": "Ayam golek suku ekor bahagian peha",
+   "kcal": 480
+  },
+  {
+   "name": "Ayam golek dengan nasi putih 1 cawan",
+   "kcal": 650
+  }
+ ],
+ "diet": "Boleh sangat. Ayam golek tinggi protein dan dibakar, bukan digoreng. Yang perlu jaga ialah kulit dan kuah. Pilih bahagian dada, buang sebahagian kulit, dan makan dengan sayur, InsyaAllah senang muat dalam diet.",
+ "tips": [
+  "Pilih bahagian dada kalau nak protein lebih dan lemak kurang.",
+  "Buang separuh kulit dan minta kuah sikit sahaja, atau letak di tepi.",
+  "Pair dengan ulam, salad atau sayur, dan nasi separuh pinggan."
+ ],
+ "swap": {
+  "name": "Ayam golek dada tanpa kulit",
+  "kcal": 300,
+  "why": "Protein tinggi kekal, tapi lemak dari kulit dan peha dah banyak berkurang."
+ },
+ "faq": [
+  {
+   "q": "Ayam golek ni asal dari mana?",
+   "a": "Ayam golek popular di Pantai Timur, terutama Kelantan dan Terengganu. Ayam dipanggang perlahan sambil disapu kuah rempah."
+  },
+  {
+   "q": "Apa beza ayam golek dengan ayam percik?",
+   "a": "Kedua-duanya dibakar dengan kuah. Ayam percik guna kuah santan pedas dan biasanya dipotong, ayam golek dipanggang seekor sambil digolek."
+  },
+  {
+   "q": "Ayam golek sesuai dimakan dengan apa?",
+   "a": "Biasa dimakan dengan nasi putih, nasi minyak atau roti. Tambah ulam dan sambal untuk lebih seimbang."
+  }
+ ],
+ "check": "",
+ "problems": []
+}

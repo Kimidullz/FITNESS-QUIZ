@@ -1,0 +1,62 @@
+{
+ "slug": "kuih-kapit",
+ "intro": "5 keping kuih kapit ada anggaran 150 kcal. Kalori kebanyakannya datang daripada tepung dan gula, ditambah santan dan telur dalam adunan.",
+ "protein_g": 2,
+ "carbs_g": 22,
+ "fat_g": 6,
+ "breakdown": [
+  {
+   "part": "Tepung beras & gandum",
+   "kcal": 70
+  },
+  {
+   "part": "Gula",
+   "kcal": 40
+  },
+  {
+   "part": "Santan & telur",
+   "kcal": 40
+  }
+ ],
+ "variants": [
+  {
+   "name": "Kuih kapit 1 keping",
+   "kcal": 30
+  },
+  {
+   "name": "Kuih kapit 10 keping",
+   "kcal": 300
+  },
+  {
+   "name": "Kuih gulung (love letter) 5 batang",
+   "kcal": 160
+  }
+ ],
+ "diet": "Boleh. Satu keping cuma anggaran 30 kcal, jadi 5 keping masih ringan. Cuma kuih kapit rangup dan ringan, jadi tangan senang capai lagi dan lagi. Tetapkan bilangan awal-awal dan nikmati perlahan.",
+ "tips": [
+  "Patahkan setiap keping kepada dua, makan perlahan. Rasa macam makan lebih banyak.",
+  "Jangan makan terus dari bekas besar masa berbual. Asingkan 5 keping dulu.",
+  "Padankan dengan minuman tanpa gula supaya kalori tak bertambah dari air."
+ ],
+ "swap": {
+  "name": "Kuih kapit 3 keping + 1 biji oren",
+  "kcal": 150,
+  "why": "Kalori sama, tapi oren beri serat dan air yang buat lebih kenyang."
+ },
+ "faq": [
+  {
+   "q": "Apa beza kuih kapit dan kuih sapit?",
+   "a": "Sama sahaja. Nama berbeza ikut negeri. Ada juga yang panggil kuih love letter."
+  },
+  {
+   "q": "Kenapa kuih kapit cepat lemau?",
+   "a": "Ia sangat nipis dan mudah serap lembapan udara. Simpan dalam balang kedap udara sebaik sahaja sejuk."
+  },
+  {
+   "q": "Kuih kapit perlu acuan khas ke?",
+   "a": "Ya, biasanya guna acuan besi berbunga yang dipanaskan atas bara atau dapur, kemudian dilipat semasa masih panas."
+  }
+ ],
+ "check": "",
+ "problems": []
+}

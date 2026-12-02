@@ -1,0 +1,59 @@
+{
+ "slug": "lemang-dengan-rendang",
+ "name_en": "Lemang with beef rendang",
+ "serving_en": "2 pieces lemang + rendang",
+ "intro": "2 pieces of lemang with beef rendang have about 560 kcal (estimate). Half the calories come from the santan-rich glutinous rice lemang. The rest comes from the beef and rendang gravy full of kerisik and santan.",
+ "breakdown": [
+  {
+   "part": "Lemang, 2 pieces",
+   "kcal": 260
+  },
+  {
+   "part": "Beef rendang, 3-4 pieces",
+   "kcal": 180
+  },
+  {
+   "part": "Rendang gravy (santan & kerisik)",
+   "kcal": 120
+  }
+ ],
+ "variants": [
+  {
+   "name": "Lemang, 2 pieces + rendang ayam",
+   "kcal": 480
+  },
+  {
+   "name": "Lemang, 2 pieces + 2 tbsp serunding",
+   "kcal": 360
+  },
+  {
+   "name": "Lemang, 3 pieces + beef rendang",
+   "kcal": 690
+  }
+ ],
+ "diet": "Yes, can. This is a raya dish you should really enjoy. Treat it as a full meal, like a plate of rice with lauk, not a snack between houses. What pushes the calories up is the third piece of lemang and big scoops of rendang gravy. Take 2 pieces, more meat, less gravy.",
+ "tips": [
+  "Scoop the rendang meat, not the gravy. Leave the gravy in the pot.",
+  "Limit to 2 pieces of lemang and make that your lunch or dinner.",
+  "If you're visiting many houses, have lemang at just one. At the others, go for plain water and fruit."
+ ],
+ "swap": {
+  "name": "Lemang, 1 piece + beef rendang (more meat, less gravy)",
+  "kcal": 380,
+  "why": "Same raya taste, protein stays high, but fewer calories from pulut and santan."
+ },
+ "faq": [
+  {
+   "q": "How is lemang cooked?",
+   "a": "Glutinous rice and santan go into bamboo lined with banana leaves, then it's slowly roasted beside a fire for a few hours."
+  },
+  {
+   "q": "How long does lemang last?",
+   "a": "Usually 1-2 days at room temperature. Keep it in the fridge and reheat by steaming or in the oven."
+  },
+  {
+   "q": "Which rendang goes best with lemang?",
+   "a": "Beef rendang is the most popular, but rendang ayam, rendang tok and serunding are also common pairings."
+  }
+ ]
+}

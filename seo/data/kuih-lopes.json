@@ -1,0 +1,62 @@
+{
+ "slug": "kuih-lopes",
+ "intro": "Dua keping kuih lopes dengan gula melaka memberi anggaran 260 kcal. Kebanyakan kalori datang daripada pulut, diikuti sirap gula melaka dan kelapa parut.",
+ "protein_g": 4,
+ "carbs_g": 48,
+ "fat_g": 6,
+ "breakdown": [
+  {
+   "part": "Pulut 2 keping",
+   "kcal": 150
+  },
+  {
+   "part": "Sirap gula melaka",
+   "kcal": 60
+  },
+  {
+   "part": "Kelapa parut",
+   "kcal": 50
+  }
+ ],
+ "variants": [
+  {
+   "name": "1 keping dengan gula melaka",
+   "kcal": 130
+  },
+  {
+   "name": "2 keping dengan sirap lebih",
+   "kcal": 300
+  },
+  {
+   "name": "2 keping tanpa kelapa",
+   "kcal": 210
+  }
+ ],
+ "diet": "Boleh, cuma kuih lopes agak padat karbohidrat dan gula. Sekeping biasanya cukup untuk puaskan rasa. Protein hampir tiada, jadi ia tak buat kenyang lama. Simpan untuk minum petang sekali-sekala, bukan setiap hari.",
+ "tips": [
+  "Ambil sekeping dan minta sirap sikit.",
+  "Kongsi dengan kawan atau anak-anak.",
+  "Pasangkan dengan minuman tanpa gula."
+ ],
+ "swap": {
+  "name": "1 keping kuih lopes dengan sirap sikit",
+  "kcal": 120,
+  "why": "Rasa tradisional masih ada, kalori kurang separuh."
+ },
+ "faq": [
+  {
+   "q": "Kuih lopes dibuat dari apa?",
+   "a": "Beras pulut dibalut daun pisang berbentuk segi tiga, direbus, kemudian dipotong dan disalut kelapa parut serta sirap gula melaka."
+  },
+  {
+   "q": "Gula melaka lebih sihat dari gula putih ke?",
+   "a": "Gula melaka ada rasa lebih kaya, tapi ia tetap gula. Kalorinya lebih kurang sama dengan gula pasir."
+  },
+  {
+   "q": "Boleh simpan kuih lopes dalam peti sejuk?",
+   "a": "Boleh, tapi pulut jadi keras. Kukus semula sekejap sebelum makan supaya lembut balik."
+  }
+ ],
+ "check": "",
+ "problems": []
+}

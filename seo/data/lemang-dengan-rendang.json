@@ -1,0 +1,62 @@
+{
+ "slug": "lemang-dengan-rendang",
+ "intro": "2 potong lemang dengan rendang daging ada anggaran 560 kcal. Separuh kalori datang daripada lemang pulut bersantan, selebihnya daripada daging dan kuah rendang yang kaya kerisik dan santan.",
+ "protein_g": 26,
+ "carbs_g": 55,
+ "fat_g": 26,
+ "breakdown": [
+  {
+   "part": "Lemang 2 potong",
+   "kcal": 260
+  },
+  {
+   "part": "Daging rendang 3-4 ketul",
+   "kcal": 180
+  },
+  {
+   "part": "Kuah rendang (santan & kerisik)",
+   "kcal": 120
+  }
+ ],
+ "variants": [
+  {
+   "name": "Lemang 2 potong + rendang ayam",
+   "kcal": 480
+  },
+  {
+   "name": "Lemang 2 potong + serunding 2 sudu",
+   "kcal": 360
+  },
+  {
+   "name": "Lemang 3 potong + rendang daging",
+   "kcal": 690
+  }
+ ],
+ "diet": "Boleh, dan ini hidangan raya yang memang patut dinikmati. Anggap ia satu hidangan penuh, macam sepinggan nasi berlauk, bukan snek antara rumah. Yang buat kalori naik ialah potongan lemang ketiga dan kuah rendang yang dicedok banyak. Ambil 2 potong, daging lebih, kuah sikit.",
+ "tips": [
+  "Cedok daging rendang, bukan kuah. Biar kuah tertinggal di periuk.",
+  "Hadkan kepada 2 potong lemang dan jadikan itu makan tengah hari atau malam anda.",
+  "Kalau beraya banyak rumah, makan lemang di satu rumah sahaja, di rumah lain pilih air kosong dan buah."
+ ],
+ "swap": {
+  "name": "Lemang 1 potong + rendang daging (lebih daging, kurang kuah)",
+  "kcal": 380,
+  "why": "Masih dapat rasa raya yang sama, protein kekal tinggi, tapi kalori dari pulut dan santan berkurang."
+ },
+ "faq": [
+  {
+   "q": "Lemang dimasak macam mana?",
+   "a": "Pulut dan santan dimasukkan dalam buluh berlapik daun pisang, kemudian dibakar perlahan di tepi api selama beberapa jam."
+  },
+  {
+   "q": "Lemang tahan berapa lama?",
+   "a": "Lemang biasanya tahan 1-2 hari pada suhu bilik. Simpan dalam peti sejuk dan panaskan semula dengan kukus atau ketuhar."
+  },
+  {
+   "q": "Rendang paling sesuai dengan lemang?",
+   "a": "Rendang daging paling popular, tapi rendang ayam, rendang tok dan serunding pun selalu dipadankan dengan lemang."
+  }
+ ],
+ "check": "",
+ "problems": []
+}

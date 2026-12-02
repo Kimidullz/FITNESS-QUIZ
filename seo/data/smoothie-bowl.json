@@ -1,0 +1,66 @@
+{
+ "slug": "smoothie-bowl",
+ "intro": "Satu mangkuk smoothie bowl ada anggaran 350 kcal. Kebanyakan kalori datang daripada base buah yang dikisar dan granola di atasnya.",
+ "protein_g": 8,
+ "carbs_g": 62,
+ "fat_g": 8,
+ "breakdown": [
+  {
+   "part": "Base pisang, beri & susu/yogurt",
+   "kcal": 180
+  },
+  {
+   "part": "Granola",
+   "kcal": 110
+  },
+  {
+   "part": "Topping buah segar",
+   "kcal": 40
+  },
+  {
+   "part": "Madu",
+   "kcal": 20
+  }
+ ],
+ "variants": [
+  {
+   "name": "Acai bowl kafe (granola & mentega kacang)",
+   "kcal": 550
+  },
+  {
+   "name": "Smoothie bowl yogurt Greek",
+   "kcal": 320
+  },
+  {
+   "name": "Tambah chia seed & kelapa parut",
+   "kcal": 430
+  }
+ ],
+ "diet": "Boleh, dan ia nampak sihat. Tapi ingat, gula buah dan granola boleh naikkan kalori cepat. Protein juga biasanya rendah. Kawal topping dan tambah protein supaya ia betul-betul mengenyangkan.",
+ "tips": [
+  "Guna yogurt Greek atau susu tinggi protein sebagai base.",
+  "Hadkan granola kepada 2 sudu besar, elak tambah madu.",
+  "Pilih satu topping berlemak sahaja: kacang ATAU kelapa ATAU mentega kacang."
+ ],
+ "swap": {
+  "name": "Yogurt Greek + buah segar + sedikit granola",
+  "kcal": 250,
+  "why": "Protein lebih tinggi, kalori lebih rendah, dan lebih kenyang."
+ },
+ "faq": [
+  {
+   "q": "Apa beza smoothie bowl dan smoothie biasa?",
+   "a": "Smoothie bowl lebih pekat, dimakan dengan sudu dan ada topping. Smoothie biasa lebih cair untuk diminum."
+  },
+  {
+   "q": "Macam mana nak buat smoothie bowl pekat?",
+   "a": "Guna buah beku seperti pisang beku dan sedikit cecair sahaja. Kisar sambil tekan perlahan."
+  },
+  {
+   "q": "Acai tu apa?",
+   "a": "Acai ialah buah beri dari Amerika Selatan. Di Malaysia biasanya dijual dalam bentuk pulpa beku atau serbuk."
+  }
+ ],
+ "check": "",
+ "problems": []
+}

@@ -1,0 +1,63 @@
+{
+ "slug": "smoothie-bowl",
+ "name_en": "Smoothie bowl",
+ "serving_en": "1 bowl",
+ "intro": "One smoothie bowl has about 350 kcal (estimate). Most of the calories come from the blended fruit base and the granola on top.",
+ "breakdown": [
+  {
+   "part": "Banana, berry & milk/yogurt base",
+   "kcal": 180
+  },
+  {
+   "part": "Granola",
+   "kcal": 110
+  },
+  {
+   "part": "Fresh fruit topping",
+   "kcal": 40
+  },
+  {
+   "part": "Honey",
+   "kcal": 20
+  }
+ ],
+ "variants": [
+  {
+   "name": "Cafe acai bowl (granola & peanut butter)",
+   "kcal": 550
+  },
+  {
+   "name": "Greek yogurt smoothie bowl",
+   "kcal": 320
+  },
+  {
+   "name": "Add chia seeds & grated coconut",
+   "kcal": 430
+  }
+ ],
+ "diet": "Yes, and it looks healthy. But remember, fruit sugar and granola can push the calories up fast. Protein is usually low too. Control the toppings and add protein so it actually keeps you full.",
+ "tips": [
+  "Use Greek yogurt or high-protein milk as the base.",
+  "Limit granola to 2 tablespoons and skip the honey.",
+  "Pick just one fatty topping: nuts OR coconut OR peanut butter."
+ ],
+ "swap": {
+  "name": "Greek yogurt + fresh fruit + a little granola",
+  "kcal": 250,
+  "why": "Higher protein, fewer calories, and more filling."
+ },
+ "faq": [
+  {
+   "q": "What's the difference between a smoothie bowl and a regular smoothie?",
+   "a": "A smoothie bowl is thicker, eaten with a spoon and has toppings. A regular smoothie is thinner for drinking."
+  },
+  {
+   "q": "How do I make a thick smoothie bowl?",
+   "a": "Use frozen fruit like frozen banana and only a little liquid. Blend while pressing down gently."
+  },
+  {
+   "q": "What is acai?",
+   "a": "Acai is a berry from South America. In Malaysia it's usually sold as frozen pulp or powder."
+  }
+ ]
+}

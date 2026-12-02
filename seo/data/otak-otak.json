@@ -1,0 +1,62 @@
+{
+ "slug": "otak-otak",
+ "intro": "Tiga keping otak-otak ada anggaran 150 kcal. Kalori datang dari isi ikan, santan dan sedikit tepung dalam adunan.",
+ "protein_g": 10,
+ "carbs_g": 9,
+ "fat_g": 8,
+ "breakdown": [
+  {
+   "part": "Isi ikan (3 keping)",
+   "kcal": 60
+  },
+  {
+   "part": "Santan dan rempah",
+   "kcal": 60
+  },
+  {
+   "part": "Tepung dan gula",
+   "kcal": 30
+  }
+ ],
+ "variants": [
+  {
+   "name": "Otak-otak Muar 5 keping",
+   "kcal": 250
+  },
+  {
+   "name": "Otak-otak kukus (gaya Nyonya)",
+   "kcal": 180
+  },
+  {
+   "name": "Otak-otak dengan roti atau nasi",
+   "kcal": 320
+  }
+ ],
+ "diet": "Boleh, otak-otak antara snek yang mesra diet. Ia dibakar, ada protein dari ikan, dan porsinya kecil. Cuma senang terlebih makan sebab sedap dan kecil. Tetapkan jumlah awal-awal dan nikmati perlahan.",
+ "tips": [
+  "Tetapkan 3-5 keping sahaja, jangan beli satu bungkus besar untuk makan seorang.",
+  "Jadikan otak-otak lauk dengan nasi separuh pinggan dan sayur.",
+  "Pilih versi bakar, bukan goreng."
+ ],
+ "swap": {
+  "name": "Otak-otak 3 keping dengan timun dan ulam",
+  "kcal": 160,
+  "why": "Tambah sayur bagi lebih kenyang dengan kalori hampir sama."
+ },
+ "faq": [
+  {
+   "q": "Otak-otak dibuat dari ikan apa?",
+   "a": "Biasanya ikan tenggiri atau ikan parang, dicampur santan dan rempah. Ada juga versi udang atau sotong."
+  },
+  {
+   "q": "Apa beza otak-otak Muar dengan otak-otak Nyonya?",
+   "a": "Otak-otak Muar nipis, dibalut daun kelapa dan dibakar. Versi Nyonya lebih tebal, dibalut daun pisang dan selalunya dikukus."
+  },
+  {
+   "q": "Macam mana panaskan otak-otak beku?",
+   "a": "Bakar atas kuali tanpa minyak atau dalam air fryer beberapa minit sampai panas sekata."
+  }
+ ],
+ "check": "",
+ "problems": []
+}

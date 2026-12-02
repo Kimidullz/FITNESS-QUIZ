@@ -1,0 +1,70 @@
+{
+ "slug": "sup-tulang",
+ "intro": "Semangkuk sup tulang ada anggaran 400 kcal. Kebanyakan kalori datang daripada daging dan lemak pada tulang serta sumsum yang larut dalam kuah.",
+ "protein_g": 28,
+ "carbs_g": 12,
+ "fat_g": 27,
+ "breakdown": [
+  {
+   "part": "Daging pada tulang",
+   "kcal": 180
+  },
+  {
+   "part": "Sumsum dan lemak",
+   "kcal": 120
+  },
+  {
+   "part": "Kuah rempah, kentang dan lobak",
+   "kcal": 60
+  },
+  {
+   "part": "Minyak tumis",
+   "kcal": 40
+  }
+ ],
+ "variants": [
+  {
+   "name": "Dengan 2 keping roti benggali",
+   "kcal": 550
+  },
+  {
+   "name": "Dengan nasi putih 1 cawan",
+   "kcal": 600
+  },
+  {
+   "name": "Sup tulang merah (gaya Johor)",
+   "kcal": 500
+  },
+  {
+   "name": "Sup ayam semangkuk",
+   "kcal": 250
+  }
+ ],
+ "diet": "Boleh. Sup tulang tinggi protein dan biasanya buat kenyang lama. Cuma lemak dan sumsum boleh naikkan kalori dengan cepat. Jaga apa yang dimakan bersama, sebab roti atau nasi boleh tambah 150 hingga 200 kcal lagi.",
+ "tips": [
+  "Buang lapisan minyak yang terapung atas kuah sebelum makan.",
+  "Pilih roti sekeping atau nasi separuh, bukan dua-dua.",
+  "Minta tambah sayur atau kentang dalam sup supaya lebih kenyang."
+ ],
+ "swap": {
+  "name": "Sup ayam atau sup daging tanpa tulang lemak",
+  "kcal": 250,
+  "why": "Masih panas dan berkuah, tapi kurang lemak dari sumsum."
+ },
+ "faq": [
+  {
+   "q": "Tulang apa yang biasa guna untuk sup tulang?",
+   "a": "Biasanya tulang lembu atau kambing, termasuk tulang sumsum dan tulang rusuk."
+  },
+  {
+   "q": "Apa beza sup tulang dan sup tulang merah?",
+   "a": "Sup tulang merah Johor guna kuah pekat berwarna merah dari sos cili dan tomato, biasanya dimakan dengan roti."
+  },
+  {
+   "q": "Kuah sup tulang tinggi garam ke?",
+   "a": "Biasanya kuah kedai agak masin. Kalau nak kurangkan garam, minum separuh kuah saja."
+  }
+ ],
+ "check": "",
+ "problems": []
+}

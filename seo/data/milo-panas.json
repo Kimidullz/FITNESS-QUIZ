@@ -1,0 +1,66 @@
+{
+ "slug": "milo-panas",
+ "intro": "1 cawan Milo panas ada anggaran 180 kcal. Kalori datang dari serbuk Milo dan susu pekat manis atau gula yang ditambah.",
+ "protein_g": 5,
+ "carbs_g": 28,
+ "fat_g": 5,
+ "breakdown": [
+  {
+   "part": "Serbuk minuman coklat malt (3 sudu besar)",
+   "kcal": 100
+  },
+  {
+   "part": "Susu pekat manis",
+   "kcal": 65
+  },
+  {
+   "part": "Susu sejat",
+   "kcal": 15
+  }
+ ],
+ "variants": [
+  {
+   "name": "Milo panas kurang manis",
+   "kcal": 140
+  },
+  {
+   "name": "Milo ais",
+   "kcal": 200
+  },
+  {
+   "name": "Milo dinosaur",
+   "kcal": 300
+  },
+  {
+   "name": "Milo O kosong (serbuk + air)",
+   "kcal": 100
+  }
+ ],
+ "diet": "Boleh. Secawan Milo panas masih okay masuk dalam bajet kalori harian. Yang buat naik ialah susu pekat dan kekerapan minum. Kalau anda minum 2 hingga 3 cawan sehari, cuba kurangkan kepada 1 dan pilih kurang manis.",
+ "tips": [
+  "Buat sendiri di rumah dengan 2 sudu serbuk dan susu rendah lemak, tanpa gula tambahan.",
+  "Di kedai, order 'Milo kurang manis' atau 'Milo O'.",
+  "Pasangkan dengan telur rebus atau roti wholemeal untuk sarapan lebih mengenyangkan."
+ ],
+ "swap": {
+  "name": "Milo O kosong",
+  "kcal": 100,
+  "why": "Masih dapat rasa coklat malt, tanpa kalori dari susu pekat manis."
+ },
+ "faq": [
+  {
+   "q": "Milo panas sesuai untuk sarapan?",
+   "a": "Boleh, tapi ia bukan sarapan lengkap. Tambah sumber protein seperti telur supaya kenyang lebih lama."
+  },
+  {
+   "q": "Milo ada kafein ke?",
+   "a": "Ada sedikit dari koko, tapi jauh lebih rendah dari kopi atau teh."
+  },
+  {
+   "q": "Kenapa Milo kedai lebih pekat?",
+   "a": "Kedai biasanya letak lebih serbuk dan susu pekat manis, dan bancuh dalam air sangat panas supaya larut sepenuhnya."
+  }
+ ],
+ "check": "",
+ "problems": []
+}

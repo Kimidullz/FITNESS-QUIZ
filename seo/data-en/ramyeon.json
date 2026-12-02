@@ -1,0 +1,63 @@
+{
+ "slug": "ramyeon",
+ "name_en": "Ramyeon (Korean instant noodles)",
+ "serving_en": "1 packet",
+ "intro": "One packet of ramyeon has about 500 kcal (estimate). Most of the calories come from the pre-fried noodles, with a bit from the oily seasoning.",
+ "breakdown": [
+  {
+   "part": "Ramyeon noodles",
+   "kcal": 430
+  },
+  {
+   "part": "Seasoning and oil",
+   "kcal": 55
+  },
+  {
+   "part": "Dried vegetables",
+   "kcal": 15
+  }
+ ],
+ "variants": [
+  {
+   "name": "Add an egg",
+   "kcal": 570
+  },
+  {
+   "name": "Add a slice of cheese",
+   "kcal": 560
+  },
+  {
+   "name": "Spicy chicken fried ramyeon",
+   "kcal": 530
+  },
+  {
+   "name": "Small cup version",
+   "kcal": 300
+  }
+ ],
+ "diet": "Yes, once in a while. Ramyeon is high in carbs and salt, but very low in protein and veg. One packet is enough for one meal. Better to add protein and veg than open a second packet.",
+ "tips": [
+  "Crack in an egg and add veg like cabbage or sawi.",
+  "Use half the seasoning and don't finish all the soup.",
+  "Share one packet and add tofu or chicken."
+ ],
+ "swap": {
+  "name": "Chicken yellow mee soup with vegetables",
+  "kcal": 400,
+  "why": "More protein and veg, and the soup isn't as heavy as instant seasoning."
+ },
+ "faq": [
+  {
+   "q": "What's the difference between ramyeon and ramen?",
+   "a": "Ramyeon is Korean instant noodles, usually spicy. Ramen is Japanese noodles, usually cooked fresh."
+  },
+  {
+   "q": "Why do Koreans put cheese in ramyeon?",
+   "a": "Cheese makes the soup creamier and tones down the spiciness."
+  },
+  {
+   "q": "How long do you cook ramyeon?",
+   "a": "Most types take 4 to 5 minutes in boiling water. Follow the instructions on the packet."
+  }
+ ]
+}
