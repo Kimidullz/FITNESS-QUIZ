@@ -1,0 +1,71 @@
+{
+ "slug": "nasi-padang",
+ "name_en": "Nasi padang",
+ "serving_en": "1 plate",
+ "intro": "A plate of nasi padang is roughly 750 kcal (estimate). Most of the calories come from a big portion of rice, santan-based lauk like rendang and gulai, and the oil in the sambal.",
+ "breakdown": [
+  {
+   "part": "White rice, 1.5 cups",
+   "kcal": 300
+  },
+  {
+   "part": "Beef rendang, 1 piece",
+   "kcal": 200
+  },
+  {
+   "part": "Gulai nangka or sayur lodeh",
+   "kcal": 120
+  },
+  {
+   "part": "Gulai kuah poured over the rice",
+   "kcal": 80
+  },
+  {
+   "part": "Sambal ijo or oily sambal",
+   "kcal": 50
+  }
+ ],
+ "variants": [
+  {
+   "name": "With ayam pop or ayam bakar (instead of rendang)",
+   "kcal": 680
+  },
+  {
+   "name": "With ayam goreng berempah",
+   "kcal": 800
+  },
+  {
+   "name": "Add 1 begedil",
+   "kcal": 830
+  },
+  {
+   "name": "Add kerupuk kulit or keropok",
+   "kcal": 820
+  }
+ ],
+ "diet": "Yes, nasi padang can still fit into a weight loss plan. Just know that one full plate is already close to half of what many women need in a day. The key is to control the rice, pick one protein lauk and go easy on the kuah. Make it your solid lunch, then have a lighter dinner.",
+ "tips": [
+  "Ask for half rice and add more veg like boiled daun ubi or terung.",
+  "Choose ayam pop or ayam bakar for high protein with less oil.",
+  "Ask for the kuah on the side, not poured over the rice."
+ ],
+ "swap": {
+  "name": "Half rice + ayam bakar + boiled daun ubi + a little sambal",
+  "kcal": 480,
+  "why": "Still tastes like nasi padang, but with less santan and rice, and protein stays high."
+ },
+ "faq": [
+  {
+   "q": "What's the difference between nasi padang and normal nasi campur?",
+   "a": "Nasi padang comes from the Minangkabau. The lauk is usually richer in santan and spices, like rendang, gulai and sambal ijo."
+  },
+  {
+   "q": "Which nasi padang lauk has the most protein?",
+   "a": "Ayam bakar, ayam pop and beef rendang are among the highest in protein. Ayam bakar usually has less fat than rendang."
+  },
+  {
+   "q": "Is rendang healthier than gulai?",
+   "a": "Rendang is cooked longer until dry, so the santan is more concentrated in every bite. Gulai has more kuah, so if you take just the filling without much kuah, it can be lighter."
+  }
+ ]
+}

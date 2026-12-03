@@ -1,0 +1,62 @@
+{
+ "slug": "putu-mayam",
+ "intro": "Tiga keping putu mayam dengan gula dan kelapa memberi anggaran 350 kcal. Kebanyakan kalori datang daripada mi tepung beras itu sendiri, diikuti kelapa parut dan gula.",
+ "protein_g": 5,
+ "carbs_g": 62,
+ "fat_g": 9,
+ "breakdown": [
+  {
+   "part": "Putu mayam 3 keping",
+   "kcal": 210
+  },
+  {
+   "part": "Kelapa parut",
+   "kcal": 80
+  },
+  {
+   "part": "Gula merah atau gula pasir",
+   "kcal": 60
+  }
+ ],
+ "variants": [
+  {
+   "name": "2 keping dengan gula dan kelapa",
+   "kcal": 235
+  },
+  {
+   "name": "3 keping tanpa gula",
+   "kcal": 290
+  },
+  {
+   "name": "3 keping dengan kari dhal",
+   "kcal": 330
+  }
+ ],
+ "diet": "Boleh, putu mayam sesuai sebagai sarapan sekali-sekala. Ia hampir semua karbohidrat dan rendah protein, jadi mungkin cepat lapar. Kelapa dan gula yang buat kalori naik. Makan dua keping dan tambah telur atau susu boleh bantu.",
+ "tips": [
+  "Minta gula sikit atau tak payah gula langsung.",
+  "Ambil dua keping, bukan tiga.",
+  "Pasangkan dengan telur rebus atau kari dhal untuk protein."
+ ],
+ "swap": {
+  "name": "2 keping putu mayam dengan kari dhal",
+  "kcal": 250,
+  "why": "Kurang gula dan kelapa, dhal pula tambah sedikit protein dan serat."
+ },
+ "faq": [
+  {
+   "q": "Putu mayam dibuat dari apa?",
+   "a": "Tepung beras yang dikukus dalam bentuk helaian mi halus. Biasanya dimakan dengan kelapa parut dan gula."
+  },
+  {
+   "q": "Apa beza putu mayam dengan idiyappam?",
+   "a": "Sebenarnya sama. Idiyappam ialah nama asal dalam bahasa Tamil."
+  },
+  {
+   "q": "Putu mayam sesuai untuk penghidap diabetes?",
+   "a": "Ia tinggi karbohidrat dan sering dimakan dengan gula. Penghidap diabetes perlu kawal porsi dan ikut nasihat doktor atau pakar diet."
+  }
+ ],
+ "check": "",
+ "problems": []
+}

@@ -1,0 +1,67 @@
+{
+ "files": [
+  "data/teh-o-kosong.json",
+  "data/teh-tarik-kurang-manis.json",
+  "data/teh-tarik.json",
+  "data/telur-bistik.json",
+  "data/telur-dadar.json",
+  "data/telur-goreng.json",
+  "data/telur-hancur-2-biji-dengan-roti.json",
+  "data/telur-masin.json",
+  "data/telur-puyuh-rebus.json",
+  "data/telur-rebus.json",
+  "data/telur-separuh-masak.json",
+  "data/tembikai.json"
+ ],
+ "issues": [
+  {
+   "file": "data/teh-tarik-kurang-manis.json",
+   "field": "variants[0].kcal",
+   "severity": "medium",
+   "problem": "The 'Teh tarik biasa' figure of 150 kcal contradicts the site listing for teh tarik (120 kcal) and the teh-tarik page, and the diet text's 60 kcal saving depends on it.",
+   "fix": "Set variants[0].kcal to 120 and change diet to 'jimat lebih kurang 30 kcal setiap gelas'."
+  },
+  {
+   "file": "data/teh-tarik.json",
+   "field": "variants[0].kcal",
+   "severity": "medium",
+   "problem": "'Teh tarik kurang manis' is listed as 80 kcal, but the teh-tarik-kurang-manis page and site listing give 90 kcal.",
+   "fix": "Set variants[0].kcal to 90 and change tips[0] to 'Order teh tarik kurang manis, terus jimat anggaran 30 kcal.'"
+  },
+  {
+   "file": "data/telur-goreng.json",
+   "field": "variants[2]",
+   "severity": "medium",
+   "problem": "'Telur dadar 1 biji' is 130 kcal here, but the telur-dadar page and site listing give 150 kcal.",
+   "fix": "Set variants[2].kcal to 150."
+  },
+  {
+   "file": "data/telur-rebus.json",
+   "field": "variants[2]",
+   "severity": "medium",
+   "problem": "'Telur dadar 1 biji' is 120 kcal here, but the telur-dadar page and site listing give 150 kcal.",
+   "fix": "Set variants[2].kcal to 150."
+  },
+  {
+   "file": "data/telur-rebus.json",
+   "field": "variants[3]",
+   "severity": "low",
+   "problem": "'Telur masin 1 biji' is 90 kcal here, but the telur-masin page and site listing give 120 kcal.",
+   "fix": "Set variants[3].kcal to 120."
+  },
+  {
+   "file": "data/telur-puyuh-rebus.json",
+   "field": "intro",
+   "severity": "medium",
+   "problem": "Five quail eggs are roughly 110 kcal by typical values, not 70, so the total is about 35% low; the diet line that says 5 quail eggs equal one chicken egg also depends on this.",
+   "fix": "Lima biji telur puyuh rebus ada anggaran 110 kcal. Kalori datang dari protein dan lemak, kebanyakannya dari kuning telur. (Sesuaikan breakdown: kuning telur ~75 kcal, putih telur ~33 kcal, garam atau kicap 2 kcal, dan semak semula variants.)"
+  },
+  {
+   "file": "data/telur-dadar.json",
+   "field": "diet",
+   "severity": "low",
+   "problem": "The phrase 'Di kedai, kongsi atau pilih telur rebus jika ada' is garbled and unclear.",
+   "fix": "Di kedai, kongsi telur dadar dengan orang lain atau pilih telur rebus jika ada."
+  }
+ ]
+}

@@ -1,0 +1,66 @@
+{
+ "slug": "kek-buah",
+ "intro": "1 hiris kek buah ada anggaran 350 kcal. Kalori datang daripada mentega, gula dan tepung, ditambah buah kering yang padat gula semula jadi.",
+ "protein_g": 4,
+ "carbs_g": 52,
+ "fat_g": 14,
+ "breakdown": [
+  {
+   "part": "Buah kering & kulit oren bergula",
+   "kcal": 120
+  },
+  {
+   "part": "Mentega",
+   "kcal": 110
+  },
+  {
+   "part": "Gula & tepung",
+   "kcal": 100
+  },
+  {
+   "part": "Telur",
+   "kcal": 20
+  }
+ ],
+ "variants": [
+  {
+   "name": "Hiris nipis (separuh)",
+   "kcal": 175
+  },
+  {
+   "name": "Dengan marzipan & aising",
+   "kcal": 470
+  },
+  {
+   "name": "Kek buah kurang gula buatan sendiri",
+   "kcal": 280
+  }
+ ],
+ "diet": "Boleh, tapi kek buah lebih padat daripada rupanya. Sehiris biasa hampir sama dengan sepinggan nasi kecil berlauk. Ambil hiris nipis dan anggap ia pencuci mulut, bukan snek tambahan. Kongsi dengan pasangan pun okay.",
+ "tips": [
+  "Minta atau potong hiris nipis, lebih kurang separuh saiz biasa.",
+  "Buang lapisan aising atau marzipan kalau ada.",
+  "Makan bersama kopi O atau teh kosong, bukan dengan minuman bergula."
+ ],
+ "swap": {
+  "name": "Hiris nipis kek buah + 1 biji epal",
+  "kcal": 250,
+  "why": "Masih rasa kek, tapi epal tambah serat dan buat lebih kenyang dengan kalori lebih rendah."
+ },
+ "faq": [
+  {
+   "q": "Kek buah tahan berapa lama?",
+   "a": "Kek buah yang direndam dan dibalut kemas boleh tahan beberapa minggu. Dalam peti sejuk boleh lebih lama."
+  },
+  {
+   "q": "Kek buah ada alkohol ke?",
+   "a": "Versi Barat kadang direndam brandi atau rum. Banyak versi tempatan guna jus atau teh, tapi bukan semua. Semak label atau tanya penjual."
+  },
+  {
+   "q": "Kenapa kek buah perlu dibakar lama?",
+   "a": "Adunan padat dengan buah, jadi dibakar pada suhu rendah dalam masa lama supaya masak rata tanpa hangus di luar."
+  }
+ ],
+ "check": "",
+ "problems": []
+}

@@ -1,0 +1,59 @@
+{
+ "slug": "kuih-kapit",
+ "name_en": "Kuih kapit (kuih sapit / love letters)",
+ "serving_en": "5 pieces",
+ "intro": "5 pieces of kuih kapit have about 150 kcal (estimate). Most of the calories come from flour and sugar, plus santan and egg in the batter.",
+ "breakdown": [
+  {
+   "part": "Rice flour & wheat flour",
+   "kcal": 70
+  },
+  {
+   "part": "Sugar",
+   "kcal": 40
+  },
+  {
+   "part": "Santan & egg",
+   "kcal": 40
+  }
+ ],
+ "variants": [
+  {
+   "name": "Kuih kapit, 1 piece",
+   "kcal": 30
+  },
+  {
+   "name": "Kuih kapit, 10 pieces",
+   "kcal": 300
+  },
+  {
+   "name": "Kuih gulung (love letter rolls), 5 rolls",
+   "kcal": 160
+  }
+ ],
+ "diet": "Yes, can. One piece is only about 30 kcal, so 5 pieces is still light. But kuih kapit is crispy and airy, so your hand keeps reaching for more. Decide your number early and enjoy them slowly.",
+ "tips": [
+  "Break each piece in half and eat slowly. Feels like you're eating more.",
+  "Don't eat straight from the big container while chatting. Set aside 5 pieces first.",
+  "Pair with an unsweetened drink so you don't add calories from your drink."
+ ],
+ "swap": {
+  "name": "3 pieces kuih kapit + 1 orange",
+  "kcal": 150,
+  "why": "Same calories, but the orange gives fibre and water, so you feel fuller."
+ },
+ "faq": [
+  {
+   "q": "What's the difference between kuih kapit and kuih sapit?",
+   "a": "They're the same thing. The name changes depending on the state. Some people also call it love letters."
+  },
+  {
+   "q": "Why does kuih kapit go soft so fast?",
+   "a": "It's very thin and absorbs moisture from the air easily. Put it in an airtight jar as soon as it cools down."
+  },
+  {
+   "q": "Do you need a special mould for kuih kapit?",
+   "a": "Yes, usually a patterned iron mould heated over charcoal or a stove. The kuih is folded while still hot."
+  }
+ ]
+}

@@ -1,0 +1,70 @@
+{
+ "slug": "nasi-ayam-geprek",
+ "intro": "Sepinggan nasi ayam geprek ada anggaran 750 kcal. Kebanyakan kalori datang daripada ayam goreng tepung, nasi dan minyak dalam sambal.",
+ "protein_g": 35,
+ "carbs_g": 85,
+ "fat_g": 30,
+ "breakdown": [
+  {
+   "part": "Nasi putih 1.5 cawan",
+   "kcal": 300
+  },
+  {
+   "part": "Ayam goreng tepung",
+   "kcal": 300
+  },
+  {
+   "part": "Sambal geprek berminyak",
+   "kcal": 100
+  },
+  {
+   "part": "Ulam, timun dan sup",
+   "kcal": 50
+  }
+ ],
+ "variants": [
+  {
+   "name": "Tambah keju mozzarella",
+   "kcal": 870
+  },
+  {
+   "name": "Tambah telur goreng",
+   "kcal": 840
+  },
+  {
+   "name": "Nasi separuh",
+   "kcal": 600
+  },
+  {
+   "name": "Ayam geprek tanpa nasi",
+   "kcal": 450
+  }
+ ],
+ "diet": "Boleh, tapi ini hidangan yang agak berat. Satu pinggan dah ambil hampir separuh bajet kalori harian ramai orang. Kalau nak makan, ringankan makanan lain pada hari yang sama. Pastikan juga air minuman tak manis.",
+ "tips": [
+  "Minta nasi separuh atau kongsi nasi.",
+  "Tak perlu habiskan semua minyak sambal di dasar pinggan.",
+  "Skip topping keju, tambah ulam atau timun."
+ ],
+ "swap": {
+  "name": "Nasi ayam penyet bakar, nasi separuh",
+  "kcal": 500,
+  "why": "Masih dapat sambal pedas, tapi ayam bakar kurang minyak dan tepung."
+ },
+ "faq": [
+  {
+   "q": "Apa maksud geprek?",
+   "a": "Geprek bermaksud dipenyek atau dihentak. Ayam goreng tepung dihentak bersama sambal."
+  },
+  {
+   "q": "Apa beza ayam geprek dan ayam penyet?",
+   "a": "Ayam geprek biasanya guna ayam goreng tepung rangup. Ayam penyet guna ayam goreng biasa tanpa salutan tepung tebal."
+  },
+  {
+   "q": "Tahap pedas boleh pilih?",
+   "a": "Kebanyakan kedai bagi pilihan tahap pedas ikut jumlah cili."
+  }
+ ],
+ "check": "",
+ "problems": []
+}

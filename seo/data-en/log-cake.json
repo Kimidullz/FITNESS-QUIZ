@@ -1,0 +1,63 @@
+{
+ "slug": "log-cake",
+ "name_en": "Log cake (Christmas cake)",
+ "serving_en": "1 slice",
+ "intro": "One slice of log cake has an estimated 380 kcal. Most calories come from the thick buttercream or ganache.",
+ "breakdown": [
+  {
+   "part": "Chocolate sponge cake",
+   "kcal": 150
+  },
+  {
+   "part": "Buttercream / ganache",
+   "kcal": 180
+  },
+  {
+   "part": "Decorations (icing sugar, meringue)",
+   "kcal": 50
+  }
+ ],
+ "variants": [
+  {
+   "name": "Thin slice (half)",
+   "kcal": 200
+  },
+  {
+   "name": "Fresh cream log cake",
+   "kcal": 320
+  },
+  {
+   "name": "Cheese log cake",
+   "kcal": 450
+  },
+  {
+   "name": "Ice cream log cake",
+   "kcal": 300
+  }
+ ],
+ "diet": "Yes, log cake is a Christmas symbol and great for sharing. One thick slice has almost the same calories as a serving of rice, because the cream is so rich. Choose a thin slice and have it after your main meal. Get back to your normal routine the next day, no need to feel guilty.",
+ "tips": [
+  "Ask for a thin slice or share one slice between two.",
+  "Scrape off a bit of the outer cream if it's too thick.",
+  "Eat it after your main meal, not as a snack when you're hungry."
+ ],
+ "swap": {
+  "name": "Thin slice log cake + berries or strawberries",
+  "kcal": 230,
+  "why": "Still feels festive, with fewer calories, and the fruit adds colour and fibre."
+ },
+ "faq": [
+  {
+   "q": "Why is the Christmas cake shaped like a log?",
+   "a": "It comes from the European tradition of burning a Yule log at Christmas. The cake is decorated to look like wood."
+  },
+  {
+   "q": "Does log cake need to be refrigerated?",
+   "a": "Yes, because of the cream. It usually lasts 3-4 days in the fridge."
+  },
+  {
+   "q": "What's the difference between log cake and Swiss roll?",
+   "a": "The base is the same, a rolled sponge cake. Log cake is decorated with thick cream and a tree bark pattern."
+  }
+ ]
+}

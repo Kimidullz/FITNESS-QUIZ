@@ -1,0 +1,66 @@
+{
+ "slug": "nasi-goreng-tom-yam",
+ "intro": "Satu pinggan nasi goreng tom yam ada anggaran 700 kcal. Kebanyakan kalori datang daripada nasi dan minyak yang digunakan bersama pes tom yam.",
+ "protein_g": 25,
+ "carbs_g": 85,
+ "fat_g": 28,
+ "breakdown": [
+  {
+   "part": "Nasi (~1.5 cawan)",
+   "kcal": 330
+  },
+  {
+   "part": "Minyak & pes tom yam",
+   "kcal": 200
+  },
+  {
+   "part": "Ayam / udang / sotong",
+   "kcal": 110
+  },
+  {
+   "part": "Telur & sayur",
+   "kcal": 60
+  }
+ ],
+ "variants": [
+  {
+   "name": "Tambah telur mata",
+   "kcal": 790
+  },
+  {
+   "name": "Nasi goreng tom yam seafood",
+   "kcal": 720
+  },
+  {
+   "name": "Nasi separuh, lebih sayur",
+   "kcal": 550
+  }
+ ],
+ "diet": "Boleh, ini menu biasa di warung dan tak perlu dielakkan. Kalori agak tinggi sebab nasi banyak dan minyak. Kalau makan malam, cuba kurangkan nasi. Seimbangkan dengan sarapan dan makan tengah hari yang lebih ringan.",
+ "tips": [
+  "Minta kurang minyak dan nasi sikit, kebanyakan warung okay.",
+  "Skip telur mata kalau dah ada protein lain dalam nasi.",
+  "Pilih air kosong atau teh o ais kosong, bukan air manis."
+ ],
+ "swap": {
+  "name": "Nasi putih + tom yam campur (sup)",
+  "kcal": 450,
+  "why": "Rasa tom yam sama, tapi nasi tak digoreng dan sup kurang minyak."
+ },
+ "faq": [
+  {
+   "q": "Apa beza nasi goreng tom yam dan nasi goreng biasa?",
+   "a": "Nasi goreng tom yam digoreng dengan pes tom yam, jadi rasa masam pedas dan wangi serai serta daun limau purut."
+  },
+  {
+   "q": "Boleh guna pes tom yam segera di rumah?",
+   "a": "Boleh. Guna sedikit sahaja dulu sebab pes segera biasanya masin dan berminyak."
+  },
+  {
+   "q": "Nasi semalam lebih sesuai untuk nasi goreng?",
+   "a": "Ya. Nasi sejuk lebih kering, jadi tak melekat dan lebih senang digoreng."
+  }
+ ],
+ "check": "",
+ "problems": []
+}

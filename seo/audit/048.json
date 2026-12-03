@@ -1,0 +1,32 @@
+{
+ "files": [
+  "data-en/oat-dengan-susu.json",
+  "data-en/onde-onde.json",
+  "data-en/onigiri-tuna-mayo.json",
+  "data-en/oren.json",
+  "data-en/otak-otak.json",
+  "data-en/pan-mee-sup.json",
+  "data-en/pancake-dengan-sirap.json",
+  "data-en/pasembur.json",
+  "data-en/pau-ayam.json",
+  "data-en/pau-kaya.json",
+  "data-en/pengat-pisang.json",
+  "data-en/pisang-goreng.json"
+ ],
+ "issues": [
+  {
+   "file": "data-en/pengat-pisang.json",
+   "field": "swap.kcal",
+   "severity": "medium",
+   "problem": "The swap lists 2 boiled bananas as 180 kcal, but the breakdown gives the same 2 bananas as 120 kcal, so the page contradicts itself.",
+   "fix": "Set swap.kcal to 120 (estimate for 2 bananas), or change the wording to match a larger banana serving."
+  },
+  {
+   "file": "data-en/pisang-goreng.json",
+   "field": "intro",
+   "severity": "low",
+   "problem": "The intro says most calories come from the oil absorbed, but the breakdown shows the oil (70 kcal) is less than the bananas (80 kcal).",
+   "fix": "One piece of pisang goreng... Most of the calories come from the banana and the oil soaked up by the batter."
+  }
+ ]
+}

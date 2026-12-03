@@ -1,0 +1,66 @@
+{
+ "slug": "kuih-tart-telur",
+ "intro": "Satu biji tart telur ada anggaran 200 kcal. Kebanyakan kalori datang dari kulit pastri bermentega, diikuti inti telur yang manis.",
+ "protein_g": 4,
+ "carbs_g": 22,
+ "fat_g": 11,
+ "breakdown": [
+  {
+   "part": "Kulit pastri mentega",
+   "kcal": 120
+  },
+  {
+   "part": "Telur dalam inti",
+   "kcal": 30
+  },
+  {
+   "part": "Gula",
+   "kcal": 35
+  },
+  {
+   "part": "Susu",
+   "kcal": 15
+  }
+ ],
+ "variants": [
+  {
+   "name": "Tart telur mini",
+   "kcal": 100
+  },
+  {
+   "name": "Portuguese egg tart",
+   "kcal": 230
+  },
+  {
+   "name": "Tart telur kulit puff (Hong Kong)",
+   "kcal": 240
+  }
+ ],
+ "diet": "Boleh, satu biji tart telur sesekali tak menjejaskan progres. Masalahnya ia kecil dan sedap, jadi senang makan 2-3 biji sekali gus. Kalori kebanyakan dari mentega dalam pastri, bukan dari telur. Nikmati satu biji perlahan-lahan bersama teh atau kopi kurang manis.",
+ "tips": [
+  "Tetapkan satu biji sahaja, jangan beli sekotak untuk diri sendiri.",
+  "Pilih saiz mini kalau ada.",
+  "Padankan dengan kopi O atau teh O kosong, bukan air manis."
+ ],
+ "swap": {
+  "name": "Telur rebus 2 biji + secawan teh O kurang manis",
+  "kcal": 160,
+  "why": "Protein jauh lebih tinggi dan buat kenyang lebih lama, dengan kurang lemak mentega dan gula."
+ },
+ "faq": [
+  {
+   "q": "Apa beza tart telur Hong Kong dan Portuguese?",
+   "a": "Tart Hong Kong biasanya inti kuning licin dan tidak dibakar hangus. Portuguese egg tart guna kulit puff rangup dan bahagian atas sedikit hangus."
+  },
+  {
+   "q": "Tart telur tahan berapa lama?",
+   "a": "Paling sedap dimakan hari sama. Dalam peti sejuk boleh tahan 2-3 hari, panaskan sekejap dalam oven supaya kulit rangup semula."
+  },
+  {
+   "q": "Boleh buat tart telur guna air fryer?",
+   "a": "Boleh. Ramai bakar pada suhu sederhana sekitar 15-20 minit sehingga inti set dan kulit keemasan."
+  }
+ ],
+ "check": "",
+ "problems": []
+}

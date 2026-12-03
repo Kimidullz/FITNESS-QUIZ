@@ -1,0 +1,32 @@
+{
+ "files": [
+  "exercises/senaman-atas-katil.json",
+  "exercises/senaman-duduk-kerusi.json",
+  "exercises/senaman-lengan-bergelambir.json",
+  "exercises/senaman-lepas-cedera.json",
+  "exercises/senaman-orang-gemuk.json",
+  "exercises/senaman-peha-punggung.json",
+  "exercises/senaman-perut-buncit.json",
+  "exercises/senaman-sakit-bahu.json",
+  "exercises/senaman-sakit-belakang.json",
+  "exercises/senaman-sakit-lutut.json",
+  "exercises/senaman-tangga.json",
+  "exercises/senaman-tanpa-lompat.json"
+ ],
+ "issues": [
+  {
+   "file": "exercises/senaman-peha-punggung.json",
+   "field": "mistakes[1]",
+   "severity": "low",
+   "problem": "The sentence about weight distribution is garbled. It says the weight should be 'in the middle and the heel of the foot' with no clear subject.",
+   "fix": "Tumit terangkat. Berat badan perlu di tengah kaki dan tumit, jangan ke hujung jari."
+  },
+  {
+   "file": "exercises/senaman-tanpa-lompat.json",
+   "field": "mistakes[1]",
+   "severity": "low",
+   "problem": "The phrase 'sampai teknik lari' is unclear and reads as a garbled fragment.",
+   "fix": "Kejar kelajuan sampai teknik jadi tidak betul. Lebih baik buat kurang ulangan dengan bentuk yang betul."
+  }
+ ]
+}

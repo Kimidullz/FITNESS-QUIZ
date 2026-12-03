@@ -1,0 +1,66 @@
+{
+ "slug": "kuih-akok",
+ "intro": "Dua biji kuih akok memberi anggaran 160 kcal. Kebanyakan kalori datang daripada gula, telur dan santan yang menjadi bahan utama kuih ini.",
+ "protein_g": 4,
+ "carbs_g": 22,
+ "fat_g": 6,
+ "breakdown": [
+  {
+   "part": "Gula",
+   "kcal": 50
+  },
+  {
+   "part": "Telur",
+   "kcal": 50
+  },
+  {
+   "part": "Santan",
+   "kcal": 40
+  },
+  {
+   "part": "Tepung",
+   "kcal": 20
+  }
+ ],
+ "variants": [
+  {
+   "name": "1 biji kuih akok",
+   "kcal": 80
+  },
+  {
+   "name": "Kuih akok saiz besar 2 biji",
+   "kcal": 220
+  },
+  {
+   "name": "Kuih akok gula merah",
+   "kcal": 170
+  }
+ ],
+ "diet": "Boleh, kuih akok antara kuih yang agak kecil kalorinya kalau ambil sebiji dua. Ada sedikit protein dari telur, tapi gula tetap tinggi. Yang selalu jadi masalah ialah jumlah, sebab sebiji kecil senang tambah. Nikmati sebagai pencuci mulut kecil.",
+ "tips": [
+  "Letak dua biji dalam piring, simpan baki.",
+  "Pasangkan dengan teh O kosong supaya gula tak bertambah.",
+  "Makan selepas makanan utama, bukan masa perut kosong."
+ ],
+ "swap": {
+  "name": "Telur rebus 1 biji + 2 ulas kurma",
+  "kcal": 120,
+  "why": "Ada rasa manis dan protein, gula lebih terkawal."
+ },
+ "faq": [
+  {
+   "q": "Kuih akok berasal dari mana?",
+   "a": "Kuih akok terkenal di Kelantan dan Terengganu. Ia kuih tradisional yang selalu ada masa bulan puasa."
+  },
+  {
+   "q": "Kenapa kuih akok warna perang?",
+   "a": "Warnanya dari gula merah atau gula melaka dan proses membakar dalam acuan sampai atasnya keperangan."
+  },
+  {
+   "q": "Berapa lama kuih akok tahan?",
+   "a": "Paling sedap dimakan hari itu juga. Kalau nak simpan, masukkan dalam peti sejuk dan habiskan dalam sehari dua."
+  }
+ ],
+ "check": "",
+ "problems": []
+}

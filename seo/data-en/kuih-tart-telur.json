@@ -1,0 +1,63 @@
+{
+ "slug": "kuih-tart-telur",
+ "name_en": "Egg tart",
+ "serving_en": "1 piece",
+ "intro": "One egg tart has about 200 kcal (estimate). Most of the calories come from the buttery pastry, followed by the sweet egg filling.",
+ "breakdown": [
+  {
+   "part": "Butter pastry crust",
+   "kcal": 120
+  },
+  {
+   "part": "Egg in the filling",
+   "kcal": 30
+  },
+  {
+   "part": "Sugar",
+   "kcal": 35
+  },
+  {
+   "part": "Milk",
+   "kcal": 15
+  }
+ ],
+ "variants": [
+  {
+   "name": "Mini egg tart",
+   "kcal": 100
+  },
+  {
+   "name": "Portuguese egg tart",
+   "kcal": 230
+  },
+  {
+   "name": "Puff pastry egg tart (Hong Kong)",
+   "kcal": 240
+  }
+ ],
+ "diet": "Yes, one egg tart once in a while won't affect your progress. The problem is they're small and tasty, so it's easy to eat 2-3 in one go. Most of the calories are from the butter in the pastry, not the egg. Enjoy one slowly with tea or kopi kurang manis.",
+ "tips": [
+  "Stick to one. Don't buy a whole box just for yourself.",
+  "Choose the mini size if available.",
+  "Pair with kopi O or teh O kosong, not a sweet drink."
+ ],
+ "swap": {
+  "name": "2 boiled eggs + a cup of teh O kurang manis",
+  "kcal": 160,
+  "why": "Much more protein and keeps you full longer, with less butter and sugar."
+ },
+ "faq": [
+  {
+   "q": "What's the difference between Hong Kong and Portuguese egg tarts?",
+   "a": "Hong Kong tarts usually have a smooth yellow filling that isn't charred. Portuguese egg tarts use crispy puff pastry with a slightly burnt top."
+  },
+  {
+   "q": "How long do egg tarts last?",
+   "a": "Best eaten the same day. In the fridge they last 2-3 days. Warm them briefly in the oven so the crust gets crispy again."
+  },
+  {
+   "q": "Can I make egg tarts in an air fryer?",
+   "a": "Yes. Many people bake them at medium heat for about 15-20 minutes until the filling sets and the crust is golden."
+  }
+ ]
+}

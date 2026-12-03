@@ -1,0 +1,39 @@
+{
+ "files": [
+  "data-en/kuih-talam.json",
+  "data-en/kuih-tart-telur.json",
+  "data-en/kurma.json",
+  "data-en/ladu.json",
+  "data-en/laksa-johor.json",
+  "data-en/laksa-kari.json",
+  "data-en/laksa-penang.json",
+  "data-en/laksam.json",
+  "data-en/lamb-chop-dengan-kentang.json",
+  "data-en/langsat.json",
+  "data-en/lemang-dengan-rendang.json",
+  "data-en/lempeng-kelapa-dengan-sambal.json"
+ ],
+ "issues": [
+  {
+   "file": "data-en/laksam.json",
+   "field": "intro",
+   "severity": "medium",
+   "problem": "The intro says about 420 kcal, but the breakdown sums to 450 kcal and the site lists 450 kcal.",
+   "fix": "A bowl of laksam has an estimated 450 kcal. Most of the calories come from the rolled rice flour laksam and the thick fish and coconut milk kuah."
+  },
+  {
+   "file": "data-en/laksam.json",
+   "field": "swap",
+   "severity": "medium",
+   "problem": "The swap is listed as Laksa Penang at 380 kcal, but the Laksa Penang page gives 450 kcal per bowl. The 380 kcal figure is for a smaller portion, so the swap is inconsistent with the site's own numbers.",
+   "fix": "Laksa Penang (asam laksa), 1 bowl, 450 kcal (or use the small portion option with its own label and 380 kcal)."
+  },
+  {
+   "file": "data-en/lamb-chop-dengan-kentang.json",
+   "field": "diet",
+   "severity": "medium",
+   "problem": "Saying 850 kcal is almost half the daily needs of many women trying to lose weight overstates it; typical weight-loss targets of about 1,200-1,600 kcal make it closer to 55-70%.",
+   "fix": "850 kcal is a big chunk of the daily needs of many women trying to lose weight, so keep it as a once-in-a-while meal."
+  }
+ ]
+}

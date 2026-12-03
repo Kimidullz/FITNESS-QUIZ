@@ -1,0 +1,70 @@
+{
+ "slug": "biskut-semperit",
+ "intro": "5 biji biskut semperit ada anggaran 150 kcal. Kebanyakan kalori datang dari mentega atau marjerin dan tepung, yang buat biskut ni cair dalam mulut.",
+ "protein_g": 2,
+ "carbs_g": 17,
+ "fat_g": 8,
+ "breakdown": [
+  {
+   "part": "Mentega / marjerin / minyak sapi",
+   "kcal": 70
+  },
+  {
+   "part": "Tepung gandum & tepung jagung",
+   "kcal": 55
+  },
+  {
+   "part": "Gula aising",
+   "kcal": 20
+  },
+  {
+   "part": "Ceri / hiasan atas",
+   "kcal": 5
+  }
+ ],
+ "variants": [
+  {
+   "name": "Semperit susu (1 biji)",
+   "kcal": 32
+  },
+  {
+   "name": "Semperit dengan ceri (1 biji)",
+   "kcal": 31
+  },
+  {
+   "name": "Semperit mentega tulen (1 biji)",
+   "kcal": 35
+  },
+  {
+   "name": "Semperit 10 biji",
+   "kcal": 300
+  }
+ ],
+ "diet": "Boleh, kalau anda kira berapa biji. Masalahnya semperit kecil dan ringan, jadi senang habis 15 biji tanpa sedar. 5 biji masih okay masuk dalam bajet harian. Yang penting jangan makan terus dari balang sambil berbual.",
+ "tips": [
+  "Ambil 5 biji letak atas piring kecil, tutup balang balik.",
+  "Makan dengan teh O atau kopi O kosong, bukan air manis.",
+  "Makan selepas hidangan utama yang ada protein, bukan masa perut kosong."
+ ],
+ "swap": {
+  "name": "Kacang tanah panggang 1 genggam kecil (15 g)",
+  "kcal": 90,
+  "why": "Rangup dan lebih mengenyangkan sebab ada protein dan serat."
+ },
+ "faq": [
+  {
+   "q": "Kenapa biskut semperit cair dalam mulut?",
+   "a": "Sebab nisbah lemak tinggi dan guna tepung jagung atau tepung beras. Teksturnya rapuh dan lembut."
+  },
+  {
+   "q": "Semperit guna mentega atau minyak sapi lebih sedap?",
+   "a": "Mentega bagi rasa wangi susu. Minyak sapi bagi aroma lebih klasik. Kalorinya lebih kurang sama."
+  },
+  {
+   "q": "Berapa lama biskut semperit tahan?",
+   "a": "Dalam balang kedap udara, biasanya 3 hingga 4 minggu. Jauhkan dari tempat lembap."
+  }
+ ],
+ "check": "",
+ "problems": []
+}

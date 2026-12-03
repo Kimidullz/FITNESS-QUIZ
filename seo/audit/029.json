@@ -1,0 +1,39 @@
+{
+ "files": [
+  "data-en/ais-kacang.json",
+  "data-en/aiskrim-cone.json",
+  "data-en/aiskrim-malaysia.json",
+  "data-en/anggur.json",
+  "data-en/apam-balik.json",
+  "data-en/ayam-bakar.json",
+  "data-en/ayam-golek.json",
+  "data-en/ayam-goreng-fast-food-original.json",
+  "data-en/ayam-goreng-korea.json",
+  "data-en/ayam-goreng-kunyit.json",
+  "data-en/ayam-goreng-mamak.json",
+  "data-en/ayam-goreng.json"
+ ],
+ "issues": [
+  {
+   "file": "data-en/ayam-golek.json",
+   "field": "intro",
+   "severity": "medium",
+   "problem": "The intro says most calories come from the skin and golek sauce, but the breakdown shows meat (260 kcal) is the largest part, and skin plus sauce is only 190 kcal.",
+   "fix": "A quarter ayam golek has about 450 kcal (estimate). Most of the calories come from the chicken meat, with the skin and the sweet, rich golek sauce adding the rest."
+  },
+  {
+   "file": "data-en/ayam-bakar.json",
+   "field": "diet",
+   "severity": "low",
+   "problem": "Calling ayam bakar 'one of the best lauk for weight loss' is an overstated weight-loss claim about a food.",
+   "fix": "Yes, ayam bakar is a good choice often. It is high in protein and not fried. Thigh has a bit more fat than breast, but it's still okay. Just watch the sauce and the rice portion beside it."
+  },
+  {
+   "file": "data-en/ayam-goreng.json",
+   "field": "intro",
+   "severity": "low",
+   "problem": "The intro says most calories come from fat (skin and oil), but skin plus oil is about 120 of 300 kcal, not most.",
+   "fix": "One piece of fried chicken thigh is about 300 kcal (estimate). The calories come from the thigh meat, plus extra fat from the skin and the oil absorbed during frying."
+  }
+ ]
+}

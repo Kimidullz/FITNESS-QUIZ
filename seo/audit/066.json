@@ -1,0 +1,17 @@
+{
+ "files": [
+  "exercises/senaman-wanita-beginner.json",
+  "exercises/side-plank.json",
+  "exercises/skipping.json",
+  "exercises/squat.json",
+  "exercises/step-up-tangga.json",
+  "banding/air-tebu-vs-air-kelapa.json",
+  "banding/ayam-goreng-fast-food-original-vs-ayam-goreng.json",
+  "banding/ayam-tandoori-dengan-naan-vs-nasi-briyani-ayam.json",
+  "banding/bihun-sup-vs-mee-goreng-mamak.json",
+  "banding/bubble-tea-vs-kopi-latte.json",
+  "banding/burger-ayam-vs-burger-daging.json",
+  "banding/cendol-vs-ais-kacang.json"
+ ],
+ "issues": []
+}

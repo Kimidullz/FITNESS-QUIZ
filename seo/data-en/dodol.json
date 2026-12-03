@@ -1,0 +1,59 @@
+{
+ "slug": "dodol",
+ "name_en": "Dodol",
+ "serving_en": "2 pieces",
+ "intro": "2 pieces of dodol have about 160 kcal (estimate). Most of the calories come from gula melaka and glutinous rice flour, with fat from santan.",
+ "breakdown": [
+  {
+   "part": "Gula melaka & white sugar",
+   "kcal": 70
+  },
+  {
+   "part": "Glutinous rice flour",
+   "kcal": 50
+  },
+  {
+   "part": "Santan",
+   "kcal": 40
+  }
+ ],
+ "variants": [
+  {
+   "name": "Dodol, 1 piece",
+   "kcal": 80
+  },
+  {
+   "name": "Durian dodol, 2 pieces",
+   "kcal": 170
+  },
+  {
+   "name": "Dodol, 4 pieces",
+   "kcal": 320
+  }
+ ],
+ "diet": "Yes, can. Dodol is sweet and dense, but 2 small pieces still fit a reasonable snack budget. Because it's sticky and chewy, eating it slowly is already very satisfying. Just don't make it your daily snack throughout Syawal.",
+ "tips": [
+  "Slice your dodol thin. Two thin pieces is already satisfying.",
+  "Have it with plain teh O, since dodol itself is already very sweet.",
+  "If you have a big tub at home, cut and wrap small portions and keep them in the fridge so you don't eat by mood."
+ ],
+ "swap": {
+  "name": "Dates (kurma), 2 pieces",
+  "kcal": 45,
+  "why": "Still sweet and satisfying, but much lower in calories and has fibre."
+ },
+ "faq": [
+  {
+   "q": "How long does dodol last?",
+   "a": "Traditional dodol can last a few weeks at room temperature because of its high sugar content. Keep it in the fridge to last longer."
+  },
+  {
+   "q": "Why does dodol take so long to cook?",
+   "a": "The mixture has to be stirred for hours until the water dries up, the colour darkens and it turns thick and glossy."
+  },
+  {
+   "q": "Where is the most famous dodol from?",
+   "a": "Dodol Melaka and durian dodol from the east coast are among the best known. Every state has its own version."
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "files": [
+  "makan-luar/steamboat.json",
+  "makan-luar/subway.json",
+  "makan-luar/warung-sarapan.json",
+  "umur-50/darah-tinggi-garam.json",
+  "umur-50/diabetes-dan-nasi.json",
+  "umur-50/gula-darah-tinggi-makan.json",
+  "umur-50/jalan-kaki-warga-emas.json",
+  "umur-50/kolesterol-tinggi-makan.json",
+  "umur-50/menopaus-berat-naik.json",
+  "umur-50/otot-hilang-lepas-50.json",
+  "umur-50/sakit-lutut-bersenam.json",
+  "umur-50/senaman-kerusi.json"
+ ],
+ "issues": []
+}

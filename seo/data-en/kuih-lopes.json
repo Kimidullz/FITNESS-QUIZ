@@ -1,0 +1,59 @@
+{
+ "slug": "kuih-lopes",
+ "name_en": "Kuih lopes with gula melaka",
+ "serving_en": "2 pieces",
+ "intro": "Two pieces of kuih lopes with gula melaka come to roughly 260 kcal (estimate). Most of the calories come from the glutinous rice, followed by the gula melaka syrup and grated coconut.",
+ "breakdown": [
+  {
+   "part": "Glutinous rice (pulut), 2 pieces",
+   "kcal": 150
+  },
+  {
+   "part": "Gula melaka syrup",
+   "kcal": 60
+  },
+  {
+   "part": "Grated coconut",
+   "kcal": 50
+  }
+ ],
+ "variants": [
+  {
+   "name": "1 piece with gula melaka",
+   "kcal": 130
+  },
+  {
+   "name": "2 pieces with extra syrup",
+   "kcal": 300
+  },
+  {
+   "name": "2 pieces without coconut",
+   "kcal": 210
+  }
+ ],
+ "diet": "Yes, but kuih lopes is quite dense in carbs and sugar. One piece is usually enough to satisfy the craving. There's almost no protein, so it won't keep you full for long. Keep it for afternoon tea once in a while, not every day.",
+ "tips": [
+  "Take one piece and ask for less syrup.",
+  "Share with friends or the kids.",
+  "Pair it with a drink without sugar."
+ ],
+ "swap": {
+  "name": "1 piece kuih lopes with a little syrup",
+  "kcal": 120,
+  "why": "Same traditional taste, less than half the calories."
+ },
+ "faq": [
+  {
+   "q": "What is kuih lopes made of?",
+   "a": "Glutinous rice wrapped in banana leaves in a triangle shape, boiled, then cut and coated with grated coconut and gula melaka syrup."
+  },
+  {
+   "q": "Is gula melaka healthier than white sugar?",
+   "a": "Gula melaka has a richer taste, but it's still sugar. The calories are about the same as white sugar."
+  },
+  {
+   "q": "Can I keep kuih lopes in the fridge?",
+   "a": "Yes, but the pulut will harden. Steam it briefly before eating to soften it again."
+  }
+ ]
+}

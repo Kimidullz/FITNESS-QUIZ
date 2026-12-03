@@ -1,0 +1,62 @@
+{
+ "slug": "dodol",
+ "intro": "2 potong dodol ada anggaran 160 kcal. Kalori kebanyakannya datang daripada gula melaka dan tepung pulut, dengan lemak daripada santan.",
+ "protein_g": 1,
+ "carbs_g": 28,
+ "fat_g": 5,
+ "breakdown": [
+  {
+   "part": "Gula melaka & gula pasir",
+   "kcal": 70
+  },
+  {
+   "part": "Tepung pulut",
+   "kcal": 50
+  },
+  {
+   "part": "Santan",
+   "kcal": 40
+  }
+ ],
+ "variants": [
+  {
+   "name": "Dodol 1 potong",
+   "kcal": 80
+  },
+  {
+   "name": "Dodol durian 2 potong",
+   "kcal": 170
+  },
+  {
+   "name": "Dodol 4 potong",
+   "kcal": 320
+  }
+ ],
+ "diet": "Boleh. Dodol memang manis dan padat, tapi 2 potong kecil masih dalam bajet snek yang munasabah. Sebab ia melekit dan kenyal, makan perlahan-lahan pun sudah cukup puas. Cuma jangan jadikan ia snek harian sepanjang Syawal.",
+ "tips": [
+  "Potong dodol nipis-nipis. Dua potong nipis dah cukup memuaskan.",
+  "Makan bersama teh O kosong, sebab dodol sendiri sudah sangat manis.",
+  "Kalau ada bekas besar di rumah, potong dan bungkus kecil-kecil, simpan dalam peti sejuk supaya tak makan ikut mood."
+ ],
+ "swap": {
+  "name": "Kurma 2 biji",
+  "kcal": 45,
+  "why": "Masih manis dan memuaskan, tapi kalori jauh lebih rendah dan ada serat."
+ },
+ "faq": [
+  {
+   "q": "Dodol tahan berapa lama?",
+   "a": "Dodol tradisional boleh tahan beberapa minggu pada suhu bilik kerana kandungan gula tinggi. Simpan dalam peti sejuk untuk lebih lama."
+  },
+  {
+   "q": "Kenapa masak dodol ambil masa lama?",
+   "a": "Adunan perlu dikacau berjam-jam sampai air kering, warna jadi gelap dan tekstur pekat berkilat."
+  },
+  {
+   "q": "Dodol paling terkenal dari mana?",
+   "a": "Antaranya dodol Melaka dan dodol durian dari pantai timur. Setiap negeri ada versi tersendiri."
+  }
+ ],
+ "check": "",
+ "problems": []
+}

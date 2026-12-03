@@ -1,0 +1,59 @@
+{
+ "slug": "ayam-golek",
+ "name_en": "Ayam golek",
+ "serving_en": "1/4 chicken",
+ "intro": "A quarter ayam golek has about 450 kcal (estimate). Most of the calories come from the chicken skin and the sweet, rich golek sauce.",
+ "breakdown": [
+  {
+   "part": "Chicken meat, 1/4 bird",
+   "kcal": 260
+  },
+  {
+   "part": "Chicken skin",
+   "kcal": 110
+  },
+  {
+   "part": "Golek gravy or sauce (santan, sugar)",
+   "kcal": 80
+  }
+ ],
+ "variants": [
+  {
+   "name": "Ayam golek breast, skinless",
+   "kcal": 300
+  },
+  {
+   "name": "Ayam golek quarter, thigh part",
+   "kcal": 480
+  },
+  {
+   "name": "Ayam golek with 1 cup white rice",
+   "kcal": 650
+  }
+ ],
+ "diet": "Yes, definitely. Ayam golek is high in protein and it's grilled, not fried. Just watch the skin and the gravy. Choose the breast, remove some skin and eat it with vegetables. Then it fits into your diet easily.",
+ "tips": [
+  "Choose the breast part if you want more protein and less fat.",
+  "Remove half the skin. Ask for less gravy, or put it on the side.",
+  "Pair it with ulam, salad or vegetables, plus half a plate of rice."
+ ],
+ "swap": {
+  "name": "Skinless ayam golek breast",
+  "kcal": 300,
+  "why": "You keep the high protein, but cut a lot of the fat from the skin and thigh."
+ },
+ "faq": [
+  {
+   "q": "Where does ayam golek come from?",
+   "a": "Ayam golek is popular on the East Coast, especially Kelantan and Terengganu. The chicken is slowly roasted while being basted with spiced gravy."
+  },
+  {
+   "q": "What's the difference between ayam golek and ayam percik?",
+   "a": "Both are grilled with a gravy. Ayam percik uses a spicy santan gravy and is usually cut into pieces. Ayam golek is roasted whole and turned while cooking."
+  },
+  {
+   "q": "What goes well with ayam golek?",
+   "a": "Usually white rice, nasi minyak or bread. Add ulam and sambal for a more balanced meal."
+  }
+ ]
+}

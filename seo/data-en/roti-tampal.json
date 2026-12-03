@@ -1,0 +1,67 @@
+{
+ "slug": "roti-tampal",
+ "name_en": "Roti tampal",
+ "serving_en": "1 piece",
+ "intro": "1 piece of roti tampal has an estimated 380 kcal. Most calories come from the oily roti canai dough, plus the egg and cooking oil.",
+ "breakdown": [
+  {
+   "part": "Roti canai dough",
+   "kcal": 200
+  },
+  {
+   "part": "Oil / margarine on the griddle",
+   "kcal": 80
+  },
+  {
+   "part": "1 egg",
+   "kcal": 75
+  },
+  {
+   "part": "Onion & others",
+   "kcal": 25
+  }
+ ],
+ "variants": [
+  {
+   "name": "Roti tampal + kuah dal",
+   "kcal": 440
+  },
+  {
+   "name": "Roti tampal + chicken curry (gravy)",
+   "kcal": 470
+  },
+  {
+   "name": "Roti tampal bawang",
+   "kcal": 395
+  },
+  {
+   "name": "Roti tampal 2 eggs",
+   "kcal": 455
+  }
+ ],
+ "diet": "Yes, and it's better than plain roti canai because the egg gives you protein. But 380 kcal for 1 piece is fairly high for breakfast. 1 piece with kuah dal is still okay. Avoid adding a sweet teh tarik and a second piece.",
+ "tips": [
+  "Ask the roti man for 'kurang minyak'.",
+  "Choose kuah dal over coconut milk-based curry.",
+  "Pair it with teh O kosong or kopi O kurang manis."
+ ],
+ "swap": {
+  "name": "Thin roti telur + dal",
+  "kcal": 360,
+  "why": "Pretty similar, but if you want lower, 2 chapati + dal is about 300 kcal with less oil."
+ },
+ "faq": [
+  {
+   "q": "What's the difference between roti tampal and roti telur?",
+   "a": "For roti tampal, the egg is cracked on the dough and folded into a square so the egg stays in the middle. For roti telur, the egg is spread out and folded together with the dough."
+  },
+  {
+   "q": "What's the best gravy with roti tampal?",
+   "a": "Many people like kuah dal mixed with curry, or 'banjir'. Some eat it with sambal."
+  },
+  {
+   "q": "Is roti tampal available at every mamak?",
+   "a": "Most mamak have it. If it's not on the menu, just ask for roti telur made the tampal way."
+  }
+ ]
+}

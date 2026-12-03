@@ -1,0 +1,70 @@
+{
+ "slug": "nasi-kerabu-daging-bakar",
+ "intro": "Satu pinggan nasi kerabu daging bakar ada anggaran 650 kcal. Kebanyakan kalori datang dari nasi biru, daging bakar berlemak dan kerisik atau sambal kelapa.",
+ "protein_g": 30,
+ "carbs_g": 80,
+ "fat_g": 23,
+ "breakdown": [
+  {
+   "part": "Nasi biru 1.5 cawan",
+   "kcal": 300
+  },
+  {
+   "part": "Daging bakar (~100 g)",
+   "kcal": 200
+  },
+  {
+   "part": "Kerisik / sambal kelapa",
+   "kcal": 110
+  },
+  {
+   "part": "Ulam, budu & sambal",
+   "kcal": 40
+  }
+ ],
+ "variants": [
+  {
+   "name": "Nasi kerabu ayam percik",
+   "kcal": 700
+  },
+  {
+   "name": "Nasi kerabu ikan bakar",
+   "kcal": 580
+  },
+  {
+   "name": "Nasi kerabu ayam goreng",
+   "kcal": 800
+  },
+  {
+   "name": "Tambah solok lada 1 biji",
+   "kcal": 150
+  }
+ ],
+ "diet": "Boleh, nasi kerabu sebenarnya antara nasi campur yang lebih seimbang. Ia ada banyak ulam, protein daging dan nasi. Cuma porsi nasi dan kerisik selalunya banyak, dan solok lada atau keropok tambah kalori dengan cepat. Jadikan ia makan tengah hari utama dan pastikan makan malam lebih ringan.",
+ "tips": [
+  "Minta nasi separuh dan tambah ulam lebih, peniaga selalunya okay.",
+  "Kurangkan kerisik atau sambal kelapa, ambil budu dan sambal secukup rasa.",
+  "Skip solok lada dan keropok, pilih daging yang kurang lemak."
+ ],
+ "swap": {
+  "name": "Nasi kerabu ikan bakar, nasi separuh, ulam lebih",
+  "kcal": 450,
+  "why": "Ikan bakar lebih kurang lemak dari daging bakar, dan kurang nasi jimat ~150 kcal. Protein masih cukup, ulam buat kenyang."
+ },
+ "faq": [
+  {
+   "q": "Kenapa nasi kerabu warna biru?",
+   "a": "Warna biru datang dari bunga telang yang direndam atau dimasak bersama nasi. Ia pewarna semula jadi."
+  },
+  {
+   "q": "Ulam apa yang biasa ada dalam nasi kerabu?",
+   "a": "Biasanya daun kesum, kacang botol, taugeh, timun, daun kaduk, serai dan bunga kantan yang dihiris halus."
+  },
+  {
+   "q": "Nasi kerabu ni asal dari negeri mana?",
+   "a": "Nasi kerabu sinonim dengan Kelantan dan Terengganu, tapi sekarang mudah dijumpai di seluruh Malaysia."
+  }
+ ],
+ "check": "",
+ "problems": []
+}

@@ -25,7 +25,7 @@
  "variants": [
   {
    "name": "Tosai kosong",
-   "kcal": 180
+   "kcal": 150
   },
   {
    "name": "Tosai telur bawang",
@@ -48,7 +48,7 @@
  ],
  "swap": {
   "name": "Tosai kosong + telur rebus",
-  "kcal": 250,
+  "kcal": 225,
   "why": "Protein lebih kurang sama, tapi telur tak dimasak dengan minyak. Sesuai kalau nak jimat sikit lagi."
  },
  "faq": [

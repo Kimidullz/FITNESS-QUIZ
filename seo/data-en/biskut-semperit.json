@@ -1,0 +1,67 @@
+{
+ "slug": "biskut-semperit",
+ "name_en": "Biskut semperit",
+ "serving_en": "5 pieces",
+ "intro": "5 pieces of biskut semperit have an estimated 150 kcal. Most calories come from the butter or margarine and flour, which give it that melt-in-your-mouth texture.",
+ "breakdown": [
+  {
+   "part": "Butter / margarine / ghee",
+   "kcal": 70
+  },
+  {
+   "part": "Wheat flour & cornflour",
+   "kcal": 55
+  },
+  {
+   "part": "Icing sugar",
+   "kcal": 20
+  },
+  {
+   "part": "Cherry / topping",
+   "kcal": 5
+  }
+ ],
+ "variants": [
+  {
+   "name": "Milk semperit (1 piece)",
+   "kcal": 32
+  },
+  {
+   "name": "Semperit with cherry (1 piece)",
+   "kcal": 31
+  },
+  {
+   "name": "Pure butter semperit (1 piece)",
+   "kcal": 35
+  },
+  {
+   "name": "Semperit 10 pieces",
+   "kcal": 300
+  }
+ ],
+ "diet": "Yes, as long as you count how many. The problem is semperit is small and light, so it's easy to finish 15 without noticing. 5 pieces still fit fine in your daily budget. Just don't eat straight from the jar while chatting.",
+ "tips": [
+  "Put 5 pieces on a small plate and close the jar.",
+  "Have it with teh O or kopi O kosong, not sweet drinks.",
+  "Eat it after a main meal with protein, not on an empty stomach."
+ ],
+ "swap": {
+  "name": "Roasted peanuts, 1 small handful (15 g)",
+  "kcal": 90,
+  "why": "Crunchy and more filling because of the protein and fibre."
+ },
+ "faq": [
+  {
+   "q": "Why does biskut semperit melt in your mouth?",
+   "a": "Because of the high fat ratio and the use of cornflour or rice flour. The texture is crumbly and soft."
+  },
+  {
+   "q": "Is semperit tastier with butter or ghee?",
+   "a": "Butter gives a milky aroma. Ghee gives a more classic aroma. Calories are about the same."
+  },
+  {
+   "q": "How long does biskut semperit last?",
+   "a": "In an airtight jar, usually 3 to 4 weeks. Keep away from damp places."
+  }
+ ]
+}

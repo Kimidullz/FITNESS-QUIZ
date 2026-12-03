@@ -1,0 +1,25 @@
+{
+ "files": [
+  "en/eat-out/buffet-hotel.json",
+  "en/eat-out/food-court.json",
+  "en/eat-out/hentian-rnr.json",
+  "en/eat-out/kedai-kopi-moden.json",
+  "en/eat-out/kenduri.json",
+  "en/eat-out/kfc.json",
+  "en/eat-out/kopitiam.json",
+  "en/eat-out/mamak.json",
+  "en/eat-out/mcdonalds.json",
+  "en/eat-out/nasi-campur.json",
+  "en/eat-out/pasar-malam.json",
+  "en/eat-out/pizza.json"
+ ],
+ "issues": [
+  {
+   "file": "en/eat-out/kfc.json",
+   "field": "careful[3].why",
+   "severity": "medium",
+   "problem": "The combo is 1300 kcal, which is about 65% of a 2000 kcal day, so calling it 'almost half' contradicts the number.",
+   "fix": "Around 60-65% of your daily calories in one meal. Save it for once in a while."
+  }
+ ]
+}

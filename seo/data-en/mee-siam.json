@@ -1,0 +1,67 @@
+{
+ "slug": "mee-siam",
+ "name_en": "Mee siam",
+ "serving_en": "1 plate",
+ "intro": "A plate of fried mee siam is roughly 500 kcal (estimate). Most of the calories come from the bihun and cooking oil, followed by the egg and sambal.",
+ "breakdown": [
+  {
+   "part": "Fried bihun, 1.5 cups including oil",
+   "kcal": 300
+  },
+  {
+   "part": "Telur dadar or boiled egg",
+   "kcal": 80
+  },
+  {
+   "part": "Small prawns and tauhu",
+   "kcal": 60
+  },
+  {
+   "part": "Sambal and cili boh",
+   "kcal": 60
+  }
+ ],
+ "variants": [
+  {
+   "name": "Mee siam with gravy (Singapore style)",
+   "kcal": 450
+  },
+  {
+   "name": "Add a fried egg (telur mata)",
+   "kcal": 590
+  },
+  {
+   "name": "Add 1 piece ayam goreng",
+   "kcal": 770
+  },
+  {
+   "name": "Small kenduri pack",
+   "kcal": 300
+  }
+ ],
+ "diet": "Yes, you can still eat mee siam while losing weight. It's high in carbs and fairly low in protein, so you may get hungry again quickly. Better to add protein and veg so it keeps you full. Watch the portion and don't make it a daily thing.",
+ "tips": [
+  "Ask for less oil when you order at the stall.",
+  "Add a boiled egg or ayam bakar for protein.",
+  "Ask for extra taugeh and kucai so your plate looks full."
+ ],
+ "swap": {
+  "name": "Half portion mee siam + 2 boiled eggs + extra taugeh",
+  "kcal": 400,
+  "why": "Fewer carbs and less oil, but more protein so you stay full longer."
+ },
+ "faq": [
+  {
+   "q": "Is mee siam originally from Thailand?",
+   "a": "Even though it's called 'siam', mee siam is popular in Malaysia and Singapore in a local style. There's a dry fried version and a version with gravy."
+  },
+  {
+   "q": "Can I keep fried mee siam for tomorrow?",
+   "a": "Yes, keep it in a covered container in the fridge and finish it within a day or two. Reheat it properly before eating."
+  },
+  {
+   "q": "Is mee siam okay for breakfast?",
+   "a": "Sure, just add an egg so you get some protein. A breakfast with protein usually keeps you less hungry before lunch."
+  }
+ ]
+}

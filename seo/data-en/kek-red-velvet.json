@@ -1,0 +1,55 @@
+{
+ "slug": "kek-red-velvet",
+ "name_en": "Red velvet cake",
+ "serving_en": "1 slice",
+ "intro": "A slice of red velvet cake has about 420 kcal (estimate). The calories come from the sweet sponge and the cream cheese frosting, which is high in fat and sugar.",
+ "breakdown": [
+  {
+   "part": "Red velvet sponge",
+   "kcal": 230
+  },
+  {
+   "part": "Cream cheese frosting",
+   "kcal": 190
+  }
+ ],
+ "variants": [
+  {
+   "name": "Large café slice",
+   "kcal": 550
+  },
+  {
+   "name": "Red velvet cupcake",
+   "kcal": 280
+  },
+  {
+   "name": "Half slice (shared)",
+   "kcal": 210
+  }
+ ],
+ "diet": "Yes, cake can fit into your diet too. The key is how often and how big. One slice is about the same calories as a plate of rice with lauk, but less filling. Enjoy it at events or on weekends, and share if you can.",
+ "tips": [
+  "Share a slice with your partner or a friend.",
+  "Scrape off some of the thick frosting on the side.",
+  "Pair with kopi O or teh O kosong, not a sweet drink."
+ ],
+ "swap": {
+  "name": "Small red velvet cupcake",
+  "kcal": 200,
+  "why": "Same taste in a smaller portion, so it's easier to control."
+ },
+ "faq": [
+  {
+   "q": "Why is red velvet cake red?",
+   "a": "Most cakes today use red food colouring. Traditionally, the reddish colour came from cocoa reacting with buttermilk."
+  },
+  {
+   "q": "Does red velvet taste like chocolate?",
+   "a": "It has a light cocoa taste, a slight tang from buttermilk, and richness from the cream cheese frosting."
+  },
+  {
+   "q": "Do I need to keep red velvet cake in the fridge?",
+   "a": "Yes, because cream cheese frosting spoils easily. Take it out 15-20 minutes before eating so it softens."
+  }
+ ]
+}

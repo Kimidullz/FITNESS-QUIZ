@@ -1,0 +1,62 @@
+{
+ "slug": "cucur-badak",
+ "intro": "Sebiji cucur badak memberi anggaran 180 kcal. Kebanyakan kalori datang daripada doh keledek bertepung dan minyak goreng, ditambah inti kelapa sambal.",
+ "protein_g": 3,
+ "carbs_g": 24,
+ "fat_g": 8,
+ "breakdown": [
+  {
+   "part": "Doh keledek dan tepung",
+   "kcal": 90
+  },
+  {
+   "part": "Inti kelapa dan udang kering",
+   "kcal": 50
+  },
+  {
+   "part": "Minyak yang diserap semasa menggoreng",
+   "kcal": 40
+  }
+ ],
+ "variants": [
+  {
+   "name": "Cucur badak saiz kecil (kenduri)",
+   "kcal": 120
+  },
+  {
+   "name": "Cucur badak saiz besar gerai",
+   "kcal": 250
+  },
+  {
+   "name": "Dicicah sos cili",
+   "kcal": 200
+  }
+ ],
+ "diet": "Boleh, sebiji cucur badak masih okay dalam plan turun berat. Masalahnya, ia kecil dan sedap, jadi senang makan tiga empat biji dengan teh tarik. Protein pula rendah, jadi tak berapa mengenyangkan. Ambil sebiji dan pasangkan dengan minuman kosong.",
+ "tips": [
+  "Ambil satu biji sahaja dan makan perlahan-lahan.",
+  "Letak atas tisu dulu untuk serap minyak berlebihan.",
+  "Pasangkan dengan telur rebus atau kopi O kosong, bukan teh tarik manis."
+ ],
+ "swap": {
+  "name": "Keledek rebus 1 biji sederhana",
+  "kcal": 110,
+  "why": "Rasa manis keledek masih ada, tapi tanpa minyak goreng."
+ },
+ "faq": [
+  {
+   "q": "Kenapa dipanggil cucur badak?",
+   "a": "Ramai kata sebab bentuknya bulat, besar dan kasar macam badak. Ia kuih tradisional yang popular untuk minum petang."
+  },
+  {
+   "q": "Cucur badak dibuat daripada apa?",
+   "a": "Doh keledek dicampur tepung, diisi kelapa parut yang dimasak dengan udang kering dan cili, kemudian digoreng."
+  },
+  {
+   "q": "Boleh buat cucur badak guna air fryer?",
+   "a": "Boleh, sapu sedikit minyak di luar dan bakar sampai garing. Teksturnya kurang rangup tapi minyaknya jauh berkurang."
+  }
+ ],
+ "check": "",
+ "problems": []
+}

@@ -1,0 +1,70 @@
+{
+ "slug": "ladu",
+ "intro": "Dua biji ladu ada anggaran 280 kcal, lebih kurang 140 kcal sebiji. Kalori paling banyak datang dari minyak sapi (ghee) dan gula.",
+ "protein_g": 4,
+ "carbs_g": 32,
+ "fat_g": 15,
+ "breakdown": [
+  {
+   "part": "Tepung kacang kuda (besan)",
+   "kcal": 100
+  },
+  {
+   "part": "Minyak sapi (ghee)",
+   "kcal": 110
+  },
+  {
+   "part": "Gula",
+   "kcal": 60
+  },
+  {
+   "part": "Gajus & kismis",
+   "kcal": 10
+  }
+ ],
+ "variants": [
+  {
+   "name": "1 biji ladu",
+   "kcal": 140
+  },
+  {
+   "name": "Motichoor ladu (2 biji)",
+   "kcal": 300
+  },
+  {
+   "name": "Rava ladu (2 biji)",
+   "kcal": 260
+  },
+  {
+   "name": "Ladu kelapa (2 biji)",
+   "kcal": 240
+  }
+ ],
+ "diet": "Boleh, ladu memang sebahagian daripada sambutan Deepavali. Ia padat kalori sebab ghee dan gula, jadi sebiji pun dah macam satu snek penuh. Nikmati 1 biji dengan perlahan, terutamanya kalau ada banyak muruku dan manisan lain di rumah. Kekalkan makanan utama dengan protein dan sayur.",
+ "tips": [
+  "Ambil 1 biji dulu dan tunggu 10 minit sebelum ambil lagi.",
+  "Kongsi separuh dengan pasangan atau anak.",
+  "Pilih ladu saiz kecil bila beli atau buat sendiri."
+ ],
+ "swap": {
+  "name": "1 biji ladu + segelas teh tanpa gula",
+  "kcal": 140,
+  "why": "Masih dapat rasa manis Deepavali dengan separuh kalori, dan teh bantu rasa puas."
+ },
+ "faq": [
+  {
+   "q": "Ladu diperbuat daripada apa?",
+   "a": "Ladu biasa guna tepung kacang kuda (besan), ghee dan gula. Ada juga versi rava (semolina), kelapa dan motichoor."
+  },
+  {
+   "q": "Ladu tahan berapa lama?",
+   "a": "Ladu besan biasanya tahan 1-2 minggu dalam bekas kedap udara di suhu bilik."
+  },
+  {
+   "q": "Apa beza motichoor ladu dengan ladu biasa?",
+   "a": "Motichoor dibuat daripada butiran boondi kecil yang digoreng dan direndam sirap, jadi lebih lembut dan manis."
+  }
+ ],
+ "check": "",
+ "problems": []
+}

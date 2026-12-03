@@ -1,0 +1,25 @@
+{
+ "files": [
+  "wanita/intermittent-fasting-wanita-bekerja.json",
+  "wanita/kalori-wanita-sehari.json",
+  "wanita/kenapa-susah-turun-berat-wanita-bekerja.json",
+  "wanita/kerja-shift-turun-berat.json",
+  "wanita/kitaran-haid-dan-berat.json",
+  "wanita/kuih-dan-makanan-free-di-pejabat.json",
+  "wanita/langkah-harian-kerja-duduk.json",
+  "wanita/lapar-petang-3-petang.json",
+  "wanita/lemak-perut-wanita.json",
+  "wanita/lengan-dan-peha-wanita.json",
+  "wanita/lunch-luar-pejabat.json",
+  "wanita/makan-luar-dengan-kawan.json"
+ ],
+ "issues": [
+  {
+   "file": "wanita/intermittent-fasting-wanita-bekerja.json",
+   "field": "faq[1].a",
+   "severity": "low",
+   "problem": "The teh tarik estimate (120-150 kcal) does not match the 150-200 kcal range used on other pages of the site for the same drink.",
+   "fix": "Satu cawan teh tarik anggaran 150-200 kalori."
+  }
+ ]
+}

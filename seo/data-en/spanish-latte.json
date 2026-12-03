@@ -1,0 +1,67 @@
+{
+ "slug": "spanish-latte",
+ "name_en": "Iced Spanish latte",
+ "serving_en": "1 medium cup",
+ "intro": "A medium iced Spanish latte is roughly 280 kcal (estimate). Most of the calories come from condensed milk and full cream milk, not the coffee.",
+ "breakdown": [
+  {
+   "part": "Full cream milk (~180 ml)",
+   "kcal": 115
+  },
+  {
+   "part": "Sweetened condensed milk (~2 tablespoons)",
+   "kcal": 130
+  },
+  {
+   "part": "Extra sugar syrup (if added)",
+   "kcal": 30
+  },
+  {
+   "part": "Espresso, 2 shots",
+   "kcal": 5
+  }
+ ],
+ "variants": [
+  {
+   "name": "Large Spanish latte",
+   "kcal": 380
+  },
+  {
+   "name": "Spanish latte with oat milk",
+   "kcal": 290
+  },
+  {
+   "name": "Less sweet Spanish latte",
+   "kcal": 220
+  },
+  {
+   "name": "Regular iced latte, no sugar",
+   "kcal": 130
+  }
+ ],
+ "diet": "Yes, but count it as a snack, not just a drink. 280 kcal is about the same as a small plate of rice. If you have one every day, it can easily push your daily calories over without you noticing. Get a small size, ask for less sweet, and make it a treat a few times a week.",
+ "tips": [
+  "Ask for 'less sweet' or half the condensed milk. That can save 50-80 kcal.",
+  "Get a small or medium size, don't upsize.",
+  "Don't pair it with cake or pastries. If you're hungry, have a boiled egg or fruit."
+ ],
+ "swap": {
+  "name": "Iced latte without sugar",
+  "kcal": 130,
+  "why": "You still get that milky coffee taste and protein from the milk, at about half the calories since there's no condensed milk."
+ },
+ "faq": [
+  {
+   "q": "What's the difference between Spanish latte and a regular latte?",
+   "a": "Spanish latte uses sweetened condensed milk for a rich, sweet taste. A regular latte is just espresso and fresh milk with no sugar."
+  },
+  {
+   "q": "Does Spanish latte have a lot of caffeine?",
+   "a": "It usually has 1-2 shots of espresso, about 60-130 mg of caffeine. If you're sensitive, avoid drinking it late in the afternoon."
+  },
+  {
+   "q": "Can I make Spanish latte at home?",
+   "a": "Yes. Brew strong coffee, add fresh milk and a little condensed milk. Making it yourself makes it easy to control how sweet it is."
+  }
+ ]
+}

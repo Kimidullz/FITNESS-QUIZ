@@ -1,0 +1,25 @@
+{
+ "files": [
+  "makan-luar/kedai-kopi-moden.json",
+  "makan-luar/kenduri.json",
+  "makan-luar/kfc.json",
+  "makan-luar/kopitiam.json",
+  "makan-luar/mamak.json",
+  "makan-luar/mcdonalds.json",
+  "makan-luar/nasi-campur.json",
+  "makan-luar/pasar-malam.json",
+  "makan-luar/pizza.json",
+  "makan-luar/restoran-cina.json",
+  "makan-luar/restoran-jepun.json",
+  "makan-luar/restoran-thai.json"
+ ],
+ "issues": [
+  {
+   "file": "makan-luar/kfc.json",
+   "field": "careful[3].why",
+   "severity": "low",
+   "problem": "The combo is about 1300 kcal, which is roughly 65% of a typical 2000 kcal day, so 'hampir separuh' (almost half) understates it.",
+   "fix": "Hampir dua pertiga kalori harian dalam satu hidangan. Simpan untuk sekali-sekala."
+  }
+ ]
+}

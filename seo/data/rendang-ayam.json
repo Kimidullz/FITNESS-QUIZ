@@ -1,0 +1,66 @@
+{
+ "slug": "rendang-ayam",
+ "intro": "Satu ketul rendang ayam dengan kuah ada anggaran 320 kcal. Kebanyakan kalori datang dari kulit ayam, santan dan kerisik dalam kuah.",
+ "protein_g": 24,
+ "carbs_g": 8,
+ "fat_g": 21,
+ "breakdown": [
+  {
+   "part": "Ayam 1 ketul (dengan kulit)",
+   "kcal": 170
+  },
+  {
+   "part": "Kuah santan & kerisik",
+   "kcal": 120
+  },
+  {
+   "part": "Minyak tumis rempah",
+   "kcal": 30
+  }
+ ],
+ "variants": [
+  {
+   "name": "Rendang ayam tanpa kulit",
+   "kcal": 260
+  },
+  {
+   "name": "Rendang ayam + nasi putih 1 cawan",
+   "kcal": 560
+  },
+  {
+   "name": "Rendang ayam + 6 potong ketupat",
+   "kcal": 480
+  },
+  {
+   "name": "Rendang daging 1 hidangan",
+   "kcal": 350
+  }
+ ],
+ "diet": "Boleh, rendang ayam memang boleh masuk dalam pelan turun berat. Ayam bagi protein yang bagus untuk kenyang lama. Yang perlu dijaga ialah kuah dan pasangan karbonya, sebab santan dan kerisik cepat tambah kalori. Ambil 1 ketul, kuah sikit, dan seimbangkan dengan sayur.",
+ "tips": [
+  "Buang kulit ayam sebelum makan, jimat anggaran 60 kcal.",
+  "Ambil kuah 1-2 sudu sahaja, jangan banjirkan nasi.",
+  "Pasangkan dengan ulam atau sayur goreng sikit minyak supaya pinggan lebih kenyang."
+ ],
+ "swap": {
+  "name": "Ayam masak kicap (1 ketul, tanpa kulit)",
+  "kcal": 220,
+  "why": "Rasa masih sedap dan berempah, tapi tiada santan dan kerisik, jadi lemak jauh lebih rendah."
+ },
+ "faq": [
+  {
+   "q": "Rendang ayam tahan berapa lama dalam peti sejuk?",
+   "a": "Biasanya tahan 3-4 hari dalam peti sejuk jika disimpan dalam bekas bertutup. Panaskan sampai betul-betul panas sebelum makan."
+  },
+  {
+   "q": "Kenapa rendang lebih sedap esok hari?",
+   "a": "Rempah dan kerisik sempat meresap lebih dalam ke dalam ayam. Kuah pun jadi lebih pekat."
+  },
+  {
+   "q": "Apa beza rendang dengan kari ayam?",
+   "a": "Rendang dimasak lebih lama sampai kuah kering dan pekat, guna kerisik. Kari lebih berkuah dan biasanya tiada kerisik."
+  }
+ ],
+ "check": "",
+ "problems": []
+}

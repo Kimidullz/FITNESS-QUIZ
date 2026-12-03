@@ -1,0 +1,66 @@
+{
+ "slug": "log-cake",
+ "intro": "Satu hiris log cake ada anggaran 380 kcal. Kebanyakan kalori datang dari krim mentega atau ganache yang tebal.",
+ "protein_g": 5,
+ "carbs_g": 44,
+ "fat_g": 20,
+ "breakdown": [
+  {
+   "part": "Kek span coklat",
+   "kcal": 150
+  },
+  {
+   "part": "Krim mentega / ganache",
+   "kcal": 180
+  },
+  {
+   "part": "Hiasan (gula aising, meringue)",
+   "kcal": 50
+  }
+ ],
+ "variants": [
+  {
+   "name": "Hiris nipis (separuh)",
+   "kcal": 200
+  },
+  {
+   "name": "Log cake krim segar",
+   "kcal": 320
+  },
+  {
+   "name": "Log cake cheese",
+   "kcal": 450
+  },
+  {
+   "name": "Log cake aiskrim",
+   "kcal": 300
+  }
+ ],
+ "diet": "Boleh, log cake memang simbol Krismas dan sedap dikongsi. Satu hiris tebal hampir sama kalori dengan satu hidangan nasi, sebab krimnya padat. Pilih hiris nipis dan makan selepas hidangan utama. Esoknya kembali ke rutin biasa, tak perlu rasa bersalah.",
+ "tips": [
+  "Minta hiris nipis atau kongsi satu hiris berdua.",
+  "Kikis sedikit lapisan krim di luar jika terlalu tebal.",
+  "Makan selepas hidangan utama, bukan sebagai snek ketika lapar."
+ ],
+ "swap": {
+  "name": "Log cake hiris nipis + buah beri atau strawberi",
+  "kcal": 230,
+  "why": "Masih rasa meriah Krismas, separuh kalori, dan buah tambah warna serta serat."
+ },
+ "faq": [
+  {
+   "q": "Kenapa kek Krismas berbentuk kayu balak?",
+   "a": "Ia berasal dari tradisi Eropah membakar kayu balak Yule masa Krismas. Kek ini dihias supaya nampak macam kayu."
+  },
+  {
+   "q": "Log cake perlu simpan dalam peti sejuk?",
+   "a": "Ya, sebab ada krim. Biasanya tahan 3-4 hari dalam peti sejuk."
+  },
+  {
+   "q": "Apa beza log cake dengan Swiss roll?",
+   "a": "Asasnya sama, kek span digulung. Log cake dihias dengan krim tebal dan corak kulit kayu."
+  }
+ ],
+ "check": "",
+ "problems": []
+}

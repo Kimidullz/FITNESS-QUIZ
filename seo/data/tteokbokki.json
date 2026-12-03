@@ -1,0 +1,70 @@
+{
+ "slug": "tteokbokki",
+ "intro": "Sepinggan tteokbokki ada anggaran 450 kcal. Kebanyakan kalori datang daripada kek beras (tteok) dan sos gochujang yang manis.",
+ "protein_g": 10,
+ "carbs_g": 90,
+ "fat_g": 6,
+ "breakdown": [
+  {
+   "part": "Kek beras (tteok)",
+   "kcal": 300
+  },
+  {
+   "part": "Sos gochujang dan gula",
+   "kcal": 90
+  },
+  {
+   "part": "Fish cake (odeng)",
+   "kcal": 50
+  },
+  {
+   "part": "Minyak dan daun bawang",
+   "kcal": 10
+  }
+ ],
+ "variants": [
+  {
+   "name": "Tteokbokki keju",
+   "kcal": 600
+  },
+  {
+   "name": "Rabokki (dengan ramyeon)",
+   "kcal": 700
+  },
+  {
+   "name": "Tambah telur rebus",
+   "kcal": 520
+  },
+  {
+   "name": "Rose tteokbokki (sos krim)",
+   "kcal": 650
+  }
+ ],
+ "diet": "Boleh, sebagai makanan sesekali atau dikongsi. Tteokbokki hampir semuanya karbohidrat dan protein sangat sedikit. Jadi ia senang dimakan banyak tapi tak lama kenyang. Kongsi satu pinggan dan tambah protein di sebelah.",
+ "tips": [
+  "Kongsi sepinggan dengan kawan sebagai snek.",
+  "Tambah telur rebus atau fish cake lebih untuk protein.",
+  "Elak versi keju atau sos krim kalau nak jimat kalori."
+ ],
+ "swap": {
+  "name": "Kimbap telur dan sayur, separuh gulung",
+  "kcal": 250,
+  "why": "Masih rasa Korea, ada sayur dan telur, porsi lebih senang dikawal."
+ },
+ "faq": [
+  {
+   "q": "Tteokbokki diperbuat daripada apa?",
+   "a": "Kek beras kenyal yang dimasak dalam sos gochujang pedas manis, biasanya dengan fish cake."
+  },
+  {
+   "q": "Tteokbokki pedas sangat ke?",
+   "a": "Bergantung kedai. Ada versi pedas sederhana dan versi sangat pedas."
+  },
+  {
+   "q": "Boleh buat tteokbokki sendiri kat rumah?",
+   "a": "Boleh. Tteok sejuk beku dan gochujang dijual di kedai runcit Korea dan pasar raya besar."
+  }
+ ],
+ "check": "",
+ "problems": []
+}

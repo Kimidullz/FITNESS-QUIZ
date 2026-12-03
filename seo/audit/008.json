@@ -1,0 +1,32 @@
+{
+ "files": [
+  "data/karipap.json",
+  "data/kaya-toast-set.json",
+  "data/kebab-ayam.json",
+  "data/kek-batik.json",
+  "data/kek-buah.json",
+  "data/kek-cawan.json",
+  "data/kek-coklat.json",
+  "data/kek-lapis-sarawak.json",
+  "data/kek-pisang.json",
+  "data/kek-red-velvet.json",
+  "data/keledek-rebus.json",
+  "data/kentang-goreng.json"
+ ],
+ "issues": [
+  {
+   "file": "data/kebab-ayam.json",
+   "field": "faq[2].a",
+   "severity": "low",
+   "problem": "The answer says one kebab is enough as a meal for many people, which is garbled and contradicts the page's 550 kcal per-kebab meal framing.",
+   "fix": "Satu biji dengan air kosong dah cukup sebagai satu hidangan untuk seorang."
+  },
+  {
+   "file": "data/kek-red-velvet.json",
+   "field": "tips[2]",
+   "severity": "low",
+   "problem": "The English word 'Pair' appears inside a Bahasa Malaysia page.",
+   "fix": "Minum kopi O atau teh O kosong bersama, bukan minuman manis."
+  }
+ ]
+}

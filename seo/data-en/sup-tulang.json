@@ -1,0 +1,67 @@
+{
+ "slug": "sup-tulang",
+ "name_en": "Sup tulang (bone soup)",
+ "serving_en": "1 bowl",
+ "intro": "A bowl of sup tulang has an estimated 400 kcal. Most of the calories come from the meat and fat on the bones, plus the marrow that melts into the soup.",
+ "breakdown": [
+  {
+   "part": "Meat on the bones",
+   "kcal": 180
+  },
+  {
+   "part": "Marrow and fat",
+   "kcal": 120
+  },
+  {
+   "part": "Spiced soup, potato and carrot",
+   "kcal": 60
+  },
+  {
+   "part": "Oil for sautéing",
+   "kcal": 40
+  }
+ ],
+ "variants": [
+  {
+   "name": "With 2 slices of roti benggali",
+   "kcal": 550
+  },
+  {
+   "name": "With 1 cup white rice",
+   "kcal": 600
+  },
+  {
+   "name": "Sup tulang merah (Johor style)",
+   "kcal": 500
+  },
+  {
+   "name": "Chicken soup, 1 bowl",
+   "kcal": 250
+  }
+ ],
+ "diet": "Yes. Sup tulang is high in protein and usually keeps you full for a long time. But the fat and marrow can push the calories up quickly. Watch what you eat with it, because bread or rice can add another 150 to 200 kcal.",
+ "tips": [
+  "Skim off the layer of oil floating on top before eating.",
+  "Choose one slice of bread or half a portion of rice, not both.",
+  "Ask for more vegetables or potato in the soup so you feel fuller."
+ ],
+ "swap": {
+  "name": "Chicken soup or beef soup without fatty bones",
+  "kcal": 250,
+  "why": "Still hot and soupy, but less fat from the marrow."
+ },
+ "faq": [
+  {
+   "q": "What bones are usually used for sup tulang?",
+   "a": "Usually beef or mutton bones, including marrow bones and ribs."
+  },
+  {
+   "q": "What's the difference between sup tulang and sup tulang merah?",
+   "a": "Johor's sup tulang merah uses a thick red gravy made from chilli sauce and tomato, and is usually eaten with bread."
+  },
+  {
+   "q": "Is sup tulang soup high in salt?",
+   "a": "Shop soups are usually quite salty. To cut down, drink only half the soup."
+  }
+ ]
+}

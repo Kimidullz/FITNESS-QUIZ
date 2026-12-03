@@ -1,0 +1,32 @@
+{
+ "files": [
+  "data/sup-tulang.json",
+  "data/sushi.json",
+  "data/susu-kotak-coklat.json",
+  "data/susu-kurma.json",
+  "data/susu-segar-rendah-lemak.json",
+  "data/tart-nanas.json",
+  "data/tauge-goreng.json",
+  "data/tauhu-bakar.json",
+  "data/teh-ais-limau.json",
+  "data/teh-c-special.json",
+  "data/teh-halia.json",
+  "data/teh-o-ais.json"
+ ],
+ "issues": [
+  {
+   "file": "data/tauhu-bakar.json",
+   "field": "variants[3].name",
+   "severity": "medium",
+   "problem": "The variant name 'kuah asing' is a garbled term; the sauce is the peanut kuah kacang, as used elsewhere on the page.",
+   "fix": "Tauhu bakar kuah kacang, guna separuh"
+  },
+  {
+   "file": "data/susu-segar-rendah-lemak.json",
+   "field": "diet",
+   "severity": "low",
+   "problem": "Says this milk is a good choice for losing weight, which is a weight-loss claim about a product.",
+   "fix": "Boleh, susu rendah lemak pilihan minuman yang ringan dan ada protein serta kalsium. Kalorinya sederhana, lebih baik dari teh tarik atau minuman manis. Cuma pilih yang tawar, bukan versi berperisa yang tambah gula."
+  }
+ ]
+}

@@ -1,0 +1,66 @@
+{
+ "slug": "ramyeon",
+ "intro": "Satu bungkus ramyeon ada anggaran 500 kcal. Kebanyakan kalori datang daripada mi yang telah digoreng dan sedikit daripada perencah berminyak.",
+ "protein_g": 10,
+ "carbs_g": 78,
+ "fat_g": 17,
+ "breakdown": [
+  {
+   "part": "Mi ramyeon",
+   "kcal": 430
+  },
+  {
+   "part": "Perencah dan minyak",
+   "kcal": 55
+  },
+  {
+   "part": "Sayur kering",
+   "kcal": 15
+  }
+ ],
+ "variants": [
+  {
+   "name": "Tambah telur",
+   "kcal": 570
+  },
+  {
+   "name": "Tambah sekeping keju",
+   "kcal": 560
+  },
+  {
+   "name": "Ramyeon goreng ayam pedas",
+   "kcal": 530
+  },
+  {
+   "name": "Versi cawan kecil",
+   "kcal": 300
+  }
+ ],
+ "diet": "Boleh, sesekali. Ramyeon tinggi karbohidrat dan garam, tapi protein dan sayur sangat sedikit. Satu bungkus dah cukup untuk satu hidangan. Lebih baik tambah protein dan sayur daripada tambah bungkus kedua.",
+ "tips": [
+  "Pecahkan telur dan tambah sayur seperti kobis atau sawi.",
+  "Guna separuh perencah dan tak perlu habiskan kuah.",
+  "Kongsi satu bungkus dan tambah tauhu atau ayam."
+ ],
+ "swap": {
+  "name": "Sup mi kuning ayam dengan sayur",
+  "kcal": 400,
+  "why": "Lebih protein dan sayur, kuah pun tak sepekat perencah segera."
+ },
+ "faq": [
+  {
+   "q": "Apa beza ramyeon dan ramen?",
+   "a": "Ramyeon ialah mi segera Korea, biasanya pedas. Ramen ialah mi Jepun yang biasanya dimasak segar."
+  },
+  {
+   "q": "Kenapa orang Korea masukkan keju dalam ramyeon?",
+   "a": "Keju buat kuah lebih berkrim dan kurangkan rasa pedas."
+  },
+  {
+   "q": "Berapa lama nak masak ramyeon?",
+   "a": "Kebanyakan jenis dimasak 4 hingga 5 minit dalam air mendidih. Ikut arahan pada bungkusan."
+  }
+ ],
+ "check": "",
+ "problems": []
+}

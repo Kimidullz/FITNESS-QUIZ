@@ -1,0 +1,67 @@
+{
+ "slug": "ayam-panggang-krismas",
+ "name_en": "Roast chicken with potatoes and vegetables (Christmas dinner)",
+ "serving_en": "1 plate",
+ "intro": "One plate of roast chicken with potatoes and vegetables has an estimated 650 kcal. Most calories come from the chicken skin, roast potatoes and gravy.",
+ "breakdown": [
+  {
+   "part": "Quarter roast chicken (with skin)",
+   "kcal": 300
+  },
+  {
+   "part": "Roast potatoes",
+   "kcal": 200
+  },
+  {
+   "part": "Buttered vegetables",
+   "kcal": 70
+  },
+  {
+   "part": "Gravy",
+   "kcal": 80
+  }
+ ],
+ "variants": [
+  {
+   "name": "Skinless chicken breast + potatoes + vegetables",
+   "kcal": 480
+  },
+  {
+   "name": "With stuffing",
+   "kcal": 800
+  },
+  {
+   "name": "Creamy mashed potatoes instead of roast potatoes",
+   "kcal": 700
+  },
+  {
+   "name": "With cranberry sauce",
+   "kcal": 690
+  }
+ ],
+ "diet": "Yes, this is actually a fairly balanced festive meal. You get lots of protein from the chicken, carbs from the potatoes, plus vegetables. Calories go up when you add lots of skin, gravy and stuffing. Focus on the chicken and vegetables, and take just enough potatoes and gravy.",
+ "tips": [
+  "Choose the breast and remove the skin if you want it lighter.",
+  "Fill half your plate with vegetables first, then add potatoes.",
+  "Keep gravy on the side and dip, instead of pouring it over everything."
+ ],
+ "swap": {
+  "name": "Roast chicken breast + salad + a little potato",
+  "kcal": 450,
+  "why": "Still high in protein and filling, but less fat from the skin and gravy."
+ },
+ "faq": [
+  {
+   "q": "How long does it take to roast a whole chicken?",
+   "a": "A 1.5 kg chicken usually takes 1 hour 15 minutes to 1 hour 30 minutes at 200°C. Make sure the juices run clear when pierced."
+  },
+  {
+   "q": "How do I keep roast chicken from drying out?",
+   "a": "Marinate with a little oil and herbs, and rest the chicken 10-15 minutes after taking it out of the oven."
+  },
+  {
+   "q": "Can I use ayam kampung for roasting?",
+   "a": "Yes, but the meat is tougher. Roast it slower or boil it briefly first."
+  }
+ ]
+}

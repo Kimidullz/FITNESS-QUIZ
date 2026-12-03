@@ -1,0 +1,63 @@
+{
+ "slug": "bubur-pulut-hitam",
+ "name_en": "Bubur pulut hitam (black glutinous rice porridge)",
+ "serving_en": "1 bowl",
+ "intro": "One bowl of bubur pulut hitam has about 280 kcal (estimate). Most of the calories come from the black glutinous rice and sugar, with santan adding fat on top.",
+ "breakdown": [
+  {
+   "part": "Cooked pulut hitam (~1 cup)",
+   "kcal": 150
+  },
+  {
+   "part": "Sugar / gula melaka",
+   "kcal": 60
+  },
+  {
+   "part": "Santan, 2-3 tbsp",
+   "kcal": 70
+  }
+ ],
+ "variants": [
+  {
+   "name": "No santan",
+   "kcal": 210
+  },
+  {
+   "name": "Extra santan",
+   "kcal": 340
+  },
+  {
+   "name": "Small bowl / cup",
+   "kcal": 150
+  },
+  {
+   "name": "Bubur pulut hitam with sweet potato",
+   "kcal": 320
+  }
+ ],
+ "diet": "Yes, especially in a small bowl. Bubur pulut hitam is lighter than many fried kuih. But it's still high in sugar and carbs, so it's not ideal as a big bowl every day. Treat it as dessert or a snack, not a meal replacement.",
+ "tips": [
+  "Ask for less santan, or santan on the side so you control it.",
+  "Share one bowl with your partner or kids.",
+  "If you cook it yourself, cut the sugar by a third. It still tastes good."
+ ],
+ "swap": {
+  "name": "Small bowl bubur pulut hitam, less santan",
+  "kcal": 150,
+  "why": "Same taste, just a smaller portion and less santan. You save almost half the calories."
+ },
+ "faq": [
+  {
+   "q": "Is pulut hitam healthier than white pulut?",
+   "a": "Pulut hitam has more fibre and antioxidants because the bran isn't removed. But the calories are about the same, so portion still matters."
+  },
+  {
+   "q": "Why do I need to soak pulut hitam?",
+   "a": "Soaking overnight makes it soften faster and saves cooking time."
+  },
+  {
+   "q": "How long does bubur pulut hitam keep in the fridge?",
+   "a": "Usually 2-3 days in a covered container. Keep the santan separate so it doesn't spoil quickly."
+  }
+ ]
+}

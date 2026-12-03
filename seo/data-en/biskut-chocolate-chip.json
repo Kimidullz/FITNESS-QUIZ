@@ -1,0 +1,59 @@
+{
+ "slug": "biskut-chocolate-chip",
+ "name_en": "Chocolate chip cookies",
+ "serving_en": "3 pieces",
+ "intro": "Three small chocolate chip cookies have about 150 kcal (estimate). The calories come from flour, sugar, butter and chocolate chips.",
+ "breakdown": [
+  {
+   "part": "Flour and sugar",
+   "kcal": 85
+  },
+  {
+   "part": "Butter",
+   "kcal": 50
+  },
+  {
+   "part": "Chocolate chips",
+   "kcal": 15
+  }
+ ],
+ "variants": [
+  {
+   "name": "Large café-style chocolate chip cookie (1 piece)",
+   "kcal": 250
+  },
+  {
+   "name": "Small raya chocolate chip cookies (10 pieces)",
+   "kcal": 500
+  },
+  {
+   "name": "Oat chocolate chip cookies (3 pieces)",
+   "kcal": 160
+  }
+ ],
+ "diet": "Yes, if you control the portion. The problem with cookies is it's easy to eat without counting, especially from the jar or during raya. Three pieces is okay as a snack. Put them on a plate and keep the jar away from your work desk.",
+ "tips": [
+  "Take 2-3 pieces, put them on a plate and close the jar.",
+  "Have them with a glass of unsweetened milk or some fruit to feel fuller.",
+  "Don't keep cookies on your office desk. Out of sight, less munching."
+ ],
+ "swap": {
+  "name": "1 apple with 1 cookie",
+  "kcal": 130,
+  "why": "You still get the sweet cookie taste, but the fibre from the apple keeps you fuller."
+ },
+ "faq": [
+  {
+   "q": "Why do my chocolate chip cookies turn hard?",
+   "a": "Usually from overbaking or too much flour. Take them out when the edges are golden and the centre is still slightly soft."
+  },
+  {
+   "q": "How long do chocolate chip cookies last?",
+   "a": "In an airtight jar, usually 1-2 weeks. Keep air out so they don't go soft."
+  },
+  {
+   "q": "Can I replace butter with oil?",
+   "a": "Yes, but the texture will be denser and less rich. Calories are about the same since both are fats."
+  }
+ ]
+}

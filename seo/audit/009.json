@@ -1,0 +1,25 @@
+{
+ "files": [
+  "data/kerepek-pisang.json",
+  "data/kerepek-ubi.json",
+  "data/keropok-ikan.json",
+  "data/keropok-lekor.json",
+  "data/ketupat-palas.json",
+  "data/kiwi.json",
+  "data/kopi-ais.json",
+  "data/kopi-latte.json",
+  "data/kopi-o-kosong.json",
+  "data/kopi-o.json",
+  "data/kuaci.json",
+  "data/kuey-teow-goreng.json"
+ ],
+ "issues": [
+  {
+   "file": "data/kopi-latte.json",
+   "field": "tips[1] and tips[2] and diet",
+   "severity": "low",
+   "problem": "The BM page uses several English words (Skip, pump, venti, whipped cream) where Malay equivalents exist.",
+   "fix": "Tips[1]: \"Buang sirap perisa, atau minta separuh pam sahaja.\" Tips[2]: \"Pilih saiz kecil atau sederhana, bukan saiz besar.\" Diet: ganti \"whipped cream\" dengan \"krim putar\"."
+  }
+ ]
+}

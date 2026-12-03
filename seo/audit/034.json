@@ -1,0 +1,39 @@
+{
+ "files": [
+  "data-en/donut-gula.json",
+  "data-en/dragon-fruit.json",
+  "data-en/durian.json",
+  "data-en/epal.json",
+  "data-en/fish-and-chips.json",
+  "data-en/granola-dengan-yogurt.json",
+  "data-en/gulai-kawah-daging.json",
+  "data-en/hokkien-mee.json",
+  "data-en/horlicks-ais.json",
+  "data-en/hotdog.json",
+  "data-en/iced-chocolate.json",
+  "data-en/idli-dengan-chutney.json"
+ ],
+ "issues": [
+  {
+   "file": "data-en/dragon-fruit.json",
+   "field": "diet",
+   "severity": "medium",
+   "problem": "The sentence says eating the whole fruit saves calories, but the variants show a whole fruit is 140 kcal versus 70 kcal for half, so it contradicts the page's numbers.",
+   "fix": "Eat half a fruit for a lighter portion. Eating the whole fruit doubles the calories (about 140 kcal)."
+  },
+  {
+   "file": "data-en/durian.json",
+   "field": "faq[0].a",
+   "severity": "medium",
+   "problem": "The answer makes an unverified medical claim about durian and alcohol, presented as expert advice without evidence.",
+   "fix": "Durian and alcohol together can make you feel uncomfortable. Drink plenty of plain water and keep portions small."
+  },
+  {
+   "file": "data-en/hokkien-mee.json",
+   "field": "variants[2]",
+   "severity": "medium",
+   "problem": "Without kerak minyak is listed as 580 kcal, but the plate is 650 kcal and kerak minyak is 150 kcal, which would give about 500 kcal. The numbers contradict each other.",
+   "fix": "Without kerak minyak: anggaran 500 kcal (650 minus 150)."
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "slug": "kuih-bangkit",
+ "intro": "5 biji kuih bangkit ada anggaran 120 kcal. Kebanyakan kalori datang daripada tepung ubi atau sagu dan gula, dengan sedikit lemak daripada santan dan kuning telur.",
+ "protein_g": 1,
+ "carbs_g": 20,
+ "fat_g": 4,
+ "breakdown": [
+  {
+   "part": "Tepung ubi / sagu",
+   "kcal": 60
+  },
+  {
+   "part": "Gula",
+   "kcal": 30
+  },
+  {
+   "part": "Santan & kuning telur",
+   "kcal": 30
+  }
+ ],
+ "variants": [
+  {
+   "name": "Kuih bangkit 1 biji",
+   "kcal": 24
+  },
+  {
+   "name": "Segenggam (8 biji)",
+   "kcal": 190
+  },
+  {
+   "name": "Kuih bangkit 10 biji",
+   "kcal": 240
+  }
+ ],
+ "diet": "Boleh, okay. 5 biji cuma anggaran 120 kcal, lebih kurang sama dengan sebiji pisang besar. Masalahnya kuih bangkit sangat kecil dan cair di mulut, jadi senang termakan 15-20 biji tanpa sedar. Kira biji, bukan main ambil dari balang.",
+ "tips": [
+  "Ambil 5 biji letak dalam piring kecil, tutup balang dan bawa piring tu ke tempat duduk.",
+  "Makan dengan teh O atau kopi O kosong, bukan dengan air manis atau teh tarik.",
+  "Makan selepas hidangan utama yang ada protein, bukan masa perut kosong, supaya tak mudah tambah lagi."
+ ],
+ "swap": {
+  "name": "Kuih bangkit 3 biji + kacang tanah rebus 1 genggam kecil",
+  "kcal": 140,
+  "why": "Masih dapat rasa kuih raya, tapi kacang tambah protein dan serat supaya lebih kenyang."
+ },
+ "faq": [
+  {
+   "q": "Kuih bangkit dibuat daripada tepung apa?",
+   "a": "Biasanya tepung ubi kayu (tapioka) atau tepung sagu yang digoreng kering dulu, kemudian diuli dengan santan, gula dan kuning telur."
+  },
+  {
+   "q": "Kenapa kuih bangkit cair di mulut?",
+   "a": "Sebab tepung digoreng kering sampai ringan dan tiada gluten. Bila kena air liur, ia terus hancur."
+  },
+  {
+   "q": "Kuih bangkit tahan berapa lama?",
+   "a": "Dalam balang kedap udara, biasanya tahan beberapa minggu. Simpan jauh dari tempat lembap supaya tak lemau."
+  }
+ ],
+ "check": "",
+ "problems": []
+}

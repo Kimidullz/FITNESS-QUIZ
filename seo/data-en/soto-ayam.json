@@ -1,0 +1,71 @@
+{
+ "slug": "soto-ayam",
+ "name_en": "Soto ayam",
+ "serving_en": "1 bowl",
+ "intro": "A bowl of soto ayam is roughly 380 kcal (estimate). Most of the calories come from the nasi impit, shredded chicken and begedil. The soup itself is quite light.",
+ "breakdown": [
+  {
+   "part": "Nasi impit or ketupat",
+   "kcal": 150
+  },
+  {
+   "part": "Shredded chicken (ayam carik)",
+   "kcal": 90
+  },
+  {
+   "part": "1 begedil",
+   "kcal": 70
+  },
+  {
+   "part": "Soto soup",
+   "kcal": 50
+  },
+  {
+   "part": "Sambal kicap and fried shallots",
+   "kcal": 20
+  }
+ ],
+ "variants": [
+  {
+   "name": "Soto ayam with yellow mee",
+   "kcal": 450
+  },
+  {
+   "name": "Soto ayam with bihun",
+   "kcal": 400
+  },
+  {
+   "name": "Without begedil",
+   "kcal": 310
+  },
+  {
+   "name": "Add 2 begedil",
+   "kcal": 450
+  }
+ ],
+ "diet": "Yes, soto ayam is one of the more diet-friendly choices when eating out. The soup is broth-based, not santan, and you get protein from the chicken. Just watch the begedil and how much nasi impit you take. It works well as a light but filling dinner.",
+ "tips": [
+  "Ask for extra chicken and less nasi impit.",
+  "Take just one begedil, or skip it.",
+  "Sip the soup slowly. It helps you feel full for longer."
+ ],
+ "swap": {
+  "name": "Soto ayam without begedil, extra chicken, half nasi impit",
+  "kcal": 290,
+  "why": "More protein, fewer carbs and less oil, and it still tastes like soto."
+ },
+ "faq": [
+  {
+   "q": "Is soto ayam good to eat when you're sick?",
+   "a": "Many people like soto when they're unwell because the soup is hot and easy to swallow. But if you have a specific health condition, follow your doctor's advice."
+  },
+  {
+   "q": "What's the difference between soto ayam and sup ayam?",
+   "a": "Soto has spices like kunyit, serai and onions, and is usually eaten with nasi impit, taugeh and begedil. Sup ayam is simpler."
+  },
+  {
+   "q": "Is soto soup high in salt?",
+   "a": "Shop-bought soto soup is usually quite salty. If you're watching your salt, don't finish all the soup and go easy on the sambal kicap."
+  }
+ ]
+}

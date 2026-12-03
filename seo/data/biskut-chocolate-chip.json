@@ -1,0 +1,62 @@
+{
+ "slug": "biskut-chocolate-chip",
+ "intro": "Tiga keping biskut chocolate chip saiz kecil ada anggaran 150 kcal. Kalori datang dari tepung, gula, mentega dan cip coklat.",
+ "protein_g": 2,
+ "carbs_g": 20,
+ "fat_g": 7,
+ "breakdown": [
+  {
+   "part": "Tepung dan gula",
+   "kcal": 85
+  },
+  {
+   "part": "Mentega",
+   "kcal": 50
+  },
+  {
+   "part": "Cip coklat",
+   "kcal": 15
+  }
+ ],
+ "variants": [
+  {
+   "name": "Biskut chocolate chip besar ala kafe (1 keping)",
+   "kcal": 250
+  },
+  {
+   "name": "Biskut raya chocolate chip kecil (10 biji)",
+   "kcal": 500
+  },
+  {
+   "name": "Biskut chocolate chip oat (3 keping)",
+   "kcal": 160
+  }
+ ],
+ "diet": "Boleh, kalau porsi dikawal. Masalah biskut ialah senang makan tanpa kira, terutama dari balang atau masa raya. Tiga keping okay sebagai snek. Masukkan dalam piring dan simpan balang jauh dari meja kerja.",
+ "tips": [
+  "Ambil 2-3 keping, letak dalam piring, tutup balang.",
+  "Makan bersama segelas susu tanpa gula atau buah untuk lebih kenyang.",
+  "Jangan simpan biskut atas meja pejabat. Out of sight, kurang mengunyah."
+ ],
+ "swap": {
+  "name": "Sebiji epal dengan 1 keping biskut",
+  "kcal": 130,
+  "why": "Masih dapat rasa manis biskut, tapi serat dari epal buat lebih kenyang."
+ },
+ "faq": [
+  {
+   "q": "Kenapa biskut chocolate chip jadi keras?",
+   "a": "Biasanya sebab terlebih bakar atau terlebih tepung. Angkat bila tepi keemasan dan tengah masih lembut sedikit."
+  },
+  {
+   "q": "Berapa lama biskut chocolate chip tahan?",
+   "a": "Dalam balang kedap udara, biasanya 1-2 minggu. Elak kena udara supaya tak lemau."
+  },
+  {
+   "q": "Boleh ganti mentega dengan minyak?",
+   "a": "Boleh, tapi tekstur lebih padat dan rasa kurang lemak. Kalori lebih kurang sama sebab kedua-duanya lemak."
+  }
+ ],
+ "check": "",
+ "problems": []
+}

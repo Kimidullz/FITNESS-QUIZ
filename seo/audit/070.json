@@ -1,0 +1,25 @@
+{
+ "files": [
+  "banding/satay-ayam-vs-ayam-goreng.json",
+  "banding/shawarma-ayam-vs-burger-ayam.json",
+  "banding/sirap-bandung-vs-teh-ais-limau.json",
+  "banding/teh-tarik-vs-kopi-o.json",
+  "banding/teh-tarik-vs-teh-o-ais.json",
+  "banding/tosai-masala-vs-thosai-kosong.json",
+  "banding/wantan-mee-kering-vs-pan-mee-sup.json",
+  "makan-luar/7-eleven.json",
+  "makan-luar/bazar-ramadan.json",
+  "makan-luar/buffet-hotel.json",
+  "makan-luar/food-court.json",
+  "makan-luar/hentian-rnr.json"
+ ],
+ "issues": [
+  {
+   "file": "makan-luar/bazar-ramadan.json",
+   "field": "best[0].kcal",
+   "severity": "medium",
+   "problem": "Three medium dates (kurma) at 70 kcal understates a typical serving by well over 30%; 3 Medjool-type dates are closer to about 180-200 kcal.",
+   "fix": "200"
+  }
+ ]
+}

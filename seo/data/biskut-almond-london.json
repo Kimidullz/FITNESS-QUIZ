@@ -1,0 +1,62 @@
+{
+ "slug": "biskut-almond-london",
+ "intro": "3 biji biskut almond london ada anggaran 160 kcal. Kebanyakan kalori datang daripada salutan coklat dan biskut mentega, ditambah sedikit daripada kacang almond.",
+ "protein_g": 2,
+ "carbs_g": 16,
+ "fat_g": 10,
+ "breakdown": [
+  {
+   "part": "Salutan coklat",
+   "kcal": 60
+  },
+  {
+   "part": "Biskut mentega",
+   "kcal": 65
+  },
+  {
+   "part": "Kacang almond",
+   "kcal": 35
+  }
+ ],
+ "variants": [
+  {
+   "name": "Almond london 1 biji",
+   "kcal": 53
+  },
+  {
+   "name": "Almond london 5 biji",
+   "kcal": 270
+  },
+  {
+   "name": "Salutan coklat putih 3 biji",
+   "kcal": 170
+  }
+ ],
+ "diet": "Boleh, cuma ingat setiap biji anggaran 50 kcal lebih. Kombinasi coklat dan mentega memang tinggi lemak. 2-3 biji sebagai pencuci mulut okay, tapi elakkan jadikan ia snek sepanjang hari.",
+ "tips": [
+  "Ambil 2-3 biji, letak atas tisu, dan jangan duduk dekat balang.",
+  "Pilih yang saiz kecil kalau ada pilihan.",
+  "Minum air kosong segelas dulu sebelum ziarah rumah seterusnya supaya tak terlalu lapar."
+ ],
+ "swap": {
+  "name": "Almond panggang tanpa garam 10 biji",
+  "kcal": 70,
+  "why": "Dapat rangup dan rasa almond, dengan lebih banyak protein dan lemak baik, tanpa coklat dan gula."
+ },
+ "faq": [
+  {
+   "q": "Kenapa dipanggil almond london?",
+   "a": "Tiada asal-usul rasmi. Ramai percaya nama itu sekadar bunyi 'mewah' ala Barat yang popular sejak dulu."
+  },
+  {
+   "q": "Coklat apa yang sesuai untuk salutan?",
+   "a": "Biasanya guna coklat masakan (compound) kerana mudah keras dan tak cepat cair pada suhu bilik."
+  },
+  {
+   "q": "Kenapa salutan coklat jadi putih berbintik?",
+   "a": "Itu 'bloom' akibat perubahan suhu. Masih selamat dimakan, cuma rupa kurang cantik."
+  }
+ ],
+ "check": "",
+ "problems": []
+}

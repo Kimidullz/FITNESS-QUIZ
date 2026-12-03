@@ -1,0 +1,66 @@
+{
+ "slug": "chicken-katsu-don",
+ "intro": "Satu mangkuk chicken katsu don ada anggaran 800 kcal. Kebanyakan kalori datang daripada nasi yang banyak dan ayam bersalut tepung roti yang digoreng.",
+ "protein_g": 38,
+ "carbs_g": 95,
+ "fat_g": 30,
+ "breakdown": [
+  {
+   "part": "Nasi Jepun (~1.5 cawan)",
+   "kcal": 330
+  },
+  {
+   "part": "Ayam katsu goreng",
+   "kcal": 320
+  },
+  {
+   "part": "Telur dimasak dalam sos",
+   "kcal": 90
+  },
+  {
+   "part": "Sos don & bawang",
+   "kcal": 60
+  }
+ ],
+ "variants": [
+  {
+   "name": "Chicken katsu curry rice",
+   "kcal": 950
+  },
+  {
+   "name": "Oyakodon (ayam tak bersalut, tak goreng)",
+   "kcal": 600
+  },
+  {
+   "name": "Katsu don nasi separuh",
+   "kcal": 630
+  }
+ ],
+ "diet": "Boleh, terutama kalau anda aktif atau ini makanan utama hari itu. Protein agak baik, tapi nasi dan bahagian goreng buat kalori tinggi. Kawalan paling mudah ialah pada nasi. Makan sekali-sekala dan pastikan makan lain hari itu lebih ringan.",
+ "tips": [
+  "Minta nasi separuh atau tinggalkan 1/3 nasi dalam mangkuk.",
+  "Tambah side salad atau sup miso untuk rasa lebih kenyang.",
+  "Kalau ada pilihan, ambil oyakodon atau chicken teriyaki don yang tak digoreng."
+ ],
+ "swap": {
+  "name": "Oyakodon",
+  "kcal": 600,
+  "why": "Ayam dan telur dimasak dalam sos tanpa salut tepung dan goreng, jadi lemak jauh lebih rendah."
+ },
+ "faq": [
+  {
+   "q": "Apa maksud 'don'?",
+   "a": "Don ialah singkatan donburi, iaitu mangkuk nasi dengan lauk di atasnya."
+  },
+  {
+   "q": "Apa beza katsu don dan katsu curry?",
+   "a": "Katsu don dimasak dengan telur dan sos manis-masin. Katsu curry dihidang dengan kuah kari Jepun yang pekat dan biasanya lebih tinggi kalori."
+  },
+  {
+   "q": "Boleh buat katsu dalam air fryer?",
+   "a": "Boleh. Sembur sedikit minyak pada salutan tepung roti. Hasilnya tetap rangup dengan minyak jauh lebih sedikit."
+  }
+ ],
+ "check": "",
+ "problems": []
+}

@@ -1,0 +1,59 @@
+{
+ "slug": "tart-nanas",
+ "name_en": "Pineapple tart (tart nanas)",
+ "serving_en": "2 pieces",
+ "intro": "2 pineapple tarts have about 180 kcal (estimate). More than half the calories come from the buttery pastry. The rest comes from pineapple jam cooked with sugar.",
+ "breakdown": [
+  {
+   "part": "Butter pastry",
+   "kcal": 110
+  },
+  {
+   "part": "Sweetened pineapple jam",
+   "kcal": 60
+  },
+  {
+   "part": "Egg yolk glaze",
+   "kcal": 10
+  }
+ ],
+ "variants": [
+  {
+   "name": "Open-face / flower pineapple tart, 1 piece",
+   "kcal": 90
+  },
+  {
+   "name": "Rolled pineapple tart (nastar), 1 piece",
+   "kcal": 50
+  },
+  {
+   "name": "Pineapple tart, 5 pieces",
+   "kcal": 450
+  }
+ ],
+ "diet": "Yes, you can, but this is one of the most calorie-dense raya cookies. One piece is about 90 kcal, and many people eat 4-5 in one sitting. Pick 1-2 of the best ones and really enjoy them. Much better than eating a lot and feeling guilty.",
+ "tips": [
+  "Pick the smaller nastar (rolled) type if you want more than one.",
+  "Limit to 2 pieces a day during raya season. Save them for the open house you like most.",
+  "Eat them after a protein dish, not as breakfast."
+ ],
+ "swap": {
+  "name": "Fresh pineapple, 1 cup",
+  "kcal": 80,
+  "why": "Same pineapple taste without the butter pastry, plus more fibre and water."
+ },
+ "faq": [
+  {
+   "q": "What's the difference between open-face pineapple tarts and nastar?",
+   "a": "Open-face tarts have jam on top of flower-shaped pastry. Nastar has the jam wrapped inside the dough and rolled, and is usually smaller."
+  },
+  {
+   "q": "How long do pineapple tarts last?",
+   "a": "In an airtight container at room temperature, usually about 2-4 weeks. Longer if kept in the fridge."
+  },
+  {
+   "q": "Which pineapple is used for the jam?",
+   "a": "Many people use Josapine or Morris pineapple. It's grated, then cooked with sugar and spices like cinnamon and cloves until thick."
+  }
+ ]
+}

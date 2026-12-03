@@ -1,0 +1,39 @@
+{
+ "files": [
+  "data-en/mee-rebus-mamak.json",
+  "data-en/mee-rebus.json",
+  "data-en/mee-siam.json",
+  "data-en/mee-soto.json",
+  "data-en/mee-udang.json",
+  "data-en/mi-segera.json",
+  "data-en/milo-ais.json",
+  "data-en/milo-dinosaur.json",
+  "data-en/milo-panas.json",
+  "data-en/minuman-bergas.json",
+  "data-en/minuman-isotonik.json",
+  "data-en/murtabak-ayam.json"
+ ],
+ "issues": [
+  {
+   "file": "data-en/milo-ais.json",
+   "field": "diet",
+   "severity": "medium",
+   "problem": "Comparing Milo ais at 200 kcal to one roti canai kosong understates the roti canai, which is usually around 250-300 kcal, so the comparison is off by more than 30%.",
+   "fix": "Anggaran: 200 kcal is about the same as 2/3 to 3/4 of one roti canai kosong (or: 200 kcal is less than one roti canai kosong, around 250-300 kcal). Use the English text: \"200 kcal is less than one plain roti canai (about 250-300 kcal).\""
+  },
+  {
+   "file": "data-en/minuman-bergas.json",
+   "field": "intro",
+   "severity": "medium",
+   "problem": "35 g of sugar is about 9 teaspoons (4 g per teaspoon), not 7 teaspoons.",
+   "fix": "One 325 ml can of soft drink has about 140 kcal (estimate). All of it comes from sugar, roughly 35 g or 9 teaspoons."
+  },
+  {
+   "file": "data-en/milo-dinosaur.json",
+   "field": "variants[0].kcal",
+   "severity": "low",
+   "problem": "The regular Milo ais figure (180 kcal) does not match the Milo ais page itself (200 kcal), so the site gives two different numbers for the same drink.",
+   "fix": "Regular Milo ais: 200 kcal (match data-en/milo-ais.json)."
+  }
+ ]
+}

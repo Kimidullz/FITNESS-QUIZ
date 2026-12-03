@@ -1,0 +1,39 @@
+{
+ "files": [
+  "data/mi-segera.json",
+  "data/milo-ais.json",
+  "data/milo-dinosaur.json",
+  "data/milo-panas.json",
+  "data/minuman-bergas.json",
+  "data/minuman-isotonik.json",
+  "data/murtabak-ayam.json",
+  "data/murtabak-daging.json",
+  "data/muruku.json",
+  "data/naan-cheese.json",
+  "data/nanas.json",
+  "data/nangka.json"
+ ],
+ "issues": [
+  {
+   "file": "data/minuman-bergas.json",
+   "field": "intro",
+   "severity": "low",
+   "problem": "The sugar conversion is off: 35 g of sugar is about 8 to 9 teaspoons (4 kcal per gram), not 7, so the figure is about 20% low.",
+   "fix": "Satu tin minuman bergas 325 ml ada anggaran 140 kcal. Semua kalori datang dari gula, lebih kurang 35 g atau 8 hingga 9 sudu teh."
+  },
+  {
+   "file": "data/milo-ais.json",
+   "field": "diet",
+   "severity": "low",
+   "problem": "The comparison to roti canai kosong is loose: a plain roti canai is usually around 250 to 300 kcal, so 200 kcal is about a third lower than that.",
+   "fix": "200 kcal itu hampir sama dengan sekeping roti canai kosong, anggaran 250 hingga 300 kcal. (Or use a softer comparison such as 'hampir separuh sekeping roti canai kosong'.)"
+  },
+  {
+   "file": "data/naan-cheese.json",
+   "field": "faq[2].a",
+   "severity": "low",
+   "problem": "The word 'beryis' is garbled; the intended BM word is 'beragi' (yeast-leavened dough).",
+   "fix": "Boleh, guna doh roti beragi dan isi dengan keju. Masak dalam kuali leper bertutup atau oven sampai kembang."
+  }
+ ]
+}

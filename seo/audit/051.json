@@ -1,0 +1,25 @@
+{
+ "files": [
+  "data-en/roti-putih.json",
+  "data-en/roti-sardin.json",
+  "data-en/roti-sosej.json",
+  "data-en/roti-tampal.json",
+  "data-en/roti-telur.json",
+  "data-en/roti-tisu-dengan-susu-pekat.json",
+  "data-en/roti-tisu.json",
+  "data-en/salad-ayam.json",
+  "data-en/sambal-sotong.json",
+  "data-en/sambal-udang.json",
+  "data-en/sandwich-ayam-6-inci.json",
+  "data-en/sandwich-telur.json"
+ ],
+ "issues": [
+  {
+   "file": "data-en/roti-telur.json",
+   "field": "variants[2]",
+   "severity": "medium",
+   "problem": "The 'Roti sardin' variant is listed at 450 kcal, but the roti-sardin page gives one piece as about 480 kcal (450 only without kuah).",
+   "fix": "Change to 'Roti sardin (with kuah)' at 480 kcal, or label it 'Roti sardin, no kuah' at 450 kcal to match roti-sardin.json."
+  }
+ ]
+}

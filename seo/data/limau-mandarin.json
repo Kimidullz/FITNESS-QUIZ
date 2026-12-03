@@ -1,0 +1,66 @@
+{
+ "slug": "limau-mandarin",
+ "intro": "Sebiji limau mandarin saiz sederhana ada anggaran 50 kcal. Hampir semua kalorinya datang dari gula semula jadi buah.",
+ "protein_g": 1,
+ "carbs_g": 12,
+ "fat_g": 0,
+ "breakdown": [
+  {
+   "part": "Gula semula jadi buah",
+   "kcal": 40
+  },
+  {
+   "part": "Serat & selaput",
+   "kcal": 5
+  },
+  {
+   "part": "Protein & lain-lain",
+   "kcal": 5
+  }
+ ],
+ "variants": [
+  {
+   "name": "Limau mandarin saiz besar",
+   "kcal": 70
+  },
+  {
+   "name": "2 biji limau mandarin",
+   "kcal": 100
+  },
+  {
+   "name": "Limau mandarin dalam tin bersirap (1/2 cawan)",
+   "kcal": 80
+  },
+  {
+   "name": "Jus limau 1 gelas (gula tambah)",
+   "kcal": 110
+  }
+ ],
+ "diet": "Sangat boleh! Limau mandarin rendah kalori, ada serat dan air, jadi bagus sebagai snek. Masa raya Cina, ia pilihan lebih ringan berbanding kuih dan kacang. Cuma kalau makan 6-7 biji sehari, kalori tetap terkumpul, jadi kira juga.",
+ "tips": [
+  "Ganti satu kuih raya dengan sebiji limau, jimat lebih 100 kcal.",
+  "Makan buah, bukan jus, supaya dapat serat dan lebih kenyang.",
+  "Pasangkan dengan segenggam kecil kacang atau telur rebus untuk snek yang lebih kenyang."
+ ],
+ "swap": {
+  "name": "Limau mandarin + 1 biji telur rebus",
+  "kcal": 120,
+  "why": "Tambah protein supaya snek petang lebih kenyang dan tak cepat lapar."
+ },
+ "faq": [
+  {
+   "q": "Kenapa limau mandarin wajib masa Tahun Baru Cina?",
+   "a": "Nama Kantonisnya bunyi macam 'emas', jadi ia simbol rezeki dan tuah. Orang bertukar dua biji limau masa ziarah."
+  },
+  {
+   "q": "Berapa biji limau sehari okay?",
+   "a": "Untuk kebanyakan orang, 2-3 biji sehari memang okay. Kalau ada keadaan kesihatan tertentu, tanya doktor anda."
+  },
+  {
+   "q": "Macam mana nak pilih limau yang manis?",
+   "a": "Pilih yang terasa berat ikut saiz, kulit berkilat dan tak terlalu lembik."
+  }
+ ],
+ "check": "",
+ "problems": []
+}

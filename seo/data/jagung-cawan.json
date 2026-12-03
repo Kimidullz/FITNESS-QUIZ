@@ -1,0 +1,66 @@
+{
+ "slug": "jagung-cawan",
+ "intro": "Satu cawan jagung cawan dengan mentega dan susu ada anggaran 200 kcal. Kebanyakan kalori datang dari jagung manis itu sendiri, diikuti mentega dan susu pekat yang ditambah di atas.",
+ "protein_g": 4,
+ "carbs_g": 32,
+ "fat_g": 7,
+ "breakdown": [
+  {
+   "part": "Jagung manis 1 cawan (~150 g)",
+   "kcal": 110
+  },
+  {
+   "part": "Mentega 1-2 sudu teh",
+   "kcal": 45
+  },
+  {
+   "part": "Susu pekat manis 1 sudu besar",
+   "kcal": 45
+  }
+ ],
+ "variants": [
+  {
+   "name": "Jagung cawan kosong (tanpa mentega & susu)",
+   "kcal": 120
+  },
+  {
+   "name": "Jagung cawan tambah keju",
+   "kcal": 270
+  },
+  {
+   "name": "Jagung cawan saiz besar",
+   "kcal": 300
+  },
+  {
+   "name": "Jagung rebus 1 tongkol",
+   "kcal": 100
+  }
+ ],
+ "diet": "Boleh, jagung cawan ialah snek yang agak ringan berbanding banyak kuih atau gorengan. Jagung ada serat yang buat perut kenyang sedikit lama. Yang naikkan kalori ialah mentega, susu pekat dan keju. Kalau minta kurang topping, ia sesuai jadi snek petang masa diet.",
+ "tips": [
+  "Minta 'mentega sikit, susu sikit' atau pilih susu cair berbanding susu pekat.",
+  "Elakkan tambah keju kalau nak jadikan snek harian.",
+  "Pilih saiz kecil dan makan bersama air kosong, bukan air manis."
+ ],
+ "swap": {
+  "name": "Jagung rebus 1 tongkol tanpa mentega",
+  "kcal": 100,
+  "why": "Rasa manis jagung masih ada, tapi tiada lemak dan gula tambahan. Kalori jadi separuh."
+ },
+ "faq": [
+  {
+   "q": "Jagung ni karbohidrat atau sayur?",
+   "a": "Jagung manis lebih dekat dengan karbohidrat kerana kandungan kanjinya. Jadi kira ia sebagai sumber karbo, bukan pengganti sayur."
+  },
+  {
+   "q": "Jagung cawan sesuai untuk orang kencing manis?",
+   "a": "Jagung ada gula semula jadi, dan susu pekat tambah lagi gula. Kalau ada masalah gula darah, ambil saiz kecil tanpa susu pekat dan rujuk doktor anda."
+  },
+  {
+   "q": "Boleh buat jagung cawan sendiri di rumah?",
+   "a": "Boleh. Guna jagung tin atau jagung beku yang direbus, tambah sedikit mentega dan secubit garam. Anda kawal sendiri jumlah topping."
+  }
+ ],
+ "check": "",
+ "problems": []
+}

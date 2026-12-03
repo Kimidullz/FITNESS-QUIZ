@@ -1,0 +1,25 @@
+{
+ "files": [
+  "lelaki/ayah-sibuk-turun-berat.json",
+  "lelaki/berat-turun-tapi-perut-masih.json",
+  "lelaki/berhenti-merokok-berat-naik.json",
+  "lelaki/futsal-badminton-cukup-ke.json",
+  "lelaki/gym-atau-rumah-lelaki-sibuk.json",
+  "lelaki/kerja-duduk-sakit-belakang.json",
+  "lelaki/kerja-luar-driver-turun-berat.json",
+  "lelaki/lelaki-30-an-berat-naik.json",
+  "lelaki/lelaki-40-an-mula-semula.json",
+  "lelaki/lelaki-bekal-ke-pejabat.json",
+  "lelaki/lelaki-tak-suka-salad.json",
+  "lelaki/lingkar-pinggang-lelaki.json"
+ ],
+ "issues": [
+  {
+   "file": "lelaki/lelaki-bekal-ke-pejabat.json",
+   "field": "sections[3].p",
+   "severity": "medium",
+   "problem": "The sardine lunch estimate (rice 1 senduk, half a tin of sardine, 1 egg, cucumber) at 500-600 kcal looks roughly 25-40% high for these portions, which come to about 380-420 kcal.",
+   "fix": "Nasi 1 senduk, sardin tin separuh dengan bawang, telur rebus 1, timun: anggaran 400-450 kcal."
+  }
+ ]
+}

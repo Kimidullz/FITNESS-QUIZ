@@ -1,0 +1,25 @@
+{
+ "files": [
+  "data/char-kuey-teow.json",
+  "data/cheese-naan.json",
+  "data/cheesecake.json",
+  "data/chicken-chop-dengan-kentang.json",
+  "data/chicken-grill-dengan-salad.json",
+  "data/chicken-katsu-don.json",
+  "data/chicken-rice-bowl-jepun.json",
+  "data/chicken-wings.json",
+  "data/ciku.json",
+  "data/coklat-susu.json",
+  "data/croissant.json",
+  "data/cucur-badak.json"
+ ],
+ "issues": [
+  {
+   "file": "data/chicken-chop-dengan-kentang.json",
+   "field": "swap.name",
+   "severity": "low",
+   "problem": "The phrase 'sos asing' is unclear and reads like a wrong word; the intended meaning is sauce served on the side.",
+   "fix": "Chicken chop grill dengan salad (sos diasingkan)"
+  }
+ ]
+}

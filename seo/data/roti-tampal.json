@@ -1,0 +1,70 @@
+{
+ "slug": "roti-tampal",
+ "intro": "1 keping roti tampal ada anggaran 380 kcal. Kebanyakan kalori dari doh roti canai yang berminyak, ditambah telur dan minyak masa memasak.",
+ "protein_g": 12,
+ "carbs_g": 40,
+ "fat_g": 19,
+ "breakdown": [
+  {
+   "part": "Doh roti canai",
+   "kcal": 200
+  },
+  {
+   "part": "Minyak / marjerin atas tawa",
+   "kcal": 80
+  },
+  {
+   "part": "Telur 1 biji",
+   "kcal": 75
+  },
+  {
+   "part": "Bawang & lain-lain",
+   "kcal": 25
+  }
+ ],
+ "variants": [
+  {
+   "name": "Roti tampal + kuah dal",
+   "kcal": 440
+  },
+  {
+   "name": "Roti tampal + kari ayam (kuah)",
+   "kcal": 470
+  },
+  {
+   "name": "Roti tampal bawang",
+   "kcal": 395
+  },
+  {
+   "name": "Roti tampal 2 telur",
+   "kcal": 455
+  }
+ ],
+ "diet": "Boleh, dan ia lebih baik dari roti canai kosong sebab ada telur untuk protein. Tapi 380 kcal untuk 1 keping memang agak tinggi untuk sarapan. Kalau 1 keping dengan kuah dal, masih okay. Elak tambah teh tarik manis dan keping kedua.",
+ "tips": [
+  "Minta 'kurang minyak' kepada tukang roti.",
+  "Pilih kuah dal berbanding kuah kari yang bersantan.",
+  "Pasangkan dengan teh O kosong atau kopi O kurang manis."
+ ],
+ "swap": {
+  "name": "Roti telur nipis + dal",
+  "kcal": 360,
+  "why": "Hampir sama, tapi kalau mahu lebih rendah, chapati 2 keping + dal sekitar 300 kcal dan kurang minyak."
+ },
+ "faq": [
+  {
+   "q": "Apa beza roti tampal dengan roti telur?",
+   "a": "Roti tampal, telur dipecahkan atas doh dan dilipat empat segi supaya telur kekal di tengah. Roti telur pula telur diratakan dan dilipat bersama doh."
+  },
+  {
+   "q": "Roti tampal makan dengan kuah apa paling sedap?",
+   "a": "Ramai suka kuah dal campur kari, atau 'banjir'. Ada juga yang makan dengan sambal."
+  },
+  {
+   "q": "Roti tampal ada di semua kedai mamak?",
+   "a": "Kebanyakan mamak ada. Kalau tak tertulis dalam menu, boleh minta je roti telur dibuat cara tampal."
+  }
+ ],
+ "check": "",
+ "problems": []
+}

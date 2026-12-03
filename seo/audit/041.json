@@ -1,0 +1,60 @@
+{
+ "files": [
+  "data-en/lepat-pisang.json",
+  "data-en/limau-mandarin.json",
+  "data-en/limau-suam.json",
+  "data-en/log-cake.json",
+  "data-en/lontong.json",
+  "data-en/mac-and-cheese.json",
+  "data-en/maggi-goreng.json",
+  "data-en/maggi-sup-ayam.json",
+  "data-en/maggi-tom-yam.json",
+  "data-en/mala-xiang-guo.json",
+  "data-en/mangga.json",
+  "data-en/manggis.json"
+ ],
+ "issues": [
+  {
+   "file": "data-en/log-cake.json",
+   "field": "diet",
+   "severity": "medium",
+   "problem": "Says one thick slice (380 kcal) has almost the same calories as a serving of rice, but a typical rice serving is around 200-250 kcal, so the comparison is off by more than 30%.",
+   "fix": "Yes, log cake is a Christmas symbol and great for sharing. One thick slice has more calories than a full bowl of rice, because the cream is so rich. Choose a thin slice and have it after your main meal. Get back to your normal routine the next day, no need to feel guilty."
+  },
+  {
+   "file": "data-en/lontong.json",
+   "field": "swap",
+   "severity": "medium",
+   "problem": "The swap (less kuah + 2 boiled eggs, 420 kcal) does not match the variants and breakdown: less kuah is 380 kcal and adding a second egg (about 70 kcal) gives about 450 kcal.",
+   "fix": "Lontong with less kuah and 2 boiled eggs, about 450 kcal (estimate)"
+  },
+  {
+   "file": "data-en/mangosteen-placeholder.json",
+   "field": "none",
+   "severity": "low",
+   "problem": "placeholder",
+   "fix": "none"
+  },
+  {
+   "file": "data-en/manggis.json",
+   "field": "faq[1].a",
+   "severity": "medium",
+   "problem": "States as fact that the petal-count and segment-count trick works for most fruits, which is a folk claim with no basis for most fruits; only the mangosteen calyx is known for this.",
+   "fix": "Yes, the small flower-shaped petals at the bottom of a mangosteen usually match the number of segments inside. This is a handy trick for mangosteen, but it does not apply to most other fruits."
+  },
+  {
+   "file": "data-en/manggis.json",
+   "field": "faq[0].a",
+   "severity": "low",
+   "problem": "Says rock-hard skin means the flesh has gone bad, but a hard rind usually means the fruit is unripe, not spoiled.",
+   "fix": "Pick dark purple skin that's still slightly soft when pressed, with fresh green leaves on top. Rock-hard skin usually means the fruit is not ripe yet."
+  },
+  {
+   "file": "data-en/limau-suam.json",
+   "field": "variants[0].kcal",
+   "severity": "low",
+   "problem": "Limau suam kosong is listed at 10 kcal, but the breakdown counts 15 kcal for the limau kasturi juice alone, so the numbers don't agree.",
+   "fix": "Limau suam kosong, about 15 kcal (estimate)"
+  }
+ ]
+}

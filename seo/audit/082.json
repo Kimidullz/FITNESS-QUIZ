@@ -1,0 +1,25 @@
+{
+ "files": [
+  "en/exercises/senaman-sakit-lutut.json",
+  "en/exercises/senaman-tangga.json",
+  "en/exercises/senaman-tanpa-lompat.json",
+  "en/exercises/senaman-wanita-beginner.json",
+  "en/exercises/side-plank.json",
+  "en/exercises/skipping.json",
+  "en/exercises/squat.json",
+  "en/exercises/step-up-tangga.json",
+  "en/compare/air-tebu-vs-air-kelapa.json",
+  "en/compare/ayam-goreng-fast-food-original-vs-ayam-goreng.json",
+  "en/compare/ayam-tandoori-dengan-naan-vs-nasi-briyani-ayam.json",
+  "en/compare/bihun-sup-vs-mee-goreng-mamak.json"
+ ],
+ "issues": [
+  {
+   "file": "en/compare/ayam-tandoori-dengan-naan-vs-nasi-briyani-ayam.json",
+   "field": "faq[0].a",
+   "severity": "low",
+   "problem": "Swapping naan for chapati saves roughly 150 to 200 kcal per piece, not hundreds, so 'hundreds of kcal in one set' overstates the saving.",
+   "fix": "Yes, chapati is lower in calories. Swapping one naan for one chapati saves roughly 150 kcal, which adds up over the week."
+  }
+ ]
+}

@@ -1,0 +1,66 @@
+{
+ "slug": "bubur-pulut-hitam",
+ "intro": "Satu mangkuk bubur pulut hitam ada anggaran 280 kcal. Kebanyakan kalori datang dari pulut hitam dan gula, dengan santan menambah lemak di atasnya.",
+ "protein_g": 4,
+ "carbs_g": 48,
+ "fat_g": 8,
+ "breakdown": [
+  {
+   "part": "Pulut hitam masak (~1 cawan)",
+   "kcal": 150
+  },
+  {
+   "part": "Gula / gula melaka",
+   "kcal": 60
+  },
+  {
+   "part": "Santan 2-3 sudu besar",
+   "kcal": 70
+  }
+ ],
+ "variants": [
+  {
+   "name": "Tanpa santan",
+   "kcal": 210
+  },
+  {
+   "name": "Santan lebih",
+   "kcal": 340
+  },
+  {
+   "name": "Mangkuk kecil / cawan",
+   "kcal": 150
+  },
+  {
+   "name": "Bubur pulut hitam dengan keledek",
+   "kcal": 320
+  }
+ ],
+ "diet": "Boleh, terutama kalau mangkuknya kecil. Bubur pulut hitam lebih ringan berbanding banyak kuih bergoreng. Tapi ia tetap tinggi gula dan karbo, jadi tak sesuai diambil setiap hari dalam mangkuk besar. Anggap ia pencuci mulut atau snek, bukan pengganti makan.",
+ "tips": [
+  "Minta santan sikit atau santan diasingkan supaya anda kawal sendiri.",
+  "Kongsi satu mangkuk dengan pasangan atau anak.",
+  "Kalau masak sendiri, kurangkan gula sepertiga, rasanya masih sedap."
+ ],
+ "swap": {
+  "name": "Bubur pulut hitam mangkuk kecil, santan sikit",
+  "kcal": 150,
+  "why": "Rasa sama, cuma porsi dan santan dikurangkan. Hampir separuh kalori jimat."
+ },
+ "faq": [
+  {
+   "q": "Pulut hitam lebih sihat dari pulut putih?",
+   "a": "Pulut hitam ada lebih serat dan antioksidan kerana kulitnya tidak dibuang. Tapi kalorinya lebih kurang sama, jadi porsi tetap penting."
+  },
+  {
+   "q": "Kenapa pulut hitam perlu direndam?",
+   "a": "Merendam semalaman buat pulut cepat empuk dan jimat masa memasak."
+  },
+  {
+   "q": "Bubur pulut hitam tahan berapa lama dalam peti sejuk?",
+   "a": "Biasanya 2-3 hari dalam bekas bertutup. Simpan santan berasingan supaya tak cepat basi."
+  }
+ ],
+ "check": "",
+ "problems": []
+}

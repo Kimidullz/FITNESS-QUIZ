@@ -1,0 +1,25 @@
+{
+ "files": [
+  "data-en/biskut-semperit.json",
+  "data-en/bubble-tea-brown-sugar.json",
+  "data-en/bubble-tea.json",
+  "data-en/bubur-ayam.json",
+  "data-en/bubur-jagung.json",
+  "data-en/bubur-kacang-hijau.json",
+  "data-en/bubur-nasi-ikan.json",
+  "data-en/bubur-pulut-hitam.json",
+  "data-en/burger-ayam.json",
+  "data-en/burger-daging-double-cheese.json",
+  "data-en/burger-daging.json",
+  "data-en/capati.json"
+ ],
+ "issues": [
+  {
+   "file": "data-en/bubble-tea.json",
+   "field": "intro",
+   "severity": "medium",
+   "problem": "The intro says \"One large cup\" but the serving_en and site serving are \"1 regular cup (500 ml)\", so the description contradicts the serving size.",
+   "fix": "One regular cup (500 ml) of milk bubble tea with normal sugar has about 350 kcal (estimate). Most of it comes from sugar syrup, tapioca pearls and milk creamer."
+  }
+ ]
+}

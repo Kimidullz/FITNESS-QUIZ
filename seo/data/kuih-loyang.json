@@ -1,0 +1,66 @@
+{
+ "slug": "kuih-loyang",
+ "intro": "Lima keping kuih loyang ada anggaran 200 kcal, lebih kurang 40 kcal sekeping. Kebanyakan kalori datang dari tepung dan minyak yang diserap masa menggoreng.",
+ "protein_g": 3,
+ "carbs_g": 24,
+ "fat_g": 10,
+ "breakdown": [
+  {
+   "part": "Tepung beras & tepung gandum",
+   "kcal": 80
+  },
+  {
+   "part": "Minyak diserap masa goreng",
+   "kcal": 80
+  },
+  {
+   "part": "Gula",
+   "kcal": 25
+  },
+  {
+   "part": "Telur & santan",
+   "kcal": 15
+  }
+ ],
+ "variants": [
+  {
+   "name": "1 keping kuih loyang",
+   "kcal": 40
+  },
+  {
+   "name": "10 keping kuih loyang",
+   "kcal": 400
+  },
+  {
+   "name": "Kuih loyang bertabur bijan (5 keping)",
+   "kcal": 220
+  }
+ ],
+ "diet": "Boleh, kuih loyang tak perlu dielak masa raya. Masalahnya ia ringan dan rangup, jadi senang makan sampai satu balang tanpa sedar. Tetapkan bilangan dulu, contohnya 3-5 keping, dan letak dalam piring kecil. Lepas tu tutup balang dan nikmati perlahan-lahan.",
+ "tips": [
+  "Ambil kuih dalam piring kecil, jangan makan terus dari balang.",
+  "Minum teh atau kopi kosong, bukan air manis, bila makan kuih.",
+  "Masa ziarah raya, pilih 2-3 jenis kuih sahaja, bukan rasa semua."
+ ],
+ "swap": {
+  "name": "Kuih loyang 3 keping + sebiji limau mandarin",
+  "kcal": 170,
+  "why": "Masih dapat rasa rangup kuih raya, tapi buah tambah serat dan rasa kenyang."
+ },
+ "faq": [
+  {
+   "q": "Kenapa kuih loyang dipanggil kuih ros?",
+   "a": "Acuannya berbentuk bunga ros. Ia dicelup dalam bancuhan dan terus digoreng."
+  },
+  {
+   "q": "Kenapa kuih loyang tak rangup?",
+   "a": "Biasanya sebab bancuhan terlalu pekat atau minyak tak cukup panas. Simpan dalam balang kedap udara supaya kekal rangup."
+  },
+  {
+   "q": "Kuih loyang tahan berapa lama?",
+   "a": "Dalam balang kedap udara, boleh tahan 2-3 minggu dan kekal rangup."
+  }
+ ],
+ "check": "",
+ "problems": []
+}

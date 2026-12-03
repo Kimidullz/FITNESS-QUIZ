@@ -1,0 +1,66 @@
+{
+ "slug": "matcha-latte",
+ "intro": "Secawan matcha latte ais saiz sederhana memberi anggaran 250 kcal. Kebanyakan kalori datang daripada susu penuh krim dan sirap gula, bukan serbuk matcha itu sendiri.",
+ "protein_g": 8,
+ "carbs_g": 30,
+ "fat_g": 11,
+ "breakdown": [
+  {
+   "part": "Susu penuh krim sekitar 300 ml",
+   "kcal": 190
+  },
+  {
+   "part": "Sirap gula atau serbuk matcha bergula",
+   "kcal": 50
+  },
+  {
+   "part": "Serbuk matcha",
+   "kcal": 10
+  }
+ ],
+ "variants": [
+  {
+   "name": "Dengan susu rendah lemak",
+   "kcal": 190
+  },
+  {
+   "name": "Dengan susu oat",
+   "kcal": 230
+  },
+  {
+   "name": "Kurang manis (separuh sirap)",
+   "kcal": 225
+  },
+  {
+   "name": "Tambah krim putar di atas",
+   "kcal": 350
+  }
+ ],
+ "diet": "Boleh, matcha latte boleh masuk plan turun berat. Cuma ingat, ia minuman berkalori, hampir sama dengan satu snek. Kalau minum hari-hari dengan sirap penuh, kalori senang terkumpul. Pilih saiz kecil dan kurang manis.",
+ "tips": [
+  "Minta kurang manis atau tanpa sirap.",
+  "Tukar ke susu rendah lemak untuk kurangkan kalori.",
+  "Ambil saiz kecil dan kira ia sebagai snek petang."
+ ],
+ "swap": {
+  "name": "Matcha latte ais kecil, susu rendah lemak, tanpa sirap",
+  "kcal": 120,
+  "why": "Rasa matcha masih ada, kalori kurang separuh dan gula tambahan hampir tiada."
+ },
+ "faq": [
+  {
+   "q": "Matcha ada kafein ke?",
+   "a": "Ada. Satu hidangan matcha biasanya ada kafein, walaupun kurang sedikit berbanding secawan kopi."
+  },
+  {
+   "q": "Apa beza matcha dengan teh hijau biasa?",
+   "a": "Matcha ialah daun teh hijau yang dikisar halus. Anda minum seluruh daun, bukan sekadar air rendaman."
+  },
+  {
+   "q": "Boleh minum matcha latte waktu malam?",
+   "a": "Sebab ada kafein, sesetengah orang susah tidur kalau minum lewat. Kalau anda sensitif, minum sebelum petang."
+  }
+ ],
+ "check": "",
+ "problems": []
+}

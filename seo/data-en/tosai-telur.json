@@ -24,7 +24,7 @@
  "variants": [
   {
    "name": "Tosai kosong",
-   "kcal": 180
+   "kcal": 150
   },
   {
    "name": "Tosai telur bawang",
@@ -47,7 +47,7 @@
  ],
  "swap": {
   "name": "Tosai kosong + boiled egg",
-  "kcal": 250,
+  "kcal": 225,
   "why": "About the same protein, but the egg isn't cooked in oil. Good if you want to save a bit more."
  },
  "faq": [

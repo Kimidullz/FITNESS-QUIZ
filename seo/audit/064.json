@@ -1,0 +1,25 @@
+{
+ "files": [
+  "exercises/jumping-jack.json",
+  "exercises/lunge.json",
+  "exercises/mountain-climber.json",
+  "exercises/plank.json",
+  "exercises/push-up-dinding.json",
+  "exercises/push-up-lutut.json",
+  "exercises/push-up.json",
+  "exercises/regangan-pinggul-ketat.json",
+  "exercises/regangan-sebelum-tidur.json",
+  "exercises/senaman-10-minit-pejabat.json",
+  "exercises/senaman-100kg-mula.json",
+  "exercises/senaman-20-minit-rumah.json"
+ ],
+ "issues": [
+  {
+   "file": "exercises/jumping-jack.json",
+   "field": "safety",
+   "severity": "medium",
+   "problem": "The text states as fact that urine leakage during jumping is normal after childbirth, which is a medical generalisation the page cannot support.",
+   "fix": "Berhenti jika sakit lutut, buku lali atau dada, rasa pening, atau terkencing sedikit semasa lompat. Kebocoran air kencing selepas bersalin perlu dinilai, jadi dapatkan pandangan doktor atau fisio."
+  }
+ ]
+}

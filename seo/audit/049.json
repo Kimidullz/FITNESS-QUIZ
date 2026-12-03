@@ -1,0 +1,25 @@
+{
+ "files": [
+  "data-en/pisang.json",
+  "data-en/pizza.json",
+  "data-en/popcorn.json",
+  "data-en/popia-goreng.json",
+  "data-en/protein-bar.json",
+  "data-en/pulut-kuning-dengan-rendang.json",
+  "data-en/pulut-panggang.json",
+  "data-en/puri-dengan-kari-kentang.json",
+  "data-en/putu-mayam.json",
+  "data-en/rambutan.json",
+  "data-en/ramen.json",
+  "data-en/ramyeon.json"
+ ],
+ "issues": [
+  {
+   "file": "data-en/popia-goreng.json",
+   "field": "variants[2] and swap",
+   "severity": "medium",
+   "problem": "One popia basah roll is listed at 150 kcal, which is more than one fried roll (about 100 kcal from the 2-roll intro), yet the swap and tips present it as the lower-calorie choice.",
+   "fix": "Check the popia basah figure against the 2-roll baseline. If 1 popia basah is about 150 kcal, change the swap 'why' to say it has less oil per roll but is not lower in total calories, and adjust the tip to match."
+  }
+ ]
+}

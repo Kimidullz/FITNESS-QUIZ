@@ -1,0 +1,25 @@
+{
+ "files": [
+  "data-en/tteokbokki.json",
+  "data-en/ubi-kayu-rebus.json",
+  "data-en/ulam-dengan-sambal-belacan.json",
+  "data-en/waffle-dengan-aiskrim.json",
+  "data-en/wantan-mee-kering.json",
+  "data-en/wrap-ayam.json",
+  "data-en/yee-sang.json",
+  "data-en/yogurt-asli.json",
+  "data-en/yogurt.json",
+  "data-en/yong-tau-foo-sup.json",
+  "wanita/air-manis-kopi-pejabat.json",
+  "wanita/angkat-beban-wanita-jadi-besar.json"
+ ],
+ "issues": [
+  {
+   "file": "data-en/yong-tau-foo-sup.json",
+   "field": "variants[3]",
+   "severity": "low",
+   "problem": "The 'With mee hoon' variant (360 kcal) is lower than the base bowl with noodles (380 kcal), but the breakdown already lists the same yellow mee/mee hoon, so the variant label and numbers are confusing.",
+   "fix": "Relabel as 'Mee hoon instead of yellow mee' with its own kcal estimate, or remove it. Make clear it differs from the base bowl."
+  }
+ ]
+}

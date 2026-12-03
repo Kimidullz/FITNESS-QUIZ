@@ -1,0 +1,59 @@
+{
+ "slug": "otak-otak",
+ "name_en": "Otak-otak",
+ "serving_en": "3 pieces",
+ "intro": "Three pieces of otak-otak have about 150 kcal (estimate). The calories come from the fish, santan and a little flour in the mix.",
+ "breakdown": [
+  {
+   "part": "Fish meat (3 pieces)",
+   "kcal": 60
+  },
+  {
+   "part": "Santan and spices",
+   "kcal": 60
+  },
+  {
+   "part": "Flour and sugar",
+   "kcal": 30
+  }
+ ],
+ "variants": [
+  {
+   "name": "Otak-otak Muar, 5 pieces",
+   "kcal": 250
+  },
+  {
+   "name": "Steamed otak-otak (Nyonya style)",
+   "kcal": 180
+  },
+  {
+   "name": "Otak-otak with bread or rice",
+   "kcal": 320
+  }
+ ],
+ "diet": "Yes, otak-otak is one of the more diet-friendly snacks. It's grilled, has protein from fish and comes in small portions. The catch: it's small and tasty, so it's easy to overeat. Decide how many you'll have first and enjoy them slowly.",
+ "tips": [
+  "Stick to 3-5 pieces. Don't buy a big pack to finish alone.",
+  "Make otak-otak your lauk with half a plate of rice and vegetables.",
+  "Choose the grilled version, not fried."
+ ],
+ "swap": {
+  "name": "3 pieces otak-otak with cucumber and ulam",
+  "kcal": 160,
+  "why": "Adding veg keeps you fuller for almost the same calories."
+ },
+ "faq": [
+  {
+   "q": "What fish is otak-otak made from?",
+   "a": "Usually ikan tenggiri or ikan parang, mixed with santan and spices. There are also prawn or squid versions."
+  },
+  {
+   "q": "What's the difference between otak-otak Muar and Nyonya otak-otak?",
+   "a": "Otak-otak Muar is thin, wrapped in coconut leaf and grilled. The Nyonya version is thicker, wrapped in banana leaf and usually steamed."
+  },
+  {
+   "q": "How do I heat up frozen otak-otak?",
+   "a": "Grill it in a dry pan or in the air fryer for a few minutes until heated through evenly."
+  }
+ ]
+}

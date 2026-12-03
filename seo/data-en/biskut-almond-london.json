@@ -1,0 +1,59 @@
+{
+ "slug": "biskut-almond-london",
+ "name_en": "Almond london cookies",
+ "serving_en": "3 pieces",
+ "intro": "3 almond london cookies have about 160 kcal (estimate). Most of the calories come from the chocolate coating and butter cookie, with a bit from the almond.",
+ "breakdown": [
+  {
+   "part": "Chocolate coating",
+   "kcal": 60
+  },
+  {
+   "part": "Butter cookie",
+   "kcal": 65
+  },
+  {
+   "part": "Almond",
+   "kcal": 35
+  }
+ ],
+ "variants": [
+  {
+   "name": "Almond london, 1 piece",
+   "kcal": 53
+  },
+  {
+   "name": "Almond london, 5 pieces",
+   "kcal": 270
+  },
+  {
+   "name": "White chocolate coating, 3 pieces",
+   "kcal": 170
+  }
+ ],
+ "diet": "Yes, can. Just remember each piece is a bit over 50 kcal. Chocolate plus butter is high in fat. 2-3 pieces as dessert is okay, but try not to make it your all-day snack.",
+ "tips": [
+  "Take 2-3 pieces, put them on a tissue, and don't sit next to the jar.",
+  "Choose the smaller ones if there's a choice.",
+  "Drink a glass of plain water before heading to the next house so you're not too hungry."
+ ],
+ "swap": {
+  "name": "Unsalted roasted almonds, 10 pieces",
+  "kcal": 70,
+  "why": "You still get the crunch and almond taste, with more protein and good fats, without the chocolate and sugar."
+ },
+ "faq": [
+  {
+   "q": "Why is it called almond london?",
+   "a": "There's no official origin. Many believe the name just sounded 'fancy' and Western, and it stuck."
+  },
+  {
+   "q": "What chocolate is best for the coating?",
+   "a": "Usually cooking (compound) chocolate, because it sets easily and doesn't melt quickly at room temperature."
+  },
+  {
+   "q": "Why does the chocolate coating get white spots?",
+   "a": "That's 'bloom' from temperature changes. Still safe to eat, just doesn't look as nice."
+  }
+ ]
+}

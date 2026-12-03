@@ -1,0 +1,62 @@
+{
+ "slug": "pancake-dengan-sirap",
+ "intro": "Dua keping pancake dengan sirap ada anggaran 380 kcal. Kebanyakan kalori datang daripada adunan tepung, diikuti sirap dan mentega di atasnya.",
+ "protein_g": 8,
+ "carbs_g": 60,
+ "fat_g": 12,
+ "breakdown": [
+  {
+   "part": "2 keping pancake",
+   "kcal": 240
+  },
+  {
+   "part": "Sirap (2 sudu besar)",
+   "kcal": 110
+  },
+  {
+   "part": "Mentega di atas",
+   "kcal": 30
+  }
+ ],
+ "variants": [
+  {
+   "name": "3 keping dengan sirap & mentega",
+   "kcal": 540
+  },
+  {
+   "name": "Pancake + aiskrim",
+   "kcal": 520
+  },
+  {
+   "name": "Pancake + telur & ayam belakon",
+   "kcal": 600
+  }
+ ],
+ "diet": "Boleh, terutama sebagai sarapan hujung minggu. Masalahnya karbo tinggi dan protein rendah, jadi mungkin cepat lapar. Kawal sirap dan tambah protein di sisi. Dengan cara itu ia lebih seimbang.",
+ "tips": [
+  "Minta sirap diasingkan dan guna separuh sahaja.",
+  "Tambah telur atau yogurt di sisi untuk protein.",
+  "Ganti sebahagian sirap dengan buah segar seperti pisang atau strawberi."
+ ],
+ "swap": {
+  "name": "2 keping pancake + buah + yogurt, sirap sikit",
+  "kcal": 330,
+  "why": "Kurang gula tambahan, lebih protein dan serat."
+ },
+ "faq": [
+  {
+   "q": "Kenapa pancake jadi keras atau leper?",
+   "a": "Biasanya sebab adunan dikacau terlalu lama. Kacau sekadar sebati, ketul kecil tak apa."
+  },
+  {
+   "q": "Sirap maple dan sirap pancake biasa, apa beza?",
+   "a": "Sirap maple tulen datang dari pokok maple. Sirap pancake biasa kebanyakannya sirap gula berperisa. Kalori lebih kurang sama."
+  },
+  {
+   "q": "Boleh buat adunan pancake malam sebelumnya?",
+   "a": "Boleh, simpan dalam peti sejuk. Pancake mungkin kurang gebu sedikit, kacau perlahan sebelum guna."
+  }
+ ],
+ "check": "",
+ "problems": []
+}

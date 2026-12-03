@@ -1,0 +1,17 @@
+{
+ "files": [
+  "data/roti-tisu-dengan-susu-pekat.json",
+  "data/roti-tisu.json",
+  "data/salad-ayam.json",
+  "data/sambal-sotong.json",
+  "data/sambal-udang.json",
+  "data/sandwich-ayam-6-inci.json",
+  "data/sandwich-telur.json",
+  "data/sandwich-tuna.json",
+  "data/satay-ayam.json",
+  "data/sayur-campur-goreng.json",
+  "data/sayur-lemak-labu.json",
+  "data/shawarma-ayam.json"
+ ],
+ "issues": []
+}

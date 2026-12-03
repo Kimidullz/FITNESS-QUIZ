@@ -1,0 +1,39 @@
+{
+ "files": [
+  "banding/nasi-lemak-biasa-vs-mee-hoon-goreng.json",
+  "banding/nasi-lemak-biasa-vs-roti-canai-kosong.json",
+  "banding/nasi-putih-vs-nasi-goreng-kampung.json",
+  "banding/neslo-ais-vs-milo-ais.json",
+  "banding/pisang-goreng-vs-cucur-udang.json",
+  "banding/pisang-vs-epal.json",
+  "banding/pizza-vs-burger-daging.json",
+  "banding/roti-bakar-kaya-mentega-vs-oat-dengan-susu.json",
+  "banding/roti-canai-kosong-vs-thosai-kosong.json",
+  "banding/roti-putih-vs-capati.json",
+  "banding/roti-telur-vs-roti-planta.json",
+  "banding/roti-tisu-vs-roti-canai-kosong.json"
+ ],
+ "issues": [
+  {
+   "file": "banding/neslo-ais-vs-milo-ais.json",
+   "field": "title/why/when_a/when_b/tip/faq",
+   "severity": "medium",
+   "problem": "The page names the brands Neslo and Milo, but the content rules say not to mention any brand.",
+   "fix": "Replace the brand names with generic terms such as \"minuman coklat ais\" and \"minuman malt ais\" (or \"kopi ais\" for the coffee drink), keeping the same kcal and protein figures."
+  },
+  {
+   "file": "banding/roti-tisu-vs-roti-canai-kosong.json",
+   "field": "why[1]",
+   "severity": "low",
+   "problem": "Protein for roti canai kosong is 8 g here but 7 g in the roti-canai-kosong-vs-thosai-kosong and nasi-lemak-biasa-vs-roti-canai-kosong pages, and the order of the two numbers is unclear.",
+   "fix": "Use the same protein figure across pages (7 g for roti canai kosong) and state clearly which number belongs to which bread, e.g. \"Protein hampir sama (roti tisu 7 g, roti canai kosong 7 g)\"."
+  },
+  {
+   "file": "banding/roti-canai-kosong-vs-thosai-kosong.json",
+   "field": "verdict",
+   "severity": "low",
+   "problem": "Thosai at about 170 kcal against roti canai at about 300 kcal is about 57%, not \"hampir separuh\" (almost half).",
+   "fix": "Change \"Kalorinya hampir separuh roti canai\" to \"Kalorinya lebih rendah hampir 45% dari roti canai\" or \"Kalorinya kira-kira separuh lebih rendah\", or simply \"Kalorinya lebih rendah dari roti canai\"."
+  }
+ ]
+}

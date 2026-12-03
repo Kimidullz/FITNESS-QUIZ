@@ -1,0 +1,59 @@
+{
+ "slug": "kuih-bangkit",
+ "name_en": "Kuih bangkit",
+ "serving_en": "5 pieces",
+ "intro": "5 pieces of kuih bangkit have about 120 kcal (estimate). Most of the calories come from tapioca or sago flour and sugar. A bit of fat comes from santan and egg yolk.",
+ "breakdown": [
+  {
+   "part": "Tapioca / sago flour",
+   "kcal": 60
+  },
+  {
+   "part": "Sugar",
+   "kcal": 30
+  },
+  {
+   "part": "Santan & egg yolk",
+   "kcal": 30
+  }
+ ],
+ "variants": [
+  {
+   "name": "Kuih bangkit, 1 piece",
+   "kcal": 24
+  },
+  {
+   "name": "A handful (8 pieces)",
+   "kcal": 190
+  },
+  {
+   "name": "Kuih bangkit, 10 pieces",
+   "kcal": 240
+  }
+ ],
+ "diet": "Yes, can. 5 pieces is only about 120 kcal, roughly the same as one big banana. The catch is kuih bangkit is tiny and melts in your mouth. Very easy to finish 15-20 pieces without noticing. Count your pieces, don't just keep dipping into the jar.",
+ "tips": [
+  "Take 5 pieces, put them on a small plate, close the jar and bring the plate to your seat.",
+  "Have it with plain teh O or kopi O, not with sweet drinks or teh tarik.",
+  "Eat it after a main meal with protein, not on an empty stomach, so you're less likely to go back for more."
+ ],
+ "swap": {
+  "name": "3 pieces kuih bangkit + a small handful of boiled peanuts",
+  "kcal": 140,
+  "why": "You still get your raya kuih fix, but the peanuts add protein and fibre so you feel fuller."
+ },
+ "faq": [
+  {
+   "q": "What flour is kuih bangkit made from?",
+   "a": "Usually tapioca flour or sago flour. The flour is dry-fried first, then kneaded with santan, sugar and egg yolk."
+  },
+  {
+   "q": "Why does kuih bangkit melt in your mouth?",
+   "a": "The flour is dry-fried until very light and has no gluten. Once it touches saliva, it just crumbles."
+  },
+  {
+   "q": "How long does kuih bangkit last?",
+   "a": "In an airtight jar, usually a few weeks. Keep it away from damp places so it doesn't go soft."
+  }
+ ]
+}

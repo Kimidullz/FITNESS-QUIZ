@@ -1,0 +1,66 @@
+{
+ "slug": "ayam-goreng-mamak",
+ "intro": "Seketul ayam goreng mamak ada anggaran 290 kcal. Kebanyakan kalori datang daripada kulit, salutan tepung rempah dan minyak yang diserap semasa menggoreng.",
+ "protein_g": 22,
+ "carbs_g": 12,
+ "fat_g": 17,
+ "breakdown": [
+  {
+   "part": "Daging ayam (peha atau drumstick)",
+   "kcal": 150
+  },
+  {
+   "part": "Kulit dan salutan tepung rempah",
+   "kcal": 80
+  },
+  {
+   "part": "Minyak yang diserap",
+   "kcal": 60
+  }
+ ],
+ "variants": [
+  {
+   "name": "Bahagian dada (ketul besar)",
+   "kcal": 330
+  },
+  {
+   "name": "Kepak, 1 ketul",
+   "kcal": 200
+  },
+  {
+   "name": "Buang kulit dan tepung",
+   "kcal": 190
+  },
+  {
+   "name": "Ayam goreng berempah extra rangup",
+   "kcal": 320
+  }
+ ],
+ "diet": "Boleh, okay. Seketul ayam goreng masih muat dalam bajet kalori harian kebanyakan orang. Ia pun bagi protein yang bagus. Yang selalu buat kalori naik ialah ambil dua ketul, nasi lemak penuh dan teh tarik sekali gus.",
+ "tips": [
+  "Ambil seketul saja, kemudian tambah sayur atau timun untuk kenyang.",
+  "Pilih bahagian dada kalau nak protein lebih tinggi untuk kalori yang hampir sama.",
+  "Kopek sebahagian kulit yang paling berminyak kalau rasa okay tanpa itu."
+ ],
+ "swap": {
+  "name": "Ayam bakar atau ayam tandoori, 1 ketul",
+  "kcal": 200,
+  "why": "Protein hampir sama tapi tak ada salutan tepung dan minyak goreng."
+ },
+ "faq": [
+  {
+   "q": "Ayam goreng mamak guna rempah apa?",
+   "a": "Biasanya serbuk cili, kunyit, halia, bawang putih dan sedikit tepung jagung atau beras untuk rangup."
+  },
+  {
+   "q": "Bahagian mana paling banyak protein?",
+   "a": "Bahagian dada. Ia lebih kurus berbanding peha dan kepak."
+  },
+  {
+   "q": "Boleh buat versi air fryer kat rumah?",
+   "a": "Boleh. Perap dengan rempah, salut nipis dengan tepung, sembur sedikit minyak dan masak sampai garing."
+  }
+ ],
+ "check": "",
+ "problems": []
+}

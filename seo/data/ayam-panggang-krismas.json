@@ -1,0 +1,70 @@
+{
+ "slug": "ayam-panggang-krismas",
+ "intro": "Satu pinggan ayam panggang dengan kentang dan sayur ada anggaran 650 kcal. Kalori paling banyak datang dari ayam berkulit, kentang panggang dan gravi.",
+ "protein_g": 40,
+ "carbs_g": 45,
+ "fat_g": 34,
+ "breakdown": [
+  {
+   "part": "Ayam panggang suku (dengan kulit)",
+   "kcal": 300
+  },
+  {
+   "part": "Kentang panggang",
+   "kcal": 200
+  },
+  {
+   "part": "Sayur bermentega",
+   "kcal": 70
+  },
+  {
+   "part": "Gravi",
+   "kcal": 80
+  }
+ ],
+ "variants": [
+  {
+   "name": "Dada ayam tanpa kulit + kentang + sayur",
+   "kcal": 480
+  },
+  {
+   "name": "Tambah stuffing",
+   "kcal": 800
+  },
+  {
+   "name": "Kentang lecek berkrim ganti kentang panggang",
+   "kcal": 700
+  },
+  {
+   "name": "Tambah sos kranberi",
+   "kcal": 690
+  }
+ ],
+ "diet": "Boleh, ini sebenarnya hidangan perayaan yang agak seimbang. Ada protein tinggi dari ayam, karbo dari kentang dan sayur. Kalori naik bila kulit, gravi dan stuffing ditambah banyak. Fokus pada ayam dan sayur, dan ambil kentang serta gravi secukupnya.",
+ "tips": [
+  "Pilih bahagian dada dan buang kulit jika nak lebih ringan.",
+  "Isi separuh pinggan dengan sayur dulu, baru ambil kentang.",
+  "Letak gravi di tepi dan celup, jangan tuang atas semua."
+ ],
+ "swap": {
+  "name": "Dada ayam panggang + salad + sedikit kentang",
+  "kcal": 450,
+  "why": "Protein masih tinggi dan kenyang, tapi kurang lemak dari kulit dan gravi."
+ },
+ "faq": [
+  {
+   "q": "Berapa lama nak panggang ayam seekor?",
+   "a": "Ayam 1.5 kg biasanya ambil 1 jam 15 minit hingga 1 jam 30 minit pada 200°C. Pastikan jus ayam jernih bila dicucuk."
+  },
+  {
+   "q": "Macam mana nak pastikan ayam panggang tak kering?",
+   "a": "Perap dengan sedikit minyak dan herba, dan rehatkan ayam 10-15 minit selepas keluar dari ketuhar."
+  },
+  {
+   "q": "Boleh guna ayam kampung untuk panggang?",
+   "a": "Boleh, tapi dagingnya lebih liat. Panggang lebih perlahan atau rebus sekejap dulu."
+  }
+ ],
+ "check": "",
+ "problems": []
+}

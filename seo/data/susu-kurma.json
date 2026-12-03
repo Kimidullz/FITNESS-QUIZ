@@ -1,0 +1,62 @@
+{
+ "slug": "susu-kurma",
+ "intro": "Segelas susu kurma ada anggaran 220 kcal. Kalori datang dari susu penuh krim dan gula semula jadi dalam kurma.",
+ "protein_g": 8,
+ "carbs_g": 32,
+ "fat_g": 7,
+ "breakdown": [
+  {
+   "part": "Susu penuh krim (~230 ml)",
+   "kcal": 140
+  },
+  {
+   "part": "Kurma 3 biji",
+   "kcal": 60
+  },
+  {
+   "part": "Madu atau gula (1 sudu teh)",
+   "kcal": 20
+  }
+ ],
+ "variants": [
+  {
+   "name": "Susu kurma dengan susu rendah lemak",
+   "kcal": 170
+  },
+  {
+   "name": "Susu kurma kedai (ada gula tambahan)",
+   "kcal": 280
+  },
+  {
+   "name": "Susu kurma dengan kacang badam",
+   "kcal": 270
+  }
+ ],
+ "diet": "Boleh, dan ia pilihan yang lebih baik dari air manis biasa. Ada protein dari susu dan serat sikit dari kurma. Tapi ia tetap minuman berkalori, jadi kira sebagai snek atau sebahagian sarapan. Satu gelas cukup, tak perlu tambah gula lagi.",
+ "tips": [
+  "Guna susu rendah lemak untuk jimat sekitar 50 kcal.",
+  "Tak perlu tambah madu atau gula. Kurma dah cukup manis.",
+  "Jadikan sebagai sarapan ringkas atau snek petang, bukan minuman tambahan lepas makan berat."
+ ],
+ "swap": {
+  "name": "Susu kurma rendah lemak tanpa gula tambahan",
+  "kcal": 160,
+  "why": "Rasa masih manis dari kurma, protein sama, tapi kalori lebih rendah."
+ },
+ "faq": [
+  {
+   "q": "Bila masa terbaik minum susu kurma?",
+   "a": "Ramai minum masa sarapan atau waktu berbuka puasa. Ia bagi tenaga cepat dan rasa kenyang sikit."
+  },
+  {
+   "q": "Susu kurma sesuai untuk budak-budak tak?",
+   "a": "Secara umum sesuai untuk kanak-kanak yang tiada alahan susu. Kawal saiz gelas dan elak tambah gula."
+  },
+  {
+   "q": "Berapa lama susu kurma tahan dalam peti sejuk?",
+   "a": "Elok habiskan dalam 1-2 hari. Simpan dalam bekas tertutup dan goncang sebelum minum."
+  }
+ ],
+ "check": "",
+ "problems": []
+}

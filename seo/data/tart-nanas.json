@@ -1,0 +1,62 @@
+{
+ "slug": "tart-nanas",
+ "intro": "2 biji tart nanas ada anggaran 180 kcal. Lebih separuh kalori datang daripada pastri bermentega, selebihnya daripada jem nanas yang dimasak dengan gula.",
+ "protein_g": 2,
+ "carbs_g": 23,
+ "fat_g": 9,
+ "breakdown": [
+  {
+   "part": "Pastri mentega",
+   "kcal": 110
+  },
+  {
+   "part": "Jem nanas bergula",
+   "kcal": 60
+  },
+  {
+   "part": "Sapuan kuning telur",
+   "kcal": 10
+  }
+ ],
+ "variants": [
+  {
+   "name": "Tart nanas terbuka/bunga 1 biji",
+   "kcal": 90
+  },
+  {
+   "name": "Tart nanas gulung (nastar) 1 biji",
+   "kcal": 50
+  },
+  {
+   "name": "Tart nanas 5 biji",
+   "kcal": 450
+  }
+ ],
+ "diet": "Boleh, tapi ini antara kuih raya yang paling padat kalori. Sebiji anggaran 90 kcal, dan ramai makan 4-5 biji sekali duduk. Pilih 1-2 biji yang paling sedap dan nikmati betul-betul. Itu lebih baik daripada makan banyak sambil rasa bersalah.",
+ "tips": [
+  "Pilih nastar (gulung) yang lebih kecil kalau nak makan lebih dari satu.",
+  "Hadkan kepada 2 biji sehari masa musim raya, simpan untuk rumah terbuka yang paling anda suka.",
+  "Makan selepas makan lauk berprotein, bukan sebagai sarapan."
+ ],
+ "swap": {
+  "name": "Nanas segar 1 cawan",
+  "kcal": 80,
+  "why": "Dapat rasa nanas yang sama, tanpa pastri mentega, dan lebih banyak serat serta air."
+ },
+ "faq": [
+  {
+   "q": "Apa beza tart nanas terbuka dan nastar?",
+   "a": "Tart terbuka ada jem di atas pastri berbentuk bunga. Nastar pula jem dibalut dalam doh dan digulung, biasanya lebih kecil."
+  },
+  {
+   "q": "Tart nanas tahan berapa lama?",
+   "a": "Dalam bekas kedap udara pada suhu bilik, biasanya sekitar 2-4 minggu. Lebih lama kalau simpan dalam peti sejuk."
+  },
+  {
+   "q": "Jem tart nanas boleh buat guna nanas apa?",
+   "a": "Ramai guna nanas Josapine atau Morris. Nanas diparut, dimasak dengan gula dan rempah seperti kayu manis dan bunga cengkih sampai pekat."
+  }
+ ],
+ "check": "",
+ "problems": []
+}

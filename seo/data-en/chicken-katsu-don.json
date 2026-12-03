@@ -1,0 +1,63 @@
+{
+ "slug": "chicken-katsu-don",
+ "name_en": "Chicken katsu don",
+ "serving_en": "1 bowl",
+ "intro": "A bowl of chicken katsu don has about 800 kcal (estimate). Most of the calories come from the big portion of rice and the breaded fried chicken.",
+ "breakdown": [
+  {
+   "part": "Japanese rice (~1.5 cups)",
+   "kcal": 330
+  },
+  {
+   "part": "Fried chicken katsu",
+   "kcal": 320
+  },
+  {
+   "part": "Egg cooked in sauce",
+   "kcal": 90
+  },
+  {
+   "part": "Don sauce & onion",
+   "kcal": 60
+  }
+ ],
+ "variants": [
+  {
+   "name": "Chicken katsu curry rice",
+   "kcal": 950
+  },
+  {
+   "name": "Oyakodon (chicken not breaded or fried)",
+   "kcal": 600
+  },
+  {
+   "name": "Katsu don with half rice",
+   "kcal": 630
+  }
+ ],
+ "diet": "Yes, especially if you're active or it's your main meal of the day. Protein is decent, but the rice and fried part push the calories up. The easiest thing to control is the rice. Have it once in a while and keep your other meals that day lighter.",
+ "tips": [
+  "Ask for half rice or leave 1/3 of the rice in the bowl.",
+  "Add a side salad or miso soup to feel fuller.",
+  "If you can, pick oyakodon or chicken teriyaki don, which aren't fried."
+ ],
+ "swap": {
+  "name": "Oyakodon",
+  "kcal": 600,
+  "why": "Chicken and egg cooked in sauce, no breading or frying, so much less fat."
+ },
+ "faq": [
+  {
+   "q": "What does 'don' mean?",
+   "a": "Don is short for donburi, a rice bowl with toppings on top."
+  },
+  {
+   "q": "What's the difference between katsu don and katsu curry?",
+   "a": "Katsu don is cooked with egg and a sweet-salty sauce. Katsu curry comes with thick Japanese curry and is usually higher in calories."
+  },
+  {
+   "q": "Can I make katsu in an air fryer?",
+   "a": "Yes. Spray a little oil on the breadcrumb coating. It still turns out crispy with much less oil."
+  }
+ ]
+}

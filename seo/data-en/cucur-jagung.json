@@ -1,0 +1,63 @@
+{
+ "slug": "cucur-jagung",
+ "name_en": "Cucur jagung (corn fritters)",
+ "serving_en": "3 pieces",
+ "intro": "Three cucur jagung have about 230 kcal (estimate). Almost half the calories come from frying oil. The rest is from flour and corn.",
+ "breakdown": [
+  {
+   "part": "Absorbed oil",
+   "kcal": 100
+  },
+  {
+   "part": "Wheat flour",
+   "kcal": 80
+  },
+  {
+   "part": "Sweet corn",
+   "kcal": 40
+  },
+  {
+   "part": "Onion and dried shrimp",
+   "kcal": 10
+  }
+ ],
+ "variants": [
+  {
+   "name": "Cucur jagung, 5 pieces",
+   "kcal": 380
+  },
+  {
+   "name": "Cucur jagung with chilli sauce",
+   "kcal": 260
+  },
+  {
+   "name": "Air fryer cucur jagung",
+   "kcal": 160
+  }
+ ],
+ "diet": "Yes, as an occasional tea-time snack. Cucur is low in protein, so it won't keep you full for long. With teh tarik, the calories add up fast. Take 2-3 pieces and pair with an unsweetened drink.",
+ "tips": [
+  "Take 2-3 pieces and put them on a plate. Don't eat straight from the plastic bag.",
+  "Press with kitchen paper to remove excess oil.",
+  "Drink teh O kosong or kopi O kurang manis instead of teh tarik."
+ ],
+ "swap": {
+  "name": "1 boiled corn on the cob",
+  "kcal": 120,
+  "why": "Same sweet corn taste, more fibre, no frying oil."
+ },
+ "faq": [
+  {
+   "q": "Why is my cucur jagung so oily?",
+   "a": "Usually the oil isn't hot enough. Batter soaks up much more oil when fried in lukewarm oil."
+  },
+  {
+   "q": "Can I use canned corn for cucur?",
+   "a": "Yes. Drain it well so the batter doesn't get too runny."
+  },
+  {
+   "q": "Can I make cucur jagung in an air fryer?",
+   "a": "Yes. Make the batter thicker, place it on baking paper and brush with a little oil."
+  }
+ ]
+}

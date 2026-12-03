@@ -1,0 +1,70 @@
+{
+ "slug": "chicken-wings",
+ "intro": "Enam ketul chicken wings goreng ada anggaran 480 kcal. Kebanyakan kalori datang daripada kulit kepak, salutan tepung dan minyak goreng.",
+ "protein_g": 36,
+ "carbs_g": 10,
+ "fat_g": 33,
+ "breakdown": [
+  {
+   "part": "Daging kepak",
+   "kcal": 210
+  },
+  {
+   "part": "Kulit",
+   "kcal": 150
+  },
+  {
+   "part": "Salutan tepung",
+   "kcal": 50
+  },
+  {
+   "part": "Minyak yang diserap",
+   "kcal": 70
+  }
+ ],
+ "variants": [
+  {
+   "name": "Honey glazed atau bersos manis",
+   "kcal": 580
+  },
+  {
+   "name": "Bersalut sos pedas",
+   "kcal": 550
+  },
+  {
+   "name": "Bakar atau air fryer",
+   "kcal": 380
+  },
+  {
+   "name": "Dengan kentang goreng",
+   "kcal": 780
+  }
+ ],
+ "diet": "Boleh. Chicken wings ada protein yang baik, tapi kepak memang banyak kulit dan lemak. Masalah biasanya bukan wings itu sendiri, tapi sos manis dan kentang goreng yang datang sekali. Kongsi dengan kawan kalau order platter besar.",
+ "tips": [
+  "Pilih versi bakar atau tanpa sos manis.",
+  "Minta sos di tepi, cicah sikit saja.",
+  "Ganti kentang goreng dengan coleslaw kecil atau salad."
+ ],
+ "swap": {
+  "name": "Ayam bakar bahagian dada",
+  "kcal": 250,
+  "why": "Protein lebih tinggi dengan lemak jauh lebih rendah."
+ },
+ "faq": [
+  {
+   "q": "Apa beza drummette dan flat?",
+   "a": "Drummette ialah bahagian kepak yang macam drumstick kecil. Flat ialah bahagian tengah yang leper."
+  },
+  {
+   "q": "Macam mana nak buat wings rangup dalam air fryer?",
+   "a": "Keringkan kepak dengan tisu, perap, kemudian masak 180°C dalam 20 minit, terbalikkan separuh jalan."
+  },
+  {
+   "q": "Wings sesuai untuk diet tinggi protein?",
+   "a": "Boleh, tapi bahagian dada atau peha tanpa kulit lebih banyak protein untuk kalori yang sama."
+  }
+ ],
+ "check": "",
+ "problems": []
+}

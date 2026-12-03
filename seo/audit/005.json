@@ -1,0 +1,25 @@
+{
+ "files": [
+  "data/cucur-jagung.json",
+  "data/cucur-udang.json",
+  "data/curry-mee-kering.json",
+  "data/daging-masak-kicap.json",
+  "data/dal.json",
+  "data/dim-sum-siew-mai.json",
+  "data/dodol.json",
+  "data/donut-gula.json",
+  "data/dragon-fruit.json",
+  "data/durian.json",
+  "data/epal.json",
+  "data/fish-and-chips.json"
+ ],
+ "issues": [
+  {
+   "file": "data/durian.json",
+   "field": "faq[0].a",
+   "severity": "low",
+   "problem": "The page cites unnamed 'pakar' (experts) as advising against durian with alcohol, which is an unsourced medical claim stated as consensus.",
+   "fix": "Elakkan minum arak bersama durian. Gabungan ini tak digalakkan dan boleh buat badan rasa tak selesa, jadi lebih selamat elakkan."
+  }
+ ]
+}

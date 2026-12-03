@@ -1,0 +1,63 @@
+{
+ "slug": "kuih-akok",
+ "name_en": "Kuih akok",
+ "serving_en": "2 pieces",
+ "intro": "Two pieces of kuih akok are roughly 160 kcal (estimate). Most of the calories come from sugar, eggs and santan, the main ingredients of this kuih.",
+ "breakdown": [
+  {
+   "part": "Sugar",
+   "kcal": 50
+  },
+  {
+   "part": "Egg",
+   "kcal": 50
+  },
+  {
+   "part": "Santan",
+   "kcal": 40
+  },
+  {
+   "part": "Flour",
+   "kcal": 20
+  }
+ ],
+ "variants": [
+  {
+   "name": "1 piece kuih akok",
+   "kcal": 80
+  },
+  {
+   "name": "2 large pieces kuih akok",
+   "kcal": 220
+  },
+  {
+   "name": "Kuih akok with gula merah",
+   "kcal": 170
+  }
+ ],
+ "diet": "Yes, kuih akok is one of the lower-calorie kuih if you stick to one or two. There's a bit of protein from the egg, but the sugar is still high. The usual problem is quantity, because small pieces are easy to keep adding. Enjoy it as a small dessert.",
+ "tips": [
+  "Put two pieces on a plate and keep the rest away.",
+  "Pair it with teh O kosong so you don't add more sugar.",
+  "Eat it after a main meal, not on an empty stomach."
+ ],
+ "swap": {
+  "name": "1 boiled egg + 2 dates (kurma)",
+  "kcal": 120,
+  "why": "You get sweetness and protein, with sugar more under control."
+ },
+ "faq": [
+  {
+   "q": "Where does kuih akok come from?",
+   "a": "Kuih akok is famous in Kelantan and Terengganu. It's a traditional kuih you'll often see during the fasting month."
+  },
+  {
+   "q": "Why is kuih akok brown?",
+   "a": "The colour comes from gula merah or gula melaka, and from baking it in the mould until the top turns golden brown."
+  },
+  {
+   "q": "How long does kuih akok last?",
+   "a": "It's best eaten the same day. If you want to keep it, put it in the fridge and finish it within a day or two."
+  }
+ ]
+}

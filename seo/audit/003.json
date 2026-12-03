@@ -1,0 +1,17 @@
+{
+ "files": [
+  "data/bubur-kacang-hijau.json",
+  "data/bubur-nasi-ikan.json",
+  "data/bubur-pulut-hitam.json",
+  "data/burger-ayam.json",
+  "data/burger-daging-double-cheese.json",
+  "data/burger-daging.json",
+  "data/capati.json",
+  "data/caramel-macchiato.json",
+  "data/carbonara.json",
+  "data/cempedak-goreng.json",
+  "data/cendol.json",
+  "data/cereal-dengan-susu-penuh.json"
+ ],
+ "issues": []
+}

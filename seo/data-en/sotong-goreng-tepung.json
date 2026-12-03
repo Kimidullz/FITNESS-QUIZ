@@ -1,0 +1,67 @@
+{
+ "slug": "sotong-goreng-tepung",
+ "name_en": "Sotong goreng tepung (fried calamari)",
+ "serving_en": "1 small plate",
+ "intro": "A small plate of sotong goreng tepung has about 350 kcal (estimate). Most of the calories come from the batter and the oil it soaks up while frying.",
+ "breakdown": [
+  {
+   "part": "Squid (~120 g)",
+   "kcal": 100
+  },
+  {
+   "part": "Flour coating",
+   "kcal": 110
+  },
+  {
+   "part": "Absorbed oil",
+   "kcal": 110
+  },
+  {
+   "part": "Chilli sauce (2 tbsp)",
+   "kcal": 30
+  }
+ ],
+ "variants": [
+  {
+   "name": "Sotong goreng tepung, large plate (sharing)",
+   "kcal": 650
+  },
+  {
+   "name": "Sotong bakar",
+   "kcal": 180
+  },
+  {
+   "name": "Sotong goreng kunyit",
+   "kcal": 250
+  },
+  {
+   "name": "Sotong celup tepung with mayonnaise",
+   "kcal": 450
+  }
+ ],
+ "diet": "Yes, especially if you share. Squid itself is low in calories and high in protein. It's the batter and oil that push the calories up. Share the plate, take just a few pieces, and pick other dishes that aren't fried.",
+ "tips": [
+  "Share one plate with friends or family. Take 4-5 pieces only.",
+  "Dip lightly in chilli sauce and skip the mayo.",
+  "Also order vegetables or a clear tomyam so you feel full without much extra oil."
+ ],
+ "swap": {
+  "name": "Sotong bakar",
+  "kcal": 180,
+  "why": "Same squid protein, but no batter and no frying oil, so almost half the calories."
+ },
+ "faq": [
+  {
+   "q": "Why does my fried sotong turn rubbery?",
+   "a": "Usually it's overcooked. Squid should be fried quickly in hot oil so it stays tender."
+  },
+  {
+   "q": "How do I get a crispy coating?",
+   "a": "Many people mix rice flour and corn flour. Fry in really hot oil and don't overcrowd the pan."
+  },
+  {
+   "q": "Is squid high in cholesterol?",
+   "a": "Squid does have natural cholesterol. If you have health concerns, talk to your doctor about how often to eat it."
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "files": [
+  "en/eat-out/restoran-cina.json",
+  "en/eat-out/restoran-jepun.json",
+  "en/eat-out/restoran-thai.json",
+  "en/eat-out/steamboat.json",
+  "en/eat-out/subway.json",
+  "en/eat-out/warung-sarapan.json",
+  "en/over-50/darah-tinggi-garam.json",
+  "en/over-50/diabetes-dan-nasi.json",
+  "en/over-50/gula-darah-tinggi-makan.json",
+  "en/over-50/jalan-kaki-warga-emas.json",
+  "en/over-50/kolesterol-tinggi-makan.json",
+  "en/over-50/menopaus-berat-naik.json"
+ ],
+ "issues": [
+  {
+   "file": "en/eat-out/subway.json",
+   "field": "title, intro, best[].name, careful[].name, faq[0].a",
+   "severity": "low",
+   "problem": "The page names a specific brand (Subway) throughout, which goes against the rule of not mentioning any brand.",
+   "fix": "Use a generic term such as 'sandwich shop' or 'sub shop' in the title and intro, and describe items by size and filling only (e.g. 'Roasted chicken 6-inch')."
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "slug": "onigiri-tuna-mayo",
+ "name_en": "Onigiri tuna mayo",
+ "serving_en": "1 piece",
+ "intro": "One tuna mayo onigiri has about 200 kcal (estimate). Most of the calories come from the rice, then the mayo in the tuna filling.",
+ "breakdown": [
+  {
+   "part": "Japanese rice (~100 g)",
+   "kcal": 150
+  },
+  {
+   "part": "Tuna mayo filling",
+   "kcal": 45
+  },
+  {
+   "part": "Nori (seaweed)",
+   "kcal": 5
+  }
+ ],
+ "variants": [
+  {
+   "name": "Salmon onigiri",
+   "kcal": 180
+  },
+  {
+   "name": "Chicken teriyaki onigiri",
+   "kcal": 210
+  },
+  {
+   "name": "2 tuna mayo onigiri",
+   "kcal": 400
+  }
+ ],
+ "diet": "Yes, this is one of the easier light snacks or breakfasts to control. It's small and the calories are clear. But protein is quite low, so you may get hungry again fast. Pair it with some protein to stay full longer.",
+ "tips": [
+  "Pair with a boiled egg or a carton of unsweetened milk for extra protein.",
+  "Have just one, then add salad or fruit instead of a second onigiri.",
+  "Go for unsweetened green tea or plain water, skip the sweet drinks in the fridge."
+ ],
+ "swap": {
+  "name": "Salmon onigiri + 1 boiled egg",
+  "kcal": 250,
+  "why": "Slightly more calories, but almost double the protein, so you stay full longer."
+ },
+ "faq": [
+  {
+   "q": "How do you open an onigiri wrapper properly?",
+   "a": "Pull tab number 1 down the middle, then pull parts 2 and 3 off the sides. The nori stays crispy and wraps the rice."
+  },
+  {
+   "q": "How long does a convenience store onigiri last?",
+   "a": "Follow the expiry date on the label and keep it in the fridge. Best to eat it the same day you buy it."
+  },
+  {
+   "q": "Is onigiri good for breakfast?",
+   "a": "Good as a light breakfast. Add an egg or milk so you get some protein and don't get hungry before lunch."
+  }
+ ]
+}

@@ -1,0 +1,70 @@
+{
+ "slug": "kuih-bakul-goreng",
+ "intro": "2 keping kuih bakul goreng ada anggaran 250 kcal. Kalori datang dari kuih bakul yang tinggi gula serta tepung bancuhan dan minyak goreng.",
+ "protein_g": 3,
+ "carbs_g": 38,
+ "fat_g": 10,
+ "breakdown": [
+  {
+   "part": "Kuih bakul (tepung pulut & gula)",
+   "kcal": 120
+  },
+  {
+   "part": "Minyak goreng yang diserap",
+   "kcal": 70
+  },
+  {
+   "part": "Tepung bancuhan",
+   "kcal": 40
+  },
+  {
+   "part": "Keledek / keladi (jika ada)",
+   "kcal": 20
+  }
+ ],
+ "variants": [
+  {
+   "name": "Kuih bakul goreng dengan keladi (2 keping)",
+   "kcal": 280
+  },
+  {
+   "name": "Kuih bakul goreng dengan keledek (2 keping)",
+   "kcal": 270
+  },
+  {
+   "name": "Kuih bakul kukus tanpa goreng (2 keping)",
+   "kcal": 150
+  },
+  {
+   "name": "Kuih bakul goreng 1 keping",
+   "kcal": 125
+  }
+ ],
+ "diet": "Boleh, sebagai snek sekali-sekala. Ia tinggi gula dan minyak, protein pula sikit, jadi tak lama kenyang. 1 hingga 2 keping okay kalau anda kurangkan nasi atau air manis hari tu. Biasanya ia makanan musim Tahun Baru Cina, jadi nikmati je dengan kawalan.",
+ "tips": [
+  "Kongsi sepinggan dengan kawan, ambil 1 keping je.",
+  "Tekan dengan tisu dapur untuk serap minyak lebih.",
+  "Kalau buat sendiri, kukus atau goreng kering dalam air fryer tanpa bancuhan."
+ ],
+ "swap": {
+  "name": "Kuih bakul kukus 2 keping",
+  "kcal": 150,
+  "why": "Rasa manis kenyal yang sama, tanpa minyak goreng dan tepung."
+ },
+ "faq": [
+  {
+   "q": "Kenapa kuih bakul dimakan masa Tahun Baru Cina?",
+   "a": "Nian gao melambangkan 'naik lebih tinggi' setiap tahun. Ia simbol rezeki dan kemajuan."
+  },
+  {
+   "q": "Kuih bakul halal ke?",
+   "a": "Bahan asas ialah tepung pulut dan gula. Tapi semak sumber dan logo halal kalau beli di kedai."
+  },
+  {
+   "q": "Macam mana nak goreng kuih bakul supaya tak melekat?",
+   "a": "Guna kuih bakul yang dah keras sikit, potong nipis, dan sapit antara keledek atau keladi sebelum celup tepung."
+  }
+ ],
+ "check": "",
+ "problems": []
+}

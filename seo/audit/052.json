@@ -1,0 +1,39 @@
+{
+ "files": [
+  "data-en/sandwich-tuna.json",
+  "data-en/satay-ayam.json",
+  "data-en/sayur-campur-goreng.json",
+  "data-en/sayur-lemak-labu.json",
+  "data-en/shawarma-ayam.json",
+  "data-en/sirap-bandung.json",
+  "data-en/smoothie-bowl.json",
+  "data-en/smoothie-mangga.json",
+  "data-en/sosej-ayam.json",
+  "data-en/soto-ayam.json",
+  "data-en/sotong-goreng-tepung.json",
+  "data-en/spaghetti-bolognese.json"
+ ],
+ "issues": [
+  {
+   "file": "data-en/sayur-lemak-labu.json",
+   "field": "breakdown[0].kcal",
+   "severity": "medium",
+   "problem": "Pumpkin at about 100 g is listed as 50 kcal, roughly double the typical figure of about 25 to 30 kcal, which pushes the scoop total off.",
+   "fix": "Pumpkin (about 100 g): about 25 kcal, and recheck the 150 kcal total (intro, breakdown and variants) to match."
+  },
+  {
+   "file": "data-en/sirap-bandung.json",
+   "field": "faq[0].a",
+   "severity": "medium",
+   "problem": "States with certainty that the name has nothing to do with the city of Bandung, but the word's origin is not settled.",
+   "fix": "Say the origin is unclear or debated, for example: \"Nama 'bandung' dikaitkan dengan perkataan untuk campuran, tetapi asal-usulnya tidak pasti.\""
+  },
+  {
+   "file": "data-en/sosej-ayam.json",
+   "field": "intro",
+   "severity": "low",
+   "problem": "Says most calories come from the fat in the sausage mix, but the breakdown shows chicken meat (80 kcal) is the largest part and fat is 70 kcal.",
+   "fix": "Chicken sausages have about 180 kcal for 2 pieces (estimate). Most of the calories come from the chicken meat and the fat in the mix, with a bit from the flour binder."
+  }
+ ]
+}

@@ -1,0 +1,63 @@
+{
+ "slug": "matcha-latte",
+ "name_en": "Iced matcha latte",
+ "serving_en": "1 medium cup",
+ "intro": "A medium iced matcha latte is roughly 250 kcal (estimate). Most of the calories come from full cream milk and sugar syrup, not the matcha powder itself.",
+ "breakdown": [
+  {
+   "part": "Full cream milk, about 300 ml",
+   "kcal": 190
+  },
+  {
+   "part": "Sugar syrup or sweetened matcha powder",
+   "kcal": 50
+  },
+  {
+   "part": "Matcha powder",
+   "kcal": 10
+  }
+ ],
+ "variants": [
+  {
+   "name": "With low fat milk",
+   "kcal": 190
+  },
+  {
+   "name": "With oat milk",
+   "kcal": 230
+  },
+  {
+   "name": "Less sweet (half syrup)",
+   "kcal": 225
+  },
+  {
+   "name": "Add whipped cream on top",
+   "kcal": 350
+  }
+ ],
+ "diet": "Yes, matcha latte can fit into a weight loss plan. Just remember it's a drink with calories, about the same as a snack. If you drink it daily with full syrup, the calories add up easily. Go for a small size and less sweet.",
+ "tips": [
+  "Ask for less sweet or no syrup.",
+  "Switch to low fat milk to cut calories.",
+  "Get a small size and count it as your afternoon snack."
+ ],
+ "swap": {
+  "name": "Small iced matcha latte, low fat milk, no syrup",
+  "kcal": 120,
+  "why": "Still tastes like matcha, with less than half the calories and almost no added sugar."
+ },
+ "faq": [
+  {
+   "q": "Does matcha have caffeine?",
+   "a": "Yes. One serving of matcha usually has caffeine, though a bit less than a cup of coffee."
+  },
+  {
+   "q": "What's the difference between matcha and normal green tea?",
+   "a": "Matcha is green tea leaves ground into a fine powder. You drink the whole leaf, not just the water it was steeped in."
+  },
+  {
+   "q": "Can I drink matcha latte at night?",
+   "a": "Because it has caffeine, some people find it hard to sleep if they drink it late. If you're sensitive, have it before evening."
+  }
+ ]
+}

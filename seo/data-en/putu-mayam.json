@@ -1,0 +1,59 @@
+{
+ "slug": "putu-mayam",
+ "name_en": "Putu mayam with sugar and coconut",
+ "serving_en": "3 pieces",
+ "intro": "Three pieces of putu mayam with sugar and coconut come to roughly 350 kcal (estimate). Most of the calories come from the rice flour noodles themselves, followed by the grated coconut and sugar.",
+ "breakdown": [
+  {
+   "part": "3 pieces putu mayam",
+   "kcal": 210
+  },
+  {
+   "part": "Grated coconut",
+   "kcal": 80
+  },
+  {
+   "part": "Brown sugar or white sugar",
+   "kcal": 60
+  }
+ ],
+ "variants": [
+  {
+   "name": "2 pieces with sugar and coconut",
+   "kcal": 235
+  },
+  {
+   "name": "3 pieces without sugar",
+   "kcal": 290
+  },
+  {
+   "name": "3 pieces with kari dhal",
+   "kcal": 330
+  }
+ ],
+ "diet": "Yes, putu mayam is fine as an occasional breakfast. It's almost all carbs and low in protein, so you might get hungry fast. The coconut and sugar are what push the calories up. Eating two pieces and adding an egg or milk can help.",
+ "tips": [
+  "Ask for less sugar, or skip it completely.",
+  "Take two pieces, not three.",
+  "Pair it with a boiled egg or kari dhal for protein."
+ ],
+ "swap": {
+  "name": "2 pieces putu mayam with kari dhal",
+  "kcal": 250,
+  "why": "Less sugar and coconut, and the dhal adds a bit of protein and fibre."
+ },
+ "faq": [
+  {
+   "q": "What is putu mayam made of?",
+   "a": "Rice flour steamed into fine noodle-like strands. It's usually eaten with grated coconut and sugar."
+  },
+  {
+   "q": "What's the difference between putu mayam and idiyappam?",
+   "a": "They're actually the same thing. Idiyappam is the original Tamil name."
+  },
+  {
+   "q": "Is putu mayam okay for people with diabetes?",
+   "a": "It's high in carbs and often eaten with sugar. People with diabetes should control the portion and follow their doctor's or dietitian's advice."
+  }
+ ]
+}

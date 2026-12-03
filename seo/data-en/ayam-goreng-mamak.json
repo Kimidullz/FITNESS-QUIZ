@@ -1,0 +1,63 @@
+{
+ "slug": "ayam-goreng-mamak",
+ "name_en": "Ayam goreng mamak (mamak fried chicken)",
+ "serving_en": "1 piece",
+ "intro": "One piece of ayam goreng mamak has an estimated 290 kcal. Most of the calories come from the skin, the spiced flour coating and the oil absorbed during frying.",
+ "breakdown": [
+  {
+   "part": "Chicken meat (thigh or drumstick)",
+   "kcal": 150
+  },
+  {
+   "part": "Skin and spiced flour coating",
+   "kcal": 80
+  },
+  {
+   "part": "Absorbed oil",
+   "kcal": 60
+  }
+ ],
+ "variants": [
+  {
+   "name": "Breast piece (large)",
+   "kcal": 330
+  },
+  {
+   "name": "Wing, 1 piece",
+   "kcal": 200
+  },
+  {
+   "name": "Skin and coating removed",
+   "kcal": 190
+  },
+  {
+   "name": "Extra crispy spiced fried chicken",
+   "kcal": 320
+  }
+ ],
+ "diet": "Yes, it's okay. One piece of fried chicken still fits into most people's daily calorie budget. It also gives you good protein. What usually pushes calories up is taking two pieces, a full nasi lemak and teh tarik all at once.",
+ "tips": [
+  "Take just one piece, then add vegetables or cucumber to fill up.",
+  "Choose the breast if you want more protein for almost the same calories.",
+  "Peel off some of the oiliest skin if you're okay without it."
+ ],
+ "swap": {
+  "name": "Ayam bakar or chicken tandoori, 1 piece",
+  "kcal": 200,
+  "why": "Almost the same protein, but no flour coating or frying oil."
+ },
+ "faq": [
+  {
+   "q": "What spices are used in ayam goreng mamak?",
+   "a": "Usually chilli powder, turmeric, ginger, garlic and a little corn flour or rice flour for crispiness."
+  },
+  {
+   "q": "Which part has the most protein?",
+   "a": "The breast. It's leaner than the thigh and wing."
+  },
+  {
+   "q": "Can I make an air fryer version at home?",
+   "a": "Yes. Marinate with spices, coat lightly with flour, spray a little oil and cook until crispy."
+  }
+ ]
+}

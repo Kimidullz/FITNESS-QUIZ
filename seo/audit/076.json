@@ -1,0 +1,46 @@
+{
+ "files": [
+  "en/women/outstation-dan-kursus.json",
+  "en/women/pcos-turun-berat.json",
+  "en/women/penat-lesu-bila-diet.json",
+  "en/women/protein-untuk-wanita.json",
+  "en/women/puasa-sunat-turun-berat.json",
+  "en/women/rutin-pagi-wanita-bekerja.json",
+  "en/women/senaman-sebelum-atau-lepas-kerja.json",
+  "en/women/skip-sarapan-turun-berat.json",
+  "en/women/snek-pejabat-sihat.json",
+  "en/women/stress-kerja-makan-banyak.json",
+  "en/women/tiada-masa-bersenam.json",
+  "en/women/tidur-tak-cukup-berat-naik.json"
+ ],
+ "issues": [
+  {
+   "file": "en/women/outstation-dan-kursus.json",
+   "field": "sections[1].p",
+   "severity": "medium",
+   "problem": "Two coffee breaks with one kuih each is about 200-400 kcal by the page's own estimate, so the claim of more than 500 kcal does not match the numbers given.",
+   "fix": "One kuih is an estimated 100-200 calories, so two breaks a day with one kuih each can add up to an estimated 200-400 calories. Adding sandwiches or sweet drinks can push it higher."
+  },
+  {
+   "file": "en/women/snek-pejabat-sihat.json",
+   "field": "sections[0].p",
+   "severity": "low",
+   "problem": "The estimate of 100-150 kcal per 3-in-1 drink sachet looks high for typical Malaysian 3-in-1 coffee sachets, which are closer to 80-100 kcal.",
+   "fix": "One sachet of 3-in-1 drink is an estimated 80-120 kcal, depending on the brand and type."
+  },
+  {
+   "file": "en/women/tiada-masa-bersenam.json",
+   "field": "intro",
+   "severity": "low",
+   "problem": "Saying a specific weekly loss of 0.5 to 1 kg is 'achievable' reads like a result promise, which the rules do not allow.",
+   "fix": "Combine it with controlled eating, and a gradual weight change of an estimated 0.5 to 1 kg a week is a common goal for many people."
+  },
+  {
+   "file": "en/women/tiada-masa-bersenam.json",
+   "field": "sections[1].p",
+   "severity": "low",
+   "problem": "A 12-minute circuit of 5 exercises at 40 seconds with 20 seconds rest is about 5 minutes per round, so the timing does not add up unless the number of rounds is stated.",
+   "fix": "Do 2-3 rounds of the circuit (5 exercises, 40 seconds each with 20 seconds rest), which is about 10-15 minutes in total."
+  }
+ ]
+}

@@ -1,0 +1,67 @@
+{
+ "slug": "yee-sang",
+ "name_en": "Yee sang (per person)",
+ "serving_en": "1 portion",
+ "intro": "One person's portion of yee sang has about 230 kcal (estimate). Most of the calories come from the sweet plum sauce and the crispy fried crackers.",
+ "breakdown": [
+  {
+   "part": "Shredded veg & fruit (carrot, cucumber, pomelo)",
+   "kcal": 25
+  },
+  {
+   "part": "Fried crackers & crisps",
+   "kcal": 70
+  },
+  {
+   "part": "Plum sauce & sugar",
+   "kcal": 75
+  },
+  {
+   "part": "Peanuts, sesame & oil",
+   "kcal": 40
+  },
+  {
+   "part": "Raw salmon slices",
+   "kcal": 20
+  }
+ ],
+ "variants": [
+  {
+   "name": "Yee sang with extra salmon",
+   "kcal": 280
+  },
+  {
+   "name": "Abalone yee sang",
+   "kcal": 270
+  },
+  {
+   "name": "Yee sang without crackers, half sauce",
+   "kcal": 150
+  }
+ ],
+ "diet": "Yes, can. Yee sang once a year is nothing to worry about. It's full of shredded vegetables, so it's actually quite light. What adds calories is the plum sauce and fried crackers. Enjoy lou hei with family, just take sauce by taste, not by the plateful.",
+ "tips": [
+  "Ask for half the plum sauce or have it on the side.",
+  "Take more shredded veg and salmon, fewer crackers.",
+  "Choose salmon or abalone yee sang for extra protein."
+ ],
+ "swap": {
+  "name": "Shredded vegetable salad with salmon and lime dressing",
+  "kcal": 150,
+  "why": "Still fresh and crunchy, but no fried crackers or sugary sweet sauce."
+ },
+ "faq": [
+  {
+   "q": "When do people eat yee sang?",
+   "a": "Usually throughout the Chinese New Year season, especially from the 7th day (Renri) until Chap Goh Mei."
+  },
+  {
+   "q": "What does lou hei mean?",
+   "a": "Lou hei means 'tossing high'. Everyone lifts the ingredients up high while saying wishes for a good year."
+  },
+  {
+   "q": "Is it safe to eat the raw fish in yee sang?",
+   "a": "Restaurants usually use sashimi-grade salmon. If you're pregnant or worried, choose the abalone version or one without raw fish."
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "files": [
+  "data/wrap-ayam.json",
+  "data/yee-sang.json",
+  "data/yogurt-asli.json",
+  "data/yogurt.json",
+  "data/yong-tau-foo-sup.json",
+  "data-en/aglio-olio-udang.json",
+  "data-en/air-cincau.json",
+  "data-en/air-kelapa.json",
+  "data-en/air-kosong.json",
+  "data-en/air-mangga.json",
+  "data-en/air-soya.json",
+  "data-en/air-tebu.json"
+ ],
+ "issues": [
+  {
+   "file": "data/yogurt.json",
+   "field": "variants[1] and breakdown[0]",
+   "severity": "medium",
+   "problem": "The plain yogurt variant is listed at 110 kcal, but the breakdown gives the base yogurt as 85 kcal and the flavoured version adds 65 kcal (sugar 50 + flavour 15), so the numbers do not match each other.",
+   "fix": "Samakan nombor: jika yogurt asas ialah 85 kcal, tukar varian \"Yogurt tanpa perisa (plain) 1 cawan\" kepada 85 kcal, atau kemas kini breakdown supaya sepadan dengan 110 kcal."
+  },
+  {
+   "file": "data-en/air-soya.json",
+   "field": "intro",
+   "severity": "low",
+   "problem": "The intro says around half of the calories come from soya beans, but the breakdown shows 90 of 140 kcal (about 64%) from soya milk.",
+   "fix": "Around two-thirds of the calories come from the soya beans. The rest comes from the added sugar or syrup."
+  }
+ ]
+}

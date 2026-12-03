@@ -1,0 +1,63 @@
+{
+ "slug": "nasi-goreng-tom-yam",
+ "name_en": "Nasi goreng tom yam",
+ "serving_en": "1 plate",
+ "intro": "A plate of nasi goreng tom yam has about 700 kcal (estimate). Most of the calories come from the rice and the oil used with the tom yam paste.",
+ "breakdown": [
+  {
+   "part": "Rice (~1.5 cups)",
+   "kcal": 330
+  },
+  {
+   "part": "Oil & tom yam paste",
+   "kcal": 200
+  },
+  {
+   "part": "Chicken / prawn / squid",
+   "kcal": 110
+  },
+  {
+   "part": "Egg & vegetables",
+   "kcal": 60
+  }
+ ],
+ "variants": [
+  {
+   "name": "Add telur mata (fried egg)",
+   "kcal": 790
+  },
+  {
+   "name": "Seafood nasi goreng tom yam",
+   "kcal": 720
+  },
+  {
+   "name": "Half rice, more veg",
+   "kcal": 550
+  }
+ ],
+ "diet": "Yes, it's a common warung dish and there's no need to avoid it. Calories are quite high because of the big rice portion and oil. If it's dinner, try cutting down the rice. Balance it with a lighter breakfast and lunch.",
+ "tips": [
+  "Ask for less oil and less rice, most warung are okay with it.",
+  "Skip the telur mata if there's already protein in the rice.",
+  "Go for plain water or teh o ais kosong, not sweet drinks."
+ ],
+ "swap": {
+  "name": "White rice + tom yam campur (soup)",
+  "kcal": 450,
+  "why": "Same tom yam taste, but the rice isn't fried and the soup has less oil."
+ },
+ "faq": [
+  {
+   "q": "What's the difference between nasi goreng tom yam and regular nasi goreng?",
+   "a": "Nasi goreng tom yam is fried with tom yam paste, so it's sour, spicy and fragrant with serai and daun limau purut."
+  },
+  {
+   "q": "Can I use instant tom yam paste at home?",
+   "a": "Yes. Start with a little because instant paste is usually salty and oily."
+  },
+  {
+   "q": "Is overnight rice better for fried rice?",
+   "a": "Yes. Cold rice is drier, so it doesn't clump and is easier to fry."
+  }
+ ]
+}

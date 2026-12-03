@@ -1,0 +1,74 @@
+{
+ "slug": "soto-ayam",
+ "intro": "Semangkuk soto ayam memberi anggaran 380 kcal. Kebanyakan kalori datang daripada nasi impit, ayam carik dan begedil, manakala kuahnya agak ringan.",
+ "protein_g": 22,
+ "carbs_g": 50,
+ "fat_g": 10,
+ "breakdown": [
+  {
+   "part": "Nasi impit atau ketupat",
+   "kcal": 150
+  },
+  {
+   "part": "Ayam carik",
+   "kcal": 90
+  },
+  {
+   "part": "Begedil 1 biji",
+   "kcal": 70
+  },
+  {
+   "part": "Kuah soto",
+   "kcal": 50
+  },
+  {
+   "part": "Sambal kicap dan bawang goreng",
+   "kcal": 20
+  }
+ ],
+ "variants": [
+  {
+   "name": "Soto ayam dengan mee kuning",
+   "kcal": 450
+  },
+  {
+   "name": "Soto ayam dengan bihun",
+   "kcal": 400
+  },
+  {
+   "name": "Tanpa begedil",
+   "kcal": 310
+  },
+  {
+   "name": "Tambah begedil 2 biji",
+   "kcal": 450
+  }
+ ],
+ "diet": "Ya, soto ayam antara pilihan yang mesra diet bila makan di luar. Kuahnya berasaskan sup, bukan santan, dan ada protein daripada ayam. Yang perlu diperhatikan ialah begedil dan jumlah nasi impit. Ia sesuai untuk makan malam yang ringan dan mengenyangkan.",
+ "tips": [
+  "Minta ayam lebih dan kurangkan nasi impit.",
+  "Ambil satu begedil sahaja, atau langsung skip.",
+  "Minum kuah dengan santai, ia membantu rasa kenyang lebih lama."
+ ],
+ "swap": {
+  "name": "Soto ayam tanpa begedil, ayam lebih, nasi impit separuh",
+  "kcal": 290,
+  "why": "Protein naik, karbohidrat dan minyak turun, rasa soto masih sama."
+ },
+ "faq": [
+  {
+   "q": "Soto ayam sesuai makan masa sakit ke?",
+   "a": "Ramai suka makan soto masa kurang sihat sebab kuahnya panas dan mudah ditelan. Tapi kalau ada keadaan kesihatan tertentu, ikut nasihat doktor."
+  },
+  {
+   "q": "Apa beza soto ayam dengan sup ayam?",
+   "a": "Soto ada rempah seperti kunyit, serai dan bawang, dan biasanya dimakan dengan nasi impit, taugeh dan begedil. Sup ayam lebih ringkas."
+  },
+  {
+   "q": "Kuah soto tinggi garam ke?",
+   "a": "Kuah kedai biasanya agak masin. Kalau anda jaga garam, tak perlu habiskan semua kuah dan kurangkan sambal kicap."
+  }
+ ],
+ "check": "",
+ "problems": []
+}

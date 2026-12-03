@@ -1,0 +1,59 @@
+{
+ "slug": "susu-kurma",
+ "name_en": "Susu kurma (date milk)",
+ "serving_en": "1 glass",
+ "intro": "A glass of susu kurma is roughly 220 kcal (estimate). The calories come from full cream milk and the natural sugar in the dates.",
+ "breakdown": [
+  {
+   "part": "Full cream milk (~230 ml)",
+   "kcal": 140
+  },
+  {
+   "part": "3 dates (kurma)",
+   "kcal": 60
+  },
+  {
+   "part": "Honey or sugar (1 teaspoon)",
+   "kcal": 20
+  }
+ ],
+ "variants": [
+  {
+   "name": "Susu kurma with low fat milk",
+   "kcal": 170
+  },
+  {
+   "name": "Shop-bought susu kurma (with added sugar)",
+   "kcal": 280
+  },
+  {
+   "name": "Susu kurma with almonds",
+   "kcal": 270
+  }
+ ],
+ "diet": "Yes, and it's a better choice than regular sweet drinks. You get protein from the milk and a little fibre from the dates. But it's still a drink with calories, so count it as a snack or part of breakfast. One glass is enough, no need to add more sugar.",
+ "tips": [
+  "Use low fat milk to save about 50 kcal.",
+  "No need to add honey or sugar. The dates are sweet enough.",
+  "Have it as a simple breakfast or afternoon snack, not as an extra drink after a heavy meal."
+ ],
+ "swap": {
+  "name": "Low fat susu kurma with no added sugar",
+  "kcal": 160,
+  "why": "Still sweet from the dates, same protein, but fewer calories."
+ },
+ "faq": [
+  {
+   "q": "When is the best time to drink susu kurma?",
+   "a": "Many people have it at breakfast or when breaking fast. It gives quick energy and helps you feel a bit full."
+  },
+  {
+   "q": "Is susu kurma okay for kids?",
+   "a": "Generally it's fine for children without a milk allergy. Watch the glass size and avoid adding sugar."
+  },
+  {
+   "q": "How long does susu kurma last in the fridge?",
+   "a": "Best to finish it within 1-2 days. Keep it in a closed container and shake before drinking."
+  }
+ ]
+}

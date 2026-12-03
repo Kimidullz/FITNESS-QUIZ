@@ -1,0 +1,32 @@
+{
+ "files": [
+  "en/women/duduk-lama-di-pejabat.json",
+  "en/women/hujung-minggu-rosak-diet.json",
+  "en/women/ibu-bekerja-masa-tak-cukup.json",
+  "en/women/intermittent-fasting-wanita-bekerja.json",
+  "en/women/kalori-wanita-sehari.json",
+  "en/women/kenapa-susah-turun-berat-wanita-bekerja.json",
+  "en/women/kerja-shift-turun-berat.json",
+  "en/women/kitaran-haid-dan-berat.json",
+  "en/women/kuih-dan-makanan-free-di-pejabat.json",
+  "en/women/langkah-harian-kerja-duduk.json",
+  "en/women/lapar-petang-3-petang.json",
+  "en/women/lemak-perut-wanita.json"
+ ],
+ "issues": [
+  {
+   "file": "en/women/kuih-dan-makanan-free-di-pejabat.json",
+   "field": "sections[0].p",
+   "severity": "low",
+   "problem": "The karipap estimate of 130-150 kcal looks low for a typical Malaysian curry puff, which is often closer to 180-250 kcal.",
+   "fix": "One karipap is an estimated 180-250 kcal, a piece of seri muka an estimated 150-200 kcal, and a slice of birthday cake can be an estimated 300-450 kcal."
+  },
+  {
+   "file": "en/women/intermittent-fasting-wanita-bekerja.json",
+   "field": "faqs[0].a",
+   "severity": "low",
+   "problem": "The teh tarik estimate (120-150 kcal) conflicts with the 150-200 kcal per glass given on the daily calories page.",
+   "fix": "One cup of teh tarik with sugar and condensed milk is about 150-200 calories."
+  }
+ ]
+}
