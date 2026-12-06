@@ -8,7 +8,7 @@ on:
       job:
         description: "What to make"
         type: choice
-        options: [foods, notes, all, extras, foods-en, exercises, ramadan, plans, wanita, starter, pitch, upgrade24, round2, en2, wanita3, more28, dec2, audit, build-only]
+        options: [foods, notes, all, extras, foods-en, exercises, ramadan, plans, wanita, starter, pitch, upgrade24, round2, en2, wanita3, more28, dec2, audit, newyear, sale, build-only]
         default: foods
       limit:
         description: "Foods only: how many new foods at most (empty = all)"
@@ -45,6 +45,8 @@ jobs:
             wanita3) python seo/generate8.py wanita3 ;;
             dec2) python seo/generate.py foods && python seo/generate2.py foods-en && python seo/generate9.py all ;;
             audit) python seo/generate9.py audit ;;
+            newyear) python seo/generate9.py newyear ;;
+            sale) python seo/generate10.py ;;
             more28) python seo/generate.py foods && python seo/generate2.py foods-en && python seo/generate2.py exercises && python seo/generate6.py en ;;
             *) python seo/generate2.py ${{ inputs.job }} ;;
           esac
@@ -63,7 +65,7 @@ jobs:
         run: |
           git config user.name "api-build"
           git config user.email "api-build@users.noreply.github.com"
-          for f in seo/data seo/data-en seo/exercises seo/ramadan.json results kalori calories senaman ramadan semak workout seo/wanita seo/wanita-new wanita seo/en seo/aliases.json seo/related.json en seo/banding seo/makan-luar seo/umur-50 banding makan-luar umur-50 seo/lelaki seo/hujung-tahun seo/audit lelaki hujung-tahun sitemap.xml; do [ -e "$f" ] && git add -A "$f" || true; done
+          for f in seo/data seo/data-en seo/exercises seo/ramadan.json results kalori calories senaman ramadan semak workout seo/wanita seo/wanita-new wanita seo/en seo/aliases.json seo/related.json en seo/banding seo/makan-luar seo/umur-50 banding makan-luar umur-50 seo/lelaki seo/hujung-tahun seo/tahun-baru seo/audit lelaki hujung-tahun tahun-baru sitemap.xml; do [ -e "$f" ] && git add -A "$f" || true; done
           git diff --cached --quiet && exit 0
           git commit -m "API build: ${{ inputs.job }}"
           git pull --rebase && git push
