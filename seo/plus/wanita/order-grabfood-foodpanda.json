@@ -1,0 +1,33 @@
+{
+ "slug": "order-grabfood-foodpanda",
+ "sum_ms": [
+  "Pilih menu dengan protein yang jelas, contohnya ayam atau ikan bakar.",
+  "Guna ruangan nota: 'nasi separuh', 'kuah asing' atau 'kurang minyak'.",
+  "Jangan tambah air manis atau dessert semata-mata untuk free delivery."
+ ],
+ "sum_en": [
+  "Choose menus with a clear protein, like grilled chicken or fish.",
+  "Use the notes section: 'half rice', 'gravy on the side' or 'less oil'.",
+  "Don't add sweet drinks or dessert just to get free delivery."
+ ],
+ "days_ms": [
+  "Pilih 3 menu 'selamat' dari kedai kegemaran dan simpan dalam favourite.",
+  "Tulis 'nasi separuh' atau 'kuah asing' dalam nota order.",
+  "Tukar air manis dalam set kepada air kosong atau teh O ais kosong.",
+  "Simpan timun atau tomato ceri di peti pejabat untuk tambah sayur.",
+  "Order bersama rakan pejabat untuk cukupkan minimum order.",
+  "Makan malam: pilih sup atau ikan bakar, bukan menu 'crispy'.",
+  "Kira order malam lewat minggu ini. Sasarkan 2 kali sahaja minggu depan."
+ ],
+ "days_en": [
+  "Pick 3 'safe' menus from your favourite shops and save them.",
+  "Write 'half rice' or 'gravy on the side' in the order notes.",
+  "Swap the sweet drink in a set for water or iced teh O kosong.",
+  "Keep cucumber or cherry tomatoes in the office fridge for extra veg.",
+  "Order together with colleagues to reach the minimum order.",
+  "For dinner, choose soup or grilled fish instead of 'crispy' dishes.",
+  "Count your late-night orders this week. Aim for just 2 next week."
+ ],
+ "tip_ms": "Ramai working women yang saya coach order makanan hampir setiap hari, dan itu okay. Yang paling membantu ialah senarai menu 'selamat' dalam favourite. Bila penat lepas kerja, anda tak perlu fikir panjang. Keputusan yang dibuat awal jauh lebih mudah diikut.",
+ "tip_en": "Many of the working women I coach order food almost every day, and that is okay. What helps most is a list of 'safe' menus saved in favourites. When you are tired after work, you don't have to think. Decisions made in advance are much easier to follow."
+}

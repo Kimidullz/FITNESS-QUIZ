@@ -27,7 +27,7 @@ ICON_SVG = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBo
             "%3Cpath d='M38 64 64 30v14L52 64z' fill='%23E30613'/%3E%3Cpath d='M50 64 64 46v10l-6 8z' fill='%23FFD200'/%3E%3Ctext x='8' y='40' "
             "font-family='Arial Black,Arial' font-weight='900' font-style='italic' font-size='20' fill='%23fff'%3EWDT%3C/text%3E%3C/svg%3E")
 ICONS = f'<link rel="icon" href="{ICON_SVG}"><link rel="apple-touch-icon" href="{BASE}img/icon-180.png">'
-SECTIONS = ["kalori", "calories", "semak", "workout", "senaman", "wanita", "ramadan", "en", "banding", "makan-luar", "umur-50", "lelaki", "hujung-tahun"]
+SECTIONS = ["kalori", "calories", "semak", "workout", "senaman", "wanita", "ramadan", "en", "banding", "makan-luar", "umur-50", "lelaki", "hujung-tahun", "tahun-baru", "asas", "panduan"]
 
 CSS = """<style>
 .snav{background:#111;border-bottom:3px solid var(--yellow)}
@@ -73,14 +73,14 @@ footer{border-top:1px solid #222}
 
 def nav(lang, sec):
     if lang == "en":
-        items = [("calories", "calories/", "Food calories"), ("en/men", "en/men/", "Working men"), ("en/women", "en/women/", "Working women"), ("en/year-end", "en/year-end/", "Year-end"),
+        items = [("en/guides", "en/guides/", "All guides"), ("en/basics", "en/basics/", "Basics"), ("calories", "calories/", "Food calories"), ("en/men", "en/men/", "Working men"), ("en/women", "en/women/", "Working women"), ("en/new-year", "en/new-year/", "New Year reset"), ("en/year-end", "en/year-end/", "Year-end"),
                  ("en/compare", "en/compare/", "Food comparisons"), ("en/eat-out", "en/eat-out/", "Eating out"),
                  ("en/exercises", "en/exercises/", "Exercises"), ("en/over-50", "en/over-50/", "Age 50+"), ("en/ramadan", "en/ramadan/", "Ramadan"),
                  ("en/food-check", "en/food-check/", "Food check"), ("en/workout", "en/workout/", "7-day workout")]
     else:
-        items = [("kalori", "kalori/", "Kalori makanan"), ("semak", "semak/", "Semak makan"), ("workout", "workout/", "Workout 7 hari"),
+        items = [("panduan", "panduan/", "Semua panduan"), ("asas", "asas/", "Asas"), ("kalori", "kalori/", "Kalori makanan"), ("semak", "semak/", "Semak makan"), ("workout", "workout/", "Workout 7 hari"),
                  ("banding", "banding/", "Banding makanan"), ("makan-luar", "makan-luar/", "Makan luar"),
-                 ("senaman", "senaman/", "Senaman"), ("lelaki", "lelaki/", "Lelaki bekerja"), ("wanita", "wanita/", "Wanita bekerja"), ("hujung-tahun", "hujung-tahun/", "Hujung tahun"), ("umur-50", "umur-50/", "Umur 50+"), ("ramadan", "ramadan/", "Ramadan")]
+                 ("senaman", "senaman/", "Senaman"), ("lelaki", "lelaki/", "Lelaki bekerja"), ("wanita", "wanita/", "Wanita bekerja"), ("tahun-baru", "tahun-baru/", "Tahun baru"), ("hujung-tahun", "hujung-tahun/", "Hujung tahun"), ("umur-50", "umur-50/", "Umur 50+"), ("ramadan", "ramadan/", "Ramadan")]
     lab = "Menu" if lang == "en" else "Menu bahagian"
     return f'<nav class="snav" aria-label="{lab}"><div class="w">' + "".join(
         f'<a href="{BASE}{h}"{" class=on aria-current=page" if k == sec else ""}>{t}</a>' for k, h, t in items) + "</div></nav>" + \

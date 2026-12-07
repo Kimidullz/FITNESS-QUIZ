@@ -1,0 +1,33 @@
+{
+ "slug": "food-court",
+ "sum_ms": [
+  "Cari hidangan dengan protein jelas dan sayur.",
+  "Pilih cara masak sup, kukus atau panggang.",
+  "Minta nasi putih, buang kulit dan kuah separuh."
+ ],
+ "sum_en": [
+  "Look for dishes with clear protein and vegetables.",
+  "Choose soup, steamed or grilled cooking styles.",
+  "Ask for white rice, skin off and half the gravy."
+ ],
+ "days_ms": [
+  "Order nasi ayam: nasi putih, buang kulit, sup lebih.",
+  "Cuba yong tau foo sup, pilih lebih sayur dan tauhu.",
+  "Nasi ekonomi: nasi separuh, satu lauk protein, dua sayur.",
+  "Pilih bihun sup ikan atau sup ikan dengan nasi.",
+  "Kalau order mee kari, minta kuah separuh dan jangan habiskan kuah.",
+  "Teringin char kuey teow? Kongsi dengan kawan dan tambah satu sayur.",
+  "Pilih dua hidangan kegemaran minggu ini sebagai order tetap."
+ ],
+ "days_en": [
+  "Order chicken rice: white rice, skin off, extra soup.",
+  "Try soup yong tau foo with more veg and tofu.",
+  "Economy rice: half rice, one protein, two vegetables.",
+  "Choose fish soup bihun or fish soup with rice.",
+  "If you get curry mee, ask for half gravy and leave the rest.",
+  "Craving char kuey teow? Share it with a friend and add a veg.",
+  "Pick two favourite dishes from this week as your regular orders."
+ ],
+ "tip_ms": "Saya perasan klien yang konsisten di food court bukan yang paling kuat semangat, tapi yang ada 2-3 order tetap. Bila lapar dan beratur, anda tak perlu fikir lagi. Ayat 'nasi putih, buang kulit' nampak kecil, tapi lama-lama ia jadi tabiat.",
+ "tip_en": "I notice the clients who stay consistent at food courts aren't the most motivated, they just have 2-3 regular orders. When you're hungry in the queue, you don't need to think. 'White rice, skin off' looks small, but it becomes a habit."
+}

@@ -1,0 +1,50 @@
+{
+ "slug": "cara-baca-label-makanan",
+ "slug_en": "how-to-read-food-labels",
+ "title": "How to Read Food Labels at the Supermarket in 30 Seconds",
+ "intro": "You don't need to read every number on the label. Just check four things: serving size, calories, sugar and sodium, and you can already make smarter choices.",
+ "sections": [
+  {
+   "h": "Seconds 1-10: serving size",
+   "p": "Look for the Nutrition Information table at the back of the pack. Check the per serving and per 100g or 100ml columns. One packet of biscuits sometimes has 2 or 3 servings. If you eat the whole packet, multiply the numbers."
+  },
+  {
+   "h": "Seconds 10-15: energy or calories",
+   "p": "Look at the energy in kcal. This is the estimated energy in one serving. Compare two products of the same type using the 100g column so it's fair. The lower one is usually easier to fit into a deficit."
+  },
+  {
+   "h": "Seconds 15-25: sugar",
+   "p": "Look at the sugar line. Roughly, 4 to 5 grams of sugar is about 1 teaspoon. If one serving has 20 grams of sugar, that's an estimated 4 to 5 teaspoons. Great for comparing cereals, bread, yogurt and sauces."
+  },
+  {
+   "h": "Seconds 25-30: sodium and ingredients list",
+   "p": "Sodium is salt. Fast food, instant noodles and snacks are usually high in sodium. The ingredients list is ordered from most to least. If sugar or oil is first or second, that food has a lot of it."
+  },
+  {
+   "h": "Don't be fooled by the front of the pack",
+   "p": "Words like original, natural or multigrain don't necessarily mean low in sugar or calories. Always turn the pack over and check the table at the back. Those thirty seconds are very worth it."
+  }
+ ],
+ "action": [
+  "Turn over one food pack you always buy and check its serving size.",
+  "Compare two types of cereal or bread using the 100g column.",
+  "Work out the sugar in teaspoons for one of your favourite snacks.",
+  "Pick one noodle or sauce product with lower sodium this week.",
+  "Take photos of the labels of products you usually buy for reference."
+ ],
+ "myth": "Many people think products labelled low fat must be healthy and low in calories. In reality, some low-fat products have added sugar to taste good, so still check the calories and sugar.",
+ "faq": [
+  {
+   "q": "Why are there two columns, 100g and per serving?",
+   "a": "The 100g column is for comparing products fairly. The per serving column is for estimating what you actually eat. Use both as needed."
+  },
+  {
+   "q": "What if there's no label, like kuih or stall food?",
+   "a": "Just use the hand portion method and estimates. Not every food needs a number. Focus on size and how often you eat it."
+  },
+  {
+   "q": "I have high blood pressure. What should I focus on?",
+   "a": "Sodium is usually important for blood pressure, but the right limit differs for each person and depends on medication. Please ask your doctor what salt limit is suitable for you."
+  }
+ ]
+}

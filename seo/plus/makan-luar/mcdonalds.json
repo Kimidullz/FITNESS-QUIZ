@@ -1,0 +1,33 @@
+{
+ "slug": "mcdonalds",
+ "sum_ms": [
+  "Order ala carte atau saiz kecil. Set besar boleh gandakan kalori.",
+  "Pilih burger saiz biasa, nugget 6 ketul atau bubur ayam.",
+  "Tukar minuman bergas kepada air mineral atau kopi tanpa gula."
+ ],
+ "sum_en": [
+  "Order a la carte or small sizes. Large sets can double the calories.",
+  "Pick a regular burger, 6 nuggets or chicken porridge.",
+  "Swap fizzy drinks for mineral water or coffee without sugar."
+ ],
+ "days_ms": [
+  "Beli makanan segera? Minta air mineral, bukan minuman bergas.",
+  "Order burger ala carte, bukan set besar.",
+  "Nak kentang goreng? Ambil saiz kecil atau kongsi dengan kawan.",
+  "Minta burger ayam kurang sos atau tanpa mayonis.",
+  "Sarapan di drive-thru? Pilih bubur ayam dengan kopi tanpa gula.",
+  "Ayam goreng: pilih bahagian dada dan buang kulit.",
+  "Tukar kentang goreng kepada corn cup sebagai sampingan."
+ ],
+ "days_en": [
+  "Buying fast food? Get mineral water, not a fizzy drink.",
+  "Order your burger a la carte, not a large set.",
+  "Want fries? Get a small size or share with a friend.",
+  "Ask for your chicken burger with less sauce or no mayo.",
+  "Drive-thru breakfast? Pick chicken porridge with sugar-free coffee.",
+  "Fried chicken: choose the breast piece and remove the skin.",
+  "Swap fries for a corn cup as your side."
+ ],
+ "tip_ms": "Saya nampak ramai klien rasa bersalah lepas makan makanan segera, lepas tu terus makan lebih sebab rasa dah 'rosak'. Padahal masalah utama biasanya set besar dan minuman manis, bukan burger itu sendiri. Order ala carte dengan air mineral, dan anda masih di landasan.",
+ "tip_en": "Many clients feel guilty after fast food, then eat even more because the day feels 'ruined'. Usually the real issue is the large set and sweet drink, not the burger. Order a la carte with mineral water and you're still on track."
+}

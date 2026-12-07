@@ -1,0 +1,33 @@
+{
+ "slug": "bmr-tdee-ringkas",
+ "sum_ms": [
+  "BMR ialah tenaga untuk hidup; TDEE ialah jumlah tenaga harian termasuk bergerak.",
+  "Defisit sederhana, anggaran 300-500 kcal di bawah TDEE, sudah memadai.",
+  "Kalkulator hanya titik mula; laraskan ikut trend 2-3 minggu."
+ ],
+ "sum_en": [
+  "BMR is energy to stay alive; TDEE is your total daily energy including movement.",
+  "A moderate deficit of about 300-500 kcal below TDEE is enough.",
+  "Calculators are a starting point; adjust based on a 2-3 week trend."
+ ],
+ "days_ms": [
+  "Kira anggaran TDEE guna kalkulator percuma dalam internet.",
+  "Catat semua makanan dan minuman hari ini, termasuk air manis.",
+  "Teruskan catat hari kedua, termasuk kuih dan snek pejabat.",
+  "Habiskan hari ketiga mencatat, kemudian cari corak yang tinggi kalori.",
+  "Pilih dua perubahan kecil, contohnya teh O dan kurang nasi sikit.",
+  "Tambah jalan kaki 15-20 minit, contohnya parkir jauh sedikit.",
+  "Tulis pelan minggu depan dan tetapkan tarikh semak semula trend."
+ ],
+ "days_en": [
+  "Estimate your TDEE with a free online calculator.",
+  "Log everything you eat and drink today, including sweet drinks.",
+  "Keep logging day two, including kuih and office snacks.",
+  "Finish day three of logging, then spot your highest-calorie habits.",
+  "Pick two small swaps, like teh O and a bit less rice.",
+  "Add a 15-20 minute walk, like parking a bit further away.",
+  "Write next week's plan and set a date to review your trend."
+ ],
+ "tip_ms": "Saya nampak ramai orang terlalu obses dengan angka kalkulator sampai lupa tengok badan sendiri. Angka itu cuma anggaran, jadi uji selama 2-3 minggu dan laraskan sikit-sikit. Konsisten lebih penting daripada angka sempurna.",
+ "tip_en": "I see many people obsess over calculator numbers and forget to watch their own body. That number is just an estimate, so test it for 2-3 weeks and adjust a little. Consistency matters more than a perfect number."
+}

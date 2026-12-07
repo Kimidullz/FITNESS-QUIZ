@@ -26,6 +26,22 @@ SECS = {
                    ms_lead="Parti pejabat, kenduri, cuti sekolah dan percutian. Cara enjoy Disember tanpa mula semula dari kosong.",
                    en_lead="Office parties, weddings, school holidays and travel. How to enjoy December without starting over.",
                    desc="Panduan hujung tahun: parti pejabat, kenduri kahwin, cuti sekolah, bercuti dan azam tahun baru."),
+    "tahun-baru": dict(en="en/new-year", ms_name="Reset tahun baru 2027", en_name="New Year reset 2027",
+                   ms_lead="Lepas cuti, berat naik sikit dan rutin hilang? Mula semula di sini, termasuk tips Tahun Baru Cina dan rumah terbuka.",
+                   en_lead="Gained a little over the holidays and lost your routine? Restart here, with tips for Chinese New Year and open houses too.",
+                   desc="Panduan reset tahun baru 2027: turun berat lepas cuti, pelan 7 hari Januari, Tahun Baru Cina, rumah terbuka, bersedia untuk Ramadan."),
+    "asas": dict(en="en/basics", ms_name="Asas turun berat", en_name="Weight loss basics",
+                   ms_lead="Baru nak mula? Semua asas dalam bahasa mudah: kalori, portion, protein, senaman pertama dan cara kekalkan berat.",
+                   en_lead="Just starting? All the basics in plain words: calories, portions, protein, your first workouts and how to keep the weight off.",
+                   desc="Asas turun berat untuk orang Malaysia: defisit kalori, portion guna tangan, pinggan sihat, protein murah, senaman pertama."),
+}
+BOX = {  # (BM h, BM p, EN h, EN p) for the coach box of the non-men sections
+    "asas": ("Faham asas, tapi nak pelan ikut badan anda?", "Coach kami tukar asas ni jadi pelan harian ikut badan, makanan dan jadual anda, dan semak progress anda setiap minggu.",
+             "Know the basics, but want a plan for your body?", "Our coaches turn these basics into a daily plan for your body, food and schedule, and check your progress every week."),
+    "hujung-tahun": ("Nak coach teman sepanjang cuti?", "Coach kami susun pelan ikut majlis dan jadual anda. Disember sesuai untuk mula, bukan alasan untuk tunggu.",
+                     "Want help through the holidays?", "Our coaches plan around your events, so December is a good month to start, not a reason to wait."),
+    "tahun-baru": ("Nak mula tahun baru dengan coach?", "Coach kami bantu anda reset lepas cuti dengan pelan ikut badan dan jadual anda, dan semak progress setiap minggu. Tak perlu tunggu Isnin.",
+                   "Want to start the new year with a coach?", "Our coaches help you reset after the holidays with a plan for your body and schedule, and check your progress every week. No need to wait for Monday."),
 }
 
 
@@ -44,16 +60,14 @@ def box(sec, topic, lang):
         wa = (f'<a class="btn y" href="https://wa.me/{KIMI}?text={msg}" target="_blank" rel="noopener">WhatsApp Coach Kimi →</a>' if men else
               f'<a class="btn y" href="https://wa.me/{KIMI}?text={msg}" target="_blank" rel="noopener">WhatsApp Coach Kimi (men) →</a>'
               f'<a class="btn y" href="https://wa.me/{ZARA}?text={msg}" target="_blank" rel="noopener">WhatsApp Coach Zara (women) →</a>')
-        h, p = ("Want a coach who has been there?", "Coach Kimi went from 84 kg to 70 kg while working full time. He coaches men to lose the belly without giving up nasi or mamak.") if men else \
-               ("Want help through the holidays?", "Our coaches plan around your events, so December is a good month to start, not a reason to wait.")
+        h, p = ("Want a coach who has been there?", "Coach Kimi went from 84 kg to 70 kg while working full time. He coaches men to lose the belly without giving up nasi or mamak.") if men else BOX[sec][2:]
         return f"""<div class="box"><h2>{h}</h2><p>{p}</p>{wa}
 <a class="btn w2" href="{BASE}kuiz/?src={sec}&amp;lang=en">Take the 2-minute quiz first</a><p class="price">{INCL_EN}</p></div>"""
     msg = urllib.parse.quote(f"Hi Coach, saya baca panduan \"{topic}\". Saya nak tanya pasal turun berat.")
     wa = (f'<a class="btn y" href="https://wa.me/{KIMI}?text={msg}" target="_blank" rel="noopener">WhatsApp Coach Kimi →</a>' if men else
           f'<a class="btn y" href="https://wa.me/{KIMI}?text={msg}" target="_blank" rel="noopener">WhatsApp Coach Kimi (lelaki) →</a>'
           f'<a class="btn y" href="https://wa.me/{ZARA}?text={msg}" target="_blank" rel="noopener">WhatsApp Coach Zara (wanita) →</a>')
-    h, p = ("Nak coach yang pernah lalu benda sama?", "Coach Kimi turun dari 84 kg ke 70 kg sambil kerja sepenuh masa. Dia bantu lelaki buang perut tanpa tinggal nasi atau mamak.") if men else \
-           ("Nak coach teman sepanjang cuti?", "Coach kami susun pelan ikut majlis dan jadual anda. Disember sesuai untuk mula, bukan alasan untuk tunggu.")
+    h, p = ("Nak coach yang pernah lalu benda sama?", "Coach Kimi turun dari 84 kg ke 70 kg sambil kerja sepenuh masa. Dia bantu lelaki buang perut tanpa tinggal nasi atau mamak.") if men else BOX[sec][:2]
     return f"""<div class="box"><h2>{h}</h2><p>{p}</p>{wa}
 <a class="btn w2" href="{BASE}kuiz/?src={sec}">Jawab kuiz 2 minit dulu</a><p class="price">{INCL_MS}</p></div>"""
 

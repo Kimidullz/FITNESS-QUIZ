@@ -8,7 +8,7 @@ on:
       job:
         description: "What to make"
         type: choice
-        options: [foods, notes, all, extras, foods-en, exercises, ramadan, plans, wanita, starter, pitch, upgrade24, round2, en2, wanita3, more28, dec2, audit, build-only]
+        options: [foods, notes, all, extras, foods-en, exercises, ramadan, plans, wanita, starter, pitch, upgrade24, round2, en2, wanita3, more28, dec2, audit, newyear, sale, max, build-only]
         default: foods
       limit:
         description: "Foods only: how many new foods at most (empty = all)"
@@ -45,12 +45,15 @@ jobs:
             wanita3) python seo/generate8.py wanita3 ;;
             dec2) python seo/generate.py foods && python seo/generate2.py foods-en && python seo/generate9.py all ;;
             audit) python seo/generate9.py audit ;;
+            newyear) python seo/generate9.py newyear ;;
+            sale) python seo/generate10.py ;;
+            max) python seo/generate11.py all ;;
             more28) python seo/generate.py foods && python seo/generate2.py foods-en && python seo/generate2.py exercises && python seo/generate6.py en ;;
             *) python seo/generate2.py ${{ inputs.job }} ;;
           esac
       - name: Build pages
         if: always()
-        run: python seo/build.py && python seo/build2.py && python seo/build3.py && python seo/build4.py && python seo/build5.py && python seo/build6.py && python seo/build7.py && python seo/build8.py && python seo/polish.py && python seo/extras.py
+        run: python seo/build.py && python seo/build2.py && python seo/build3.py && python seo/build4.py && python seo/build5.py && python seo/build6.py && python seo/build7.py && python seo/build8.py && python seo/build9.py && python seo/plus.py && python seo/polish.py && python seo/extras.py
       - name: Keep private plans as a download (not committed)
         if: always() && hashFiles('private-out/*.json') != ''
         uses: actions/upload-artifact@v4
@@ -63,7 +66,7 @@ jobs:
         run: |
           git config user.name "api-build"
           git config user.email "api-build@users.noreply.github.com"
-          for f in seo/data seo/data-en seo/exercises seo/ramadan.json results kalori calories senaman ramadan semak workout seo/wanita seo/wanita-new wanita seo/en seo/aliases.json seo/related.json en seo/banding seo/makan-luar seo/umur-50 banding makan-luar umur-50 seo/lelaki seo/hujung-tahun seo/audit lelaki hujung-tahun sitemap.xml; do [ -e "$f" ] && git add -A "$f" || true; done
+          for f in seo/data seo/data-en seo/exercises seo/ramadan.json results kalori calories senaman ramadan semak workout seo/wanita seo/wanita-new wanita seo/en seo/aliases.json seo/related.json en seo/banding seo/makan-luar seo/umur-50 banding makan-luar umur-50 seo/lelaki seo/hujung-tahun seo/tahun-baru seo/asas seo/plus seo/audit lelaki hujung-tahun tahun-baru asas panduan sitemap.xml; do [ -e "$f" ] && git add -A "$f" || true; done
           git diff --cached --quiet && exit 0
           git commit -m "API build: ${{ inputs.job }}"
           git pull --rebase && git push

@@ -16,7 +16,9 @@
       errName:"Tulis nama anda.", errPhone:"Semak nombor WhatsApp (contoh 012 345 6789).", errEmail:"Semak emel anda.", errConsent:"Tandakan kotak persetujuan dulu.",
       pick:"Pilih kalori harian anda:", notSure:"Tak pasti? Kira kalori saya dulu", boxH:"Pelan makan percuma (PDF)",
       boxP:"Menu 7 hari makanan Malaysia ikut kalori anda. Percuma.", boxBtn:"Dapatkan pelan percuma →",
-      sale:"Sale hujung tahun 25% off, untuk yang mula bulan Disember" },
+      sale:"Sale hujung tahun 25% off, untuk yang mula bulan Disember",
+      sbH:"Sale hujung tahun: 25% off", sbP:"Program <s>RM259</s> <b>RM194</b> sebulan, supplement termasuk, kalau anda mula bulan Disember.",
+      sbDays:"Tinggal %D hari (tamat 31 Disember).", sbLast:"Hari terakhir sale hari ini!" },
     en: { h:"Your free meal plan", p:"Fill in a few details and the PDF opens right away. Our coaches can help if you get stuck.",
       name:"Name", phone:"WhatsApp number", email:"Email", phoneEg:"e.g. 012 345 6789", emailEg:"name@email.com",
       consent:"I agree that Coach Kimi or Coach Zara may contact me on WhatsApp or email about tips and the program. I can stop this any time.",
@@ -24,12 +26,15 @@
       errName:"Please write your name.", errPhone:"Please check your WhatsApp number (e.g. 012 345 6789).", errEmail:"Please check your email.", errConsent:"Please tick the consent box first.",
       pick:"Pick your daily calories:", notSure:"Not sure? Work out my calories first", boxH:"Free meal plan (PDF)",
       boxP:"A 7-day Malaysian food menu for your calories. Free.", boxBtn:"Get the free plan →",
-      sale:"Year-end sale 25% off when you start in December" }
+      sale:"Year-end sale 25% off when you start in December",
+      sbH:"Year-end sale: 25% off", sbP:"Program <s>RM259</s> <b>RM194</b> a month, supplements included, when you start in December.",
+      sbDays:"%D days left (ends 31 December).", sbLast:"Last day of the sale today!" }
   };
   function t(k){ return TX[lang()][k]; }
 
   /* ---------- styles ---------- */
   var css = ".wdt-m{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:16px}"+
+    ".wdt-sb{display:flex;flex-direction:column;gap:2px;margin:0 0 12px;padding:12px 14px;border-radius:12px;border:2px dashed #FFD200;background:rgba(255,210,0,.1);font-size:15px;line-height:1.4;text-align:left}.wdt-sb b{color:#E30613;text-transform:uppercase;letter-spacing:.02em}.wdt-sb span b{color:inherit;text-transform:none}.wdt-sb small{font-weight:700;opacity:.85}"+
     ".wdt-m[hidden]{display:none}.wdt-c{background:#141416;color:#f4f2ee;border:1px solid #2e2e33;border-radius:14px;max-width:420px;width:100%;padding:22px;font:16px/1.5 Manrope,system-ui,sans-serif;max-height:92vh;overflow:auto;position:relative}"+
     ".wdt-c h3{font:italic 400 26px/1.1 Anton,Impact,sans-serif;text-transform:uppercase;margin:0 0 6px}.wdt-c p{margin:0 0 14px;color:#c9c6c0;font-size:15px}"+
     ".wdt-c label{display:block;font-size:14px;font-weight:600;margin:10px 0 4px}.wdt-c input[type=text],.wdt-c input[type=tel],.wdt-c input[type=email]{width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #3a3a40;background:#1c1c1f;color:#fff;font-size:16px}"+
@@ -149,12 +154,23 @@
       }
     });
   }
-  function run(){ fillBoxes(); markSale(document.body); }
+  // 6 Dec 2026: quiz result gets a small sale box with a day countdown, right above the WhatsApp button
+  function saleBanner(){
+    var wa = document.getElementById("wa");
+    if(!saleOn() || !wa || !wa.parentNode) return;
+    var b = document.getElementById("wdt-sb"), l = lang();
+    if(b && b.getAttribute("data-l") === l) return;
+    if(!b){ b = document.createElement("div"); b.id = "wdt-sb"; b.className = "wdt-s wdt-sb"; wa.parentNode.insertBefore(b, wa); }
+    var d = Math.ceil((SALE_END - Date.now()) / 86400000);
+    b.setAttribute("data-l", l);
+    b.innerHTML = "<b>" + t("sbH") + "</b><span>" + t("sbP") + "</span><small>" + (d <= 1 ? t("sbLast") : t("sbDays").replace("%D", d)) + "</small>";
+  }
+  function run(){ fillBoxes(); markSale(document.body); saleBanner(); }
   if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", run); else run();
   // the home page rewrites its text when the language changes: mark new text again
   if(saleOn() && window.MutationObserver){
     var busy = false;
-    new MutationObserver(function(){ if(busy) return; busy = true; requestAnimationFrame(function(){ fillBoxes(); markSale(document.body); busy = false; }); })
+    new MutationObserver(function(){ if(busy) return; busy = true; requestAnimationFrame(function(){ fillBoxes(); markSale(document.body); saleBanner(); busy = false; }); })
       .observe(document.body || document.documentElement, { childList:true, subtree:true, characterData:true });
   }
 })();

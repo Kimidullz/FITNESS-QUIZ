@@ -1,0 +1,49 @@
+{
+ "slug": "bmr-tdee-ringkas",
+ "slug_en": "bmr-tdee-explained",
+ "title": "BMR and TDEE: How Many Calories Does Your Body Use a Day?",
+ "intro": "BMR is the energy your body uses just to stay alive even if you lie down all day, while TDEE is the total energy you use in a day including moving around. When you know your estimated TDEE, you roughly know how much to eat to lose fat.",
+ "sections": [
+  {
+   "h": "BMR: energy to stay alive",
+   "p": "BMR is the energy for your heart to beat, your brain to think and your lungs to breathe. It's usually the biggest part of your daily energy. Example estimates: a 30-year-old woman, 60 kg, around 1,300 kcal. A 35-year-old man, 80 kg, around 1,700 kcal."
+  },
+  {
+   "h": "TDEE: the grand total",
+   "p": "TDEE is BMR plus all your movement. This includes walking to the surau or to your car, cleaning the house, chasing the kids, exercise and even the energy to digest food. Office workers who sit a lot usually have a lower TDEE compared to people whose jobs involve a lot of moving."
+  },
+  {
+   "h": "A simple example",
+   "p": "The woman above, who works in an office and walks a little every day, might have a TDEE of an estimated 1,600-1,800 kcal. The man above, an estimated 2,100-2,400 kcal. These are just rough estimates. Everyone's body is different."
+  },
+  {
+   "h": "A moderate deficit",
+   "p": "To lose fat, eat a little less than your TDEE. Eating an estimated 300-500 kcal less a day is enough for most people. For example, switch teh tarik to teh O kosong or kurang manis, eat a bit less rice, and walk for 30 minutes. Avoid eating far below your BMR for a long time."
+  },
+  {
+   "h": "A calculator is just a starting point",
+   "p": "Online TDEE calculators give an estimate, not an exact number. Use that number for 2-3 weeks, watch your weight and waist trend, then adjust by 100-200 kcal if needed. If you're pregnant, breastfeeding, have an illness or are on medication, check with your doctor first."
+  }
+ ],
+ "action": [
+  "Work out your estimated TDEE using a free online calculator.",
+  "Record everything you eat and drink for 3 normal days, including sweet drinks.",
+  "Pick two small changes that can cut an estimated 300-500 kcal a day.",
+  "Add 2,000 steps to your daily steps this week."
+ ],
+ "myth": "Many people believe eating very little, like 800 kcal a day, will make them slim fast. In reality it's hard to keep up, makes you hungry and tired, and can cause muscle loss, so a moderate deficit is easier and lasts longer.",
+ "faq": [
+  {
+   "q": "Do I need to count calories forever?",
+   "a": "No. Count for a few weeks to learn what a suitable portion looks like. After that, many people can estimate with just their hands and plate."
+  },
+  {
+   "q": "Why is my TDEE different from my friend's?",
+   "a": "Body size, muscle, age, gender and how much you move are all different. So everyone's number is not the same."
+  },
+  {
+   "q": "Does exercise burn a lot of calories?",
+   "a": "Exercise helps, but daily movement like walking and doing housework often makes a bigger difference. Don't eat back all the calories your watch shows, because that number is just an estimate too."
+  }
+ ]
+}
