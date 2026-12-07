@@ -914,6 +914,45 @@
   .coaches{align-items:stretch;gap:16px}
   .cc .ba.one img{aspect-ratio:4/5;object-fit:cover;object-position:50% 12%}
   .cc .ba.kimi img{object-position:50% 40%}
+
+  /* ===================== UPGRADE LAYER (7 Dec 2026) =====================
+     Ideas from GitHub (impeccable critique fixes; Magic UI "number ticker" + "shiny button";
+     native View Transitions for BM/EN), rebuilt in plain CSS/JS, no library. */
+  /* hero: 3 main tiles, the rest are links below */
+  #sx-hero .fr-grid.fr-3{grid-template-columns:1fr}
+  @media(min-width:520px){#sx-hero .fr-grid.fr-3{grid-template-columns:repeat(3,1fr)}}
+  #sx-hero .fr-3 .fr-tile{flex-direction:row;align-items:center}
+  @media(min-width:520px){#sx-hero .fr-3 .fr-tile{flex-direction:column;align-items:flex-start}}
+  .fr-tile:active,.hub-assess:active,.fr-more a:active{transform:scale(.98)}
+  .fr-more a{min-height:44px;line-height:42px;padding:0 14px;margin:0 6px 8px 0}
+  .lang button{min-height:40px;min-width:44px;font-size:13px}
+  .p-zara{display:inline-flex;align-items:center;min-height:44px}
+  /* phone: show the coaches + one real result on the first screen */
+  .p-mini{display:none}
+  @media(max-width:860px){
+    .p-mini{display:flex;align-items:center;gap:12px;margin:-4px 0 16px;padding:8px 10px 8px 8px;border:1px solid var(--p-line);border-radius:14px;background:var(--p-ink2)}
+    .p-mini-ph{position:relative;width:52px;height:52px;border-radius:10px;overflow:hidden;flex:none;background:#222}
+    .p-mini-ph img{position:absolute;width:125px;height:auto;max-width:none;left:-38px;top:-24px}
+    #sx-hero .fr-more{display:flex;flex-wrap:nowrap;align-items:center;overflow-x:auto;scrollbar-width:none;margin-right:-20px;padding-right:20px;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent)}
+    #sx-hero .fr-more::-webkit-scrollbar{display:none}
+    #sx-hero .fr-more>span{flex:none;margin-right:8px}
+    #sx-hero .fr-more a{flex:none;margin-bottom:0;white-space:nowrap}
+    .p-mini b{display:block;font:italic 18px/1.1 var(--p-display);color:var(--p-paper);letter-spacing:.01em}
+    .p-mini small{display:block;font-size:13px;color:var(--p-mute);margin-top:3px;line-height:1.3}
+    .p-mini-chip{margin-left:auto;text-align:right;flex:none;padding-left:10px;border-left:1px solid var(--p-line)}
+    .p-mini-chip b{color:var(--p-gold);font-size:20px}
+  }
+  /* one light sweep across the main button when the page opens (not looping) */
+  .hub-assess{position:relative;overflow:hidden;isolation:isolate}
+  .hub-assess::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.28) 50%,transparent 65%);transform:translateX(-110%)}
+  @media (prefers-reduced-motion:no-preference){
+    .hub-assess::after{animation:upShine 1.1s .9s var(--p-ease) 1 both}
+    @media (hover:hover){.hub-assess:hover::after{animation:upShine .9s var(--p-ease) 1 both}}
+  }
+  @keyframes upShine{to{transform:translateX(110%)}}
+  /* BM/EN switch: quick cross-fade instead of a jump */
+  ::view-transition-old(root),::view-transition-new(root){animation-duration:.22s}
+  [data-count]{font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
@@ -938,23 +977,21 @@
       <div>
         <p class="p-eyebrow" data-t="hubKicker"></p>
         <h1 class="p-h1 hub-h1" data-t="hubH"></h1>
+        <div class="p-mini"><span class="p-mini-ph"><img src="img/kimi-zara.jpg" alt="Coach Kimi and Coach Zara" width="800" height="1200"></span><div><b>Kimi &amp; Zara</b><small data-t="heroPhotoCap"></small></div><span class="p-mini-chip"><b data-count="-21">−21 kg</b><small>Eka</small></span></div>
         <div id="percuma">
           <a class="hub-assess assess" target="_blank" rel="noopener"><span class="fr-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.4-9.3-9A5 5 0 0 1 12 6a5 5 0 0 1 9.3 6c-2.3 4.6-9.3 9-9.3 9z"/><path d="M7 12h3l1.5-2.5L14 15l1.5-3H17"/></svg></span><span><b data-t="hubAssessH"></b><small data-t="hubAssessP"></small></span><span class="arr"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span></a>
-        <div class="fr-grid">
+        <div class="fr-grid fr-3">
           <a class="fr-tile" href="#quiz-zone" data-en="#quiz-zone"><span class="fr-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9a3 3 0 1 1 4 2.8c-.7.3-1 .9-1 1.7V14"/><circle cx="12" cy="17.5" r=".6" fill="currentColor"/><circle cx="12" cy="12" r="9"/></svg></span><span><b data-t="frQuizH"></b><small data-t="frQuizP"></small></span></a>
           <a class="fr-tile" href="#kalori" data-en="#kalori"><span class="fr-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h10l4 4v14H5z"/><path d="M9 12h6M9 16h6M9 8h3"/></svg></span><span><b data-t="frPlanH"></b><small data-t="frPlanP"></small></span></a>
-          <a class="fr-tile" href="kalori/" data-en="calories/"><span class="fr-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></span><span><b data-t="frCalH"></b><small data-t="frCalP"></small></span></a>
-          <a class="fr-tile" href="semak/" data-en="en/food-check/"><span class="fr-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg></span><span><b data-t="frSemakH"></b><small data-t="frSemakP"></small></span></a>
-          <a class="fr-tile" href="workout/" data-en="en/workout/"><span class="fr-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14" cy="4.5" r="2"/><path d="M6 21l3.5-6 3 2.5V22M8.5 10.5L12 8l3 3 3 1M12 8l-1.5 6.5"/></svg></span><span><b data-t="frWorkH"></b><small data-t="frWorkP"></small></span></a>
           <a class="fr-tile" href="wanita/" data-en="en/women/"><span class="fr-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4.5"/><path d="M12 12.5V21M8.5 17.5h7"/></svg></span><span><b data-t="frWomenH"></b><small data-t="frWomenP"></small></span></a>
         </div>
-        <p class="fr-more"><span data-t="frMore"></span> <a href="panduan/" data-en="en/guides/" data-ten="All free guides (search)"><b>Semua panduan (cari)</b></a> <a href="asas/" data-en="en/basics/" data-ten="Weight loss basics">Asas turun berat</a> <a href="tahun-baru/" data-en="en/new-year/" data-ten="New Year reset 2027">Reset tahun baru 2027</a> <a href="senaman/" data-en="en/exercises/" data-ten="Exercise guides">Panduan senaman</a> <a href="makan-luar/" data-en="en/eat-out/" data-ten="Eating out: what to order">Makan luar: apa nak order</a> <a href="banding/" data-en="en/compare/" data-ten="Food comparisons">Banding makanan</a> <a href="umur-50/" data-en="en/over-50/" data-ten="Age 50+">Umur 50 ke atas</a> <a href="ramadan/" data-en="en/ramadan/" data-ten="Ramadan guide">Panduan Ramadan</a></p>
+        <p class="fr-more"><span data-t="frMore"></span> <a href="panduan/" data-en="en/guides/" data-ten="All free guides (search)"><b>Semua panduan (cari)</b></a> <a href="asas/" data-en="en/basics/" data-ten="Weight loss basics">Asas turun berat</a> <a href="tahun-baru/" data-en="en/new-year/" data-ten="New Year reset 2027">Reset tahun baru 2027</a> <a href="kalori/" data-en="calories/" data-ten="Food calories">Kalori makanan</a> <a href="semak/" data-en="en/food-check/" data-ten="Check yesterday's food">Semak makan semalam</a> <a href="workout/" data-en="en/workout/" data-ten="7-day home workout">Workout 7 hari</a> <a href="senaman/" data-en="en/exercises/" data-ten="Exercise guides">Panduan senaman</a> <a href="makan-luar/" data-en="en/eat-out/" data-ten="Eating out: what to order">Makan luar: apa nak order</a> <a href="banding/" data-en="en/compare/" data-ten="Food comparisons">Banding makanan</a> <a href="umur-50/" data-en="en/over-50/" data-ten="Age 50+">Umur 50 ke atas</a> <a href="ramadan/" data-en="en/ramadan/" data-ten="Ramadan guide">Panduan Ramadan</a></p>
         </div>
         <a class="p-zara" href="#zara" data-t="heroZara"></a>
       </div>
       <div class="p-photo-wrap rv">
-        <div class="p-chip c1"><img src="img/t-eka.jpg" alt="" width="38" height="38"><div><b>−21 kg</b><small data-t="chip1"></small></div></div>
-        <div class="p-chip c2"><img src="img/t-alya.jpg" alt="" width="38" height="38" style="object-position:50% 30%"><div><b>−17 kg</b><small>Alya · 102 → 85 kg</small></div></div>
+        <div class="p-chip c1"><img src="img/t-eka.jpg" alt="" width="38" height="38"><div><b data-count="-21">−21 kg</b><small data-t="chip1"></small></div></div>
+        <div class="p-chip c2"><img src="img/t-alya.jpg" alt="" width="38" height="38" style="object-position:50% 30%"><div><b data-count="-17">−17 kg</b><small>Alya · 102 → 85 kg</small></div></div>
         <figure class="p-photo" id="p-photo">
           <img src="img/kimi-zara.jpg" alt="Coach Kimi and Coach Zara" width="800" height="1200">
           <figcaption><div><b>Kimi &amp; Zara</b><small data-t="heroPhotoCap"></small></div><span class="p-live"><i></i><span data-t="heroLive"></span></span></figcaption>
@@ -2526,6 +2563,27 @@ function pLang(){
   window.__p = {drawVs, dots};
   pLang();
 })();
+
+// ===================== UPGRADE LAYER (7 Dec 2026) =====================
+// Number ticker (idea from Magic UI, no library): result numbers count up once when they show.
+(function(){
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const els = [...document.querySelectorAll("[data-count]")];
+  if(reduce || !("IntersectionObserver" in window)) return;
+  const run = el=>{ const to = +el.dataset.count, t0 = performance.now(), d = 1400;
+    const f = t=>{ const p = Math.min(1,(t-t0)/d), e = 1-Math.pow(1-p,3), v = Math.round(to*e);
+      el.textContent = (v<0 ? "\u2212" : "") + Math.abs(v) + " kg"; if(p<1) requestAnimationFrame(f); };
+    requestAnimationFrame(f); };
+  const o = new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting){ o.unobserve(en.target); run(en.target); } }), {threshold:.6});
+  els.forEach(el=>o.observe(el));
+})();
+// BM/EN: cross-fade with the browser's View Transitions where supported
+document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>{
+  if(LANG===b.dataset.lang) return;
+  LANG = b.dataset.lang;
+  try{ localStorage.setItem("wdt-lang", LANG); }catch(e){}
+  if(document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches) document.startViewTransition(applyLang); else applyLang();
+});
 </script>
 <script src="lead.js" defer></script>
 </body>
