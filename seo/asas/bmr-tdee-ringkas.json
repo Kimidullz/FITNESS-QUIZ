@@ -1,0 +1,48 @@
+{
+ "slug": "bmr-tdee-ringkas",
+ "title": "BMR dan TDEE: Berapa Kalori Badan Anda Guna Sehari?",
+ "intro": "BMR ialah tenaga yang badan guna untuk terus hidup walaupun anda baring sepanjang hari, manakala TDEE ialah jumlah semua tenaga yang anda guna sehari termasuk bergerak. Bila anda tahu anggaran TDEE, anda tahu lebih kurang berapa banyak nak makan untuk turun lemak.",
+ "sections": [
+  {
+   "h": "BMR: tenaga untuk hidup",
+   "p": "BMR ialah tenaga untuk jantung berdegup, otak berfikir dan paru-paru bernafas. Ia biasanya bahagian paling besar dalam tenaga harian anda. Contoh anggaran: wanita 30 tahun, 60 kg, sekitar 1,300 kcal. Lelaki 35 tahun, 80 kg, sekitar 1,700 kcal."
+  },
+  {
+   "h": "TDEE: jumlah semua sekali",
+   "p": "TDEE ialah BMR ditambah semua pergerakan anda. Ini termasuk jalan ke surau atau ke kereta, kemas rumah, kejar anak, senaman dan juga tenaga untuk cerna makanan. Pekerja pejabat yang banyak duduk biasanya ada TDEE yang lebih rendah berbanding orang yang kerja banyak bergerak."
+  },
+  {
+   "h": "Contoh mudah",
+   "p": "Wanita tadi yang kerja pejabat dan jalan sedikit setiap hari mungkin ada TDEE anggaran 1,600-1,800 kcal. Lelaki tadi pula anggaran 2,100-2,400 kcal. Ini cuma anggaran kasar. Badan setiap orang berbeza."
+  },
+  {
+   "h": "Defisit yang sederhana",
+   "p": "Untuk turun lemak, makan sedikit kurang dari TDEE. Kurang anggaran 300-500 kcal sehari sudah cukup untuk kebanyakan orang. Contohnya, tukar teh tarik kepada teh o kosong atau kurang manis, kurangkan sedikit nasi, dan jalan kaki 30 minit. Elakkan makan jauh di bawah BMR untuk tempoh lama."
+  },
+  {
+   "h": "Kalkulator hanya titik mula",
+   "p": "Kalkulator TDEE dalam internet memberi anggaran, bukan angka tepat. Guna angka itu selama 2-3 minggu, lihat trend berat dan lilit pinggang, kemudian laraskan 100-200 kcal jika perlu. Kalau anda hamil, menyusu, ada penyakit atau makan ubat, rujuk doktor dulu."
+  }
+ ],
+ "action": [
+  "Kira anggaran TDEE anda guna kalkulator percuma dalam internet.",
+  "Catat semua makanan dan minuman selama 3 hari biasa, termasuk air manis.",
+  "Pilih dua perubahan kecil yang boleh kurangkan anggaran 300-500 kcal sehari.",
+  "Tambah langkah harian anda sebanyak 2,000 langkah minggu ini."
+ ],
+ "myth": "Ramai percaya makan sangat sikit, contohnya 800 kcal sehari, akan cepat kurus. Hakikatnya ia susah dikekalkan, buat anda lapar dan letih, dan boleh hilang otot, jadi defisit sederhana lebih mudah dan lebih tahan lama.",
+ "faq": [
+  {
+   "q": "Perlu ke kira kalori selama-lamanya?",
+   "a": "Tidak. Kira beberapa minggu untuk belajar rupa porsi yang sesuai. Selepas itu, ramai yang boleh guna anggaran dengan tangan dan pinggan sahaja."
+  },
+  {
+   "q": "Kenapa TDEE saya lain dengan kawan saya?",
+   "a": "Saiz badan, jumlah otot, umur, jantina dan berapa banyak anda bergerak semuanya berbeza. Jadi angka setiap orang memang tak sama."
+  },
+  {
+   "q": "Senaman bakar banyak kalori ke?",
+   "a": "Senaman membantu, tapi pergerakan harian seperti berjalan dan buat kerja rumah selalunya memberi kesan lebih besar. Jangan makan balik semua kalori yang jam tangan anda tunjuk, sebab angka itu pun anggaran sahaja."
+  }
+ ]
+}

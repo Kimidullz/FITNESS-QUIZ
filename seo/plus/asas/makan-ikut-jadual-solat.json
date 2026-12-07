@@ -1,0 +1,33 @@
+{
+ "slug": "makan-ikut-jadual-solat",
+ "sum_ms": [
+  "Waktu makan tetap bantu elak lapar teruk dan terlebih makan.",
+  "Waktu solat boleh jadi penanda mudah, terutama snek kecil lepas Asar.",
+  "Kerja syif atau balik lewat? Makan setiap 4-5 jam ikut waktu bangun."
+ ],
+ "sum_en": [
+  "Regular meal times help prevent extreme hunger and overeating.",
+  "Prayer times make easy markers, especially a small snack after Asar.",
+  "Shift work or late nights? Eat every 4-5 hours based on when you wake."
+ ],
+ "days_ms": [
+  "Tulis jadual makan hari bekerja guna waktu solat atau waktu kerja.",
+  "Sarapan lepas Subuh atau sebelum keluar rumah, jangan skip.",
+  "Sediakan snek petang untuk 3 hari: buah, telur rebus atau kacang.",
+  "Makan snek kecil sekitar Asar dengan air kosong atau teh kurang manis.",
+  "Simpan satu snek kecil dalam beg atau laci office.",
+  "Tambah sedikit protein pada makan malam lepas Maghrib jika selalu lapar malam.",
+  "Semak hari mana perut kosong lebih 5-6 jam, betulkan minggu depan."
+ ],
+ "days_en": [
+  "Write a workday meal plan using prayer times or work times as markers.",
+  "Have breakfast after Subuh or before leaving home, no skipping.",
+  "Prepare afternoon snacks for 3 days: fruit, boiled eggs or nuts.",
+  "Have a small snack around Asar with plain water or less-sweet tea.",
+  "Keep one small snack in your bag or office drawer.",
+  "Add a bit more protein to dinner after Maghrib if you get hungry late.",
+  "Check which days you went over 5-6 hours without food and fix it next week."
+ ],
+ "tip_ms": "Saya perasan ramai klien sebenarnya bukan kuat makan, tapi skip makan sampai lapar gila waktu petang. Bila mereka tambah satu snek kecil lepas Asar, makan malam jadi lebih tenang dan supper berkurang. Saya cadang anda mula dengan snek Asar tu dulu.",
+ "tip_en": "I notice many clients are not big eaters, they just skip meals until they are starving by evening. Once they add a small snack after Asar, dinner feels calmer and late-night supper drops. I suggest you start with that Asar snack first."
+}
