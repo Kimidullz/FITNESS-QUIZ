@@ -71,7 +71,7 @@ PLUS_RULE = ("For each guide below, write: sum = exactly 3 key points of the gui
 def run_asas():
     generate9.AUDIENCE["asas"] = AUDIENCE_ASAS
     generate9.SETS = [("asas", ASAS)]
-    generate9.EN_SETS = [("asas", "en/basics")]
+    generate9.EN_SETS = [("asas", "basics")]
     generate9.run_bm()
     generate9.run_en()
 
