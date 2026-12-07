@@ -30,8 +30,14 @@ SECS = {
                    ms_lead="Lepas cuti, berat naik sikit dan rutin hilang? Mula semula di sini, termasuk tips Tahun Baru Cina dan rumah terbuka.",
                    en_lead="Gained a little over the holidays and lost your routine? Restart here, with tips for Chinese New Year and open houses too.",
                    desc="Panduan reset tahun baru 2027: turun berat lepas cuti, pelan 7 hari Januari, Tahun Baru Cina, rumah terbuka, bersedia untuk Ramadan."),
+    "asas": dict(en="en/basics", ms_name="Asas turun berat", en_name="Weight loss basics",
+                   ms_lead="Baru nak mula? Semua asas dalam bahasa mudah: kalori, portion, protein, senaman pertama dan cara kekalkan berat.",
+                   en_lead="Just starting? All the basics in plain words: calories, portions, protein, your first workouts and how to keep the weight off.",
+                   desc="Asas turun berat untuk orang Malaysia: defisit kalori, portion guna tangan, pinggan sihat, protein murah, senaman pertama."),
 }
 BOX = {  # (BM h, BM p, EN h, EN p) for the coach box of the non-men sections
+    "asas": ("Faham asas, tapi nak pelan ikut badan anda?", "Coach kami tukar asas ni jadi pelan harian ikut badan, makanan dan jadual anda, dan semak progress anda setiap minggu.",
+             "Know the basics, but want a plan for your body?", "Our coaches turn these basics into a daily plan for your body, food and schedule, and check your progress every week."),
     "hujung-tahun": ("Nak coach teman sepanjang cuti?", "Coach kami susun pelan ikut majlis dan jadual anda. Disember sesuai untuk mula, bukan alasan untuk tunggu.",
                      "Want help through the holidays?", "Our coaches plan around your events, so December is a good month to start, not a reason to wait."),
     "tahun-baru": ("Nak mula tahun baru dengan coach?", "Coach kami bantu anda reset lepas cuti dengan pelan ikut badan dan jadual anda, dan semak progress setiap minggu. Tak perlu tunggu Isnin.",
