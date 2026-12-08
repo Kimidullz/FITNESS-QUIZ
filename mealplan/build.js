@@ -160,6 +160,16 @@ const GT = {
         ctaH:"If 7 days on your own already feels different…", cta:"…imagine having a coach checking in every week. Start with the free body assessment: a coach looks at your body and builds your weight gain plan. Results vary.", ctaBtn:"Free body assessment →",
         note:"Estimate only, not medical advice. Results vary. Not for under 18s, pregnant or breastfeeding mums, or anyone with a BMI under 16, a past or current eating disorder, or diabetes, kidney or heart problems: see your doctor first. Losing weight without trying? See a doctor too." },
 };
+// another coach's brand (e.g. Coach Mel): no supplement row, no weekly check-in claim, buttons go to their WhatsApp
+if (process.env.BRAND) {
+  for (const l of ["ms","en"]) GT[l].cmp.pop();
+  GT.ms.cmp[1][1] = "Coach follow-up progress anda"; GT.ms.cmp[3][1] = "Coaching berkumpulan: kawan yang sama-sama berusaha";
+  GT.en.cmp[1][1] = "A coach follows up on your progress"; GT.en.cmp[3][1] = "Group coaching: people working on it with you";
+  GT.ms.cta = "…bayangkan kalau ada coach yang follow-up anda. WhatsApp coach: dia tengok jawapan anda dan bina pelan naik berat ikut badan anda. Result berbeza mengikut individu."; GT.ms.ctaBtn = "WhatsApp coach →";
+  GT.en.cta = "…imagine having a coach who follows up with you. WhatsApp the coach: they look at where you're at and build your weight gain plan. Results vary."; GT.en.ctaBtn = "WhatsApp the coach →";
+  GT.ms.ctaWa = "Hi Coach! Saya baru ambil meal plan naik berat percuma. Boleh bantu saya bina pelan naik berat?";
+  GT.en.ctaWa = "Hi Coach! I just got the free weight gain meal plan. Can you help me build a weight gain plan?";
+}
 const KIMI_WA = "60127040268", ASSESS = "https://www.wedotransformations.com/coach/3e08ee09-9e41-403c-b54a-67a6b1d8e86c";   // keep in sync with CONFIG in index.html
 // Other coaches (e.g. Coach Mel) reuse this with env: BRAND, BRAND_SUB, SITE, OUT, and HARI7_WA (WhatsApp number for the Day 7 button
 // when their page has no #hari7 check-in)
@@ -337,10 +347,10 @@ ${gain ? "" : `<div class="page">${foot()}
   <div class="waist"><div><b>${t.waistH}</b><p class="small">${t.waistHow}</p></div><div class="w">${t.day} 1<span>____ ${t.unit || "cm"}</span></div><div class="w">${t.day} 7<span>____ ${t.unit || "cm"}</span></div></div>
   <table class="tr"><tr><th>${t.day}</th>${t.habits.map(h=>`<th>${h}</th>`).join("")}<th>${t.sum}</th></tr>
   ${[1,2,3,4,5,6,7].map(n=>`<tr><td>${t.day} ${n}</td>${box5}<td>/5</td></tr>`).join("")}</table>
-  <div class="h7"><div><b>${t.h7H}</b><p class="small">${t.h7P}</p></div><a href="${gain ? `https://wa.me/${KIMI_WA}?text=${encodeURIComponent(t.h7Wa)}` : hari7(lang)}">${t.h7Btn}</a></div>
+  <div class="h7"><div><b>${t.h7H}</b><p class="small">${t.h7P}</p></div><a href="${gain ? `https://wa.me/${process.env.HARI7_WA || KIMI_WA}?text=${encodeURIComponent(t.h7Wa)}` : hari7(lang)}">${t.h7Btn}</a></div>
   <h2>${t.cmpH}</h2>
   <table class="cmp"><tr><th>${t.cmpFree}</th><th>${t.cmpPaid}</th></tr>${t.cmp.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join("")}</table>
-  <div class="cta"><div><h3>${t.ctaH}</h3><p>${t.cta}</p>${t.price ? `<p class="price">${t.price}</p>` : ""}</div><a href="${gain ? ASSESS : link(lang,"#quiz-zone")}">${t.ctaBtn}</a></div>
+  <div class="cta"><div><h3>${t.ctaH}</h3><p>${t.cta}</p>${t.price ? `<p class="price">${t.price}</p>` : ""}</div><a href="${gain ? (t.ctaWa && process.env.HARI7_WA ? `https://wa.me/${process.env.HARI7_WA}?text=${encodeURIComponent(t.ctaWa)}` : ASSESS) : link(lang,"#quiz-zone")}">${t.ctaBtn}</a></div>
   <div class="note">${note}</div>
 </div></body></html>`;
 }
@@ -348,7 +358,7 @@ ${gain ? "" : `<div class="page">${foot()}
 (async () => {
   const out = process.env.OUT || path.join(__dirname, '..', 'pdf'); fs.mkdirSync(out, { recursive: true });
   const b = await chromium.launch(); const p = await b.newPage();
-  const sets = [[TIERS, false], ...(process.env.BRAND ? [] : [[GTIERS, true]])];   // the weight-gain kit is Kimi's only for now
+  const sets = [[TIERS, false], [GTIERS, true]];
   for (const [tiers, gain] of sets) for (const k of Object.keys(tiers)) for (const lang of ['ms','en']) {
     await p.setContent(html(+k, lang, gain), { waitUntil: 'networkidle' });
     // every page must fit on its own A4 sheet
