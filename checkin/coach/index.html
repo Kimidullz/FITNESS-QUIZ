@@ -389,6 +389,7 @@
     }).join("") + "</div>";
     $("todo").innerHTML = h;
   }
+  $("todo").onclick = function (e) { const b = e.target.closest("[data-open]"); if (!b) return; cur = db.clients.filter(function (c) { return c.key === b.dataset.open; })[0]; weekSel = null; renderDetail(); show("detView"); };
   function renderList() {
     renderTodo();
     const q = $("q").value.toLowerCase();
