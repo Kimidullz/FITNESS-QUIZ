@@ -64,6 +64,8 @@
       <button class="pill" id="addBtn" type="button" data-t="add" style="background:var(--red);border-color:var(--red)"></button>
     </div>
     <div class="card hi hide" id="chase"></div>
+    <div class="card hide" id="attn" style="border-color:#5a1a1a;background:linear-gradient(160deg,#2a0c0c,#161616 60%)"></div>
+    <div class="card hide" id="renew" style="border-color:#1d4a2c;background:linear-gradient(160deg,#0c2414,#161616 60%)"></div>
     <div class="list" id="list"></div>
   </div>
 
@@ -74,6 +76,7 @@
       <div><label class="f" for="a_name" data-t="name"></label><input id="a_name" required></div>
       <div id="a_coachWrap"><label class="f" data-t="coach"></label><div class="seg" id="a_coach"></div></div>
       <div><label class="f" for="a_start" data-t="start"></label><input id="a_start" type="date"></div>
+      <div><label class="f" for="a_end" data-t="end"></label><input id="a_end" type="date"><div class="seg" id="a_len" style="margin-top:6px"></div></div>
       <div><label class="f" data-t="sex"></label><div class="seg" id="a_sex"></div></div>
       <div><label class="f" for="a_age" data-t="age"></label><input id="a_age" inputmode="numeric"></div>
       <div><label class="f" for="a_height" data-t="height"></label><input id="a_height" inputmode="decimal"></div>
@@ -97,6 +100,7 @@
     <div class="card">
       <h2 data-t="team"></h2>
       <p class="sm mut" data-t="teamP"></p>
+      <div id="teamDash" class="scroll" style="margin:10px 0 6px"></div>
       <div id="teamList"></div>
     </div>
     <form class="card" id="coachForm" autocomplete="off" style="max-width:640px">
@@ -152,6 +156,13 @@
       coachMade: "Coach ditambah. Hantar mesej ni kepada {n} (WhatsApp):", exists: "Nama ni dah ada.", newPin: "PIN baru", disable: "Nyahaktif", enable: "Aktifkan", inactive: "tak aktif", clientsN: "{n} klien", pinLabel: "PIN",
       coachMsg: "Hai {n}! Ni page coach WDT Check-in untuk klien anda:\n{l}\n\nPIN anda: {p}\n(Jangan kongsi PIN ni.) Tekan \"+ Klien baru\" untuk buat link check-in setiap klien.",
       admin: "admin",
+      end: "Tarikh tamat program", m1: "1 bln", m2: "2 bln", m3: "3 bln", m4: "4 bln", endsIn: "tamat {d}",
+      renewH: "Renewal call", renewP: "Program hampir tamat. Call mereka dengan kad progress, tunjuk hasil, tawar sambung.", renewLeft: "{n} hari lagi", renewToday: "tamat hari ini", renewPast: "dah tamat {n} hari", openC: "Buka",
+      remR: "Hai {n}! Coach {c} ni 😊 Program anda tinggal {d} hari. Jom set call 15 minit, kita tengok progress anda sama-sama dan plan langkah seterusnya. Bila free?",
+      attnH: "Perlu perhatian", attnP: "Klien ni mungkin nak putus asa. Call atau mesej dulu sebelum terlambat.",
+      a_up2: "berat naik 2 minggu berturut", a_rating: "markah minggu {r}/5", a_sleep: "tidur purata {v}j", a_hunger: "selalu lapar ({v}/5)", a_energy: "tenaga rendah ({v}/5)",
+      nsvT: "Menang", nsv_clothes: "baju longgar", nsv_energy: "lebih bertenaga", nsv_sleep: "tidur lena", nsv_compliment: "orang puji", nsv_craving: "kurang craving", nsv_strength: "lebih kuat", nsv_mood: "mood baik",
+      dashCoach: "Coach", dashActive: "Klien aktif", dashRate: "Isi ≥3x minggu lepas", dashWaist: "Purata pinggang", dashWeight: "Purata berat", dashChase: "Belum isi", dashAttn: "Perhatian", dashRenew: "Renewal",
       phone: "WhatsApp klien (peribadi)", chaseH: "Belum isi · perlu mesej", chaseP: "Tekan WhatsApp untuk hantar peringatan yang dah siap ditulis.", chaseD: "{n} hari tak isi harian", chaseW: "check-in mingguan lewat", chaseNone: "belum pernah isi",
       remD: "Hai {n}! Coach {c} ni 😊 Dah {d} hari tak nampak check-in harian dalam app. Ambil 20 saat je untuk isi hari ni ya (shake, air, langkah):\n{l}",
       remN: "Hai {n}! Coach {c} ni 😊 Belum nampak check-in pertama anda dalam app. Buka link ni, tekan \"Add to Home Screen\", dan isi hari ni (20 saat je):\n{l}",
@@ -179,6 +190,13 @@
       coachMade: "Coach added. Send this message to {n} (WhatsApp):", exists: "That name already exists.", newPin: "New PIN", disable: "Deactivate", enable: "Activate", inactive: "inactive", clientsN: "{n} clients", pinLabel: "PIN",
       coachMsg: "Hi {n}! Here's the WDT Check-in coach page for your clients:\n{l}\n\nYour PIN: {p}\n(Don't share this PIN.) Tap \"+ New client\" to make a check-in link for each client.",
       admin: "admin",
+      end: "Program end date", m1: "1 mo", m2: "2 mo", m3: "3 mo", m4: "4 mo", endsIn: "ends {d}",
+      renewH: "Renewal call", renewP: "Program ending soon. Call them with their progress card, show the results, offer to continue.", renewLeft: "{n} days left", renewToday: "ends today", renewPast: "ended {n} days ago", openC: "Open",
+      remR: "Hi {n}! Coach {c} here 😊 Your program has {d} days left. Let's set a 15-minute call to look at your progress together and plan your next step. When are you free?",
+      attnH: "Needs attention", attnP: "These clients might be about to give up. Call or message them before it's too late.",
+      a_up2: "weight up 2 weeks in a row", a_rating: "rated the week {r}/5", a_sleep: "sleeping {v}h on average", a_hunger: "often hungry ({v}/5)", a_energy: "low energy ({v}/5)",
+      nsvT: "Wins", nsv_clothes: "clothes looser", nsv_energy: "more energy", nsv_sleep: "sleeping better", nsv_compliment: "got a compliment", nsv_craving: "fewer cravings", nsv_strength: "stronger", nsv_mood: "better mood",
+      dashCoach: "Coach", dashActive: "Active clients", dashRate: "Filled ≥3x last week", dashWaist: "Avg waist", dashWeight: "Avg weight", dashChase: "Not filled", dashAttn: "Attention", dashRenew: "Renewal",
       phone: "Client WhatsApp (private)", chaseH: "Not filled in · message them", chaseP: "Tap WhatsApp to send a reminder that's already written.", chaseD: "{n} days without a daily check-in", chaseW: "weekly check-in overdue", chaseNone: "never filled in",
       remD: "Hi {n}! Coach {c} here 😊 I haven't seen your daily check-in in the app for {d} days. It takes 20 seconds, fill in today's please (shake, water, steps):\n{l}",
       remN: "Hi {n}! Coach {c} here 😊 I haven't seen your first check-in in the app yet. Open this link, tap \"Add to Home Screen\", and fill in today's (20 seconds):\n{l}",
@@ -233,6 +251,7 @@
     seg("a_coach", names, names);
     seg("a_sex", ["m", "f"], [t("m"), t("f")]);
     seg("a_active", ["yes", "no"], [t("yes"), t("no")]);
+    seg("a_len", ["1", "2", "3", "4"], [t("m1"), t("m2"), t("m3"), t("m4")], function (v) { const st = $("a_start").value || W.iso(); const d = W.parse(st); d.setMonth(d.getMonth() + +v); d.setDate(d.getDate() - 1); $("a_end").value = W.iso(d); });
     seg("c_role", ["coach", "admin"], [t("roleCoach"), t("roleAdmin")]);
     if (!sv.c_role) setSv("c_role", "coach");
     if (db && db.me) { $("meName").textContent = "Coach " + db.me.name; $("meSub").textContent = t("sub") + (isAdmin() ? " · " + t("admin") : ""); }
@@ -262,7 +281,29 @@
   // ---------- team (admin) ----------
   function coachPageLink() { return location.origin + location.pathname; }
   function coachMsg(name, p) { return t("coachMsg", { n: name, l: coachPageLink(), p: p }); }
+  function renderDash() {
+    const names = coachNames();
+    const lastMon = W.addDays(W.monday(W.iso()), -7), lastSun = W.addDays(lastMon, 6);
+    const rows = names.map(function (n) {
+      const cs = db.clients.filter(function (c) { return c.coach === n && String(c.active) !== "no"; });
+      let filled = 0, ch = 0, at = 0, rn = 0; const dW = [], dWa = [];
+      cs.forEach(function (c) {
+        const d = of(db.daily, c.key), w = sorted(of(db.weekly, c.key));
+        if (d.filter(function (x) { return x.date >= lastMon && x.date <= lastSun; }).length >= W.MIN_DAYS) filled++;
+        if (W.chase(c, d, w)) ch++;
+        if (W.attention(c, d, w)) at++;
+        if (W.renewal(c)) rn++;
+        const ww = w.filter(function (x) { return W.num(x.weight) != null; }), wa = w.filter(function (x) { return W.num(x.waist) != null; });
+        if (ww.length >= 2) dW.push(ww[ww.length - 1].weight - ww[0].weight);
+        if (wa.length >= 2) dWa.push(wa[wa.length - 1].waist - wa[0].waist);
+      });
+      const avg = function (a, u) { return a.length ? sgn(Math.round(a.reduce(function (x, y) { return x + y; }, 0) / a.length * 10) / 10, u) : "–"; };
+      return "<tr><td><b>" + W.esc(n) + "</b></td><td>" + cs.length + "</td><td>" + (cs.length ? Math.round(filled / cs.length * 100) + "%" : "–") + "</td><td>" + avg(dWa, " cm") + "</td><td>" + avg(dW, " kg") + "</td><td" + (ch ? ' style="color:#ff8f8f"' : "") + ">" + ch + "</td><td" + (at ? ' style="color:#ff8f8f"' : "") + ">" + at + "</td><td>" + rn + "</td></tr>";
+    }).join("");
+    $("teamDash").innerHTML = '<table class="t"><tr><th>' + [t("dashCoach"), t("dashActive"), t("dashRate"), t("dashWaist"), t("dashWeight"), t("dashChase"), t("dashAttn"), t("dashRenew")].join("</th><th>") + "</th></tr>" + rows + "</table>";
+  }
   function renderTeam() {
+    renderDash();
     const rows = (db.coaches || []).map(function (c) {
       const n = db.clients.filter(function (x) { return x.coach === c.name; }).length;
       const off = String(c.active) === "no";
@@ -328,8 +369,37 @@
       return '<div class="wk" style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div><b>' + W.esc(c.name) + '</b> <span class="mut sm">· ' + W.esc(c.coach || "") + '</span><div class="sm" style="color:#ff8f8f">' + W.esc(why.join(" · ")) + '</div></div><a class="pill" style="text-decoration:none;background:#1f8f4e;border-color:#1f8f4e;white-space:nowrap" target="_blank" rel="noopener" href="' + W.esc(waLink(c, msg)) + '">WhatsApp</a></div>';
     }).join("");
   }
+  function nameRow(c, why, btns) {
+    return '<div class="wk" style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div><b>' + W.esc(c.name) + '</b> <span class="mut sm">· ' + W.esc(c.coach || "") + '</span><div class="sm" style="color:#ffb0b0">' + W.esc(why) + '</div></div><div style="display:flex;gap:6px">' + btns + "</div></div>";
+  }
+  function openBtn(c) { return '<button class="pill" type="button" data-open="' + W.esc(c.key) + '">' + t("openC") + "</button>"; }
+  function visible() { return db.clients.filter(function (c) { return !coachF || c.coach === coachF; }); }
+  function attnWhy(x) {
+    return x.why.map(function (k) { return t("a_" + k, { r: x.rating, v: { sleep: x.sleep, hunger: x.hunger, energy: x.energy }[k] != null ? (Math.round({ sleep: x.sleep, hunger: x.hunger, energy: x.energy }[k] * 10) / 10) : "" }); }).join(" · ");
+  }
+  function renderAttn() {
+    const rows = visible().map(function (c) { return { c: c, x: W.attention(c, of(db.daily, c.key), of(db.weekly, c.key)) }; }).filter(function (r) { return r.x; });
+    $("attn").classList.toggle("hide", !rows.length);
+    if (!rows.length) return;
+    $("attn").innerHTML = "<h3>⚠️ " + t("attnH") + " (" + rows.length + ')</h3><p class="sm mut" style="margin:0 0 4px">' + t("attnP") + "</p>" +
+      rows.map(function (r) { return nameRow(r.c, attnWhy(r.x), openBtn(r.c)); }).join("");
+  }
+  function renewTxt(x) { return x.left > 0 ? t("renewLeft", { n: x.left }) : x.left === 0 ? t("renewToday") : t("renewPast", { n: -x.left }); }
+  function renderRenew() {
+    const rows = visible().map(function (c) { return { c: c, x: W.renewal(c) }; }).filter(function (r) { return r.x; }).sort(function (a, b) { return a.x.left - b.x.left; });
+    $("renew").classList.toggle("hide", !rows.length);
+    if (!rows.length) return;
+    $("renew").innerHTML = "<h3>🔁 " + t("renewH") + " (" + rows.length + ')</h3><p class="sm mut" style="margin:0 0 4px">' + t("renewP") + "</p>" +
+      rows.map(function (r) {
+        const msg = t("remR", { n: firstName(r.c), c: r.c.coach || "", d: Math.max(0, r.x.left) });
+        return nameRow(r.c, renewTxt(r.x) + " · " + W.fmt(r.x.end, lang), openBtn(r.c) + '<a class="pill" style="text-decoration:none;background:#1f8f4e;border-color:#1f8f4e" target="_blank" rel="noopener" href="' + W.esc(waLink(r.c, msg)) + '">WhatsApp</a>');
+      }).join("");
+  }
+  ["attn", "renew"].forEach(function (id) {
+    $(id).onclick = function (e) { const b = e.target.closest("[data-open]"); if (!b) return; cur = db.clients.filter(function (c) { return c.key === b.dataset.open; })[0]; weekSel = null; renderDetail(); show("detView"); };
+  });
   function renderList() {
-    renderChase();
+    renderChase(); renderAttn(); renderRenew();
     const q = $("q").value.toLowerCase();
     const cs = db.clients.filter(function (c) { return (!coachF || c.coach === coachF) && (!q || String(c.name).toLowerCase().indexOf(q) >= 0); })
       .map(function (c) { return { c: c, s: summary(c) }; })
@@ -349,7 +419,7 @@
   $("backBtn").onclick = function () { cur = null; renderList(); show("listView"); };
 
   // ---------- add / edit ----------
-  const F = ["name", "start", "age", "height", "goalWeight", "kcal", "protein", "water", "steps", "goal", "note", "phone"];
+  const F = ["name", "start", "end", "age", "height", "goalWeight", "kcal", "protein", "water", "steps", "goal", "note", "phone"];
   function openForm(c) {
     editing = c || null;
     $("addH").textContent = c ? t("editH") : t("addH");
@@ -418,18 +488,19 @@
     }).join("");
     const weeklyRows = ws.slice().reverse().map(function (x) {
       const ph = x.photo && x.photo !== "demo" && /^https:\/\//.test(x.photo) ? ' <a href="' + W.esc(x.photo) + '" target="_blank" rel="noopener">📷 ' + t("photo") + "</a>" : (x.photo ? " 📷" : "");
-      return "<tr><td><b>" + W.esc(W.fmt(x.date, lang)) + "</b>" + ph + "</td><td>" + W.esc(x.weight) + "</td><td>" + W.esc(x.waist) + "</td><td>" + W.esc(x.hip) + "</td><td>" + [x.chest, x.arm, x.thigh].map(W.esc).join(" / ") + "</td><td>" + W.esc(x.bodyfat || "–") + " / " + W.esc(x.muscle || "–") + "</td><td>" + W.esc(x.wins || "") + (x.struggles ? '<div class="mut">' + W.esc(x.struggles) + "</div>" : "") + "</td><td>" + W.esc(x.rating || "") + "</td></tr>";
+      return "<tr><td><b>" + W.esc(W.fmt(x.date, lang)) + "</b>" + ph + "</td><td>" + W.esc(x.weight) + "</td><td>" + W.esc(x.waist) + "</td><td>" + W.esc(x.hip) + "</td><td>" + [x.chest, x.arm, x.thigh].map(W.esc).join(" / ") + "</td><td>" + W.esc(x.bodyfat || "–") + " / " + W.esc(x.muscle || "–") + "</td><td>" + (x.nsv ? '<div style="color:var(--yel)">' + String(x.nsv).split(",").filter(Boolean).map(function (k) { return W.esc(t("nsv_" + k)); }).join(", ") + "</div>" : "") + W.esc(x.wins || "") + (x.struggles ? '<div class="mut">' + W.esc(x.struggles) + "</div>" : "") + "</td><td>" + W.esc(x.rating || "") + "</td></tr>";
     }).join("");
     const latest = last.date ? last : null;
     const gain = /naik|gain|tambah/i.test(c.goal || "");
     const fw = W.forecast(ws, "weight", { gain: gain, goal: W.num(c.goalWeight), cap: gain ? 0.5 : 1 });
     const fwa = gain ? {} : W.forecast(ws, "waist", { cap: 1 });
     $("det").innerHTML =
-      '<div class="card"><div style="display:flex;justify-content:space-between;gap:10px;align-items:start;flex-wrap:wrap"><div><h2>' + W.esc(c.name) + '</h2><div class="sm mut">Coach ' + W.esc(c.coach || "") + (c.age ? " · " + W.esc(c.age) + "y" : "") + (c.height ? " · " + W.esc(c.height) + " cm" : "") + (c.start ? " · start " + W.esc(W.fmt(c.start, lang)) : "") + "</div>" +
+      '<div class="card"><div style="display:flex;justify-content:space-between;gap:10px;align-items:start;flex-wrap:wrap"><div><h2>' + W.esc(c.name) + '</h2><div class="sm mut">Coach ' + W.esc(c.coach || "") + (c.age ? " · " + W.esc(c.age) + "y" : "") + (c.height ? " · " + W.esc(c.height) + " cm" : "") + (c.start ? " · start " + W.esc(W.fmt(c.start, lang)) : "") + (c.end ? " · " + W.esc(t("endsIn", { d: W.fmt(c.end, lang) })) : "") + "</div>" +
       (c.goal ? '<div class="sm" style="margin-top:4px">🎯 ' + W.esc(c.goal) + "</div>" : "") + (c.kcal || c.protein ? '<div class="sm mut">' + (c.kcal ? W.esc(c.kcal) + " kcal" : "") + (c.protein ? " · " + W.esc(c.protein) + "g protein" : "") + "</div>" : "") + (c.note ? '<div class="sm mut" style="margin-top:4px">🔒 ' + W.esc(c.note) + "</div>" : "") +
       '</div><div style="display:flex;gap:8px"><button class="pill" type="button" id="editBtn">' + t("edit") + '</button><button class="pill" type="button" id="linkBtn">' + t("link") + '</button><button class="pill" type="button" id="cardBtn" style="background:var(--yel);color:#000;border-color:var(--yel)">' + t("card") + "</button></div></div>" +
       '<div id="linkArea" class="hide"></div>' +
       '<div class="tiles"><div class="tile"><b class="' + (s.dW < 0 ? "good" : s.dW > 0 ? "bad" : "") + '">' + sgn(s.dW) + '</b><small>kg</small></div><div class="tile"><b class="' + (s.dWa < 0 ? "good" : s.dWa > 0 ? "bad" : "") + '">' + sgn(s.dWa) + '</b><small>cm ' + t("waist").toLowerCase() + '</small></div><div class="tile"><b>' + (g ? g.day : "–") + '</b><small>' + (g ? (g.onTrack ? t("onTrack") : t("offTrack")) : "") + "</small></div></div>" +
+      (function () { const a = W.attention(c, s.daily, ws), r = W.renewal(c); return (a ? '<div class="note" style="border-color:#ff6b6b;background:#2a0c0c">⚠️ ' + W.esc(attnWhy(a)) + "</div>" : "") + (r ? '<div class="note" style="border-color:#3ecf6e;background:#0c2414">🔁 ' + t("renewH") + ": " + W.esc(renewTxt(r)) + "</div>" : ""); })() +
       '<h3 style="margin-top:6px">' + t("prepH") + '</h3><div class="prep">' + W.esc(prep) + "</div></div>" +
       '<div class="cols"><div class="card"><h3>' + t("wt") + " (kg)</h3>" + W.lineChart(pts("weight"), { proj: fw, goal: W.num(c.goalWeight), goalLabel: lang === "en" ? "goal" : "sasaran", empty: t("none"), lang: lang }) + "</div>" +
       '<div class="card"><h3>' + t("waist") + " (cm)</h3>" + W.lineChart(pts("waist"), { proj: fwa, color: "#FFD200", empty: t("none"), lang: lang }) + "</div>" +

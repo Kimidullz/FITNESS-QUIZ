@@ -125,6 +125,9 @@
       <input type="file" id="photo" accept="image/*" capture="environment">
       <div class="sm mut" id="photoState"></div>
       <img id="photoPrev" class="photo-prev hide" alt="">
+      <label class="f" data-t="nsvH"></label>
+      <div class="sm mut" data-t="nsvP"></div>
+      <div class="chips" id="nsv" style="margin-top:8px"></div>
       <label class="f" for="wins" data-t="wins"></label><textarea id="wins" name="wins"></textarea>
       <label class="f" for="struggles" data-t="struggles"></label><textarea id="struggles" name="struggles"></textarea>
       <label class="f" data-t="rating"></label>
@@ -171,6 +174,7 @@
       inbody: "Ada bacaan InBody / penimbang pintar? (pilihan)", bodyfat: "Lemak %", muscle: "Otot (kg)", visceral: "Lemak viseral",
       photo: "Gambar progress (depan, badan penuh)", photoP: "Wajib untuk jaminan 30 hari. Gambar hanya coach boleh tengok.", photoDone: "✓ Gambar minggu ini dah dihantar", photoNew: "Gambar baru dipilih",
       wins: "Apa yang berjaya minggu ni?", struggles: "Apa yang susah minggu ni?", rating: "Minggu ni berapa markah? (1-5)", saveWeek: "Simpan check-in mingguan", needWW: "Isi berat dan pinggang dulu.",
+      nsvH: "Kemenangan selain penimbang", nsvP: "Tekan semua yang betul minggu ni.", nsv_clothes: "👖 Baju/seluar longgar", nsv_energy: "⚡ Lebih bertenaga", nsv_sleep: "😴 Tidur lebih lena", nsv_compliment: "💬 Orang puji", nsv_craving: "🍩 Kurang craving", nsv_strength: "💪 Senaman lebih kuat", nsv_mood: "🙂 Mood lebih baik",
       coachNote: "Nota coach", cWeight: "Berat (kg)", cWaist: "Pinggang (cm)", cShake: "Hari ada shake (setiap minggu)", cWater: "Purata air sehari (L)", cSteps: "Purata langkah sehari", cBody: "Ukuran lain (cm)", cWeeks: "Minggu demi minggu",
       tWeight: "kg berat", tWaist: "cm pinggang", tStreak: "hari berturut", noData: "Belum ada data. Isi check-in mingguan pertama.", noDaily: "Belum ada check-in harian.",
       wk: "Minggu {d}", days: "{n}/7 hari check-in", shakeDays: "shake {n}/7", workouts: "senam {n}x",
@@ -193,6 +197,7 @@
       inbody: "Have an InBody / smart scale reading? (optional)", bodyfat: "Body fat %", muscle: "Muscle (kg)", visceral: "Visceral fat",
       photo: "Progress photo (front, full body)", photoP: "Needed for the 30-day guarantee. Only your coach can see it.", photoDone: "✓ This week's photo is sent", photoNew: "New photo selected",
       wins: "What went well this week?", struggles: "What was hard this week?", rating: "Rate your week (1-5)", saveWeek: "Save weekly check-in", needWW: "Fill in weight and waist first.",
+      nsvH: "Wins beyond the scale", nsvP: "Tap everything that's true this week.", nsv_clothes: "👖 Clothes looser", nsv_energy: "⚡ More energy", nsv_sleep: "😴 Sleeping better", nsv_compliment: "💬 Got a compliment", nsv_craving: "🍩 Fewer cravings", nsv_strength: "💪 Stronger workouts", nsv_mood: "🙂 Better mood",
       coachNote: "Coach's note", cWeight: "Weight (kg)", cWaist: "Waist (cm)", cShake: "Days with a shake (per week)", cWater: "Average water a day (L)", cSteps: "Average steps a day", cBody: "Other measurements (cm)", cWeeks: "Week by week",
       tWeight: "kg weight", tWaist: "cm waist", tStreak: "day streak", noData: "No data yet. Fill in your first weekly check-in.", noDaily: "No daily check-ins yet.",
       wk: "Week of {d}", days: "{n}/7 days checked in", shakeDays: "shake {n}/7", workouts: "workouts {n}x",
@@ -359,6 +364,11 @@
   }
 
   // ---------- weekly ----------
+  let nsvSel = {};
+  function renderNsv() {
+    $("nsv").innerHTML = W.NSV.map(function (k) { return '<button type="button" class="chip" data-k="' + k + '" style="cursor:pointer;font:600 14px Manrope,sans-serif;padding:8px 12px;' + (nsvSel[k] ? "background:var(--yel);color:#000;border-color:var(--yel)" : "color:var(--tx)") + '">' + t("nsv_" + k) + "</button>"; }).join("");
+  }
+  $("nsv").onclick = function (e) { const b = e.target.closest("button"); if (!b) return; nsvSel[b.dataset.k] = !nsvSel[b.dataset.k]; renderNsv(); };
   function renderWeeklyForm() {
     const c = data.client;
     const ws = data.weekly.slice().sort(function (a, b) { return a.date < b.date ? -1 : 1; });
@@ -374,6 +384,7 @@
     $("height").value = r.height || (last && last.height) || c.height || "";
     $("age").value = r.age || (last && last.age) || c.age || "";
     setSeg("rating", r.rating);
+    nsvSel = {}; String(r.nsv || "").split(",").forEach(function (k) { if (k) nsvSel[k] = true; }); renderNsv();
     photoData = null; $("photo").value = ""; $("photoPrev").classList.add("hide");
     $("photoState").textContent = r.photo ? t("photoDone") : t("photoP");
     const notes = ws.filter(function (x) { return x.coachNote; });
@@ -387,7 +398,7 @@
   $("wForm").onsubmit = function (e) {
     e.preventDefault();
     if (W.num($("weight").value) == null || W.num($("waist").value) == null) { $("wSaved").textContent = t("needWW"); return; }
-    const d = { date: $("wDate").value || W.iso(), rating: segVal.rating || "" };
+    const d = { date: $("wDate").value || W.iso(), rating: segVal.rating || "", nsv: W.NSV.filter(function (k) { return nsvSel[k]; }).join(",") };
     ["weight", "height", "age", "waist", "hip", "chest", "arm", "thigh", "bodyfat", "muscle", "visceral"].forEach(function (k) { const n = W.num($(k).value); d[k] = n == null ? "" : n; });
     ["wins", "struggles"].forEach(function (k) { d[k] = $(k).value.trim(); });
     const body = { action: "weekly", key: key, data: d };
@@ -427,6 +438,7 @@
       return '<div class="wk"><b>' + t("wk", { d: W.fmt(w.monday, lang) }) + "</b>" + (c.weight ? ' <span class="mut sm">· ' + c.weight + " kg · " + (c.waist || "–") + " cm</span>" : "") +
         '<div class="chips"><span class="chip">' + t("days", { n: w.days }) + '</span><span class="chip">' + t("shakeDays", { n: w.shakeDays }) + '</span><span class="chip">' + t("workouts", { n: w.workouts }) + "</span>" +
         (w.avgWater != null ? '<span class="chip">💧 ' + w.avgWater.toFixed(1) + " L</span>" : "") + (w.avgSteps != null ? '<span class="chip">👣 ' + Math.round(w.avgSteps) + "</span>" : "") + "</div>" +
+        (c.nsv ? '<div class="chips">' + String(c.nsv).split(",").filter(Boolean).map(function (k) { return '<span class="chip" style="border-color:#5a4a00">' + W.esc(t("nsv_" + k)) + "</span>"; }).join("") + "</div>" : "") +
         (c.coachNote ? '<div class="note"><b>' + t("coachNote") + "</b><br>" + W.esc(c.coachNote) + "</div>" : "") + "</div>";
     }).join("") : '<div class="empty">' + t("noDaily") + "</div>";
   }

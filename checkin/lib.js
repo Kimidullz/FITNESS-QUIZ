@@ -95,6 +95,34 @@
     const r = { daily: missed >= 3 ? missed : 0, weekly: wOver, lastD: lastD, lastW: lastW };
     return r.daily || r.weekly ? r : null;
   };
+  // renewal: program end date within 14 days (or ended up to 7 days ago)
+  W.renewal = function (client) {
+    if (String(client.active) === "no" || !client.end) return null;
+    const left = W.daysBetween(W.iso(), String(client.end).slice(0, 10));
+    return left <= 14 && left >= -7 ? { left: left, end: String(client.end).slice(0, 10) } : null;
+  };
+  // needs attention: catch clients before they quit
+  W.attention = function (client, daily, weekly) {
+    if (String(client.active) === "no") return null;
+    const gain = /naik|gain|tambah/i.test(client.goal || "");
+    const ws = weekly.filter(function (x) { return W.num(x.weight) != null; }).sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+    const why = [];
+    if (ws.length >= 3) {
+      const a = W.num(ws[ws.length - 3].weight), b = W.num(ws[ws.length - 2].weight), c = W.num(ws[ws.length - 1].weight);
+      if (gain ? (b < a && c < b) : (b > a && c > b)) why.push("up2");
+    }
+    const lastW = weekly.slice().sort(function (a, b) { return a.date < b.date ? -1 : 1; }).pop();
+    if (lastW && W.daysBetween(lastW.date, W.iso()) <= 10 && W.num(lastW.rating) != null && W.num(lastW.rating) <= 2) why.push("rating");
+    const since = W.addDays(W.iso(), -7);
+    const recent = daily.filter(function (d) { return d.date > since; });
+    const avg = function (k) { const v = recent.map(function (d) { return W.num(d[k]); }).filter(function (x) { return x != null; }); return v.length >= 2 ? v.reduce(function (x, y) { return x + y; }, 0) / v.length : null; };
+    const sl = avg("sleep"), hu = avg("hunger"), en = avg("energy");
+    if (sl != null && sl < 6) why.push("sleep");
+    if (hu != null && hu >= 4) why.push("hunger");
+    if (en != null && en <= 2) why.push("energy");
+    return why.length ? { why: why, sleep: sl, hunger: hu, energy: en, rating: lastW && lastW.rating } : null;
+  };
+  W.NSV = ["clothes", "energy", "sleep", "compliment", "craving", "strength", "mood"];
   // "kalau konsisten" forecast from the client's own pace (last 3-4 weekly check-ins)
   W.forecast = function (weekly, field, o) {
     o = o || {};
@@ -195,7 +223,7 @@
   };
 
   // ---------- demo backend (localStorage) ----------
-  const DK = "wdtci-demo-db3";
+  const DK = "wdtci-demo-db4";
   function db() {
     let d; try { d = JSON.parse(localStorage.getItem(DK)); } catch (e) {}
     if (!d) { d = seed(); localStorage.setItem(DK, JSON.stringify(d)); }
@@ -204,7 +232,7 @@
   function save(d) { localStorage.setItem(DK, JSON.stringify(d)); }
   function seed() {
     const start = W.addDays(W.iso(), -24);
-    const d = { Coaches: [{ name: "Zara", pin: "1111", role: "coach", active: "yes" }, { name: "Mel", pin: "2222", role: "coach", active: "yes" }], Clients: [{ key: "BAIK4567", name: "Hafiz (contoh)", coach: "Mel", start: W.addDays(W.iso(), -9), sex: "m", age: 38, height: 170, goal: "Turun 8kg", goalWeight: 80, kcal: 1900, protein: 130, water: 3, steps: 8000, active: "yes", created: W.iso() }, { key: "DEMO2026", name: "Aina (contoh)", coach: "Zara", phone: "60120000000", start: start, sex: "f", age: 31, height: 158, goal: "Turun 5kg, pinggang kecil", goalWeight: 64, kcal: 1500, protein: 100, water: 2.5, steps: 8000, active: "yes", created: start }], Daily: [], Weekly: [] };
+    const d = { Coaches: [{ name: "Zara", pin: "1111", role: "coach", active: "yes" }, { name: "Mel", pin: "2222", role: "coach", active: "yes" }], Clients: [{ key: "BAIK4567", name: "Hafiz (contoh)", coach: "Mel", start: W.addDays(W.iso(), -9), end: W.addDays(W.iso(), 51), sex: "m", age: 38, height: 170, goal: "Turun 8kg", goalWeight: 80, kcal: 1900, protein: 130, water: 3, steps: 8000, active: "yes", created: W.iso() }, { key: "DEMO2026", name: "Aina (contoh)", coach: "Zara", phone: "60120000000", end: W.addDays(start, 29), start: start, sex: "f", age: 31, height: 158, goal: "Turun 5kg, pinggang kecil", goalWeight: 64, kcal: 1500, protein: 100, water: 2.5, steps: 8000, active: "yes", created: start }], Daily: [], Weekly: [] };
     const meals = [["Shake", "Nasi + ayam bakar + sayur", "Ikan + sayur", "Epal"], ["Shake", "Mee sup", "Nasi separuh + ayam + sayur", "Yogurt"], ["Roti telur", "Nasi campur", "Shake", "Kacang"]];
     for (let i = 0; i <= 24; i++) {
       if (i % 9 === 5) continue;
@@ -212,8 +240,15 @@
       d.Daily.push({ key: "DEMO2026", date: W.addDays(start, i), shakes: i % 7 === 3 ? 1 : 2, breakfast: m[0], lunch: m[1], dinner: m[2], snacks: m[3], water: 1.8 + (i % 4) * 0.3, steps: 5200 + (i * 173) % 4800, workout: i % 2 ? "yes" : "no", workoutNote: i % 2 ? "WDT app 30 min" : "", sleep: 6 + (i % 3) * 0.5, energy: 3 + (i % 3), hunger: 2 + (i % 2), notes: "" });
     }
     [[0, 69.8, 88], [7, 69.0, 86.5], [14, 68.4, 85.5], [21, 67.9, 84]].forEach(function (x) {
-      d.Weekly.push({ key: "DEMO2026", date: W.addDays(start, x[0]), weight: x[1], height: 158, age: 31, waist: x[2], hip: 102 - x[0] / 7, chest: 92, arm: 30, thigh: 58 - x[0] / 14, bodyfat: "", muscle: "", visceral: "", photo: "demo", wins: "Konsisten shake", struggles: "Hujung minggu makan luar", rating: 4, coachNote: x[0] ? "Bagus! Teruskan jalan kaki lepas makan." : "" });
+      d.Weekly.push({ key: "DEMO2026", date: W.addDays(start, x[0]), weight: x[1], height: 158, age: 31, waist: x[2], hip: 102 - x[0] / 7, chest: 92, arm: 30, thigh: 58 - x[0] / 14, bodyfat: "", muscle: "", visceral: "", photo: "demo", wins: "Konsisten shake", struggles: "Hujung minggu makan luar", rating: 4, coachNote: x[0] ? "Bagus! Teruskan jalan kaki lepas makan." : "", nsv: x[0] ? "clothes,energy" : "" });
     });
+    // a client who needs attention (weight up 2 weeks, poor sleep, low rating)
+    const s2 = W.addDays(W.iso(), -30);
+    d.Clients.push({ key: "FARA7788", name: "Farah (contoh)", coach: "Kimi", phone: "", start: s2, end: W.addDays(s2, 89), sex: "f", age: 42, height: 155, goal: "Turun 6kg", goalWeight: 66, kcal: 1500, protein: 100, water: 2.5, steps: 7000, active: "yes", created: s2 });
+    [[0, 72.4, 94], [7, 71.6, 93], [14, 71.9, 93], [21, 72.3, 93.5], [28, 72.6, 93.5]].forEach(function (x, i) {
+      d.Weekly.push({ key: "FARA7788", date: W.addDays(s2, x[0]), weight: x[1], waist: x[2], height: 155, age: 42, photo: i < 4 ? "demo" : "", rating: i === 4 ? 2 : 3, wins: "", struggles: i === 4 ? "Kerja syif malam, penat" : "", nsv: "" });
+    });
+    for (let i = 20; i <= 29; i += 2) d.Daily.push({ key: "FARA7788", date: W.addDays(s2, i), shakes: 1, water: 1.5, steps: 4000, workout: "no", sleep: 5, energy: 2, hunger: 4 });
     return d;
   }
   function upsert(t, key, data) {
