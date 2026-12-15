@@ -4,8 +4,9 @@
 #   powershell -ExecutionPolicy Bypass -File post-story.ps1 -DryRun   # shows which story would go out today, posts nothing
 #   powershell -ExecutionPolicy Bypass -File post-story.ps1           # posts today's story (once per day)
 # Options: -Index N picks story N (1-based) instead of today's rotation; -Force posts even if today already has a post; -SkipFacebook.
-# Story list: stories\urls.txt (one public JPEG link per line, 1080x1920; lines starting with # are skipped).
+# Story list: stories\urls.txt (one public link per line: 1080x1920 JPEG, or .mp4 video for Instagram only; lines starting with # are skipped).
 # Log: stories\story-log.txt. Set "stories_paused": true in config.json to pause without touching the scheduled task.
+# Set "story_skip_days": ["Monday"] in config.json to keep a day free for a poll Story posted by hand.
 param([switch]$Check, [switch]$DryRun, [int]$Index = 0, [switch]$Force, [switch]$SkipFacebook)
 $ErrorActionPreference = 'Stop'
 $cfg = Get-Content (Join-Path $PSScriptRoot 'config.json') -Raw | ConvertFrom-Json
@@ -27,11 +28,11 @@ function Graph($method, $path, $body = @{}, $token = $tok) {
   }
 }
 function Wait-Ready($id) {
-  for ($i = 0; $i -lt 40; $i++) {
+  for ($i = 0; $i -lt 60; $i++) {
     $s = Graph GET $id @{ fields = 'status_code,status' }
     if ($s.status_code -eq 'FINISHED') { return }
     if ($s.status_code -eq 'ERROR') { throw "Container $id failed: $($s.status)" }
-    Start-Sleep -Seconds 3
+    Start-Sleep -Seconds 5
   }
   throw "Container $id was not ready in time."
 }
@@ -47,6 +48,8 @@ $urls = @(Get-Content (Join-Path $dir 'urls.txt') -Encoding UTF8 | Where-Object 
 if ($urls.Count -lt 1) { throw 'stories\urls.txt has no links.' }
 if ($Index -lt 1) { $Index = ([int](((Get-Date).Date - [datetime]'2026-01-01').TotalDays) % $urls.Count) + 1 }
 $url = $urls[$Index - 1].Trim()
+$isVideo = $url -match '\.mp4($|\?)'
+$media = if ($isVideo) { @{ video_url = $url; media_type = 'STORIES' } } else { @{ image_url = $url; media_type = 'STORIES' } }
 
 $me = Graph GET $ig @{ fields = 'id,username' }
 Write-Host "Instagram: @$($me.username)   Story $Index of $($urls.Count): $url"
@@ -54,17 +57,18 @@ Write-Host "Instagram: @$($me.username)   Story $Index of $($urls.Count): $url"
 if ($Check) {
   try { $perms = (Graph GET 'me/permissions').data | Where-Object { $_.status -eq 'granted' } | ForEach-Object { $_.permission }; Write-Host "Granted: $($perms -join ', ')" } catch { Write-Host "Could not read permissions: $_" }
   $r = Invoke-WebRequest $url -Method Head -UseBasicParsing; Write-Host "Image link OK ($($r.StatusCode))"
-  try { $c = Graph POST "$ig/media" @{ image_url = $url; media_type = 'STORIES' }; Wait-Ready $c.id; Write-Host "IG STORY: OK (container $($c.id) is ready; not published, it expires by itself)" } catch { Write-Host "IG STORY: NOT OK. $_" }
+  try { $c = Graph POST "$ig/media" $media; Wait-Ready $c.id; Write-Host "IG STORY: OK (container $($c.id) is ready; not published, it expires by itself)" } catch { Write-Host "IG STORY: NOT OK. $_" }
   try { $p = Get-Page; if ($p) { Write-Host "FB PAGE: $($p.name) ($($p.id)); tasks: $($p.tasks -join ',')"; if ($p.tasks -contains 'CREATE_CONTENT') { Write-Host 'FB STORY: probably OK (needs pages_manage_posts in the list above)' } } else { Write-Host 'FB STORY: NOT OK. The token sees no Facebook Page (needs pages_show_list + pages_manage_posts).' } } catch { Write-Host "FB STORY: NOT OK. $_" }
   exit 0
 }
 if ($cfg.stories_paused) { Write-Host 'Stories are paused (stories_paused in config.json).'; exit 0 }
+if ($cfg.story_skip_days -and ($cfg.story_skip_days -contains (Get-Date).DayOfWeek.ToString())) { Write-Host "Skipped: $((Get-Date).DayOfWeek) is a manual poll day (story_skip_days in config.json)."; exit 0 }
 if (-not $Force -and (Test-Path $log) -and (Select-String -Path $log -Pattern "^$today .*`tIG OK" -Quiet)) { Write-Host "Today's story is already posted."; exit 0 }
 if ($DryRun) { Write-Host 'Dry run finished. Nothing was posted.'; exit 0 }
 
 $failed = $false
 try {
-  $c = Graph POST "$ig/media" @{ image_url = $url; media_type = 'STORIES' }
+  $c = Graph POST "$ig/media" $media
   Wait-Ready $c.id
   $pub = Graph POST "$ig/media_publish" @{ creation_id = $c.id }
   Log "IG OK`tstory $Index`t$($pub.id)`t$url"
@@ -72,8 +76,9 @@ try {
 
 if (-not $SkipFacebook -and -not $cfg.skip_facebook) {
   try {
-    $p = Get-Page
-    if ($p) {
+    $p = if ($isVideo) { $null } else { Get-Page }
+    if ($isVideo) { Log "FB SKIP`tvideo stories go to Instagram only" }
+    elseif ($p) {
       $photo = Graph POST "$($p.id)/photos" @{ url = $url; published = 'false' } $p.access_token
       $st = Graph POST "$($p.id)/photo_stories" @{ photo_id = $photo.id } $p.access_token
       Log "FB OK`tstory $Index`t$($st.post_id)"
