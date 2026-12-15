@@ -154,7 +154,7 @@
       coachMade: "Coach dah masuk. Hantar mesej ni kat WhatsApp {n}:", exists: "Nama ni dah ada.", newPin: "PIN baru", disable: "Tutup", enable: "Buka", inactive: "tutup", clientsN: "{n} klien", pinLabel: "PIN",
       coachMsg: "Hai {n}, ni page coach WDT Check-in untuk klien you:\n{l}\n\nPIN you: {p}\nJangan kongsi PIN ni. Tekan \"+ Klien baru\" untuk buat link setiap klien.",
       admin: "admin",
-      startW: "mula", end: "Tarikh habis program", m1: "1 bln", m2: "2 bln", m3: "3 bln", m4: "4 bln", endsIn: "habis {d}",
+      startW: "mula", stepsDay: "Langkah setiap hari, minggu {d}", end: "Tarikh habis program", m1: "1 bln", m2: "2 bln", m3: "3 bln", m4: "4 bln", endsIn: "habis {d}",
       todoH: "Perlu buat hari ni ({n})",
       renewH: "Renewal call", renewLeft: "tinggal {n} hari", renewToday: "habis hari ni", renewPast: "dah habis {n} hari", openC: "Buka",
       remR: "Hai {n}, Coach {c} ni. Program you tinggal {d} hari. Jom set call 15 minit. Kita tengok progress you, lepas tu plan langkah seterusnya. Bila you free?",
@@ -189,7 +189,7 @@
       coachMade: "Coach added. Send this message to {n} on WhatsApp:", exists: "That name is already used.", newPin: "New PIN", disable: "Turn off", enable: "Turn on", inactive: "off", clientsN: "{n} clients", pinLabel: "PIN",
       coachMsg: "Hi {n}, here's the WDT Check-in coach page for your clients:\n{l}\n\nYour PIN: {p}\nDon't share this PIN. Tap \"+ New client\" to make a link for each client.",
       admin: "admin",
-      startW: "started", end: "Program end date", m1: "1 mo", m2: "2 mo", m3: "3 mo", m4: "4 mo", endsIn: "ends {d}",
+      startW: "started", stepsDay: "Steps each day, week of {d}", end: "Program end date", m1: "1 mo", m2: "2 mo", m3: "3 mo", m4: "4 mo", endsIn: "ends {d}",
       todoH: "To do today ({n})",
       renewH: "Renewal call", renewLeft: "{n} days left", renewToday: "ends today", renewPast: "ended {n} days ago", openC: "Open",
       remR: "Hi {n}, Coach {c} here. Your program has {d} days left. Let's set a 15-minute call. We'll look at your progress and plan your next step. When are you free?",
@@ -498,7 +498,7 @@
       '<div class="card"><h3>' + t("waist") + " (cm)</h3>" + W.lineChart(pts("waist"), { proj: fwa, color: "#FFD200", empty: t("none"), lang: lang }) + "</div>" +
       '<div class="card"><h3>Shake / 7</h3>' + W.barChart(recent.map(function (x) { return { x: lab(x), y: x.shakeDays, label: x.shakeDays + "/7" }; }), { max: 7, target: 7, empty: t("none") }) + "</div>" +
       '<div class="card"><h3>' + t("thWater") + " (L)</h3>" + W.barChart(recent.map(function (x) { return { x: lab(x), y: x.avgWater }; }), { dp: 1, target: W.num(c.water), color: "#3aa0ff", empty: t("none") }) + "</div>" +
-      '<div class="card"><h3>' + t("thSteps") + "</h3>" + W.barChart(recent.map(function (x) { return { x: lab(x), y: x.avgSteps, label: x.avgSteps == null ? "–" : (x.avgSteps / 1000).toFixed(1) + "k" }; }), { target: W.num(c.steps), color: "#3ecf6e", empty: t("none") }) + "</div>" +
+      '<div class="card"><h3>' + t("stepsDay", { d: W.fmt(weekSel, lang) }) + "</h3>" + (function () { const sd = W.dayBars(s.daily, weekSel, 7, "steps", lang); const ti = sd.findIndex(function (b) { return b.day === W.iso(); }); return sd.some(function (b) { return b.y != null; }) ? W.barChart(sd, { target: W.num(c.steps), hi: ti >= 0 ? ti : -1 }) : '<div class="empty">' + t("none") + "</div>"; })() + "</div>" +
       '<div class="card"><h3>' + t("thHip") + " · " + t("thBody") + "</h3>" + ["hip", "thigh", "arm", "chest"].filter(function (k) { return ws.some(function (x) { return W.num(x[k]) != null; }); }).map(function (k, i) { return '<div class="sm mut">' + t({ hip: "thHip", thigh: "thigh", arm: "arm", chest: "chest" }[k]) + "</div>" + W.lineChart(pts(k), { h: 110, color: ["#ff8a3d", "#b78cff", "#3aa0ff", "#3ecf6e"][i], lang: lang }); }).join("") + "</div></div>" +
       '<div class="card"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><h3 style="margin:0">' + t("weekSel") + '</h3><select id="weekSel" style="width:auto">' + weekOpts + "</select></div>" +
       '<div class="chips" style="margin:10px 0"><span class="chip">' + t("thisWeek", { n: w.days, s: w.shakeDays }).replace(/^[^:]+: /, "") + '</span><span class="chip">' + t("thWo") + " " + w.workouts + "x</span>" + (w.avgWater != null ? '<span class="chip">' + t("thWater") + " ~" + w.avgWater.toFixed(1) + " L</span>" : "") + (w.avgSteps != null ? '<span class="chip">' + t("thSteps") + " ~" + Math.round(w.avgSteps) + "</span>" : "") + (w.avgSleep != null ? '<span class="chip">' + t("thSleep") + " ~" + w.avgSleep.toFixed(1) + "h</span>" : "") + "</div>" +

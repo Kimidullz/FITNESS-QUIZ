@@ -122,6 +122,17 @@
     if (en != null && en <= 2) why.push("energy");
     return why.length ? { why: why, sleep: sl, hunger: hu, energy: en, rating: lastW && lastW.rating } : null;
   };
+  // steps (or any daily number) for each day, oldest first; "x" is the day label
+  W.dayBars = function (daily, from, n, field, lang) {
+    const by = {}; daily.forEach(function (d) { by[d.date] = d; });
+    const out = [];
+    for (let i = 0; i < n; i++) {
+      const day = W.addDays(from, i), v = by[day] ? W.num(by[day][field]) : null;
+      const dt = W.parse(day);
+      out.push({ x: dt.toLocaleDateString(lang === "en" ? "en-GB" : "ms-MY", { weekday: "short" }).slice(0, 3) + " " + dt.getDate(), y: v, label: v == null ? "–" : (v >= 1000 ? (v / 1000).toFixed(1) + "k" : String(v)), day: day });
+    }
+    return out;
+  };
   W.NSV = ["clothes", "energy", "sleep", "compliment", "craving", "strength", "mood"];
   // "kalau konsisten" forecast from the client's own pace (last 3-4 weekly check-ins)
   W.forecast = function (weekly, field, o) {
@@ -195,7 +206,7 @@
     if (o.target) { const ty = pt + (1 - o.target / max) * (h - pt - pb); s += '<line x1="' + pl + '" x2="' + (w - pr) + '" y1="' + ty + '" y2="' + ty + '" class="goal"/>'; }
     bars.forEach(function (b, i) {
       const v = b.y || 0, bh = v / max * (h - pt - pb), x = pl + i * bw + bw * 0.18, y = h - pb - bh;
-      const now = i === bars.length - 1;   // this week stands out, older weeks recede
+      const now = o.hi != null ? i === o.hi : i === bars.length - 1;   // this week / today stands out, the rest recede
       s += '<rect x="' + x + '" y="' + y + '" width="' + bw * 0.64 + '" height="' + Math.max(bh, 1) + '" rx="4" fill="' + (now ? "#FFD200" : "#4a4a4a") + '"><title>' + W.esc(b.x) + ": " + (b.label != null ? b.label : (o.dp ? v.toFixed(o.dp) : Math.round(v))) + "</title></rect>";
       s += '<text x="' + (x + bw * 0.32) + '" y="' + (y - 4) + '" class="val sm" text-anchor="middle">' + (b.label != null ? b.label : (o.dp ? v.toFixed(o.dp) : Math.round(v))) + "</text>";
       s += '<text x="' + (x + bw * 0.32) + '" y="' + (h - 7) + '" class="ax" text-anchor="middle">' + W.esc(b.x) + "</text>";
