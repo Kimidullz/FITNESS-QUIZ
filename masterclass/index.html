@@ -1,0 +1,617 @@
+<!DOCTYPE html><html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Kit Masterclass AI (Claude)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}body{margin:0;background:#fff;color:#141414;font:16px/1.6 Inter,Arial,sans-serif;overflow-x:clip}
+.hero{background:#0b0b0b;color:#fff;padding:28px 18px 22px;border-bottom:6px solid #E30613}
+.w{max-width:860px;margin:0 auto;padding:0 16px}.hero .w{padding:0}
+.hero h1{font:800 clamp(30px,7vw,46px)/1.05 Montserrat,Arial,sans-serif;margin:6px 0}.hero h1 b{color:#E30613}
+.hero p{margin:4px 0;color:#d6d6d6}.tag{color:#ffb3b6;font-weight:700;font-size:14px}
+.lang{display:flex;gap:8px;margin:16px 0 4px}.lang button{flex:1;max-width:160px;min-height:44px;border-radius:999px;border:2px solid #E30613;background:transparent;color:#fff;font:700 15px Inter,sans-serif;cursor:pointer}
+.lang button[aria-pressed=true]{background:#E30613}
+.box{background:#fff4f4;border:2px solid #E30613;border-radius:14px;padding:14px;margin:18px 0}
+.box h2{margin:0 0 8px;font:800 19px Montserrat,Arial,sans-serif;color:#E30613;border:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.dl{display:flex;flex-direction:column;padding:10px 12px;border-radius:10px;background:#fff;border:1.5px solid #f0c4c6;text-decoration:none;color:#141414;min-height:44px}
+.dl b{font-size:14px;overflow-wrap:anywhere}.dl span{font-size:13px;color:#7a0008}.dl.pdf{background:#0b0b0b;color:#fff;border-color:#0b0b0b}.dl.pdf span{color:#ffb3b6}
+nav.scroll{display:flex;gap:6px;overflow-x:auto;padding:10px 0;position:sticky;top:0;background:#fff;z-index:2;border-bottom:1px solid #eee}
+nav a{flex:none;padding:7px 12px;border-radius:999px;background:#f3f3f3;color:#141414;text-decoration:none;font-size:14px;font-weight:600}
+article h2{font:800 22px/1.2 Montserrat,Arial,sans-serif;color:#E30613;border-bottom:2px solid #E30613;padding-bottom:4px;margin-top:34px;scroll-margin-top:64px}
+article h3{font-size:17px;margin:20px 0 6px}
+table{border-collapse:collapse;width:100%;font-size:14px;display:block;overflow-x:auto}th,td{border:1px solid #e2e2e2;padding:6px 8px;text-align:left;vertical-align:top}th{background:#fbeaea}
+pre{background:#f6f6f6;border:1px dashed #bbb;padding:12px;border-radius:8px;white-space:pre-wrap;font-size:14px;position:relative}
+code{font-family:Consolas,monospace;background:#f3f3f3;padding:0 4px;border-radius:4px;overflow-wrap:anywhere}
+blockquote{margin:12px 0;padding:8px 14px;border-left:5px solid #FFD200;background:#fffbe6}
+hr{border:0;border-top:1px solid #eee;margin:26px 0}
+li em{color:#5a0007}.cp{margin-left:6px;font:700 12px Inter,sans-serif;border:1.5px solid #E30613;color:#E30613;background:#fff;border-radius:999px;padding:3px 10px;cursor:pointer;min-height:30px}
+pre .cp{position:absolute;top:8px;right:8px}
+footer{background:#0b0b0b;color:#bbb;padding:18px;margin-top:40px;font-size:14px;text-align:center}
+[hidden]{display:none!important}
+</style></head><body>
+<header class="hero"><div class="w">
+<div class="tag">T.E.A.M POWER FIT MALAYSIA · 20 DIS 2026</div>
+<h1>Masterclass <b>AI</b> (Claude)</h1>
+<p data-l="bm">Kit untuk dibawa balik: setup, 5 skill, 30 prompt, editor video, peraturan selamat.</p>
+<p data-l="en" hidden>Your take-home kit: setup, 5 skills, 30 prompts, video editor, safety rules.</p>
+<p>Speaker: Coach Kimi · IG @coachkimii_</p>
+<div class="lang"><button id="lb" aria-pressed="true">Bahasa Melayu</button><button id="le" aria-pressed="false">English</button></div>
+</div></header>
+<main class="w">
+<section class="box"><h2 data-l="bm">Muat turun</h2><h2 data-l="en" hidden>Downloads</h2>
+<div class="grid">
+<a class="dl pdf" data-l="bm" href="pdf/Kit-Masterclass-AI-Claude-BM.pdf"><b>Panduan penuh (PDF)</b><span>Bahasa Melayu</span></a>
+<a class="dl pdf" data-l="bm" href="pdf/Cheat-Sheet-BM.pdf"><b>Cheat sheet 1 muka (PDF)</b><span>Bahasa Melayu</span></a>
+<a class="dl pdf" data-l="en" hidden href="pdf/Masterclass-AI-Claude-Kit-EN.pdf"><b>Full guide (PDF)</b><span>English</span></a>
+<a class="dl pdf" data-l="en" hidden href="pdf/Cheat-Sheet-EN.pdf"><b>One-page cheat sheet (PDF)</b><span>English</span></a>
+<a class="dl" href="skills/whatsapp-follow-up-pelanggan.zip"><b>whatsapp-follow-up-pelanggan.zip</b><span>01 Follow Up WhatsApp</span></a><a class="dl" href="skills/posting-sistematik-coach.zip"><b>posting-sistematik-coach.zip</b><span>02 Posting + 06 Topik</span></a><a class="dl" href="skills/viral-hooks.zip"><b>viral-hooks.zip</b><span>03 Video hooks</span></a><a class="dl" href="skills/tiktok-jawab-lead.zip"><b>tiktok-jawab-lead.zip</b><span>04 Jawab Lead TikTok</span></a><a class="dl" href="skills/dm-follower-komen.zip"><b>dm-follower-komen.zip</b><span>05 DM Followers</span></a></div>
+<p data-l="bm" style="font-size:14px;margin:10px 0 0">Skill .zip: muat turun di laptop, kemudian upload di claude.ai (Bahagian 3). Jangan unzip.</p>
+<p data-l="en" hidden style="font-size:14px;margin:10px 0 0">Skill .zip files: download on your laptop, then upload at claude.ai (Section 3). Don't unzip.</p>
+</section>
+<nav class="scroll" data-l="bm"><a href="#b1">Setup Claude + Claude in Chrome</a><a href="#b2">Kad Profil Coach (isi sekali)</a><a href="#b3">Lima skill siap guna</a><a href="#b4">30 prompt salin-tampal</a><a href="#b5">Video editor</a><a href="#b6">Peraturan selamat (wajib baca)</a><a href="#b7">Lepas masterclass</a></nav><nav class="scroll" data-l="en" hidden><a href="#e1">Set up Claude + Claude in Chrome</a><a href="#e2">Coach Profile card (fill in once)</a><a href="#e3">Five ready-to-use skills</a><a href="#e4">30 copy-paste prompts</a><a href="#e5">Video editor</a><a href="#e6">Safety rules (must read)</a><a href="#e7">After the masterclass</a></nav>
+<article data-l="bm">
+<p>Kit ni untuk anda bawa balik dan guna terus. Semua langkah ditulis untuk orang yang tak biasa dengan teknologi.</p>
+<p><strong>Dalam kit ni:</strong>
+1. Setup Claude + Claude in Chrome (langkah demi langkah)
+2. Kad Profil Coach (isi sekali, Claude ingat)
+3. 5 skill siap guna (fail .zip) dan cara guna
+4. 30 prompt salin-tampal ikut 6 topik
+5. Video editor: software percuma + skill GitHub untuk Claude
+6. Peraturan selamat (supaya akaun tak kena sekat)
+7. Cheat sheet 1 muka surat</p>
+<blockquote>
+<p>Harga dan menu Claude disemak pada 15 Dis 2026. Menu kadang-kadang tukar nama sikit; kalau tak jumpa, cari perkataan yang hampir sama.</p>
+</blockquote>
+<hr />
+<h2 id="b1">1. Setup Claude + Claude in Chrome</h2>
+<p><strong>Apa itu Claude in Chrome?</strong> Satu extension dalam Google Chrome. Claude boleh <strong>baca, klik dan taip</strong> dalam tab yang anda dah log masuk (WhatsApp Web, Instagram, Facebook, TikTok). Jadi Claude boleh buka chat, tulis mesej dan hantar, dengan kebenaran anda.</p>
+<h3>Apa anda perlu</h3>
+<ul>
+<li>Laptop/desktop (Windows atau Mac) dengan <strong>Google Chrome</strong>. Bukan Edge, Opera, Brave atau telefon.</li>
+<li>Akaun Claude <strong>berbayar</strong>. Plan Free <strong>tak boleh</strong> guna Claude in Chrome.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Plan</th>
+<th>Harga</th>
+<th>Sesuai untuk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Free</td>
+<td>USD0</td>
+<td>Cuba chat sahaja. Tiada Chrome, tiada Claude Code</td>
+</tr>
+<tr>
+<td><strong>Pro</strong></td>
+<td><strong>USD20/bulan</strong> (atau USD17/bulan jika bayar setahun, USD200)</td>
+<td><strong>Cukup untuk semua dalam kit ni</strong></td>
+</tr>
+<tr>
+<td>Max</td>
+<td>USD100/bulan</td>
+<td>Guna sangat banyak setiap hari</td>
+</tr>
+<tr>
+<td>Ultra</td>
+<td>USD200/bulan</td>
+<td>Pengguna berat</td>
+</tr>
+</tbody>
+</table>
+<p>Bayaran dalam USD; jumlah dalam Ringgit ikut kadar tukaran bank anda.</p>
+<h3>Langkah demi langkah</h3>
+<ol>
+<li><strong>Daftar / log masuk</strong> di <strong>claude.ai</strong> → klik <strong>Upgrade</strong> → pilih <strong>Pro</strong>.</li>
+<li><strong>Pasang extension:</strong> buka Chrome → pergi <strong>Chrome Web Store</strong> → cari <strong>"Claude"</strong> (oleh Anthropic) → <strong>Add to Chrome</strong>.</li>
+<li><strong>Pin extension:</strong> klik ikon kepingan puzzle di kanan atas Chrome → klik pin pada Claude.</li>
+<li><strong>Sign in</strong> dalam extension dengan akaun Claude yang sama, dan benarkan permission yang diminta.</li>
+<li><strong>(Pilihan, disyorkan) Pasang Claude desktop app:</strong> <strong>claude.com/download</strong>. Perlu untuk editor video (Bahagian 5).</li>
+<li><strong>Log masuk laman kerja dalam Chrome yang sama:</strong><ul>
+<li><strong>WhatsApp Web:</strong> web.whatsapp.com → di telefon: WhatsApp → <strong>Linked devices</strong> → <strong>Link a device</strong> → scan QR.</li>
+<li><strong>Instagram:</strong> instagram.com</li>
+<li><strong>Facebook Page inbox:</strong> business.facebook.com (Meta Business Suite → Inbox)</li>
+<li><strong>TikTok:</strong> tiktok.com (inbox DM) dan TikTok Business Suite / <strong>Leads manager</strong> (tempat borang lead masuk)</li>
+</ul>
+</li>
+<li><strong>Pilih mode kebenaran</strong> dalam panel Claude:<ul>
+<li><strong>Manual</strong> (Claude minta izin sebelum setiap tindakan): <strong>guna ni untuk 2 minggu pertama.</strong></li>
+<li><strong>Auto</strong> (Claude semak sendiri, tanya bila perlu): bila dah biasa.</li>
+<li><strong>Skip</strong> (tiada semakan): <strong>jangan guna</strong> untuk mesej pelanggan.</li>
+</ul>
+</li>
+<li><strong>Cuba:</strong> buka tab WhatsApp Web → klik ikon Claude → panel tepi terbuka → taip <em>"Baca 3 chat terbaru saya dan ringkaskan. Jangan hantar apa-apa."</em></li>
+</ol>
+<hr />
+<h2 id="b2">2. Kad Profil Coach (isi sekali)</h2>
+<p>Salin, isi, dan tampal ke <strong>claude.ai → Settings → kotak "personal preferences"</strong> (atau tampal di awal chat). Semua skill akan guna maklumat ni.</p>
+<pre><code>PROFIL COACH
+Nama coach: 
+Nama team / brand: 
+Saya bantu siapa: (cth. ibu bekerja, lelaki 30+, ibu lepas bersalin)
+Kisah saya (1-2 ayat): 
+Program / produk: 
+Tempoh program: (cth. 21 hari)
+Syarat join: (cth. beli set nutrisi untuk ganti sarapan)
+Harga (jika boleh disebut): 
+Link percuma (assessment / borang / kalkulator): 
+Keyword komen: (cth. PLAN, KALORI)
+Masa free untuk call: (cth. Isnin-Jumaat 9-10 malam)
+Bahasa mesej: BM santai / English
+Platform: TikTok / IG / FB / WhatsApp
+</code></pre>
+<hr />
+<h2 id="b3">3. Lima skill siap guna</h2>
+<p><strong>Skill</strong> = fail arahan yang ajar Claude buat satu kerja dengan cara anda. Upload sekali, guna selamanya.</p>
+<p><strong>Cara upload:</strong></p>
+<ol>
+<li>claude.ai → <strong>Settings → Capabilities</strong> → hidupkan <strong>"Create and edit files"</strong> (nama lama: code execution and file creation).</li>
+<li>Pergi <strong>Customize → Skills</strong> (dalam menu lama: Settings → Capabilities → Skills) → <strong>+ / Upload skill</strong> → pilih fail <strong>.zip</strong> (jangan unzip).</li>
+<li>Pastikan suis skill tu <strong>ON</strong>. Skill yang diupload juga berfungsi dalam panel Claude in Chrome.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Fail</th>
+<th>Topik poster</th>
+<th>Taip ni dalam panel Claude</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>whatsapp-follow-up-pelanggan.zip</code></td>
+<td>01 Follow Up WhatsApp</td>
+<td><strong>run follow up pelanggan</strong></td>
+</tr>
+<tr>
+<td><code>posting-sistematik-coach.zip</code></td>
+<td>02 Posting Sistematik + 06 Topik Coaching</td>
+<td><strong>plan posting minggu ni</strong> / <strong>topik coaching</strong> / <strong>buat skrip video [topik]</strong></td>
+</tr>
+<tr>
+<td><code>viral-hooks.zip</code></td>
+<td>03 Video Posting</td>
+<td><strong>bagi 3 hook untuk video [topik]</strong></td>
+</tr>
+<tr>
+<td><code>tiktok-jawab-lead.zip</code></td>
+<td>04 Jawab Lead (TikTok → WhatsApp)</td>
+<td><strong>setup jawab lead</strong> (sekali), kemudian <strong>run lead baru</strong> / <strong>run follow up lead</strong></td>
+</tr>
+<tr>
+<td><code>dm-follower-komen.zip</code></td>
+<td>05 DM New Followers</td>
+<td><strong>run dm</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Edit skrip:</strong> Unzip, buka <code>references/skrip-bm.md</code> (atau <code>scripts-en.md</code>) dengan Notepad, tukar ayat ikut gaya anda, zip semula folder tu, upload semula. Atau lebih mudah: beritahu Claude <em>"Untuk Mesej 1, guna ayat ni: …"</em>.</p>
+<h3>Cara setiap skill bekerja</h3>
+<ul>
+<li><strong>Follow Up WhatsApp:</strong> Claude buka label WhatsApp Business anda (cth. "Customer lama"), baca setiap chat, pilih mesej ikut peringkat (reconnect → ajak group support → semak ✅ → tanya cabaran), <strong>tunjuk draf, tunggu OK anda</strong>, baru hantar. Maksimum 5 orang satu pusingan.</li>
+<li><strong>Jawab Lead TikTok:</strong> Claude ambil 3 lead baru dari Leads manager, mesej di WhatsApp (kenal diri → minta tinggi/berat/umur → anggaran kg → tawar program), tukar status lead ke Contacted. Closing sentiasa tunggu kelulusan anda. DM TikTok: minta nombor WhatsApp.</li>
+<li><strong>DM Follower &amp; Komen:</strong> Claude DM follower baru (soalan ringan, bukan jual), dan orang yang komen keyword (link percuma → tip → result → skor 1-10 → call). Maksimum 10 DM baru setiap platform.</li>
+<li><strong>Posting Sistematik:</strong> pelan mingguan (Tip, Mitos, Kisah, Bukti, Tawaran), skrip video 15-45 saat, caption, dan 30 topik coaching.</li>
+<li><strong>Viral Hooks:</strong> 3 hook untuk setiap video daripada 100 formula (skill percuma dari GitHub, lesen MIT).</li>
+</ul>
+<hr />
+<h2 id="b4">4. 30 prompt salin-tampal</h2>
+<p>Tukar bahagian dalam [kurungan]. Boleh guna dalam claude.ai biasa atau dalam panel Claude in Chrome.</p>
+<h3>01 Follow Up WhatsApp</h3>
+<ol>
+<li><em>Buka WhatsApp Web. Senaraikan 10 chat pelanggan yang saya tak balas lebih 3 hari. Jangan hantar apa-apa, bagi senarai dengan ringkasan satu baris.</em></li>
+<li><em>Tulis 3 versi mesej follow-up untuk pelanggan yang beli [produk] 30 hari lepas. Santai, BM, tak memaksa, ada soalan di hujung.</em></li>
+<li><em>Buka chat [nama]. Baca 20 mesej terakhir dan cadangkan mesej seterusnya. Tunjuk draf, tunggu saya OK.</em></li>
+<li><em>Tulis mesej jemputan ke group support WhatsApp saya untuk pelanggan baru. Pendek, mesra, sebut FREE.</em></li>
+<li><em>Tulis 5 mesej "check-in" hari Isnin untuk group support saya: soalan mudah yang buat orang reply.</em></li>
+</ol>
+<h3>02 Posting Sistematik</h3>
+<ol>
+<li><em>Saya coach [niche] untuk [siapa]. Buat pelan posting 7 hari untuk TikTok dan IG: hari, format, topik, hook, CTA. Dalam jadual.</em></li>
+<li><em>Buat kalendar posting 30 hari dengan 4 tema mingguan. Campur: tip, mitos, kisah, bukti, tawaran.</em></li>
+<li><em>Saya cuma ada masa 3 hari seminggu untuk rakam. Susun supaya saya boleh rakam 6 video dalam 1 sesi.</em></li>
+<li><em>Tukar 1 video panjang saya (transkrip di bawah) jadi: 3 video pendek, 1 carousel 6 slide, 3 story. [tampal transkrip]</em></li>
+<li><em>Tulis 7 idea story IG untuk minggu ni: poll, kotak soalan, behind the scenes, dengan ayat untuk setiap satu.</em></li>
+</ol>
+<h3>03 Video Posting</h3>
+<ol>
+<li><em>Tulis skrip video 30 saat tentang [topik]. Hook 2 saat (3 pilihan), 3 isi, CTA "komen [KEYWORD]". Ayat pendek, macam bercakap.</em></li>
+<li><em>Daripada skrip ni, bagi teks atas skrin (maksimum 6 perkataan setiap satu) dan masa untuk setiap teks. [tampal skrip]</em></li>
+<li><em>Tulis caption untuk video ni: baris pertama hook, 3-5 baris pendek, CTA, 5 hashtag Malaysia. [topik]</em></li>
+<li><em>Bagi 10 idea video "talking head" yang boleh saya rakam di dapur / kereta / pejabat, tanpa props.</em></li>
+<li><em>Ni transkrip video saya. Cari bahagian paling menarik untuk dijadikan klip 15 saat, dan tulis hook baru untuknya. [tampal]</em></li>
+</ol>
+<h3>04 Jawab Lead</h3>
+<ol>
+<li><em>Lead tanya "berapa harga?". Tulis 3 jawapan yang jawab dengan jujur dan ajak buat semakan percuma dulu. Harga saya: [harga].</em></li>
+<li><em>Lead kata "mahal". Tulis 3 balasan yang hormat, tak memaksa, fokus pada nilai. [apa termasuk dalam program]</em></li>
+<li><em>Lead kata "nanti saya fikir dulu". Tulis 2 balasan dan 1 follow-up untuk 3 hari kemudian.</em></li>
+<li><em>Buka Leads manager TikTok. Senaraikan lead baru hari ni dengan nama dan sumber (Live/video). Jangan mesej sesiapa.</em></li>
+<li><em>Buat senarai 15 soalan lazim lead tentang [program] dengan jawapan pendek BM. Tiada janji kurus dalam X hari.</em></li>
+</ol>
+<h3>05 DM New Followers</h3>
+<ol>
+<li><em>Buka notifikasi Instagram. Senaraikan follower baru 3 hari lepas. Asingkan: orang biasa vs kedai/brand/spam. Jangan DM lagi.</em></li>
+<li><em>Tulis 3 versi DM aluan untuk follower baru: terima kasih + 1 soalan ringan. Tiada jualan.</em></li>
+<li><em>Buka post terbaru saya. Senaraikan semua yang komen [KEYWORD] dan belum dapat DM.</em></li>
+<li><em>Follower ni reply "nak turun berat". Tulis balasan seterusnya: 1 tip + link [link] + minta screenshot result.</em></li>
+<li><em>Tulis DM untuk follower yang tengok semua story saya tapi tak pernah reply. Santai, tak creepy.</em></li>
+</ol>
+<h3>06 Topik Coaching</h3>
+<ol>
+<li><em>Bagi 20 topik coaching untuk [siapa] yang nak [matlamat]. Setiap satu: tajuk, 1 hook, 3 isi.</em></li>
+<li><em>Apa 10 soalan paling biasa orang tanya tentang turun berat di Malaysia? Jawab setiap satu dalam 2 ayat mudah.</em></li>
+<li><em>Terangkan [topik, cth. defisit kalori] macam saya terangkan kepada mak cik umur 60. Guna contoh makanan Malaysia.</em></li>
+<li><em>Buat slide untuk sesi coaching 15 minit tentang [topik]: 6 slide, tajuk + 3 poin setiap slide.</em></li>
+<li><em>Tulis pelan 7 hari "cabaran kecil" untuk group support saya: satu tugas mudah setiap hari dengan mesej pagi.</em></li>
+</ol>
+<hr />
+<h2 id="b5">5. Video editor: software + skill GitHub</h2>
+<h3>Tahap 1: semua orang (percuma, telefon atau laptop)</h3>
+<table>
+<thead>
+<tr>
+<th>Software</th>
+<th>Kenapa</th>
+<th>Harga</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Edits</strong> (oleh Instagram)</td>
+<td>Edit, caption auto, teleprompter untuk rakam skrip</td>
+<td>Percuma (setakat ni)</td>
+</tr>
+<tr>
+<td><strong>CapCut</strong></td>
+<td>Template, caption auto, potong mudah, eksport 1080p</td>
+<td>Percuma; sesetengah ciri perlu Pro</td>
+</tr>
+<tr>
+<td><strong>Canva</strong></td>
+<td>Video + carousel + thumbnail. Claude boleh sambung ke Canva (Connector)</td>
+<td>Percuma; Pro berbayar</td>
+</tr>
+<tr>
+<td>Editor dalam TikTok</td>
+<td>Cepat untuk trend dan teks</td>
+<td>Percuma</td>
+</tr>
+<tr>
+<td>DaVinci Resolve</td>
+<td>Editor PC tahap pro</td>
+<td>Percuma (lebih susah)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Aliran kerja mudah:</strong> Claude tulis skrip (skill posting) → rakam guna teleprompter Edits → edit di CapCut/Edits → Claude tulis caption → <strong>anda post sendiri</strong>.</p>
+<h3>Tahap 2: laptop + Claude Pro (Claude edit video untuk anda)</h3>
+<p>Skill ni berjalan dalam <strong>Claude desktop app → tab Code</strong> (Claude Code, termasuk dalam Pro). Video diedit dalam laptop anda sendiri, tak dimuat naik.</p>
+<ol>
+<li><strong>video-editing (AskEditor)</strong>: github.com/AskEditor/ai-video-editing-skills (percuma, MIT). Potong jeda dan salah cakap, caption ikut perkataan yang tak tutup muka, tukar ke 9:16 atau 4:5, B-roll, muzik, warna.<ul>
+<li>Perlu: Python 3.10-3.12 dan ffmpeg (Windows: <code>winget install ffmpeg</code>). Setup pertama ~600 MB, beberapa minit.</li>
+<li>Taip dalam tab Code: <em>"Install the free video editing skills from github.com/AskEditor/ai-video-editing-skills into ~/.claude/skills/video-editing, then clean cut my video: [seret fail video]"</em></li>
+<li>Lepas tu cukup taip: <em>"potong jeda dan salah cakap"</em>, <em>"letak caption"</em>, <em>"jadikan 9:16"</em>, <em>"semak video ni sebelum post"</em>.</li>
+</ul>
+</li>
+<li><strong>viral-hooks</strong>: dah ada dalam kit (zip). Upload di Settings.</li>
+<li><strong>instagram-skills (sergebulaev)</strong>: github.com/sergebulaev/instagram-skills. Caption, carousel planner, hook extractor, buang bunyi "AI". Taip dalam tab Code: <em>"Install the skills from github.com/sergebulaev/instagram-skills"</em>. Draf sahaja; anda post sendiri.</li>
+<li><strong>Lanjutan (untuk yang dah biasa):</strong> FavStash video skills (github.com/alisadiq-ai/favstash-ai-video-editing-skills, perlu Node 22) dan herk-edit-kit (github.com/nateherkai/herk-edit-kit, perlu key ElevenLabs).</li>
+</ol>
+<blockquote>
+<p>Pasang skill GitHub hanya dari sumber yang anda percaya. Skill boleh jalankan arahan dalam komputer anda.</p>
+</blockquote>
+<hr />
+<h2 id="b6">6. Peraturan selamat (wajib baca)</h2>
+<p>WhatsApp, Instagram, Facebook dan TikTok tak suka mesej pukal atau automatik. Akaun boleh disekat jika nampak macam spam. Jadi:</p>
+<ol>
+<li><strong>Mesej orang yang kenal anda sahaja:</strong> pelanggan, follower, orang yang komen atau isi borang. <strong>Jangan sekali-kali cold-DM</strong> atau guna senarai nombor yang dibeli.</li>
+<li><strong>Luluskan setiap mesej</strong> sekurang-kurangnya 2 minggu pertama (mode <strong>Manual</strong>).</li>
+<li><strong>Kadar perlahan</strong> (had kita sendiri, bukan angka rasmi platform): WhatsApp 5 orang satu pusingan; lead baru 3 satu pusingan; DM IG/FB 10 baru satu run. Jeda 20-40 saat antara mesej.</li>
+<li><strong>Berhenti terus</strong> bila nampak amaran, captcha, "action blocked" atau "try again later".</li>
+<li><strong>Jangan biar Claude jawab</strong> soalan harga terperinci, kesihatan, ubat, mengandung/menyusu, aduan. Claude senaraikan, <strong>anda jawab sendiri</strong>.</li>
+<li><strong>Tiada janji</strong> "turun 10 kg dalam 2 minggu". Tiada nasihat perubatan.</li>
+<li><strong>Orang kata stop, berhenti.</strong> Padam dari senarai.</li>
+<li>Jangan guna laptop/akaun orang lain. Log keluar WhatsApp Web bila guna komputer kongsi.</li>
+<li><strong>Claude tak boleh</strong> buat pembelian, buka akaun baru atau padam fail secara kekal. Itu kerja anda.</li>
+<li>Run <strong>bila anda ada di depan laptop</strong>, bukan biarkan jalan sendiri.</li>
+</ol>
+<hr />
+<h2 id="b7">7. Lepas masterclass</h2>
+<ul>
+<li>Minggu 1: guna <strong>posting sistematik</strong> + <strong>viral hooks</strong> setiap hari. Post 5 kali.</li>
+<li>Minggu 2: hidupkan <strong>follow up WhatsApp</strong> (mode Manual).</li>
+<li>Minggu 3: tambah <strong>jawab lead</strong> dan <strong>DM follower</strong>.</li>
+<li>Setiap hujung minggu: tanya Claude <em>"Apa yang berjaya minggu ni? Cadangkan 3 perubahan."</em></li>
+</ul>
+<p><strong>Speaker:</strong> Coach Kimi · Instagram @coachkimii_</p></article><article data-l="en" hidden>
+<p>This kit is for you to take home and use straight away. Every step is written for people who aren't techy.</p>
+<p><strong>In this kit:</strong>
+1. Set up Claude + Claude in Chrome (step by step)
+2. Coach Profile card (fill in once, Claude remembers)
+3. 5 ready-to-use skills (.zip files) and how to use them
+4. 30 copy-paste prompts for the 6 topics
+5. Video editor: free software + GitHub skills for Claude
+6. Safety rules (so your accounts don't get blocked)
+7. One-page cheat sheet</p>
+<blockquote>
+<p>Claude prices and menus checked on 15 Dec 2026. Menus sometimes get renamed slightly; if you can't find one, look for a similar word.</p>
+</blockquote>
+<hr />
+<h2 id="e1">1. Set up Claude + Claude in Chrome</h2>
+<p><strong>What is Claude in Chrome?</strong> An extension for Google Chrome. Claude can <strong>read, click and type</strong> in tabs you're already logged in to (WhatsApp Web, Instagram, Facebook, TikTok). So Claude can open chats, write messages and send them, with your permission.</p>
+<h3>What you need</h3>
+<ul>
+<li>A laptop/desktop (Windows or Mac) with <strong>Google Chrome</strong>. Not Edge, Opera, Brave or a phone.</li>
+<li>A <strong>paid</strong> Claude account. The Free plan <strong>can't</strong> use Claude in Chrome.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Plan</th>
+<th>Price</th>
+<th>Good for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Free</td>
+<td>USD0</td>
+<td>Chat only. No Chrome, no Claude Code</td>
+</tr>
+<tr>
+<td><strong>Pro</strong></td>
+<td><strong>USD20/month</strong> (or USD17/month paid yearly, USD200)</td>
+<td><strong>Enough for everything in this kit</strong></td>
+</tr>
+<tr>
+<td>Max</td>
+<td>USD100/month</td>
+<td>Very heavy daily use</td>
+</tr>
+<tr>
+<td>Ultra</td>
+<td>USD200/month</td>
+<td>Power users</td>
+</tr>
+</tbody>
+</table>
+<p>You pay in USD; the Ringgit amount depends on your bank's exchange rate.</p>
+<h3>Step by step</h3>
+<ol>
+<li><strong>Sign up / log in</strong> at <strong>claude.ai</strong> → click <strong>Upgrade</strong> → choose <strong>Pro</strong>.</li>
+<li><strong>Install the extension:</strong> open Chrome → go to the <strong>Chrome Web Store</strong> → search <strong>"Claude"</strong> (by Anthropic) → <strong>Add to Chrome</strong>.</li>
+<li><strong>Pin it:</strong> click the puzzle-piece icon at the top right of Chrome → click the pin next to Claude.</li>
+<li><strong>Sign in</strong> inside the extension with the same Claude account, and allow the permissions it asks for.</li>
+<li><strong>(Optional, recommended) Install the Claude desktop app:</strong> <strong>claude.com/download</strong>. Needed for the video editor (Section 5).</li>
+<li><strong>Log in to your work sites in the same Chrome:</strong><ul>
+<li><strong>WhatsApp Web:</strong> web.whatsapp.com → on your phone: WhatsApp → <strong>Linked devices</strong> → <strong>Link a device</strong> → scan the QR code.</li>
+<li><strong>Instagram:</strong> instagram.com</li>
+<li><strong>Facebook Page inbox:</strong> business.facebook.com (Meta Business Suite → Inbox)</li>
+<li><strong>TikTok:</strong> tiktok.com (DM inbox) and TikTok Business Suite / <strong>Leads manager</strong> (where your lead forms arrive)</li>
+</ul>
+</li>
+<li><strong>Choose a permission mode</strong> in the Claude panel:<ul>
+<li><strong>Manual</strong> (Claude asks before every action): <strong>use this for your first 2 weeks.</strong></li>
+<li><strong>Auto</strong> (Claude checks itself, asks when needed): once you're comfortable.</li>
+<li><strong>Skip</strong> (no checks): <strong>don't use</strong> for customer messages.</li>
+</ul>
+</li>
+<li><strong>Try it:</strong> open the WhatsApp Web tab → click the Claude icon → the side panel opens → type <em>"Read my 3 latest chats and summarise them. Don't send anything."</em></li>
+</ol>
+<hr />
+<h2 id="e2">2. Coach Profile card (fill in once)</h2>
+<p>Copy, fill in, and paste into <strong>claude.ai → Settings → the "personal preferences" box</strong> (or paste it at the start of a chat). Every skill uses it.</p>
+<pre><code>COACH PROFILE
+Coach name: 
+Team / brand name: 
+Who I help: (e.g. working mums, men 30+, new mums after birth)
+My story (1-2 lines): 
+Program / product: 
+Program length: (e.g. 21 days)
+How to join: (e.g. buy a nutrition set to replace breakfast)
+Price (if I'm happy to share it): 
+Free link (assessment / form / calculator): 
+Comment keywords: (e.g. PLAN, KALORI)
+Free times for calls: (e.g. Mon-Fri 9-10pm)
+Message language: casual Malay / English
+Platforms: TikTok / IG / FB / WhatsApp
+</code></pre>
+<hr />
+<h2 id="e3">3. Five ready-to-use skills</h2>
+<p>A <strong>skill</strong> is a file of instructions that teaches Claude to do one job your way. Upload once, use forever.</p>
+<p><strong>How to upload:</strong></p>
+<ol>
+<li>claude.ai → <strong>Settings → Capabilities</strong> → turn on <strong>"Create and edit files"</strong> (older name: code execution and file creation).</li>
+<li>Go to <strong>Customize → Skills</strong> (older menu: Settings → Capabilities → Skills) → <strong>+ / Upload skill</strong> → choose the <strong>.zip</strong> file (don't unzip it).</li>
+<li>Make sure the skill's switch is <strong>ON</strong>. Uploaded skills also work in the Claude in Chrome side panel.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Poster topic</th>
+<th>Type this in the Claude panel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>whatsapp-follow-up-pelanggan.zip</code></td>
+<td>01 Follow Up WhatsApp</td>
+<td><strong>run follow up pelanggan</strong> (or "follow up my old customers")</td>
+</tr>
+<tr>
+<td><code>posting-sistematik-coach.zip</code></td>
+<td>02 Systematic Posting + 06 Coaching Topics</td>
+<td><strong>plan my posts this week</strong> / <strong>coaching topics</strong> / <strong>write a video script about [topic]</strong></td>
+</tr>
+<tr>
+<td><code>viral-hooks.zip</code></td>
+<td>03 Video Posting</td>
+<td><strong>give me 3 hooks for a video about [topic]</strong></td>
+</tr>
+<tr>
+<td><code>tiktok-jawab-lead.zip</code></td>
+<td>04 Answer Leads (TikTok → WhatsApp)</td>
+<td><strong>setup jawab lead</strong> (once), then <strong>run lead baru</strong> / <strong>run follow up lead</strong></td>
+</tr>
+<tr>
+<td><code>dm-follower-komen.zip</code></td>
+<td>05 DM New Followers</td>
+<td><strong>run dm</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Every skill has Malay <strong>and</strong> English message scripts inside; Claude uses the one that matches the person's language.</p>
+<p><strong>Editing the scripts:</strong> unzip, open <code>references/scripts-en.md</code> (or <code>skrip-bm.md</code>) in Notepad, change the wording to your style, zip the folder again, upload again. Or simply tell Claude <em>"For Message 1, use this wording: …"</em>.</p>
+<h3>How each skill works</h3>
+<ul>
+<li><strong>WhatsApp follow-up:</strong> Claude opens your WhatsApp Business label (e.g. "Old customers"), reads each chat, picks the message for that stage (reconnect → support group invite → ✅ check → biggest challenge), <strong>shows the draft and waits for your OK</strong>, then sends. Max 5 people per round.</li>
+<li><strong>Answer TikTok leads:</strong> Claude takes 3 new leads from Leads manager, messages them on WhatsApp (introduce → ask height/weight/age → estimate kg → offer the program), and marks the lead Contacted. Closing always waits for your approval. TikTok DMs: asks for their WhatsApp number.</li>
+<li><strong>DM followers &amp; comments:</strong> Claude DMs new followers (a light question, no selling) and keyword commenters (free link → tip → result → 1-10 score → call). Max 10 new DMs per platform.</li>
+<li><strong>Systematic posting:</strong> weekly plan (Tip, Myth, Story, Proof, Offer), 15-45 s video scripts, captions and 30 coaching topics.</li>
+<li><strong>Viral Hooks:</strong> 3 hooks for every video from 100 formulas (free GitHub skill, MIT licence).</li>
+</ul>
+<hr />
+<h2 id="e4">4. 30 copy-paste prompts</h2>
+<p>Change the parts in [brackets]. Use them in normal claude.ai or in the Claude in Chrome panel.</p>
+<h3>01 WhatsApp follow-up</h3>
+<ol>
+<li><em>Open WhatsApp Web. List 10 customer chats I haven't replied to in over 3 days. Don't send anything, give me the list with a one-line summary each.</em></li>
+<li><em>Write 3 versions of a follow-up for a customer who bought [product] 30 days ago. Casual, no pressure, ending with a question.</em></li>
+<li><em>Open the chat with [name]. Read the last 20 messages and suggest my next message. Show me the draft and wait for my OK.</em></li>
+<li><em>Write an invite to my WhatsApp support group for new customers. Short, friendly, mention it's FREE.</em></li>
+<li><em>Write 5 Monday "check-in" messages for my support group: easy questions that make people reply.</em></li>
+</ol>
+<h3>02 Systematic posting</h3>
+<ol>
+<li><em>I'm a [niche] coach for [who]. Make a 7-day posting plan for TikTok and IG: day, format, topic, hook, CTA. As a table.</em></li>
+<li><em>Make a 30-day posting calendar with 4 weekly themes. Mix: tips, myths, stories, proof, offers.</em></li>
+<li><em>I only have 3 days a week to film. Arrange it so I can film 6 videos in one session.</em></li>
+<li><em>Turn my long video (transcript below) into: 3 short videos, 1 six-slide carousel, 3 stories. [paste transcript]</em></li>
+<li><em>Give me 7 IG story ideas for this week: polls, question box, behind the scenes, with the wording for each.</em></li>
+</ol>
+<h3>03 Video posting</h3>
+<ol>
+<li><em>Write a 30-second video script about [topic]. A 2-second hook (3 options), 3 points, CTA "comment [KEYWORD]". Short spoken lines.</em></li>
+<li><em>From this script, give me on-screen text (max 6 words each) and when each appears. [paste script]</em></li>
+<li><em>Write a caption for this video: hook on line one, 3-5 short lines, CTA, 5 Malaysian hashtags. [topic]</em></li>
+<li><em>Give me 10 talking-head video ideas I can film in the kitchen / car / office, no props.</em></li>
+<li><em>Here's my video transcript. Find the most interesting part for a 15-second clip and write a new hook for it. [paste]</em></li>
+</ol>
+<h3>04 Answering leads</h3>
+<ol>
+<li><em>A lead asks "how much?". Write 3 replies that answer honestly and invite a free check first. My price: [price].</em></li>
+<li><em>A lead says "too expensive". Write 3 respectful, no-pressure replies focused on value. [what's included]</em></li>
+<li><em>A lead says "let me think about it". Write 2 replies and 1 follow-up for 3 days later.</em></li>
+<li><em>Open my TikTok Leads manager. List today's new leads with name and source (Live/video). Don't message anyone.</em></li>
+<li><em>List 15 common lead questions about [program] with short answers. No "lose X kg in Y days" promises.</em></li>
+</ol>
+<h3>05 DM new followers</h3>
+<ol>
+<li><em>Open my Instagram notifications. List new followers from the last 3 days. Separate real people from shops/brands/spam. Don't DM yet.</em></li>
+<li><em>Write 3 versions of a welcome DM for new followers: thank you + 1 light question. No selling.</em></li>
+<li><em>Open my latest post. List everyone who commented [KEYWORD] and hasn't had a DM yet.</em></li>
+<li><em>This follower replied "I want to lose weight". Write my next reply: 1 tip + link [link] + ask for a screenshot of the result.</em></li>
+<li><em>Write a DM for a follower who watches all my stories but never replies. Casual, not creepy.</em></li>
+</ol>
+<h3>06 Coaching topics</h3>
+<ol>
+<li><em>Give me 20 coaching topics for [who] who want [goal]. Each: title, 1 hook, 3 points.</em></li>
+<li><em>What are the 10 most common weight-loss questions in Malaysia? Answer each in 2 simple sentences.</em></li>
+<li><em>Explain [topic, e.g. calorie deficit] like I'm explaining it to a 60-year-old auntie. Use Malaysian food examples.</em></li>
+<li><em>Make slides for a 15-minute coaching session on [topic]: 6 slides, a title + 3 points each.</em></li>
+<li><em>Write a 7-day "small challenge" plan for my support group: one easy task a day with a morning message.</em></li>
+</ol>
+<hr />
+<h2 id="e5">5. Video editor: software + GitHub skills</h2>
+<h3>Level 1: everyone (free, phone or laptop)</h3>
+<table>
+<thead>
+<tr>
+<th>Software</th>
+<th>Why</th>
+<th>Price</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Edits</strong> (by Instagram)</td>
+<td>Editing, auto captions, teleprompter for filming scripts</td>
+<td>Free (for now)</td>
+</tr>
+<tr>
+<td><strong>CapCut</strong></td>
+<td>Templates, auto captions, easy cuts, 1080p export</td>
+<td>Free; some features need Pro</td>
+</tr>
+<tr>
+<td><strong>Canva</strong></td>
+<td>Video + carousels + thumbnails. Claude can connect to Canva (Connector)</td>
+<td>Free; Pro is paid</td>
+</tr>
+<tr>
+<td>TikTok's own editor</td>
+<td>Quick for trends and text</td>
+<td>Free</td>
+</tr>
+<tr>
+<td>DaVinci Resolve</td>
+<td>Pro-level PC editor</td>
+<td>Free (harder)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Simple workflow:</strong> Claude writes the script (posting skill) → film with the Edits teleprompter → edit in CapCut/Edits → Claude writes the caption → <strong>you post it yourself</strong>.</p>
+<h3>Level 2: laptop + Claude Pro (Claude edits the video for you)</h3>
+<p>These skills run in the <strong>Claude desktop app → Code tab</strong> (Claude Code, included in Pro). The video is edited on your own laptop, never uploaded.</p>
+<ol>
+<li><strong>video-editing (AskEditor)</strong>: github.com/AskEditor/ai-video-editing-skills (free, MIT). Cuts pauses and mistakes, word-timed captions that never cover your face, converts to 9:16 or 4:5, B-roll, music, colour.<ul>
+<li>Needs: Python 3.10-3.12 and ffmpeg (Windows: <code>winget install ffmpeg</code>). First setup is ~600 MB and takes a few minutes.</li>
+<li>Type in the Code tab: <em>"Install the free video editing skills from github.com/AskEditor/ai-video-editing-skills into ~/.claude/skills/video-editing, then clean cut my video: [drag in the video file]"</em></li>
+<li>After that just type: <em>"cut the pauses and retakes"</em>, <em>"add captions"</em>, <em>"make it 9:16"</em>, <em>"check this before I post it"</em>.</li>
+</ul>
+</li>
+<li><strong>viral-hooks</strong>: already in this kit (zip). Upload it in Settings.</li>
+<li><strong>instagram-skills (sergebulaev)</strong>: github.com/sergebulaev/instagram-skills. Captions, carousel planner, hook extractor, removes the "AI" sound. Type in the Code tab: <em>"Install the skills from github.com/sergebulaev/instagram-skills"</em>. Drafts only; you post yourself.</li>
+<li><strong>Advanced (once you're comfortable):</strong> FavStash video skills (github.com/alisadiq-ai/favstash-ai-video-editing-skills, needs Node 22) and herk-edit-kit (github.com/nateherkai/herk-edit-kit, needs an ElevenLabs key).</li>
+</ol>
+<blockquote>
+<p>Only install GitHub skills from sources you trust. A skill can run commands on your computer.</p>
+</blockquote>
+<hr />
+<h2 id="e6">6. Safety rules (must read)</h2>
+<p>WhatsApp, Instagram, Facebook and TikTok don't like bulk or automated messages. Accounts that look like spam can be blocked. So:</p>
+<ol>
+<li><strong>Only message people who know you:</strong> customers, followers, commenters, people who filled your form. <strong>Never cold-DM</strong> or use bought number lists.</li>
+<li><strong>Approve every message</strong> for at least your first 2 weeks (<strong>Manual</strong> mode).</li>
+<li><strong>Go slow</strong> (our own limits, not official platform numbers): WhatsApp 5 people per round; new leads 3 per round; IG/FB 10 new DMs per run. 20-40 seconds between messages.</li>
+<li><strong>Stop immediately</strong> when you see a warning, captcha, "action blocked" or "try again later".</li>
+<li><strong>Don't let Claude answer</strong> detailed price questions, health, medicine, pregnancy/breastfeeding or complaints. Claude lists them; <strong>you answer yourself</strong>.</li>
+<li><strong>No promises</strong> like "lose 10 kg in 2 weeks". No medical advice.</li>
+<li><strong>If someone says stop, stop.</strong> Remove them from your list.</li>
+<li>Don't use someone else's laptop/account. Log out of WhatsApp Web on shared computers.</li>
+<li><strong>Claude can't</strong> make purchases, create accounts or permanently delete files. That's your job.</li>
+<li>Run it <strong>while you're at the laptop</strong>, don't leave it running on its own.</li>
+</ol>
+<hr />
+<h2 id="e7">7. After the masterclass</h2>
+<ul>
+<li>Week 1: use <strong>systematic posting</strong> + <strong>viral hooks</strong> every day. Post 5 times.</li>
+<li>Week 2: switch on <strong>WhatsApp follow-up</strong> (Manual mode).</li>
+<li>Week 3: add <strong>answering leads</strong> and <strong>DM followers</strong>.</li>
+<li>Every weekend: ask Claude <em>"What worked this week? Suggest 3 changes."</em></li>
+</ul>
+<p><strong>Speaker:</strong> Coach Kimi · Instagram @coachkimii_</p></article>
+</main>
+<footer>Masterclass AI (Claude) · T.E.A.M Power Fit Malaysia · Coach Kimi</footer>
+<script>{
+const set=l=>{document.querySelectorAll('[data-l]').forEach(e=>e.hidden=e.dataset.l!==l);document.getElementById('lb').setAttribute('aria-pressed',l==='bm');document.getElementById('le').setAttribute('aria-pressed',l==='en');document.documentElement.lang=l==='en'?'en':'ms'};
+const q=new URLSearchParams(location.search).get('lang');set(q==='en'?'en':'bm');
+document.getElementById('lb').onclick=()=>set('bm');document.getElementById('le').onclick=()=>set('en');
+const lbl=l=>l==='en'?['Copy','Copied']:['Salin','Disalin'];
+const add=(el,text)=>{const b=document.createElement('button');const l=el.closest('article').dataset.l;b.className='cp';b.textContent=lbl(l)[0];b.onclick=async()=>{try{await navigator.clipboard.writeText(text());b.textContent=lbl(l)[1];setTimeout(()=>b.textContent=lbl(l)[0],1500)}catch(e){}};el.appendChild(b)};
+document.querySelectorAll('article pre').forEach(p=>{const c=p.querySelector('code');add(p,()=>c.textContent)});
+document.querySelectorAll('article li').forEach(li=>{const e=li.querySelector(':scope > em');if(e&&li.firstElementChild===e)add(li,()=>e.textContent)});
+}</script></body></html>
