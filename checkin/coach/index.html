@@ -158,7 +158,7 @@
       todoH: "Perlu buat hari ni ({n})",
       renewH: "Renewal call", renewLeft: "tinggal {n} hari", renewToday: "habis hari ni", renewPast: "dah habis {n} hari", openC: "Buka",
       remR: "Hai {n}, Coach {c} ni. Program you tinggal {d} hari. Jom set call 15 minit. Kita tengok progress you, lepas tu plan langkah seterusnya. Bila you free?",
-      attnH: "Perlu perhatian",
+      attnH: "Perlu perhatian", replyH: "Balasan untuk semak", replyWhy: "Check-in {d}. Draf balasan dah siap.", draftHint: "Draf dah siap. Baca, ubah kalau perlu, lepas tu tekan Hantar. Klien nampak lepas you hantar.", draftWait: "Draf balasan siap dalam ~5 minit. Muat semula page nanti.", noteSend: "Hantar ke klien",
       a_up2: "berat naik 2 minggu berturut", a_rating: "markah minggu {r}/5", a_sleep: "tidur ~{v} jam", a_hunger: "selalu lapar ({v}/5)", a_energy: "tenaga rendah ({v}/5)",
       nsvT: "Perubahan", nsv_clothes: "seluar longgar", nsv_energy: "lebih bertenaga", nsv_sleep: "tidur lena", nsv_compliment: "orang puji", nsv_craving: "kurang craving", nsv_strength: "lebih kuat", nsv_mood: "mood baik",
       dashCoach: "Coach", dashActive: "Klien aktif", dashRate: "Isi 3x minggu lepas", dashWaist: "Pinggang, purata", dashWeight: "Berat, purata", dashChase: "Belum isi", dashAttn: "Perhatian", dashRenew: "Renewal",
@@ -193,7 +193,7 @@
       todoH: "To do today ({n})",
       renewH: "Renewal call", renewLeft: "{n} days left", renewToday: "ends today", renewPast: "ended {n} days ago", openC: "Open",
       remR: "Hi {n}, Coach {c} here. Your program has {d} days left. Let's set a 15-minute call. We'll look at your progress and plan your next step. When are you free?",
-      attnH: "Needs attention",
+      attnH: "Needs attention", replyH: "Replies to check", replyWhy: "Check-in {d}. Reply draft is ready.", draftHint: "Draft is ready. Read it, edit if needed, then tap Send. The client sees it only after you send it.", draftWait: "A reply draft will be ready in ~5 minutes. Reload the page later.", noteSend: "Send to client",
       a_up2: "weight up 2 weeks in a row", a_rating: "scored the week {r}/5", a_sleep: "sleeping ~{v} hours", a_hunger: "often hungry ({v}/5)", a_energy: "low energy ({v}/5)",
       nsvT: "Changes", nsv_clothes: "pants looser", nsv_energy: "more energy", nsv_sleep: "sleeping better", nsv_compliment: "got a compliment", nsv_craving: "fewer cravings", nsv_strength: "stronger", nsv_mood: "better mood",
       dashCoach: "Coach", dashActive: "Active clients", dashRate: "Filled in 3x last week", dashWaist: "Waist, average", dashWeight: "Weight, average", dashChase: "Not filled in", dashAttn: "Attention", dashRenew: "Renewal",
@@ -370,7 +370,10 @@
     const chase = vis.map(function (c) { return { c: c, x: W.chase(c, of(db.daily, c.key), of(db.weekly, c.key)) }; }).filter(function (r) { return r.x; }).sort(function (a, b) { return (b.x.daily || 0) - (a.x.daily || 0); });
     const attn = vis.map(function (c) { return { c: c, x: W.attention(c, of(db.daily, c.key), of(db.weekly, c.key)) }; }).filter(function (r) { return r.x; });
     const renew = vis.map(function (c) { return { c: c, x: W.renewal(c) }; }).filter(function (r) { return r.x; }).sort(function (a, b) { return a.x.left - b.x.left; });
-    const n = chase.length + attn.length + renew.length;
+    const since = W.addDays(W.iso(), -10);
+    const replies = vis.map(function (c) { const l = sorted(of(db.weekly, c.key)).pop(); return { c: c, w: l }; })
+      .filter(function (r) { return r.w && r.w.date >= since && r.w.aiDraft && r.w.aiDraft !== "-" && !r.w.coachNote; });
+    const n = chase.length + attn.length + renew.length + replies.length;
     $("todo").classList.toggle("hide", !n);
     if (!n) return;
     let h = "<h3>" + t("todoH", { n: n }) + "</h3>";
@@ -382,6 +385,7 @@
       const msg = x.daily && !x.lastD ? t("remN", { n: firstName(c), c: cn, l: clientLink(c) }) : x.daily ? t("remD", { n: firstName(c), c: cn, d: x.daily, l: clientLink(c) }) : t("remW", { n: firstName(c), c: cn, l: clientLink(c) });
       return nameRow(c, why.join(", "), waBtn(c, msg));
     }).join("") + "</div>";
+    if (replies.length) h += '<div class="grp"><h4><span class="dot" style="background:#ddd"></span>' + t("replyH") + "</h4>" + replies.map(function (r) { return nameRow(r.c, t("replyWhy", { d: W.fmt(r.w.date, lang) }), openBtn(r.c)); }).join("") + "</div>";
     if (attn.length) h += '<div class="grp"><h4><span class="dot" style="background:#ff8a8a"></span>' + t("attnH") + "</h4>" + attn.map(function (r) { return nameRow(r.c, attnWhy(r.x), openBtn(r.c)); }).join("") + "</div>";
     if (renew.length) h += '<div class="grp"><h4><span class="dot" style="background:var(--ok)"></span>' + t("renewH") + "</h4>" + renew.map(function (r) {
       const msg = t("remR", { n: firstName(r.c), c: r.c.coach || "", d: Math.max(0, r.x.left) });
@@ -504,7 +508,13 @@
       '<div class="chips" style="margin:10px 0"><span class="chip">' + t("thisWeek", { n: w.days, s: w.shakeDays }).replace(/^[^:]+: /, "") + '</span><span class="chip">' + t("thWo") + " " + w.workouts + "x</span>" + (w.avgWater != null ? '<span class="chip">' + t("thWater") + " ~" + w.avgWater.toFixed(1) + " L</span>" : "") + (w.avgSteps != null ? '<span class="chip">' + t("thSteps") + " ~" + Math.round(w.avgSteps) + "</span>" : "") + (w.avgSleep != null ? '<span class="chip">' + t("thSleep") + " ~" + w.avgSleep.toFixed(1) + "h</span>" : "") + "</div>" +
       (dailyRows ? '<div class="scroll"><table class="t"><tr><th>' + [t("thDate"), t("thShake"), t("thFood"), t("thWater"), t("thSteps"), t("thWo"), t("thSleep"), t("thEn"), t("thNote")].join("</th><th>") + "</th></tr>" + dailyRows + "</table></div>" : '<div class="empty">' + t("none") + "</div>") + "</div>" +
       '<div class="card"><h3>' + t("weeklyH") + "</h3>" + (weeklyRows ? '<div class="scroll"><table class="t"><tr><th>' + [t("thDate"), t("thW"), t("thWa"), t("thHip"), t("thBody"), t("thIb"), t("thWins"), t("thRate")].join("</th><th>") + "</th></tr>" + weeklyRows + "</table></div>" : '<div class="empty">' + t("none") + "</div>") +
-      (latest ? '<label class="f" for="noteIn">' + t("noteH") + " · " + W.esc(W.fmt(latest.date, lang)) + '</label><textarea id="noteIn">' + W.esc(latest.coachNote || "") + '</textarea><button class="btn" type="button" id="noteBtn">' + t("noteSave") + '</button><div class="saved" id="noteOut"></div>' : "") + "</div>";
+      (latest ? (function () {
+        const draft = !latest.coachNote && latest.aiDraft && latest.aiDraft !== "-" ? latest.aiDraft : "";
+        const wait = !latest.coachNote && !latest.aiDraft && db.smart && latest.date >= W.addDays(W.iso(), -10);
+        return '<label class="f" for="noteIn">' + t("noteH") + " · " + W.esc(W.fmt(latest.date, lang)) + "</label>" +
+          (draft ? '<p class="sm draft">' + t("draftHint") + "</p>" : wait ? '<p class="sm mut" style="margin:0 0 6px">' + t("draftWait") + "</p>" : "") +
+          '<textarea id="noteIn"' + (draft ? ' rows="6"' : "") + ">" + W.esc(latest.coachNote || draft) + '</textarea><button class="btn" type="button" id="noteBtn">' + t(draft ? "noteSend" : "noteSave") + '</button><div class="saved" id="noteOut"></div>';
+      })() : "") + "</div>";
     $("weekSel").onchange = function () { weekSel = this.value; renderDetail(); };
     $("editBtn").onclick = function () { openForm(c); };
     $("cardBtn").onclick = function () { openCard(c); };
@@ -514,7 +524,7 @@
       $("noteBtn").disabled = true;
       W.api({ action: "note", pin: pin, key: c.key, date: latest.date, note: note }).then(function (r) {
         $("noteBtn").disabled = false;
-        if (r && r.ok) { latest.coachNote = note; $("noteOut").textContent = t("noteSaved"); } else $("noteOut").textContent = t("netErr");
+        if (r && r.ok) { latest.coachNote = note; $("noteOut").textContent = t("noteSaved"); $("noteBtn").textContent = t("noteSave"); const h = document.querySelector(".draft"); if (h) h.remove(); renderTodo(); } else $("noteOut").textContent = t("netErr");
       }).catch(function () { $("noteBtn").disabled = false; $("noteOut").textContent = t("netErr"); });
     };
   }

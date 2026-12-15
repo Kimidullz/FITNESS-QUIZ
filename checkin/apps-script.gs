@@ -13,15 +13,25 @@
  * Client data stays in this Sheet (tabs Clients, Daily, Weekly) and photos in a private Drive folder.
  * Clients only see their own data (each has a secret code). Coaches only see their own clients (own PIN).
  * Later changes: Deploy > Manage deployments > pencil > Version: New version > Deploy (link stays the same).
+ *
+ * SMART HELP (optional, uses your Claude API key; clients never see the word Claude or AI):
+ *  - client snaps a screenshot of their step counter, the app fills in the steps
+ *  - after a weekly check-in, a short personal reply is drafted for the coach to read, edit and send
+ * To turn it on: Project Settings (gear icon) > Script Properties > Add script property
+ *   Property: ANTHROPIC_API_KEY   Value: your key from console.anthropic.com (top up credit there first).
+ * Then run "setup" once more (it adds a 5-minute timer that writes the reply drafts).
+ * Never paste the key into this file or the website. Without the key everything else still works.
  */
 const ADMIN_PIN = "ganti-pin-ini";   // CHANGE THIS (Kimi's admin PIN: sees everyone, manages the team)
 const ADMIN_NAME = "Kimi";
+const CLAUDE_MODEL = "claude-opus-5-5";   // cheaper option: "claude-haiku-5-5"
+const COACH_STYLE = "Warm, short, practical. Like a coach texting on WhatsApp.";   // how the reply drafts should sound
 
 const TABS = {
   Coaches: ["name", "pin", "role", "active", "created"],
   Clients: ["key", "name", "coach", "start", "sex", "age", "height", "goal", "goalWeight", "kcal", "protein", "water", "steps", "active", "created", "note", "phone", "end"],
   Daily: ["ts", "key", "date", "shakes", "breakfast", "lunch", "dinner", "snacks", "water", "steps", "workout", "workoutNote", "sleep", "energy", "hunger", "notes"],
-  Weekly: ["ts", "key", "date", "weight", "height", "age", "waist", "hip", "chest", "arm", "thigh", "bodyfat", "muscle", "visceral", "photo", "wins", "struggles", "rating", "coachNote", "nsv"]
+  Weekly: ["ts", "key", "date", "weight", "height", "age", "waist", "hip", "chest", "arm", "thigh", "bodyfat", "muscle", "visceral", "photo", "wins", "struggles", "rating", "coachNote", "nsv", "lang", "aiDraft"]
 };
 
 function setup() {
@@ -35,6 +45,8 @@ function setup() {
   const s1 = ss.getSheetByName("Sheet1");
   if (s1 && s1.getLastRow() === 0 && ss.getSheets().length > 1) ss.deleteSheet(s1);
   photoFolder_();
+  const hasTimer = ScriptApp.getProjectTriggers().some(function (t) { return t.getHandlerFunction() === "draftReplies"; });
+  if (!hasTimer) ScriptApp.newTrigger("draftReplies").timeBased().everyMinutes(5).create();
 }
 
 function doGet() { return out_({ ok: true, app: "wdt-checkin" }); }
@@ -42,6 +54,9 @@ function doGet() { return out_({ ok: true, app: "wdt-checkin" }); }
 function doPost(e) {
   let req;
   try { req = JSON.parse(e.postData.contents); } catch (err) { return out_({ ok: false, error: "bad request" }); }
+  if (req.action === "readSteps") {   // slow AI call: no lock needed, nothing is written
+    try { return out_(readSteps_(req)); } catch (err) { return out_({ ok: false, error: "read" }); }
+  }
   const lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try {
@@ -59,11 +74,13 @@ function route_(r) {
   if (["me", "daily", "weekly"].indexOf(a) >= 0) {
     const c = findClient_(r.key);
     if (!c || String(c.active) === "no") return { ok: false, error: "nokey" };
-    if (a === "me") return { ok: true, client: publicClient_(c), daily: rows_("Daily", c.key), weekly: rows_("Weekly", c.key) };
+    if (a === "me") return { ok: true, client: publicClient_(c), daily: rows_("Daily", c.key), weekly: rows_("Weekly", c.key).map(function (w) { delete w.aiDraft; return w; }), smart: !!apiKey_() };
     if (a === "daily") { upsert_("Daily", c.key, r.data); return { ok: true }; }
     if (a === "weekly") {
       const d = Object.assign({}, r.data);
       delete d.coachNote;
+      d.aiDraft = "";   // a changed check-in gets a fresh reply draft
+      d.lang = r.lang === "en" ? "en" : "bm";
       if (r.photo) d.photo = savePhoto_(c, d.date, r.photo);
       else delete d.photo;
       upsert_("Weekly", c.key, d);
@@ -80,7 +97,7 @@ function route_(r) {
     const keys = {}; clients.forEach(function (c) { keys[c.key] = 1; });
     const pick = function (row) { return keys[row.key]; };
     const coaches = table_("Coaches").map(function (c) { return admin ? c : { name: c.name, role: c.role, active: c.active }; });
-    return { ok: true, me: me, coaches: coaches, clients: clients, daily: table_("Daily").filter(pick), weekly: table_("Weekly").filter(pick) };
+    return { ok: true, me: me, coaches: coaches, clients: clients, daily: table_("Daily").filter(pick), weekly: table_("Weekly").filter(pick), smart: !!apiKey_() };
   }
   if (a === "addClient") {
     const d = r.data || {};
@@ -232,4 +249,108 @@ function savePhoto_(c, date, dataUrl) {
   const blob = Utilities.newBlob(Utilities.base64Decode(m[2]), "image/" + m[1], c.name + " " + date + "." + (m[1] === "jpeg" ? "jpg" : m[1]));
   const file = photoFolder_().createFile(blob);
   return file.getUrl();
+}
+
+// ================= SMART HELP (Claude API) =================
+function apiKey_() { return PropertiesService.getScriptProperties().getProperty("ANTHROPIC_API_KEY") || ""; }
+
+// One Claude call that must answer as JSON matching `schema`. Returns the parsed object, or null on any problem.
+function claude_(system, content, schema, maxTokens) {
+  const key = apiKey_();
+  if (!key) return null;
+  const body = {
+    model: CLAUDE_MODEL,
+    max_tokens: maxTokens || 4000,
+    system: system,
+    messages: [{ role: "user", content: content }],
+    output_config: { effort: "low", format: { type: "json_schema", schema: schema } }
+  };
+  const headers = { "x-api-key": key, "anthropic-version": "2026-10-21" };
+  if (CLAUDE_MODEL.indexOf("haiku") < 0) {   // if a safety check declines, let Anthropic retry on a fallback model
+    body.fallbacks = "default";
+    headers["anthropic-beta"] = "server-side-fallback-2026-07-01";
+  }
+  const res = UrlFetchApp.fetch("https://api.anthropic.com/v1/messages", {
+    method: "post", contentType: "application/json", headers: headers, payload: JSON.stringify(body), muteHttpExceptions: true
+  });
+  if (res.getResponseCode() !== 200) { console.log("Claude error " + res.getResponseCode() + ": " + res.getContentText().slice(0, 500)); return null; }
+  const j = JSON.parse(res.getContentText());
+  if (j.stop_reason === "refusal" || j.stop_reason === "max_tokens") { console.log("Claude stopped: " + j.stop_reason); return null; }
+  const text = (j.content || []).filter(function (b) { return b.type === "text"; }).map(function (b) { return b.text; }).join("");
+  try { return JSON.parse(text); } catch (e) { return null; }
+}
+
+// Client sends a screenshot of their phone's step counter; we return the number (screenshot is not saved).
+function readSteps_(r) {
+  const c = findClient_(r.key);
+  if (!c || String(c.active) === "no") return { ok: false, error: "nokey" };
+  if (!apiKey_()) return { ok: false, error: "off" };
+  const m = /^data:image\/(jpeg|png|webp);base64,(.+)$/.exec(String(r.photo || ""));
+  if (!m || m[2].length > 3000000) return { ok: false, error: "photo" };
+  const cache = CacheService.getScriptCache(), ck = "steps-" + c.key;   // max 12 reads per client per 6 hours
+  const used = +(cache.get(ck) || 0);
+  if (used >= 12) return { ok: false, error: "limit" };
+  cache.put(ck, String(used + 1), 21600);
+  const out = claude_(
+    "You read step counts from phone screenshots (Apple Health, Google Fit, Samsung Health, Huawei Health, Mi Fitness, smartwatch apps and similar). " +
+    "Find the total steps for the day the screenshot is about (usually today, the biggest number labelled steps / langkah). " +
+    "If there is no clear step count, set found to false and steps to 0. Never guess.",
+    [
+      { type: "image", source: { type: "base64", media_type: "image/" + m[1], data: m[2] } },
+      { type: "text", text: "How many steps does this screenshot show for the day?" }
+    ],
+    { type: "object", properties: { found: { type: "boolean" }, steps: { type: "integer" } }, required: ["found", "steps"], additionalProperties: false },
+    3000
+  );
+  if (!out) return { ok: false, error: "read" };
+  if (!out.found || !(out.steps > 0) || out.steps > 100000) return { ok: false, error: "nosteps" };
+  return { ok: true, steps: Math.round(out.steps) };
+}
+
+// Runs every 5 minutes (timer made by setup). Writes a reply draft for each new weekly check-in.
+// The coach reads it on the coach page, edits if needed and taps Send. Clients never see a draft.
+function draftReplies() {
+  if (!apiKey_()) return;
+  const since = Utilities.formatDate(new Date(Date.now() - 10 * 864e5), "Asia/Kuala_Lumpur", "yyyy-MM-dd");
+  const todo = table_("Weekly").filter(function (w) { return w.date >= since && !w.aiDraft && !w.coachNote; }).slice(0, 8);
+  if (!todo.length) return;
+  const clients = table_("Clients"), daily = table_("Daily"), weekly = table_("Weekly");
+  const col = TABS.Weekly.indexOf("aiDraft") + 1, sh = sheet_("Weekly");
+  todo.forEach(function (w) {
+    const c = clients.filter(function (x) { return x.key === w.key; })[0];
+    if (!c) return;
+    const draft = replyFor_(c, w, daily.filter(function (d) { return d.key === c.key; }), weekly.filter(function (x) { return x.key === c.key; }));
+    sh.getRange(w._row, col).setValue(draft ? clean_(draft) : "-");   // "-" = could not draft, coach writes their own
+  });
+}
+
+function replyFor_(c, w, daily, weekly) {
+  const pick = function (o, keys) { const r = {}; keys.forEach(function (k) { if (o[k] !== "" && o[k] != null) r[k] = o[k]; }); return r; };
+  const from = Utilities.formatDate(new Date(new Date(w.date).getTime() - 7 * 864e5), "Asia/Kuala_Lumpur", "yyyy-MM-dd");
+  const week = daily.filter(function (d) { return d.date > from && d.date <= w.date; })
+    .map(function (d) { return pick(d, ["date", "shakes", "water", "steps", "workout", "sleep", "energy", "hunger", "notes"]); });
+  const past = weekly.filter(function (x) { return x.date <= w.date; }).sort(function (a, b) { return a.date < b.date ? -1 : 1; }).slice(-4)
+    .map(function (x) { return pick(x, ["date", "weight", "waist", "hip", "bodyfat", "rating", "wins", "struggles", "nsv"]); });
+  const info = {
+    firstName: String(c.name).split(" ")[0],
+    goal: c.goal, goalWeight: c.goalWeight, startDate: c.start,
+    dailyTargets: pick(c, ["kcal", "protein", "water", "steps"]),
+    checkInsThisWeek: week.length, minimumPerWeek: 3,
+    dailyLogsThisWeek: week, lastWeeklyCheckIns: past
+  };
+  const bm = w.lang !== "en";
+  const system =
+    "You draft a short WhatsApp-style reply from a fitness coach to their client, after the client's weekly check-in. " +
+    "The coach will read and edit it before sending, and it is sent in the coach's name. Style: " + COACH_STYLE + "\n" +
+    "Write 3 to 5 short sentences: (1) one specific thing that went well, with a real number from the data; " +
+    "(2) what changed this week in plain words (weight, waist, or habits); (3) one clear thing to focus on next week; (4) a short line of encouragement. " +
+    "If they gained, stay kind and calm, point to the habit to fix, no blame. Fewer than 3 daily check-ins: gently ask for at least 3 next week. " +
+    "Rules: no emoji, no exclamation marks, no em dashes, no hashtags. Use ~ on estimates. No medical advice, no promises of kg by a date, no spot reduction, no detox, no product or brand names. " +
+    "Never invent numbers that are not in the data. Use the client's first name once. Do not sign off with a name.\n" +
+    (bm
+      ? "Write in natural spoken Malaysian Malay (BM), the way Malaysians text. Call the client \"you\" (never awak, aku, kau, anda). The coach is \"saya\". English gym/food words Malaysians already use are fine (workout, steps, protein, shake). Use \"tapi\" not \"namun\", \"mula\" not \"bermula\". Do not use the pattern \"bukan X, tapi Y\"."
+      : "Write in simple, plain English for Malaysian readers. Short words, short sentences.");
+  const out = claude_(system, [{ type: "text", text: "Client data (JSON):\n" + JSON.stringify(info) }],
+    { type: "object", properties: { reply: { type: "string" } }, required: ["reply"], additionalProperties: false }, 4000);
+  return out && out.reply ? String(out.reply).replace(/\s*[\u2014\u2013]\s*/g, ", ").replace(/!/g, ".").slice(0, 1200) : "";
 }

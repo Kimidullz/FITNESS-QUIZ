@@ -63,3 +63,8 @@ table.t{width:100%;border-collapse:collapse;font-size:13px}table.t th,table.t td
 .grp{margin-top:6px}.grp+.grp{margin-top:18px}.grp h4{margin:0 0 2px;font:700 13px Manrope,sans-serif;color:var(--mut);text-transform:uppercase;letter-spacing:.6px}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
 .ftxt{font-size:13.5px;color:var(--mut);margin-top:6px}
+.wkline{margin:8px 0 0;display:flex;align-items:center;gap:8px}
+.dots{display:inline-flex;gap:4px}.dots i{width:10px;height:10px;border-radius:50%;border:1.5px solid #666;display:block}.dots i.on{background:var(--yel);border-color:var(--yel)}
+.card.win{border:1px solid var(--yel)}.winrow{display:flex;gap:12px;align-items:flex-start}.winrow svg{width:30px;height:30px;flex:none}.winrow h3{margin:2px 0 0}
+.btn.shot{margin-top:0;display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;padding:12px}.btn.shot svg{width:20px;height:20px}
+.draft{margin:0 0 6px;padding:8px 10px;border-left:3px solid var(--yel);background:var(--card2);border-radius:6px}

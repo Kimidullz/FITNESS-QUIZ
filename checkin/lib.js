@@ -232,7 +232,7 @@
   };
 
   // ---------- demo backend (localStorage) ----------
-  const DK = "wdtci-demo-db5";
+  const DK = "wdtci-demo-db6";
   function db() {
     let d; try { d = JSON.parse(localStorage.getItem(DK)); } catch (e) {}
     if (!d) { d = seed(); localStorage.setItem(DK, JSON.stringify(d)); }
@@ -249,13 +249,15 @@
       d.Daily.push({ key: "DEMO2026", date: W.addDays(start, i), shakes: i % 7 === 3 ? 1 : 2, breakfast: m[0], lunch: m[1], dinner: m[2], snacks: m[3], water: 1.8 + (i % 4) * 0.3, steps: 5200 + (i * 173) % 4800, workout: i % 2 ? "yes" : "no", workoutNote: i % 2 ? "WDT app 30 min" : "", sleep: 6 + (i % 3) * 0.5, energy: 3 + (i % 3), hunger: 2 + (i % 2), notes: "" });
     }
     [[0, 69.8, 88], [7, 69.0, 86.5], [14, 68.4, 85.5], [21, 67.9, 84]].forEach(function (x) {
-      d.Weekly.push({ key: "DEMO2026", date: W.addDays(start, x[0]), weight: x[1], height: 158, age: 31, waist: x[2], hip: 102 - x[0] / 7, chest: 92, arm: 30, thigh: 58 - x[0] / 14, bodyfat: "", muscle: "", visceral: "", photo: "demo", wins: "Konsisten shake", struggles: "Hujung minggu makan luar", rating: 4, coachNote: x[0] ? "Bagus. Teruskan jalan kaki lepas makan." : "", nsv: x[0] ? "clothes,energy" : "" });
+      d.Weekly.push({ key: "DEMO2026", date: W.addDays(start, x[0]), weight: x[1], height: 158, age: 31, waist: x[2], hip: 102 - x[0] / 7, chest: 92, arm: 30, thigh: 58 - x[0] / 14, bodyfat: "", muscle: "", visceral: "", photo: "demo", wins: "Konsisten shake", struggles: "Hujung minggu makan luar", rating: 4, coachNote: x[0] && x[0] < 21 ? "Bagus. Teruskan jalan kaki lepas makan." : "", nsv: x[0] ? "clothes,energy" : "",
+        aiDraft: x[0] === 21 ? "Aina, pinggang you turun lagi 1.5 cm minggu ni, jadi 84 cm. Dari mula, dah ~4 cm. Berat pun turun ~0.5 kg. Shake you konsisten hampir setiap hari, tu yang bawa hasil ni. Minggu depan, fokus hujung minggu: bila makan luar, pilih nasi separuh dengan lauk bakar. Teruskan macam ni." : "" });
     });
     // a client who needs attention (weight up 2 weeks, poor sleep, low rating)
     const s2 = W.addDays(W.iso(), -30);
     d.Clients.push({ key: "FARA7788", name: "Farah (contoh)", coach: "Kimi", phone: "", start: s2, end: W.addDays(s2, 89), sex: "f", age: 42, height: 155, goal: "Turun 6kg", goalWeight: 66, kcal: 1500, protein: 100, water: 2.5, steps: 7000, active: "yes", created: s2 });
     [[0, 72.4, 94], [7, 71.6, 93], [14, 71.9, 93], [21, 72.3, 93.5], [28, 72.6, 93.5]].forEach(function (x, i) {
-      d.Weekly.push({ key: "FARA7788", date: W.addDays(s2, x[0]), weight: x[1], waist: x[2], height: 155, age: 42, photo: i < 4 ? "demo" : "", rating: i === 4 ? 2 : 3, wins: "", struggles: i === 4 ? "Kerja syif malam, penat" : "", nsv: "" });
+      d.Weekly.push({ key: "FARA7788", date: W.addDays(s2, x[0]), weight: x[1], waist: x[2], height: 155, age: 42, photo: i < 4 ? "demo" : "", rating: i === 4 ? 2 : 3, wins: "", struggles: i === 4 ? "Kerja syif malam, penat" : "", nsv: "",
+        aiDraft: i === 4 ? "Farah, saya nampak minggu ni berat naik ~0.3 kg dan tidur you ~5 jam je. Syif malam memang penat, jadi kita pilih satu benda dulu. Minggu depan, cuba tidur 6 jam pada hari cuti, dan bawa shake masa kerja malam. Check-in sekurang-kurangnya 3 kali, supaya saya boleh tolong lebih tepat." : "" });
     });
     for (let i = 20; i <= 29; i += 2) d.Daily.push({ key: "FARA7788", date: W.addDays(s2, i), shakes: 1, water: 1.5, steps: 4000, workout: "no", sleep: 5, energy: 2, hunger: 4 });
     return d;
@@ -264,13 +266,22 @@
     const rows = t.filter(function (r) { return r.key === key && r.date === data.date; });
     if (rows.length) Object.assign(rows[0], data); else t.push(Object.assign({ key: key }, data));
   }
+  // demo only: a fixed-pattern reply draft (the real one is written by the Sheet script)
+  function demoDraft(c, w, lang) {
+    const first = String(c.name).split(" ")[0], en = lang === "en";
+    return en
+      ? first + ", thanks for checking in. Your weight this week is " + w.weight + " kg and your waist " + w.waist + " cm. Next week, focus on 3 daily check-ins and your shake every morning. Keep going."
+      : first + ", terima kasih check-in. Berat you minggu ni " + w.weight + " kg, pinggang " + w.waist + " cm. Minggu depan, fokus 3 check-in harian dan shake setiap pagi. Teruskan.";
+  }
   function demo(r) {
     const d = db();
     const c = d.Clients.filter(function (x) { return x.key === String(r.key || "").toUpperCase().trim(); })[0];
+    if (r.action === "readSteps") return c ? { ok: true, steps: 8432 } : { ok: false, error: "nokey" };   // demo: pretend we read the screenshot
     if (["me", "daily", "weekly"].indexOf(r.action) >= 0) {
       if (!c) return { ok: false, error: "nokey" };
-      if (r.action === "me") return { ok: true, client: Object.assign({}, c, { phone: undefined, note: undefined }), daily: d.Daily.filter(function (x) { return x.key === c.key; }), weekly: d.Weekly.filter(function (x) { return x.key === c.key; }) };
+      if (r.action === "me") return { ok: true, smart: true, client: Object.assign({}, c, { phone: undefined, note: undefined }), daily: d.Daily.filter(function (x) { return x.key === c.key; }), weekly: d.Weekly.filter(function (x) { return x.key === c.key; }).map(function (x) { return Object.assign({}, x, { aiDraft: undefined }); }) };
       const data = Object.assign({}, r.data); delete data.coachNote;
+      if (r.action === "weekly") data.aiDraft = demoDraft(c, data, r.lang);
       if (r.action === "weekly") data.photo = r.photo ? "demo" : (d.Weekly.filter(function (x) { return x.key === c.key && x.date === data.date; })[0] || {}).photo || "";
       upsert(r.action === "daily" ? d.Daily : d.Weekly, c.key, data); save(d);
       return { ok: true };
@@ -283,7 +294,7 @@
     const mine = function (x) { return x && (admin || x.coach === me.name); };
     if (r.action === "list") {
       const cl = d.Clients.filter(mine), keys = {}; cl.forEach(function (x) { keys[x.key] = 1; });
-      return { ok: true, me: me, coaches: d.Coaches.map(function (x) { return admin ? x : { name: x.name, role: x.role, active: x.active }; }), clients: cl,
+      return { ok: true, smart: true, me: me, coaches: d.Coaches.map(function (x) { return admin ? x : { name: x.name, role: x.role, active: x.active }; }), clients: cl,
         daily: d.Daily.filter(function (x) { return keys[x.key]; }), weekly: d.Weekly.filter(function (x) { return keys[x.key]; }) };
     }
     if (r.action === "addClient") {
