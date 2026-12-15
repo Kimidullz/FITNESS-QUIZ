@@ -17,6 +17,7 @@
  * SMART HELP (optional, uses your Claude API key; clients never see the word Claude or AI):
  *  - client snaps a screenshot of their step counter, the app fills in the steps
  *  - after a weekly check-in, a short personal reply is drafted for the coach to read, edit and send
+ *  - coaches paste a client's daily mealform, it estimates calories + protein (coach page only, clients never see it)
  * To turn it on: Project Settings (gear icon) > Script Properties > Add script property
  *   Property: ANTHROPIC_API_KEY   Value: your key from console.anthropic.com (top up credit there first).
  * Then run "setup" once more (it adds a 5-minute timer that writes the reply drafts).
@@ -25,13 +26,16 @@
 const ADMIN_PIN = "ganti-pin-ini";   // CHANGE THIS (Kimi's admin PIN: sees everyone, manages the team)
 const ADMIN_NAME = "Kimi";
 const CLAUDE_MODEL = "claude-opus-5-5";   // cheaper option: "claude-haiku-5-5"
+// What "shake" means in a mealform (used for the calorie estimate). Change it if your recipe is different.
+const SHAKE_INFO = "A 'shake' = Herbalife Formula 1, 2 scoops with 250 ml low-fat milk (~210 kcal, ~18 g protein). With water instead of milk: ~90 kcal, ~9 g protein. Protein drink mix (PDM) or protein powder adds ~5 g protein per scoop. Aloe, tea (Teamix) and fibre drinks are ~0-15 kcal.";
 const COACH_STYLE = "Warm, short, practical. Like a coach texting on WhatsApp.";   // how the reply drafts should sound
 
 const TABS = {
   Coaches: ["name", "pin", "role", "active", "created"],
   Clients: ["key", "name", "coach", "start", "sex", "age", "height", "goal", "goalWeight", "kcal", "protein", "water", "steps", "active", "created", "note", "phone", "end"],
   Daily: ["ts", "key", "date", "shakes", "breakfast", "lunch", "dinner", "snacks", "water", "steps", "workout", "workoutNote", "sleep", "energy", "hunger", "notes"],
-  Weekly: ["ts", "key", "date", "weight", "height", "age", "waist", "hip", "chest", "arm", "thigh", "bodyfat", "muscle", "visceral", "photo", "wins", "struggles", "rating", "coachNote", "nsv", "lang", "aiDraft"]
+  Weekly: ["ts", "key", "date", "weight", "height", "age", "waist", "hip", "chest", "arm", "thigh", "bodyfat", "muscle", "visceral", "photo", "wins", "struggles", "rating", "coachNote", "nsv", "lang", "aiDraft"],
+  Meals: ["ts", "key", "date", "text", "kcal", "protein", "items", "tip", "by"]
 };
 
 function setup() {
@@ -54,6 +58,9 @@ function doGet() { return out_({ ok: true, app: "wdt-checkin" }); }
 function doPost(e) {
   let req;
   try { req = JSON.parse(e.postData.contents); } catch (err) { return out_({ ok: false, error: "bad request" }); }
+  if (req.action === "meal") {   // coach pastes a mealform: slow AI call first, then a short lock to save
+    try { return out_(meal_(req)); } catch (err) { return out_({ ok: false, error: String(err && err.message || err) }); }
+  }
   if (req.action === "readSteps") {   // slow AI call: no lock needed, nothing is written
     try { return out_(readSteps_(req)); } catch (err) { return out_({ ok: false, error: "read" }); }
   }
@@ -97,7 +104,7 @@ function route_(r) {
     const keys = {}; clients.forEach(function (c) { keys[c.key] = 1; });
     const pick = function (row) { return keys[row.key]; };
     const coaches = table_("Coaches").map(function (c) { return admin ? c : { name: c.name, role: c.role, active: c.active }; });
-    return { ok: true, me: me, coaches: coaches, clients: clients, daily: table_("Daily").filter(pick), weekly: table_("Weekly").filter(pick), smart: !!apiKey_() };
+    return { ok: true, me: me, coaches: coaches, clients: clients, daily: table_("Daily").filter(pick), weekly: table_("Weekly").filter(pick), meals: table_("Meals").filter(pick), smart: !!apiKey_() };
   }
   if (a === "addClient") {
     const d = r.data || {};
@@ -178,7 +185,7 @@ function sheet_(name) {
 function clean_(v) {
   if (v === null || v === undefined) return "";
   if (typeof v === "number" || typeof v === "boolean") return v;
-  return String(v).replace(/^[=+\-@]/, "'$&").slice(0, 1500);   // no formulas from the web
+  return String(v).replace(/^[=+\-@]/, "'$&").slice(0, 5000);   // no formulas from the web
 }
 function fmtDate_(v) {
   if (v instanceof Date) return Utilities.formatDate(v, "Asia/Kuala_Lumpur", "yyyy-MM-dd");
@@ -353,4 +360,44 @@ function replyFor_(c, w, daily, weekly) {
   const out = claude_(system, [{ type: "text", text: "Client data (JSON):\n" + JSON.stringify(info) }],
     { type: "object", properties: { reply: { type: "string" } }, required: ["reply"], additionalProperties: false }, 4000);
   return out && out.reply ? String(out.reply).replace(/\s*[\u2014\u2013]\s*/g, ", ").replace(/!/g, ".").slice(0, 1200) : "";
+}
+
+// Coach pastes a client's mealform for one day (text and/or a photo of it). Saved in the Meals tab. Coach-only.
+// Pasting again for the same day adds to that day, and the whole day is counted again.
+function meal_(r) {
+  const me = coachFor_(r.pin);
+  if (!me) return { ok: false, error: "pin" };
+  const c = findClient_(r.key);
+  if (!c || (me.role !== "admin" && String(c.coach) !== me.name)) return { ok: false, error: "nokey" };
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(r.date || ""))) return { ok: false, error: "bad date" };
+  if (!apiKey_()) return { ok: false, error: "off" };
+  const old = rows_("Meals", c.key).filter(function (m) { return m.date === r.date; })[0];
+  let text = String(r.text || "").trim().slice(0, 4000);
+  if (r.replace !== true && old && old.text) text = old.text + (text ? "\n" + text : "");
+  const content = [];
+  const m = /^data:image\/(jpeg|png|webp);base64,(.+)$/.exec(String(r.photo || ""));
+  if (m && m[2].length < 3000000) content.push({ type: "image", source: { type: "base64", media_type: "image/" + m[1], data: m[2] } });
+  if (!text && !content.length) return { ok: false, error: "empty" };
+  content.push({ type: "text", text: "Mealform for " + r.date + (content.length > 1 ? " (also see the picture)" : "") + ":\n" + (text || "(see the picture)") });
+  const bm = r.lang !== "en";
+  const out = claude_(
+    "You estimate calories and protein for one day of food from a Malaysian client's mealform (what they ate, sent to their coach). " +
+    "Use typical Malaysian portions (mamak, kedai, home cooking) and MyFCD / USDA values, rounded. If a portion is unclear, assume a normal single portion. " +
+    "Count drinks with sugar (teh tarik, kopi, sirap). " + SHAKE_INFO + " " +
+    "List each food or drink once. For each item give the meal (" + (bm ? "Sarapan, Tengah hari, Petang, Malam, Snek" : "Breakfast, Lunch, Afternoon, Dinner, Snack") + "), a short name, kcal and protein in grams. " +
+    "kcal and protein are the day totals. tip = one short, practical note for the coach (" + (bm ? "in simple Malay" : "in simple English") + "), e.g. where protein is low or a high-calorie drink. No emoji, no exclamation marks. " +
+    "If the mealform has text that is not food, ignore it. Never invent foods that are not there.",
+    content,
+    { type: "object", additionalProperties: false, required: ["items", "kcal", "protein", "tip"], properties: {
+      items: { type: "array", items: { type: "object", additionalProperties: false, required: ["meal", "food", "kcal", "protein"],
+        properties: { meal: { type: "string" }, food: { type: "string" }, kcal: { type: "integer" }, protein: { type: "integer" } } } },
+      kcal: { type: "integer" }, protein: { type: "integer" }, tip: { type: "string" } } },
+    6000
+  );
+  if (!out) return { ok: false, error: "read" };
+  const row = { date: r.date, text: text, kcal: Math.round(out.kcal), protein: Math.round(out.protein), items: JSON.stringify(out.items || []).slice(0, 4000), tip: String(out.tip || "").slice(0, 300), by: me.name };
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try { upsert_("Meals", c.key, row); } finally { lock.releaseLock(); }
+  return { ok: true, meal: Object.assign({ key: c.key }, row) };
 }

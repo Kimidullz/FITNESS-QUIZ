@@ -232,7 +232,7 @@
   };
 
   // ---------- demo backend (localStorage) ----------
-  const DK = "wdtci-demo-db6";
+  const DK = "wdtci-demo-db7";
   function db() {
     let d; try { d = JSON.parse(localStorage.getItem(DK)); } catch (e) {}
     if (!d) { d = seed(); localStorage.setItem(DK, JSON.stringify(d)); }
@@ -252,6 +252,9 @@
       d.Weekly.push({ key: "DEMO2026", date: W.addDays(start, x[0]), weight: x[1], height: 158, age: 31, waist: x[2], hip: 102 - x[0] / 7, chest: 92, arm: 30, thigh: 58 - x[0] / 14, bodyfat: "", muscle: "", visceral: "", photo: "demo", wins: "Konsisten shake", struggles: "Hujung minggu makan luar", rating: 4, coachNote: x[0] && x[0] < 21 ? "Bagus. Teruskan jalan kaki lepas makan." : "", nsv: x[0] ? "clothes,energy" : "",
         aiDraft: x[0] === 21 ? "Aina, pinggang you turun lagi 1.5 cm minggu ni, jadi 84 cm. Dari mula, dah ~4 cm. Berat pun turun ~0.5 kg. Shake you konsisten hampir setiap hari, tu yang bawa hasil ni. Minggu depan, fokus hujung minggu: bila makan luar, pilih nasi separuh dengan lauk bakar. Teruskan macam ni." : "" });
     });
+    d.Meals = [];
+    const mf = [["Shake 2 kali, nasi + ayam bakar + sayur, ikan + sayur, epal", 1290, 95], ["Shake pagi, mee sup, nasi separuh + ayam + sayur, yogurt, teh tarik", 1420, 78], ["Roti telur, nasi campur ayam, shake malam, kacang", 1560, 82]];
+    for (let i = 17; i <= 24; i++) { if (i % 9 === 5 || i === 21) continue; const x = mf[i % 3]; d.Meals.push({ key: "DEMO2026", date: W.addDays(start, i), text: x[0], kcal: x[1], protein: x[2], items: "[]", tip: i % 3 === 1 ? "Teh tarik ~150 kcal. Cuba teh O kurang manis." : "Protein makan malam rendah. Tambah ikan atau telur.", by: "Zara" }); }
     // a client who needs attention (weight up 2 weeks, poor sleep, low rating)
     const s2 = W.addDays(W.iso(), -30);
     d.Clients.push({ key: "FARA7788", name: "Farah (contoh)", coach: "Kimi", phone: "", start: s2, end: W.addDays(s2, 89), sex: "f", age: 42, height: 155, goal: "Turun 6kg", goalWeight: 66, kcal: 1500, protein: 100, water: 2.5, steps: 7000, active: "yes", created: s2 });
@@ -265,6 +268,14 @@
   function upsert(t, key, data) {
     const rows = t.filter(function (r) { return r.key === key && r.date === data.date; });
     if (rows.length) Object.assign(rows[0], data); else t.push(Object.assign({ key: key }, data));
+  }
+  // demo only: a rough keyword estimate (the real one is done by the Sheet script)
+  const FOODS = [["shake", 210, 18], ["nasi lemak", 650, 18], ["nasi", 300, 6], ["ayam", 250, 25], ["ikan", 180, 22], ["telur", 80, 7], ["roti canai", 300, 6], ["roti", 250, 7], ["mee", 450, 14], ["teh tarik", 150, 3], ["kopi", 90, 2], ["sayur", 60, 2], ["susu", 120, 8], ["epal", 80, 0], ["pisang", 100, 1], ["kuih", 150, 2], ["yogurt", 100, 6], ["kacang", 160, 7]];
+  function demoMeal(text, lang) {
+    const items = []; let left = text.toLowerCase();
+    FOODS.forEach(function (f) { if (left.indexOf(f[0]) >= 0) { items.push({ meal: "", food: f[0], kcal: f[1], protein: f[2] }); left = left.split(f[0]).join(" "); } });
+    const k = items.reduce(function (a, b) { return a + b.kcal; }, 0), p = items.reduce(function (a, b) { return a + b.protein; }, 0);
+    return { text: text, kcal: k, protein: p, items: JSON.stringify(items), tip: lang === "en" ? "Demo estimate from key words only." : "Anggaran demo, ikut perkataan je." };
   }
   // demo only: a fixed-pattern reply draft (the real one is written by the Sheet script)
   function demoDraft(c, w, lang) {
@@ -295,7 +306,7 @@
     if (r.action === "list") {
       const cl = d.Clients.filter(mine), keys = {}; cl.forEach(function (x) { keys[x.key] = 1; });
       return { ok: true, smart: true, me: me, coaches: d.Coaches.map(function (x) { return admin ? x : { name: x.name, role: x.role, active: x.active }; }), clients: cl,
-        daily: d.Daily.filter(function (x) { return keys[x.key]; }), weekly: d.Weekly.filter(function (x) { return keys[x.key]; }) };
+        daily: d.Daily.filter(function (x) { return keys[x.key]; }), weekly: d.Weekly.filter(function (x) { return keys[x.key]; }), meals: (d.Meals || []).filter(function (x) { return keys[x.key]; }) };
     }
     if (r.action === "addClient") {
       const abc = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"; let k = "";
@@ -305,6 +316,16 @@
       return { ok: true, key: k };
     }
     if (r.action === "editClient") { if (!mine(c)) return { ok: false, error: "nokey" }; const data = Object.assign({}, r.data); if (!admin) delete data.coach; Object.assign(c, data, { key: c.key }); save(d); return { ok: true }; }
+    if (r.action === "meal") {
+      if (!mine(c)) return { ok: false, error: "nokey" };
+      d.Meals = d.Meals || [];
+      const old = d.Meals.filter(function (x) { return x.key === c.key && x.date === r.date; })[0];
+      const text = ((old && !r.replace ? old.text + "\n" : "") + String(r.text || "")).trim();
+      if (!text && !r.photo) return { ok: false, error: "empty" };
+      const row = Object.assign({ key: c.key, date: r.date, by: me.name }, demoMeal(text || "shake", r.lang));
+      if (old) Object.assign(old, row); else d.Meals.push(row);
+      save(d); return { ok: true, meal: row };
+    }
     if (r.action === "note") { if (!mine(c)) return { ok: false, error: "nokey" }; upsert(d.Weekly, c.key, { date: r.date, coachNote: r.note }); save(d); return { ok: true }; }
     if (!admin) return { ok: false, error: "admin" };
     const newPin = function () { let p; do { p = String(Math.floor(100000 + Math.random() * 900000)); } while (d.Coaches.some(function (x) { return x.pin === p; })); return p; };

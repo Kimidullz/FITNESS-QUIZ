@@ -158,7 +158,7 @@
       todoH: "Perlu buat hari ni ({n})",
       renewH: "Renewal call", renewLeft: "tinggal {n} hari", renewToday: "habis hari ni", renewPast: "dah habis {n} hari", openC: "Buka",
       remR: "Hai {n}, Coach {c} ni. Program you tinggal {d} hari. Jom set call 15 minit. Kita tengok progress you, lepas tu plan langkah seterusnya. Bila you free?",
-      attnH: "Perlu perhatian", replyH: "Balasan untuk semak", replyWhy: "Check-in {d}. Draf balasan dah siap.", draftHint: "Draf dah siap. Baca, ubah kalau perlu, lepas tu tekan Hantar. Klien nampak lepas you hantar.", draftWait: "Draf balasan siap dalam ~5 minit. Muat semula page nanti.", noteSend: "Hantar ke klien",
+      attnH: "Perlu perhatian", mealH: "Makan, anggaran kalori (coach je nampak)", mealPh: "Paste mealform hari tu dari WhatsApp group", mealPhoto: "Tambah gambar mealform", mealPhotoOn: "1 gambar dipilih", mealBtn: "Kira kalori", mealWait: "Tengah kira, ~10 saat…", mealOk: "Siap: ~{k} kcal, ~{p} g protein.", mealErr: "Tak dapat kira sekarang. Cuba lagi.", mealOff: "Kira kalori perlukan API key dalam Sheet script.", mealEmpty: "Paste mealform dulu.", mealAdd: "Paste lagi untuk hari yang sama, ia ditambah ke hari tu.", mealAvg: "Purata ~{k} kcal sehari", mealProt: "~{p} g protein sehari", mealTgt: "sasaran {n}", mealDays: "{n} hari dikira", mealNone: "Belum ada mealform minggu ni.", mealFoot: "Anggaran je. Guna untuk nampak corak, bukan nombor tepat.", mealDate: "Hari", mealLine: "Garis putus-putus: sasaran {n} kcal", mealText: "Mealform", replyH: "Balasan untuk semak", replyWhy: "Check-in {d}. Draf balasan dah siap.", draftHint: "Draf dah siap. Baca, ubah kalau perlu, lepas tu tekan Hantar. Klien nampak lepas you hantar.", draftWait: "Draf balasan siap dalam ~5 minit. Muat semula page nanti.", noteSend: "Hantar ke klien",
       a_up2: "berat naik 2 minggu berturut", a_rating: "markah minggu {r}/5", a_sleep: "tidur ~{v} jam", a_hunger: "selalu lapar ({v}/5)", a_energy: "tenaga rendah ({v}/5)",
       nsvT: "Perubahan", nsv_clothes: "seluar longgar", nsv_energy: "lebih bertenaga", nsv_sleep: "tidur lena", nsv_compliment: "orang puji", nsv_craving: "kurang craving", nsv_strength: "lebih kuat", nsv_mood: "mood baik",
       dashCoach: "Coach", dashActive: "Klien aktif", dashRate: "Isi 3x minggu lepas", dashWaist: "Pinggang, purata", dashWeight: "Berat, purata", dashChase: "Belum isi", dashAttn: "Perhatian", dashRenew: "Renewal",
@@ -193,7 +193,7 @@
       todoH: "To do today ({n})",
       renewH: "Renewal call", renewLeft: "{n} days left", renewToday: "ends today", renewPast: "ended {n} days ago", openC: "Open",
       remR: "Hi {n}, Coach {c} here. Your program has {d} days left. Let's set a 15-minute call. We'll look at your progress and plan your next step. When are you free?",
-      attnH: "Needs attention", replyH: "Replies to check", replyWhy: "Check-in {d}. Reply draft is ready.", draftHint: "Draft is ready. Read it, edit if needed, then tap Send. The client sees it only after you send it.", draftWait: "A reply draft will be ready in ~5 minutes. Reload the page later.", noteSend: "Send to client",
+      attnH: "Needs attention", mealH: "Food, estimated calories (coaches only)", mealPh: "Paste that day's mealform from the WhatsApp group", mealPhoto: "Add a mealform picture", mealPhotoOn: "1 picture chosen", mealBtn: "Count calories", mealWait: "Counting, ~10 seconds…", mealOk: "Done: ~{k} kcal, ~{p} g protein.", mealErr: "Couldn't count it right now. Try again.", mealOff: "Calorie counting needs the API key in the Sheet script.", mealEmpty: "Paste a mealform first.", mealAdd: "Paste again for the same day and it adds to that day.", mealAvg: "Average ~{k} kcal a day", mealProt: "~{p} g protein a day", mealTgt: "target {n}", mealDays: "{n} days counted", mealNone: "No mealforms this week yet.", mealFoot: "Estimates only. Use them to spot patterns, not exact numbers.", mealDate: "Day", mealLine: "Dotted line: target {n} kcal", mealText: "Mealform", replyH: "Replies to check", replyWhy: "Check-in {d}. Reply draft is ready.", draftHint: "Draft is ready. Read it, edit if needed, then tap Send. The client sees it only after you send it.", draftWait: "A reply draft will be ready in ~5 minutes. Reload the page later.", noteSend: "Send to client",
       a_up2: "weight up 2 weeks in a row", a_rating: "scored the week {r}/5", a_sleep: "sleeping ~{v} hours", a_hunger: "often hungry ({v}/5)", a_energy: "low energy ({v}/5)",
       nsvT: "Changes", nsv_clothes: "pants looser", nsv_energy: "more energy", nsv_sleep: "sleeping better", nsv_compliment: "got a compliment", nsv_craving: "fewer cravings", nsv_strength: "stronger", nsv_mood: "better mood",
       dashCoach: "Coach", dashActive: "Active clients", dashRate: "Filled in 3x last week", dashWaist: "Waist, average", dashWeight: "Weight, average", dashChase: "Not filled in", dashAttn: "Attention", dashRenew: "Renewal",
@@ -458,6 +458,54 @@
   }
 
   // ---------- detail ----------
+  // ---------- mealform calories (coach only) ----------
+  let mealPhoto = null;
+  function mealCard(c) {
+    const meals = of(db.meals || [], c.key);
+    const wk = meals.filter(function (m) { return m.date >= weekSel && m.date <= W.addDays(weekSel, 6) && W.num(m.kcal) != null; }).sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+    const tgt = W.num(c.kcal), ptgt = W.num(c.protein);
+    let h = '<div class="card"><h3>' + t("mealH") + "</h3>";
+    if (wk.length) {
+      const avg = function (k) { return Math.round(wk.reduce(function (a, m) { return a + (W.num(m[k]) || 0); }, 0) / wk.length); };
+      const bars = W.dayBars(meals, weekSel, 7, "kcal", lang).map(function (b) { b.label = b.y == null ? "–" : String(Math.round(b.y)); return b; });
+      const ti = bars.findIndex(function (b) { return b.day === W.iso(); });
+      const mx = Math.max.apply(null, bars.map(function (b) { return b.y || 0; }).concat([tgt || 0]));
+      h += '<div style="max-width:520px">' + W.barChart(bars, { target: tgt, max: mx * 1.1, hi: ti >= 0 ? ti : -1, label: t("mealH") }) + (tgt ? '<div class="ftxt">' + t("mealLine", { n: tgt }) + "</div>" : "") + "</div>" +
+        '<div class="chips" style="margin:8px 0"><span class="chip">' + t("mealAvg", { k: avg("kcal") }) + (tgt ? " · " + t("mealTgt", { n: tgt }) : "") + '</span><span class="chip">' + t("mealProt", { p: avg("protein") }) + (ptgt ? " · " + t("mealTgt", { n: ptgt + " g" }) : "") + '</span><span class="chip">' + t("mealDays", { n: wk.length }) + "</span></div>" +
+        wk.slice().reverse().map(function (m) {
+          let items = []; try { items = JSON.parse(m.items || "[]"); } catch (e) {}
+          return '<details class="meal"><summary><b>' + W.esc(W.fmt(m.date, lang)) + "</b> · ~" + W.esc(m.kcal) + " kcal · ~" + W.esc(m.protein) + " g protein" + (m.tip ? '<div class="sm mut">' + W.esc(m.tip) + "</div>" : "") + "</summary>" +
+            (items.length ? '<table class="t">' + items.map(function (x) { return "<tr><td class=\"mut\">" + W.esc(x.meal || "") + "</td><td>" + W.esc(x.food) + "</td><td>~" + W.esc(x.kcal) + " kcal</td><td>~" + W.esc(x.protein) + " g</td></tr>"; }).join("") + "</table>" : "") +
+            '<p class="sm mut" style="white-space:pre-wrap;margin:6px 0 0">' + W.esc(m.text || "") + "</p></details>";
+        }).join("") + '<p class="sm mut" style="margin:8px 0 0">' + t("mealFoot") + "</p>";
+    } else h += '<div class="empty">' + t("mealNone") + "</div>";
+    const def = W.iso() >= weekSel && W.iso() <= W.addDays(weekSel, 6) ? W.iso() : W.addDays(weekSel, 6);
+    h += '<div class="mealform"><div class="grid2"><div><label class="f" for="mealDate">' + t("mealDate") + '</label><input type="date" id="mealDate" value="' + def + '" max="' + W.iso() + '"></div><div></div></div>' +
+      '<label class="f" for="mealText">' + t("mealText") + '</label><textarea id="mealText" rows="4" placeholder="' + W.esc(t("mealPh")) + '"></textarea>' +
+      '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px"><button class="pill" type="button" id="mealPhotoBtn">' + t("mealPhoto") + '</button><input type="file" id="mealFile" accept="image/*" hidden><span class="sm mut" id="mealPhotoState"></span></div>' +
+      '<button class="btn" type="button" id="mealBtn">' + t("mealBtn") + '</button><div class="saved" id="mealOut">' + (db.smart || W.DEMO ? t("mealAdd") : t("mealOff")) + "</div></div></div>";
+    return h;
+  }
+  function bindMeal(c) {
+    mealPhoto = null;
+    $("mealPhotoBtn").onclick = function () { $("mealFile").click(); };
+    $("mealFile").onchange = function () {
+      const f = this.files && this.files[0]; this.value = ""; if (!f) return;
+      W.shrink(f, 1400).then(function (u) { mealPhoto = u; $("mealPhotoState").textContent = t("mealPhotoOn"); });
+    };
+    $("mealBtn").onclick = function () {
+      const date = $("mealDate").value, text = $("mealText").value.trim();
+      if (!text && !mealPhoto) { $("mealOut").textContent = t("mealEmpty"); return; }
+      $("mealBtn").disabled = true; $("mealOut").textContent = t("mealWait");
+      W.api({ action: "meal", pin: pin, key: c.key, date: date, text: text, photo: mealPhoto || "", lang: lang }).then(function (r) {
+        $("mealBtn").disabled = false;
+        if (!r || !r.ok) { $("mealOut").textContent = t(r && r.error === "off" ? "mealOff" : "mealErr"); return; }
+        db.meals = (db.meals || []).filter(function (m) { return !(m.key === c.key && m.date === date); }).concat([r.meal]);
+        weekSel = W.monday(date); renderDetail();
+        $("mealOut").textContent = t("mealOk", { k: r.meal.kcal, p: r.meal.protein });
+      }).catch(function () { $("mealBtn").disabled = false; $("mealOut").textContent = t("mealErr"); });
+    };
+  }
   function renderDetail() {
     const c = cur; if (!c) return;
     const s = summary(c), g = s.g;
@@ -507,6 +555,7 @@
       '<div class="card"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><h3 style="margin:0">' + t("weekSel") + '</h3><select id="weekSel" style="width:auto">' + weekOpts + "</select></div>" +
       '<div class="chips" style="margin:10px 0"><span class="chip">' + t("thisWeek", { n: w.days, s: w.shakeDays }).replace(/^[^:]+: /, "") + '</span><span class="chip">' + t("thWo") + " " + w.workouts + "x</span>" + (w.avgWater != null ? '<span class="chip">' + t("thWater") + " ~" + w.avgWater.toFixed(1) + " L</span>" : "") + (w.avgSteps != null ? '<span class="chip">' + t("thSteps") + " ~" + Math.round(w.avgSteps) + "</span>" : "") + (w.avgSleep != null ? '<span class="chip">' + t("thSleep") + " ~" + w.avgSleep.toFixed(1) + "h</span>" : "") + "</div>" +
       (dailyRows ? '<div class="scroll"><table class="t"><tr><th>' + [t("thDate"), t("thShake"), t("thFood"), t("thWater"), t("thSteps"), t("thWo"), t("thSleep"), t("thEn"), t("thNote")].join("</th><th>") + "</th></tr>" + dailyRows + "</table></div>" : '<div class="empty">' + t("none") + "</div>") + "</div>" +
+      mealCard(c) +
       '<div class="card"><h3>' + t("weeklyH") + "</h3>" + (weeklyRows ? '<div class="scroll"><table class="t"><tr><th>' + [t("thDate"), t("thW"), t("thWa"), t("thHip"), t("thBody"), t("thIb"), t("thWins"), t("thRate")].join("</th><th>") + "</th></tr>" + weeklyRows + "</table></div>" : '<div class="empty">' + t("none") + "</div>") +
       (latest ? (function () {
         const draft = !latest.coachNote && latest.aiDraft && latest.aiDraft !== "-" ? latest.aiDraft : "";
@@ -516,6 +565,7 @@
           '<textarea id="noteIn"' + (draft ? ' rows="6"' : "") + ">" + W.esc(latest.coachNote || draft) + '</textarea><button class="btn" type="button" id="noteBtn">' + t(draft ? "noteSend" : "noteSave") + '</button><div class="saved" id="noteOut"></div>';
       })() : "") + "</div>";
     $("weekSel").onchange = function () { weekSel = this.value; renderDetail(); };
+    bindMeal(c);
     $("editBtn").onclick = function () { openForm(c); };
     $("cardBtn").onclick = function () { openCard(c); };
     $("linkBtn").onclick = function () { const a = $("linkArea"); a.classList.toggle("hide"); if (!a.innerHTML) { a.innerHTML = linkBlock(c); bindLink(c); } };
