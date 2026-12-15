@@ -19,7 +19,7 @@ const ADMIN_NAME = "Kimi";
 
 const TABS = {
   Coaches: ["name", "pin", "role", "active", "created"],
-  Clients: ["key", "name", "coach", "start", "sex", "age", "height", "goal", "goalWeight", "kcal", "protein", "water", "steps", "active", "created", "note"],
+  Clients: ["key", "name", "coach", "start", "sex", "age", "height", "goal", "goalWeight", "kcal", "protein", "water", "steps", "active", "created", "note", "phone"],
   Daily: ["ts", "key", "date", "shakes", "breakfast", "lunch", "dinner", "snacks", "water", "steps", "workout", "workoutNote", "sleep", "energy", "hunger", "notes"],
   Weekly: ["ts", "key", "date", "weight", "height", "age", "waist", "hip", "chest", "arm", "thigh", "bodyfat", "muscle", "visceral", "photo", "wins", "struggles", "rating", "coachNote"]
 };
@@ -97,7 +97,7 @@ function route_(r) {
     if (!admin) delete d.coach;
     Object.keys(d).forEach(function (k) {
       const col = head.indexOf(k);
-      if (col >= 0 && k !== "key" && k !== "created") sh.getRange(c._row, col + 1).setValue(k === "start" && d[k] ? "'" + String(d[k]).slice(0, 10) : clean_(d[k]));
+      if (col >= 0 && k !== "key" && k !== "created") sh.getRange(c._row, col + 1).setValue(k === "start" && d[k] ? "'" + String(d[k]).slice(0, 10) : k === "phone" ? (d[k] ? "'" + phone_(d[k]) : "") : clean_(d[k]));
     });
     return { ok: true };
   }
@@ -138,6 +138,11 @@ function coachFor_(pin) {
   const c = table_("Coaches").filter(function (x) { return String(x.pin) === pin && String(x.active) !== "no"; })[0];
   if (!c) { cache.put("pinFails", String(fails + 1), 600); return null; }
   return { name: String(c.name), role: c.role === "admin" ? "admin" : "coach" };
+}
+function phone_(v) {   // Malaysian numbers: 012-345 6789 -> 60123456789
+  let p = String(v || "").replace(/\D/g, "").slice(0, 15);
+  if (p.charAt(0) === "0") p = "6" + p;
+  return p;
 }
 function newPin_() {
   const used = {}; table_("Coaches").forEach(function (c) { used[String(c.pin)] = 1; });
@@ -191,6 +196,7 @@ function publicClient_(c) {
 function appendObj_(name, obj) {
   sheet_(name).appendRow(TABS[name].map(function (h) {
     if ((h === "date" || h === "start") && obj[h]) return "'" + String(obj[h]).slice(0, 10);   // keep dates as text
+    if (h === "phone") return obj[h] ? "'" + phone_(obj[h]) : "";
     return clean_(obj[h]);
   }));
 }

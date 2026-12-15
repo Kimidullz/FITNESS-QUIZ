@@ -68,22 +68,55 @@
     while (set[day]) { s++; day = W.addDays(day, -1); }
     return s;
   };
-  // 30-day waist guarantee: daily shake + weekly check-in with photo
+  // 30-day waist guarantee: daily shake (proof = mealform in the group chat) + weekly check-in with photo
   W.guarantee = function (client, daily, weekly) {
     if (!client.start) return null;
     const start = String(client.start).slice(0, 10);
     const day = Math.min(30, Math.max(0, W.daysBetween(start, W.iso()) + 1));
     const end = W.addDays(start, 29);
-    const inRange = function (d) { return d >= start && d <= end; };
-    const shakeDays = daily.filter(function (d) { return inRange(d.date) && (W.num(d.shakes) || 0) > 0; }).length;
-    const checkWeeks = {}; weekly.filter(function (c) { return inRange(c.date) && c.photo; }).forEach(function (c) { checkWeeks[Math.floor(W.daysBetween(start, c.date) / 7)] = 1; });
+    const checkWeeks = {};
+    weekly.filter(function (c) { return c.date >= start && c.date <= end && c.photo; }).forEach(function (c) { checkWeeks[Math.min(3, Math.floor(W.daysBetween(start, c.date) / 7))] = 1; });
     const weeksDue = Math.min(4, Math.floor((day - 1) / 7));   // week 1 check-in due by day 8, etc.
     const checks = Object.keys(checkWeeks).length;
+    return { day: day, checks: checks, weeksDue: weeksDue, onTrack: checks >= weeksDue, done: W.daysBetween(start, W.iso()) >= 29, end: end };
+  };
+  W.MIN_DAYS = 3;   // daily check-ins a week (Kimi, 16 Dec)
+  W.thisWeekDays = function (daily) { const m = W.monday(W.iso()); return daily.filter(function (d) { return d.date >= m && d.date <= W.iso(); }).length; };
+  // who needs a reminder: no daily check-in for 3+ days, or weekly check-in overdue (8+ days)
+  W.chase = function (client, daily, weekly) {
+    if (String(client.active) === "no") return null;
     const today = W.iso();
-    const pastDays = W.daysBetween(start, today) >= 30 ? 30 : day - 1;
-    const pastShakes = daily.filter(function (d) { return inRange(d.date) && d.date < today && (W.num(d.shakes) || 0) > 0; }).length;
-    const missed = Math.max(0, pastDays - pastShakes);
-    return { day: day, shakeDays: shakeDays, missed: missed, checks: checks, weeksDue: weeksDue, onTrack: missed === 0 && checks >= weeksDue, done: W.daysBetween(start, today) >= 29, end: end };
+    const since = String(client.start || client.created || today).slice(0, 10);
+    if (since > today) return null;
+    const lastD = daily.map(function (d) { return d.date; }).sort().pop();
+    const lastW = weekly.map(function (d) { return d.date; }).sort().pop();
+    const missed = lastD ? W.daysBetween(lastD, today) - 1 : W.daysBetween(since, today);   // full days missed, today not counted yet
+    const wOver = lastW ? W.daysBetween(lastW, today) >= 8 : W.daysBetween(since, today) >= 2;
+    const r = { daily: missed >= 3 ? missed : 0, weekly: wOver, lastD: lastD, lastW: lastW };
+    return r.daily || r.weekly ? r : null;
+  };
+  // "kalau konsisten" forecast from the client's own pace (last 3-4 weekly check-ins)
+  W.forecast = function (weekly, field, o) {
+    o = o || {};
+    const pts = weekly.filter(function (x) { return W.num(x[field]) != null; }).sort(function (a, b) { return a.date < b.date ? -1 : 1; }).slice(-4);
+    if (pts.length < 2) return { why: "few" };
+    const t0 = W.parse(pts[0].date).getTime();
+    const xs = pts.map(function (p) { return (W.parse(p.date).getTime() - t0) / (7 * 864e5); }), ys = pts.map(function (p) { return W.num(p[field]); });
+    const n = xs.length, mx = xs.reduce(function (a, b) { return a + b; }) / n, my = ys.reduce(function (a, b) { return a + b; }) / n;
+    let num = 0, den = 0; for (let i = 0; i < n; i++) { num += (xs[i] - mx) * (ys[i] - my); den += (xs[i] - mx) * (xs[i] - mx); }
+    if (!den) return { why: "few" };
+    let rate = num / den;                         // per week
+    const want = o.gain ? 1 : -1;
+    if (rate * want <= 0.02) return { why: "flat", rate: rate };
+    const cap = o.cap || 1;
+    if (Math.abs(rate) > cap) rate = cap * want;
+    const last = pts[pts.length - 1], lv = W.num(last[field]);
+    const at = function (wk) {
+      let v = lv + rate * wk;
+      if (o.goal != null && (o.gain ? v > o.goal : v < o.goal)) v = o.goal;
+      return { x: W.addDays(last.date, wk * 7), y: Math.round(v * 10) / 10 };
+    };
+    return { rate: Math.round(rate * 100) / 100, from: { x: last.date, y: lv }, w4: at(4), w8: at(8) };
   };
 
   // ---------- charts (SVG, no library) ----------
@@ -92,13 +125,15 @@
     pts = pts.filter(function (p) { return p.y != null; });
     const w = 340, h = o.h || 170, pl = 38, pr = 14, pt = 16, pb = 26;
     if (pts.length === 0) return '<div class="empty">' + W.esc(o.empty || "—") + "</div>";
+    const proj = o.proj && o.proj.w8 ? [o.proj.from, o.proj.w4, o.proj.w8] : null;
     let ys = pts.map(function (p) { return p.y; });
     if (o.goal != null) ys = ys.concat([o.goal]);
+    if (proj) ys = ys.concat(proj.map(function (p) { return p.y; }));
     let lo = Math.min.apply(null, ys), hi = Math.max.apply(null, ys);
     const pad = Math.max((hi - lo) * 0.15, o.minPad || 1);
     lo -= pad; hi += pad;
     const xs = pts.map(function (p) { return W.parse(p.x).getTime(); });
-    let x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs);
+    let x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs.concat(proj ? [W.parse(proj[2].x).getTime()] : []));
     if (x0 === x1) { x0 -= 3 * 864e5; x1 += 3 * 864e5; }
     const X = function (t) { return pl + (t - x0) / (x1 - x0) * (w - pl - pr); };
     const Y = function (v) { return pt + (hi - v) / (hi - lo) * (h - pt - pb); };
@@ -113,9 +148,15 @@
     if (pts.length > 1) s += '<path d="' + path + " L" + X(xs[xs.length - 1]).toFixed(1) + " " + (h - pb) + " L" + X(xs[0]).toFixed(1) + " " + (h - pb) + ' Z" fill="' + col + '" opacity=".10"/>';
     s += '<path d="' + path + '" fill="none" stroke="' + col + '" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>';
     pts.forEach(function (p, i) { s += '<circle cx="' + X(xs[i]) + '" cy="' + Y(p.y) + '" r="' + (i === pts.length - 1 ? 4.5 : 3) + '" fill="' + col + '"/>'; });
+    if (proj) {
+      const px = proj.map(function (p) { return X(W.parse(p.x).getTime()).toFixed(1) + " " + Y(p.y).toFixed(1); });
+      s += '<path d="M' + px.join(" L") + '" fill="none" stroke="' + col + '" stroke-width="2" stroke-dasharray="5 5" opacity=".8"/>';
+      s += '<circle cx="' + px[2].split(" ")[0] + '" cy="' + px[2].split(" ")[1] + '" r="4" fill="none" stroke="' + col + '" stroke-width="2"/>';
+      s += '<text x="' + (w - pr) + '" y="' + (Y(proj[2].y) + 16) + '" class="ax" text-anchor="end" style="fill:' + col + '">~' + proj[2].y + (o.unit || "") + "</text>";
+    }
     const last = pts[pts.length - 1];
     s += '<text x="' + Math.min(X(xs[xs.length - 1]), w - pr - 4) + '" y="' + (Y(last.y) - 9) + '" class="val" text-anchor="end">' + last.y + (o.unit || "") + "</text>";
-    s += '<text x="' + pl + '" y="' + (h - 6) + '" class="ax">' + W.esc(W.fmt(pts[0].x, o.lang)) + '</text><text x="' + (w - pr) + '" y="' + (h - 6) + '" class="ax" text-anchor="end">' + W.esc(W.fmt(last.x, o.lang)) + "</text>";
+    s += '<text x="' + pl + '" y="' + (h - 6) + '" class="ax">' + W.esc(W.fmt(pts[0].x, o.lang)) + '</text><text x="' + (w - pr) + '" y="' + (h - 6) + '" class="ax" text-anchor="end">' + W.esc(W.fmt(proj ? proj[2].x : last.x, o.lang)) + "</text>";
     return s + "</svg>";
   };
   W.barChart = function (bars, o) {
@@ -154,7 +195,7 @@
   };
 
   // ---------- demo backend (localStorage) ----------
-  const DK = "wdtci-demo-db2";
+  const DK = "wdtci-demo-db3";
   function db() {
     let d; try { d = JSON.parse(localStorage.getItem(DK)); } catch (e) {}
     if (!d) { d = seed(); localStorage.setItem(DK, JSON.stringify(d)); }
@@ -163,7 +204,7 @@
   function save(d) { localStorage.setItem(DK, JSON.stringify(d)); }
   function seed() {
     const start = W.addDays(W.iso(), -24);
-    const d = { Coaches: [{ name: "Zara", pin: "1111", role: "coach", active: "yes" }, { name: "Mel", pin: "2222", role: "coach", active: "yes" }], Clients: [{ key: "BAIK4567", name: "Hafiz (contoh)", coach: "Mel", start: W.addDays(W.iso(), -3), sex: "m", age: 38, height: 170, goal: "Turun 8kg", goalWeight: 80, kcal: 1900, protein: 130, water: 3, steps: 8000, active: "yes", created: W.iso() }, { key: "DEMO2026", name: "Aina (contoh)", coach: "Zara", start: start, sex: "f", age: 31, height: 158, goal: "Turun 5kg, pinggang kecil", goalWeight: 64, kcal: 1500, protein: 100, water: 2.5, steps: 8000, active: "yes", created: start }], Daily: [], Weekly: [] };
+    const d = { Coaches: [{ name: "Zara", pin: "1111", role: "coach", active: "yes" }, { name: "Mel", pin: "2222", role: "coach", active: "yes" }], Clients: [{ key: "BAIK4567", name: "Hafiz (contoh)", coach: "Mel", start: W.addDays(W.iso(), -9), sex: "m", age: 38, height: 170, goal: "Turun 8kg", goalWeight: 80, kcal: 1900, protein: 130, water: 3, steps: 8000, active: "yes", created: W.iso() }, { key: "DEMO2026", name: "Aina (contoh)", coach: "Zara", phone: "60120000000", start: start, sex: "f", age: 31, height: 158, goal: "Turun 5kg, pinggang kecil", goalWeight: 64, kcal: 1500, protein: 100, water: 2.5, steps: 8000, active: "yes", created: start }], Daily: [], Weekly: [] };
     const meals = [["Shake", "Nasi + ayam bakar + sayur", "Ikan + sayur", "Epal"], ["Shake", "Mee sup", "Nasi separuh + ayam + sayur", "Yogurt"], ["Roti telur", "Nasi campur", "Shake", "Kacang"]];
     for (let i = 0; i <= 24; i++) {
       if (i % 9 === 5) continue;
@@ -184,7 +225,7 @@
     const c = d.Clients.filter(function (x) { return x.key === String(r.key || "").toUpperCase().trim(); })[0];
     if (["me", "daily", "weekly"].indexOf(r.action) >= 0) {
       if (!c) return { ok: false, error: "nokey" };
-      if (r.action === "me") return { ok: true, client: c, daily: d.Daily.filter(function (x) { return x.key === c.key; }), weekly: d.Weekly.filter(function (x) { return x.key === c.key; }) };
+      if (r.action === "me") return { ok: true, client: Object.assign({}, c, { phone: undefined, note: undefined }), daily: d.Daily.filter(function (x) { return x.key === c.key; }), weekly: d.Weekly.filter(function (x) { return x.key === c.key; }) };
       const data = Object.assign({}, r.data); delete data.coachNote;
       if (r.action === "weekly") data.photo = r.photo ? "demo" : (d.Weekly.filter(function (x) { return x.key === c.key && x.date === data.date; })[0] || {}).photo || "";
       upsert(r.action === "daily" ? d.Daily : d.Weekly, c.key, data); save(d);

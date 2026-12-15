@@ -57,15 +57,9 @@
     <div class="card hide" id="installCard"></div>
 
     <form id="dForm" class="card" autocomplete="off">
+      <p class="sm mut" style="margin:0 0 12px" data-t="dQuick"></p>
       <h3 data-t="dShake"></h3>
       <div class="seg" data-field="shakes" data-opts="0,1,2,3"></div>
-
-      <h3 style="margin-top:20px" data-t="dFood"></h3>
-      <p class="sm mut" style="margin:-4px 0 0" data-t="dFoodP"></p>
-      <label class="f" for="breakfast" data-t="breakfast"></label><input id="breakfast" name="breakfast">
-      <label class="f" for="lunch" data-t="lunch"></label><input id="lunch" name="lunch">
-      <label class="f" for="dinner" data-t="dinner"></label><input id="dinner" name="dinner">
-      <label class="f" for="snacks" data-t="snacks"></label><input id="snacks" name="snacks">
 
       <label class="f" data-t="water"></label>
       <div class="step"><button type="button" data-step="water" data-d="-0.25">−</button><input id="water" name="water" inputmode="decimal" value="0"><button type="button" data-step="water" data-d="0.25">+</button></div>
@@ -80,12 +74,18 @@
       <div class="seg" data-field="workout" data-opts="yes,no"></div>
       <input id="workoutNote" name="workoutNote" style="margin-top:8px" data-ph="workoutPh">
 
+      <details id="moreBox" style="margin-top:18px"><summary style="cursor:pointer;font-weight:700" data-t="more"></summary>
+      <p class="sm mut" style="margin:8px 0 0" data-t="dFoodP"></p>
+      <label class="f" for="breakfast" data-t="breakfast"></label><input id="breakfast" name="breakfast">
+      <label class="f" for="lunch" data-t="lunch"></label><input id="lunch" name="lunch">
+      <label class="f" for="dinner" data-t="dinner"></label><input id="dinner" name="dinner">
+      <label class="f" for="snacks" data-t="snacks"></label><input id="snacks" name="snacks">
       <label class="f" data-t="energy"></label>
       <div class="seg" data-field="energy" data-opts="1,2,3,4,5"></div>
       <label class="f" data-t="hunger"></label>
       <div class="seg" data-field="hunger" data-opts="1,2,3,4,5"></div>
-
       <label class="f" for="notes" data-t="notes"></label><textarea id="notes" name="notes" data-ph="notesPh"></textarea>
+      </details>
       <button class="btn" type="submit" data-t="saveDay"></button>
       <div class="saved" id="dSaved"></div>
     </form>
@@ -137,8 +137,8 @@
   <!-- PROGRESS -->
   <section id="tProg" class="hide">
     <div class="tiles" id="pTiles"></div>
-    <div class="card"><h3 data-t="cWeight"></h3><div id="cWeight"></div></div>
-    <div class="card"><h3 data-t="cWaist"></h3><div id="cWaist"></div></div>
+    <div class="card"><h3 data-t="cWeight"></h3><div id="cWeight"></div><div class="sm" id="fWeight"></div></div>
+    <div class="card"><h3 data-t="cWaist"></h3><div id="cWaist"></div><div class="sm" id="fWaist"></div></div>
     <div class="card"><h3 data-t="cShake"></h3><div id="cShake"></div></div>
     <div class="card"><h3 data-t="cWater"></h3><div id="cWater"></div></div>
     <div class="card"><h3 data-t="cSteps"></h3><div id="cSteps"></div></div>
@@ -161,7 +161,8 @@
       loginH: "Masukkan kod anda", loginP: "Coach WDT anda akan beri kod 8 huruf anda. Lepas masuk, telefon akan ingat.", code: "Kod check-in", enter: "Masuk", badCode: "Kod tak jumpa. Semak semula atau tanya coach anda.", netErr: "Tiada internet. Cuba lagi sekejap.",
       tabDaily: "Harian", tabWeekly: "Mingguan", tabProg: "Progress",
       today: "Hari ini", yesterday: "Semalam", logged: "✓ Dah check-in", notLogged: "Belum check-in",
-      dShake: "Shake hari ini", dFood: "Apa anda makan?", dFoodP: "Tulis ringkas je, contoh: nasi separuh + ayam bakar + sayur.", breakfast: "Sarapan", lunch: "Makan tengah hari", dinner: "Makan malam", snacks: "Snek / minuman manis",
+      dQuick: "Isi sekurang-kurangnya 3 hari seminggu, 20 saat je. Mealform tetap hantar dalam group macam biasa.", more: "Makan, tenaga & nota (pilihan) ›",
+      dShake: "Shake hari ini", dFoodP: "Kalau nak, tulis ringkas apa anda makan (contoh: nasi separuh + ayam bakar + sayur).", breakfast: "Sarapan", lunch: "Makan tengah hari", dinner: "Makan malam", snacks: "Snek / minuman manis",
       water: "Air (liter)", waterT: "Sasaran: {n} L", steps: "Langkah", sleep: "Tidur (jam)", workout: "Bersenam hari ini?", workoutPh: "Apa senaman? (contoh: WDT app 30 min)", yes: "Ya", no: "Tidak",
       energy: "Tenaga (1 = penat, 5 = bertenaga)", hunger: "Lapar (1 = kenyang, 5 = sangat lapar)", notes: "Nota untuk coach", notesPh: "Apa-apa yang coach patut tahu?", saveDay: "Simpan check-in harian",
       savedOk: "Disimpan ✓", savedQ: "Disimpan dalam telefon. Akan dihantar bila ada internet.",
@@ -173,15 +174,17 @@
       coachNote: "Nota coach", cWeight: "Berat (kg)", cWaist: "Pinggang (cm)", cShake: "Hari ada shake (setiap minggu)", cWater: "Purata air sehari (L)", cSteps: "Purata langkah sehari", cBody: "Ukuran lain (cm)", cWeeks: "Minggu demi minggu",
       tWeight: "kg berat", tWaist: "cm pinggang", tStreak: "hari berturut", noData: "Belum ada data. Isi check-in mingguan pertama.", noDaily: "Belum ada check-in harian.",
       wk: "Minggu {d}", days: "{n}/7 hari check-in", shakeDays: "shake {n}/7", workouts: "senam {n}x",
-      gH: "Jaminan pinggang 30 hari", gDay: "Hari {d} / 30", gOk: "Anda on track. Teruskan shake setiap hari dan check-in mingguan dengan gambar.", gMiss: "Ada {m} hari tanpa shake. Untuk jaminan, shake mesti setiap hari.", gCheck: "Check-in mingguan dengan gambar: {c}/{w}.", gDone: "30 hari selesai. Coach akan semak pinggang anda masa call.", gNone: "Tarikh mula belum diset oleh coach.",
+      gH: "Jaminan pinggang 30 hari", gDay: "Hari {d} / 30", gOk: "On track. Syarat: shake setiap hari (hantar mealform dalam group) + check-in mingguan dengan gambar.", gLate: "Check-in mingguan dengan gambar belum cukup. Isi hari ni supaya jaminan kekal.", gCheck: "Check-in mingguan dengan gambar: {c}/{w}.", wkDays: "Minggu ni: {n}/{m} check-in harian", gDone: "30 hari selesai. Coach akan semak pinggang anda masa call.", gNone: "Tarikh mula belum diset oleh coach.",
       inst: "Pasang app di telefon", instAnd: "Tekan butang ni untuk letak di skrin utama.", instIos: "iPhone: tekan butang Share (kotak anak panah) di Safari, kemudian \"Add to Home Screen\".", instBtn: "Pasang", later: "Nanti",
+      fc: "Kalau konsisten: ~{v} menjelang {d} (anggaran, ikut pace anda sekarang).", fcFlat: "Belum turun minggu ni. Fokus minggu depan: ikut nota coach, dan kita tengok semula masa call.", fcGainFlat: "Belum naik minggu ni. Fokus minggu depan: ikut nota coach.",
       demo: "MOD DEMO: data hanya dalam telefon ini. Kod contoh DEMO2026."
     },
     en: {
       loginH: "Enter your code", loginP: "Your WDT coach will give you your 8-letter code. Your phone remembers it after this.", code: "Check-in code", enter: "Enter", badCode: "Code not found. Check it again or ask your coach.", netErr: "No internet. Try again in a moment.",
       tabDaily: "Daily", tabWeekly: "Weekly", tabProg: "Progress",
       today: "Today", yesterday: "Yesterday", logged: "✓ Checked in", notLogged: "Not checked in yet",
-      dShake: "Shakes today", dFood: "What did you eat?", dFoodP: "Keep it short, e.g. half rice + grilled chicken + veg.", breakfast: "Breakfast", lunch: "Lunch", dinner: "Dinner", snacks: "Snacks / sweet drinks",
+      dQuick: "Fill this in at least 3 days a week, it takes 20 seconds. Keep sending your mealform in the group as usual.", more: "Meals, energy & note (optional) ›",
+      dShake: "Shakes today", dFoodP: "If you like, note briefly what you ate (e.g. half rice + grilled chicken + veg).", breakfast: "Breakfast", lunch: "Lunch", dinner: "Dinner", snacks: "Snacks / sweet drinks",
       water: "Water (litres)", waterT: "Target: {n} L", steps: "Steps", sleep: "Sleep (hours)", workout: "Worked out today?", workoutPh: "What workout? (e.g. WDT app 30 min)", yes: "Yes", no: "No",
       energy: "Energy (1 = tired, 5 = great)", hunger: "Hunger (1 = full, 5 = very hungry)", notes: "Note for your coach", notesPh: "Anything your coach should know?", saveDay: "Save daily check-in",
       savedOk: "Saved ✓", savedQ: "Saved on your phone. It will send when you are back online.",
@@ -193,8 +196,9 @@
       coachNote: "Coach's note", cWeight: "Weight (kg)", cWaist: "Waist (cm)", cShake: "Days with a shake (per week)", cWater: "Average water a day (L)", cSteps: "Average steps a day", cBody: "Other measurements (cm)", cWeeks: "Week by week",
       tWeight: "kg weight", tWaist: "cm waist", tStreak: "day streak", noData: "No data yet. Fill in your first weekly check-in.", noDaily: "No daily check-ins yet.",
       wk: "Week of {d}", days: "{n}/7 days checked in", shakeDays: "shake {n}/7", workouts: "workouts {n}x",
-      gH: "30-day waist guarantee", gDay: "Day {d} / 30", gOk: "You are on track. Keep the daily shake and weekly check-in with a photo.", gMiss: "{m} day(s) without a shake. For the guarantee, the shake has to be daily.", gCheck: "Weekly check-ins with photo: {c}/{w}.", gDone: "30 days done. Your coach will check your waist on the call.", gNone: "Your coach hasn't set your start date yet.",
+      gH: "30-day waist guarantee", gDay: "Day {d} / 30", gOk: "On track. The rules: a shake every day (send your mealform in the group) + a weekly check-in with a photo.", gLate: "A weekly check-in with a photo is missing. Fill it in today to keep the guarantee.", gCheck: "Weekly check-ins with photo: {c}/{w}.", wkDays: "This week: {n}/{m} daily check-ins", gDone: "30 days done. Your coach will check your waist on the call.", gNone: "Your coach hasn't set your start date yet.",
       inst: "Install the app on your phone", instAnd: "Tap this button to put it on your home screen.", instIos: "iPhone: tap the Share button (box with arrow) in Safari, then \"Add to Home Screen\".", instBtn: "Install", later: "Later",
+      fc: "If you stay consistent: ~{v} by {d} (estimate, based on your pace so far).", fcFlat: "No drop this week. Next week's focus: follow your coach's note, and we'll review it on the call.", fcGainFlat: "No gain this week. Next week's focus: follow your coach's note.",
       demo: "DEMO MODE: data stays on this phone only. Sample code DEMO2026."
     }
   };
@@ -344,10 +348,14 @@
   // ---------- guarantee ----------
   function renderGuarantee() {
     const g = W.guarantee(data.client, data.daily, data.weekly);
-    if (!g) { $("guarCard").innerHTML = "<h3>" + t("gH") + '</h3><p class="mut sm" style="margin:0">' + t("gNone") + "</p>"; return; }
-    let msg = g.done ? t("gDone") : (g.missed ? t("gMiss", { m: g.missed }) : t("gOk"));
+    if (!g) { $("guarCard").innerHTML = "<h3>" + t("gH") + '</h3><p class="mut sm" style="margin:0">' + t("gNone") + "</p>" + weekLine(W.thisWeekDays(data.daily)); return; }
+    const wd = W.thisWeekDays(data.daily);
+    const msg = g.done ? t("gDone") : (g.onTrack ? t("gOk") : t("gLate"));
     $("guarCard").innerHTML = '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><h3>' + t("gH") + '</h3><b class="disp" style="color:var(--yel);font-size:20px">' + t("gDay", { d: g.day }) + '</b></div><div class="bar"><i style="width:' + (g.day / 30 * 100) + '%"></i></div>' +
-      '<p class="sm" style="margin:8px 0 0">' + W.esc(msg) + " " + W.esc(t("gCheck", { c: g.checks, w: Math.max(g.weeksDue, g.checks) })) + "</p>";
+      '<p class="sm" style="margin:8px 0 0">' + W.esc(msg) + " " + W.esc(t("gCheck", { c: g.checks, w: Math.max(g.weeksDue, g.checks) })) + "</p>" + weekLine(wd);
+  }
+  function weekLine(wd) {
+    return '<p class="sm" style="margin:6px 0 0"><b class="' + (wd >= W.MIN_DAYS ? "good" : "") + '">' + W.esc(t("wkDays", { n: wd, m: W.MIN_DAYS })) + (wd >= W.MIN_DAYS ? " ✓" : "") + "</b></p>";
   }
 
   // ---------- weekly ----------
@@ -401,8 +409,12 @@
     const cls = function (v) { return v == null || v === 0 ? "" : ((gain ? v > 0 : v < 0) ? "good" : "bad"); };
     $("pTiles").innerHTML = '<div class="tile"><b class="' + cls(dW) + '">' + sign(dW) + "</b><small>" + t("tWeight") + '</small></div><div class="tile"><b class="' + cls(dWa) + '">' + sign(dWa) + "</b><small>" + t("tWaist") + '</small></div><div class="tile"><b>' + W.streak(data.daily) + "</b><small>" + t("tStreak") + "</small></div>";
     const pts = function (k) { return ws.map(function (x) { return { x: x.date, y: W.num(x[k]) }; }); };
-    $("cWeight").innerHTML = W.lineChart(pts("weight"), { unit: "", goal: W.num(data.client.goalWeight), goalLabel: lang === "en" ? "goal" : "sasaran", empty: t("noData"), lang: lang, label: t("cWeight") });
-    $("cWaist").innerHTML = W.lineChart(pts("waist"), { color: "#FFD200", empty: t("noData"), lang: lang, label: t("cWaist") });
+    const fw = W.forecast(ws, "weight", { gain: gain, goal: W.num(data.client.goalWeight), cap: gain ? 0.5 : 1 });
+    const fwa = gain ? { why: "gain" } : W.forecast(ws, "waist", { cap: 1 });
+    const fcTxt = function (f, u) { return f.w8 ? '<span style="color:var(--yel)">' + W.esc(t("fc", { v: f.w8.y + " " + u, d: W.fmt(f.w8.x, lang) })) + "</span>" : f.why === "flat" ? '<span class="mut">' + W.esc(gain ? t("fcGainFlat") : t("fcFlat")) + "</span>" : ""; };
+    $("fWeight").innerHTML = fcTxt(fw, "kg"); $("fWaist").innerHTML = fwa.why === "gain" ? "" : fcTxt(fwa, "cm");
+    $("cWeight").innerHTML = W.lineChart(pts("weight"), { proj: fw, unit: "", goal: W.num(data.client.goalWeight), goalLabel: lang === "en" ? "goal" : "sasaran", empty: t("noData"), lang: lang, label: t("cWeight") });
+    $("cWaist").innerHTML = W.lineChart(pts("waist"), { proj: fwa, color: "#FFD200", empty: t("noData"), lang: lang, label: t("cWaist") });
     const recent = weeks.slice(-8);
     const lab = function (w) { return W.fmt(w.monday, lang); };
     $("cShake").innerHTML = W.barChart(recent.map(function (w) { return { x: lab(w), y: w.shakeDays, label: w.shakeDays + "/7" }; }), { max: 7, target: 7, empty: t("noDaily"), label: t("cShake") });
