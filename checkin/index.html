@@ -422,7 +422,7 @@
     const first = ws[0] || {}, last = ws[ws.length - 1] || {};
     const dW = W.num(last.weight) != null && W.num(first.weight) != null ? Math.round((last.weight - first.weight) * 10) / 10 : null;
     const dWa = W.num(last.waist) != null && W.num(first.waist) != null ? Math.round((last.waist - first.waist) * 10) / 10 : null;
-    const sign = function (v) { return v == null ? "–" : (v > 0 ? "+" : "") + v; };
+    const sign = function (v) { return v == null ? "–" : (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v); };
     const gain = /naik|gain|tambah/i.test(data.client.goal || "");
     const cls = function (v) { return v == null || v === 0 ? "" : ((gain ? v > 0 : v < 0) ? "good" : "bad"); };
     $("pTiles").innerHTML = '<div class="tile"><b class="' + cls(dW) + '">' + sign(dW) + "</b><small>" + t("tWeight") + '</small></div><div class="tile"><b class="' + cls(dWa) + '">' + sign(dWa) + "</b><small>" + t("tWaist") + '</small></div><div class="tile"><b>' + W.streak(data.daily) + "</b><small>" + t("tStreak") + "</small></div>";

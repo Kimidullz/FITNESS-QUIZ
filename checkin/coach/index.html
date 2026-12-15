@@ -339,7 +339,7 @@
   function of(list, key) { return list.filter(function (x) { return x.key === key; }); }
   function sorted(list) { return list.slice().sort(function (a, b) { return a.date < b.date ? -1 : 1; }); }
   function delta(a, b) { if (W.num(a) == null || W.num(b) == null) return null; return Math.round((b - a) * 10) / 10; }
-  function sgn(v, u) { return v == null ? "–" : (v > 0 ? "+" : "") + v + (u || ""); }
+  function sgn(v, u) { return v == null ? "–" : (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v) + (u || ""); }
   function summary(c) {
     const daily = of(db.daily, c.key), weekly = sorted(of(db.weekly, c.key));
     const last = daily.map(function (d) { return d.date; }).concat(weekly.map(function (w) { return w.date; })).sort().pop();
@@ -562,7 +562,7 @@
       g.fillStyle = "#9a9a9a"; g.font = font(MAN, 28, 800); g.fillText(label, x + 34, 475);
       const d = W.num(a) != null && W.num(b) != null ? Math.round((b - a) * 10) / 10 : null;
       g.fillStyle = "#fff";
-      g.font = font(ANTON, 96); g.fillText(d == null ? "–" : (d > 0 ? "+" : "") + d + " " + unit, x + 30, 580);
+      g.font = font(ANTON, 96); g.fillText(d == null ? "–" : (d > 0 ? "+" : d < 0 ? "−" : "") + Math.abs(d) + " " + unit, x + 30, 580);
       g.fillStyle = "#cfcfcf"; g.font = font(MAN, 28, 600); g.fillText(L.start + " " + (a || "–") + "  →  " + L.now + " " + (b || "–"), x + 34, 625);
     }
     stat(70, L.wt, first.weight, last.weight, "kg"); stat(560, L.wa, first.waist, last.waist, "cm");
