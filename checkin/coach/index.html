@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b0b0b">
+<title>WDT Coach · Check-in</title>
+<link rel="icon" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../app.css">
+<style>
+  body{padding-bottom:40px}.wrap{max-width:980px}
+  .logo{background-image:url(../icon-192.png)}
+  .bar2{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px}
+  .bar2 input{flex:1;min-width:160px}
+  .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px;margin-top:14px}
+  .cl{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;cursor:pointer;text-align:left;color:var(--tx);font:inherit;width:100%}
+  .cl:hover{border-color:#555}.cl b{font-size:16px}
+  .cl .row{display:flex;justify-content:space-between;gap:8px;align-items:center}
+  .tag{font-size:11.5px;font-weight:800;border-radius:99px;padding:3px 8px;background:#262626}
+  .tag.r{background:#3a0d0f;color:#ff7b7b}.tag.g{background:#0e2e1a;color:#5fe08f}.tag.y{background:#332a00;color:var(--yel)}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:760px){.cols{grid-template-columns:1fr}}
+  .scroll{overflow-x:auto}
+  .back{margin-top:14px}
+  .linkbox{background:var(--card2);border:1px dashed #555;border-radius:10px;padding:10px;word-break:break-all;font-size:14px;margin-top:8px}
+  #coachF button{flex:0 0 auto;padding:11px 14px}
+  .prep{white-space:pre-wrap;font-size:14px;background:var(--card2);border-radius:10px;padding:12px;margin-top:8px}
+</style>
+<script src="../config.js"></script>
+<script src="../lib.js"></script>
+</head>
+<body>
+<div id="demoBar" class="demo hide"></div>
+<header class="top"><div class="wrap">
+  <div class="logo" aria-hidden="true"></div>
+  <div class="who"><b id="meName">WDT Coach</b><small id="meSub" data-t="sub"></small></div>
+  <button class="pill" id="refresh" type="button" title="Refresh">↻</button>
+  <button class="pill hide" id="outBtn" type="button" data-t="logout"></button>
+  <button class="pill" id="langBtn" type="button">EN</button>
+</div></header>
+<div class="stripe"></div>
+
+<main class="wrap">
+  <!-- PIN -->
+  <div id="pinView" class="card hide" style="max-width:420px;margin:30px auto">
+    <h2 data-t="pinH"></h2>
+    <label class="f" for="pinIn" data-t="pin"></label>
+    <input id="pinIn" type="password" autocomplete="current-password">
+    <button class="btn" id="pinBtn" type="button" data-t="enter"></button>
+    <div class="saved bad" id="pinErr"></div>
+  </div>
+
+  <!-- LIST -->
+  <div id="listView" class="hide">
+    <div class="bar2">
+      <input id="q" data-ph="search">
+      <div class="seg" id="coachF" style="flex:0 0 auto"></div>
+      <button class="pill hide" id="teamBtn" type="button" data-t="team"></button>
+      <button class="pill" id="addBtn" type="button" data-t="add" style="background:var(--red);border-color:var(--red)"></button>
+    </div>
+    <div class="list" id="list"></div>
+  </div>
+
+  <!-- ADD / EDIT -->
+  <form id="addView" class="card hide" autocomplete="off" style="max-width:640px">
+    <h2 id="addH"></h2>
+    <div class="grid2">
+      <div><label class="f" for="a_name" data-t="name"></label><input id="a_name" required></div>
+      <div id="a_coachWrap"><label class="f" data-t="coach"></label><div class="seg" id="a_coach"></div></div>
+      <div><label class="f" for="a_start" data-t="start"></label><input id="a_start" type="date"></div>
+      <div><label class="f" data-t="sex"></label><div class="seg" id="a_sex"></div></div>
+      <div><label class="f" for="a_age" data-t="age"></label><input id="a_age" inputmode="numeric"></div>
+      <div><label class="f" for="a_height" data-t="height"></label><input id="a_height" inputmode="decimal"></div>
+      <div><label class="f" for="a_goalWeight" data-t="goalWeight"></label><input id="a_goalWeight" inputmode="decimal"></div>
+      <div><label class="f" for="a_kcal" data-t="kcal"></label><input id="a_kcal" inputmode="numeric"></div>
+      <div><label class="f" for="a_protein" data-t="protein"></label><input id="a_protein" inputmode="numeric"></div>
+      <div><label class="f" for="a_water" data-t="waterT"></label><input id="a_water" inputmode="decimal" placeholder="2.5"></div>
+      <div><label class="f" for="a_steps" data-t="stepsT"></label><input id="a_steps" inputmode="numeric" placeholder="8000"></div>
+      <div><label class="f" data-t="active"></label><div class="seg" id="a_active"></div></div>
+    </div>
+    <label class="f" for="a_goal" data-t="goal"></label><input id="a_goal" data-ph="goalPh">
+    <label class="f" for="a_note" data-t="pnote"></label><textarea id="a_note" data-ph="pnotePh"></textarea>
+    <div class="grid2"><button class="btn ghost" type="button" id="addCancel" data-t="cancel"></button><button class="btn" type="submit" data-t="save"></button></div>
+    <div class="saved" id="addOut"></div>
+  </form>
+
+  <!-- TEAM (admin) -->
+  <div id="teamView" class="hide">
+    <button class="pill back" type="button" id="teamBack" data-t="back"></button>
+    <div class="card">
+      <h2 data-t="team"></h2>
+      <p class="sm mut" data-t="teamP"></p>
+      <div id="teamList"></div>
+    </div>
+    <form class="card" id="coachForm" autocomplete="off" style="max-width:640px">
+      <h3 data-t="addCoach"></h3>
+      <label class="f" for="c_name" data-t="name"></label><input id="c_name" required>
+      <label class="f" data-t="role"></label><div class="seg" id="c_role"></div>
+      <p class="sm mut" data-t="roleP"></p>
+      <button class="btn" type="submit" data-t="addCoachBtn"></button>
+      <div class="saved" id="coachOut"></div>
+    </form>
+  </div>
+
+  <!-- DETAIL -->
+  <div id="detView" class="hide">
+    <button class="pill back" type="button" id="backBtn" data-t="back"></button>
+    <div id="det"></div>
+  </div>
+</main>
+
+<script>
+(function () {
+  const W = window.WDT;
+  const T = {
+    ms: {
+      sub: "Progress klien", pinH: "Coach sahaja", pin: "PIN coach", enter: "Masuk", badPin: "PIN salah.", netErr: "Tak dapat sambung. Cuba lagi.",
+      search: "Cari nama klien", all: "Semua", add: "+ Klien baru", addH: "Klien baru", editH: "Edit klien",
+      name: "Nama", coach: "Coach", start: "Tarikh mula program", sex: "Jantina", m: "Lelaki", f: "Perempuan", age: "Umur", height: "Tinggi (cm)", goalWeight: "Berat sasaran (kg)", kcal: "Kalori sasaran", protein: "Protein sasaran (g)", waterT: "Air sasaran (L)", stepsT: "Langkah sasaran", active: "Aktif", yes: "Ya", no: "Tidak",
+      goal: "Matlamat", goalPh: "Contoh: turun 5kg, pinggang -6cm", pnote: "Nota peribadi (klien tak nampak)", pnotePh: "Produk, alahan, waktu kerja...", cancel: "Batal", save: "Simpan",
+      created: "Klien dibuat. Hantar link ni kepada klien (WhatsApp):", copy: "Salin link", copied: "Disalin ✓", wa: "Hantar di WhatsApp", linkEn: "Link versi English",
+      waMsg: "Hai {n}! Ni app check-in WDT anda. Buka link ni, kemudian tekan \"Add to Home Screen\" supaya ia jadi app di telefon:\n{l}\n\nKod anda: {k}\nIsi check-in harian setiap malam (shake, makan, air, langkah) dan check-in mingguan masa call dengan coach.",
+      back: "‹ Semua klien", lastIn: "Check-in terakhir", never: "belum pernah", daysAgo: "{n} hari lepas", today: "hari ini",
+      day: "Hari {d}/30", onTrack: "On track", offTrack: "Tak on track", streak: "{n} hari berturut", thisWeek: "Minggu ni: {n}/7 hari, shake {s}/7",
+      wt: "Berat", waist: "Pinggang", charts: "Graf", weekSel: "Check-in harian minggu", weeklyH: "Check-in mingguan", noteH: "Nota coach untuk minggu ini (klien nampak)", noteSave: "Simpan nota", noteSaved: "Nota disimpan ✓",
+      prepH: "Ringkasan untuk call", photo: "gambar", none: "Tiada data lagi.", edit: "Edit profil", link: "Link klien",
+      thDate: "Tarikh", thShake: "Shake", thFood: "Makan", thWater: "Air", thSteps: "Langkah", thWo: "Senam", thSleep: "Tidur", thEn: "Tenaga/Lapar", thNote: "Nota",
+      thW: "Berat", thWa: "Pinggang", thigh: "Peha", arm: "Lengan", chest: "Dada", thHip: "Pinggul", thBody: "Dada/Lengan/Peha", thIb: "Lemak%/Otot", thWins: "Berjaya / Susah", thRate: "Markah",
+      prep: "{n} · {c}\nMinggu {wk}: check-in {d}/7 hari, shake {s}/7 hari, senam {wo}x, air purata {wa} L, langkah purata {st}.\nBerat {w0} → {w1} kg ({dw}). Pinggang {p0} → {p1} cm ({dp}).\nTerakhir isi: {last}.\nTanya: {ask}",
+      askHard: "apa yang susah minggu ni", askShake: "kenapa ada hari tak ambil shake", askWater: "macam mana nak tambah air", askCheck: "boleh isi check-in setiap malam?",
+      logout: "Keluar", team: "Team coach", teamP: "Setiap coach ada PIN sendiri dan hanya nampak klien mereka. Admin nampak semua.", addCoach: "Tambah coach", role: "Peranan", roleCoach: "Coach (klien sendiri je)", roleAdmin: "Admin (nampak semua)", roleP: "Pilih Admin hanya untuk orang yang patut nampak SEMUA klien (contoh Coach Zara).", addCoachBtn: "Tambah coach & buat PIN",
+      coachMade: "Coach ditambah. Hantar mesej ni kepada {n} (WhatsApp):", exists: "Nama ni dah ada.", newPin: "PIN baru", disable: "Nyahaktif", enable: "Aktifkan", inactive: "tak aktif", clientsN: "{n} klien", pinLabel: "PIN",
+      coachMsg: "Hai {n}! Ni page coach WDT Check-in untuk klien anda:\n{l}\n\nPIN anda: {p}\n(Jangan kongsi PIN ni.) Tekan \"+ Klien baru\" untuk buat link check-in setiap klien.",
+      admin: "admin",
+      demo: "MOD DEMO: data hanya dalam browser ni. PIN demo: Kimi 1234 (admin), Zara 1111, Mel 2222. Klien contoh DEMO2026."
+    },
+    en: {
+      sub: "Client progress", pinH: "Coaches only", pin: "Coach PIN", enter: "Enter", badPin: "Wrong PIN.", netErr: "Can't connect. Try again.",
+      search: "Search client name", all: "All", add: "+ New client", addH: "New client", editH: "Edit client",
+      name: "Name", coach: "Coach", start: "Program start date", sex: "Sex", m: "Male", f: "Female", age: "Age", height: "Height (cm)", goalWeight: "Goal weight (kg)", kcal: "Calorie target", protein: "Protein target (g)", waterT: "Water target (L)", stepsT: "Step target", active: "Active", yes: "Yes", no: "No",
+      goal: "Goal", goalPh: "E.g. lose 5kg, waist -6cm", pnote: "Private note (client can't see)", pnotePh: "Products, allergies, work hours...", cancel: "Cancel", save: "Save",
+      created: "Client created. Send this link to the client (WhatsApp):", copy: "Copy link", copied: "Copied ✓", wa: "Send on WhatsApp", linkEn: "English version link",
+      waMsg: "Hi {n}! Here's your WDT check-in app. Open this link, then tap \"Add to Home Screen\" so it becomes an app on your phone:\n{l}\n\nYour code: {k}\nFill in the daily check-in every night (shake, meals, water, steps) and the weekly check-in during your call with your coach.",
+      back: "‹ All clients", lastIn: "Last check-in", never: "never", daysAgo: "{n} days ago", today: "today",
+      day: "Day {d}/30", onTrack: "On track", offTrack: "Off track", streak: "{n}-day streak", thisWeek: "This week: {n}/7 days, shake {s}/7",
+      wt: "Weight", waist: "Waist", charts: "Charts", weekSel: "Daily check-ins, week of", weeklyH: "Weekly check-ins", noteH: "Coach note for this week (client sees it)", noteSave: "Save note", noteSaved: "Note saved ✓",
+      prepH: "Call summary", photo: "photo", none: "No data yet.", edit: "Edit profile", link: "Client link",
+      thDate: "Date", thShake: "Shake", thFood: "Food", thWater: "Water", thSteps: "Steps", thWo: "Workout", thSleep: "Sleep", thEn: "Energy/Hunger", thNote: "Note",
+      thW: "Weight", thWa: "Waist", thigh: "Thigh", arm: "Arm", chest: "Chest", thHip: "Hips", thBody: "Chest/Arm/Thigh", thIb: "Fat%/Muscle", thWins: "Wins / Struggles", thRate: "Rating",
+      prep: "{n} · {c}\nWeek of {wk}: checked in {d}/7 days, shake {s}/7 days, workouts {wo}x, avg water {wa} L, avg steps {st}.\nWeight {w0} → {w1} kg ({dw}). Waist {p0} → {p1} cm ({dp}).\nLast check-in: {last}.\nAsk: {ask}",
+      askHard: "what was hard this week", askShake: "why some days had no shake", askWater: "how to drink more water", askCheck: "can you check in every night?",
+      logout: "Log out", team: "Coach team", teamP: "Each coach has their own PIN and only sees their own clients. Admins see everyone.", addCoach: "Add a coach", role: "Role", roleCoach: "Coach (own clients only)", roleAdmin: "Admin (sees everyone)", roleP: "Pick Admin only for someone who should see ALL clients (e.g. Coach Zara).", addCoachBtn: "Add coach & make PIN",
+      coachMade: "Coach added. Send this message to {n} (WhatsApp):", exists: "That name already exists.", newPin: "New PIN", disable: "Deactivate", enable: "Activate", inactive: "inactive", clientsN: "{n} clients", pinLabel: "PIN",
+      coachMsg: "Hi {n}! Here's the WDT Check-in coach page for your clients:\n{l}\n\nYour PIN: {p}\n(Don't share this PIN.) Tap \"+ New client\" to make a check-in link for each client.",
+      admin: "admin",
+      demo: "DEMO MODE: data stays in this browser only. Demo PINs: Kimi 1234 (admin), Zara 1111, Mel 2222. Sample client DEMO2026."
+    }
+  };
+  let lang = localStorage.getItem("wdtci-coach-lang") || "ms";
+  const t = function (k, v) { let s = T[lang][k] != null ? T[lang][k] : k; if (v) Object.keys(v).forEach(function (x) { s = s.split("{" + x + "}").join(v[x]); }); return s; };
+  const $ = function (id) { return document.getElementById(id); };
+  let pin = localStorage.getItem("wdtci-pin") || "";
+  let db = null, coachF = localStorage.getItem("wdtci-coachf") || "", cur = null, editing = null, weekSel = null;
+  const views = ["pinView", "listView", "addView", "detView", "teamView"];
+  function show(v) { views.forEach(function (x) { $(x).classList.toggle("hide", x !== v); }); window.scrollTo(0, 0); }
+
+  function applyLang() {
+    document.documentElement.lang = lang === "en" ? "en" : "ms";
+    document.querySelectorAll("[data-t]").forEach(function (el) { el.textContent = t(el.dataset.t); });
+    document.querySelectorAll("[data-ph]").forEach(function (el) { el.placeholder = t(el.dataset.ph); });
+    $("langBtn").textContent = lang === "en" ? "BM" : "EN";
+    if (W.DEMO) { $("demoBar").textContent = t("demo"); $("demoBar").classList.remove("hide"); }
+    segs();
+    if (db) { renderList(); if (!$("detView").classList.contains("hide")) renderDetail(); }
+  }
+  $("langBtn").onclick = function () { lang = lang === "en" ? "ms" : "en"; localStorage.setItem("wdtci-coach-lang", lang); applyLang(); };
+
+  // segmented helpers
+  const sv = {};
+  function seg(id, opts, labels, onChange) {
+    const el = $(id);
+    el.innerHTML = opts.map(function (o, i) { return '<button type="button" data-v="' + o + '"' + (sv[id] === o ? ' class="on"' : "") + ">" + labels[i] + "</button>"; }).join("");
+    el.onclick = function (e) { const b = e.target.closest("button"); if (!b) return; sv[id] = b.dataset.v; el.querySelectorAll("button").forEach(function (x) { x.classList.toggle("on", x === b); }); if (onChange) onChange(b.dataset.v); };
+  }
+  function setSv(id, v) { sv[id] = v; $(id).querySelectorAll("button").forEach(function (x) { x.classList.toggle("on", x.dataset.v === v); }); }
+  function isAdmin() { return db && db.me && db.me.role === "admin"; }
+  function coachNames() {
+    const n = [db && db.me && db.me.role === "admin" ? db.me.name : "Kimi"];
+    ((db && db.coaches) || []).forEach(function (c) { if (String(c.active) !== "no" && n.indexOf(String(c.name)) < 0) n.push(String(c.name)); });
+    if (db) db.clients.forEach(function (c) { if (c.coach && n.indexOf(String(c.coach)) < 0) n.push(String(c.coach)); });
+    return n;
+  }
+  function segs() {
+    sv.coachF = coachF;
+    const names = coachNames();
+    if (coachF && names.indexOf(coachF) < 0) coachF = sv.coachF = "";
+    seg("coachF", [""].concat(names), [t("all")].concat(names), function (v) { coachF = v; localStorage.setItem("wdtci-coachf", v); renderList(); });
+    $("coachF").classList.toggle("hide", !isAdmin());
+    $("teamBtn").classList.toggle("hide", !isAdmin());
+    $("a_coachWrap").classList.toggle("hide", !isAdmin());
+    seg("a_coach", names, names);
+    seg("a_sex", ["m", "f"], [t("m"), t("f")]);
+    seg("a_active", ["yes", "no"], [t("yes"), t("no")]);
+    seg("c_role", ["coach", "admin"], [t("roleCoach"), t("roleAdmin")]);
+    if (!sv.c_role) setSv("c_role", "coach");
+    if (db && db.me) { $("meName").textContent = "Coach " + db.me.name; $("meSub").textContent = t("sub") + (isAdmin() ? " · " + t("admin") : ""); }
+    $("outBtn").classList.toggle("hide", !db);
+  }
+
+  // ---------- load ----------
+  function load() {
+    if (!pin) { show("pinView"); return Promise.resolve(); }
+    $("refresh").disabled = true;
+    return W.api({ action: "list", pin: pin }).then(function (r) {
+      $("refresh").disabled = false;
+      if (!r || !r.ok) { if (r && r.error === "pin") { pin = ""; localStorage.removeItem("wdtci-pin"); $("pinErr").textContent = t("badPin"); show("pinView"); } return; }
+      db = r;
+      segs();
+      if (cur) { cur = db.clients.filter(function (c) { return c.key === cur.key; })[0] || null; }
+      if (cur && !$("detView").classList.contains("hide")) renderDetail();
+      else if (!$("teamView").classList.contains("hide")) renderTeam();
+      else if ($("addView").classList.contains("hide")) { renderList(); show("listView"); }
+    }).catch(function () { $("refresh").disabled = false; $("pinErr").textContent = t("netErr"); if (!db) show("pinView"); });
+  }
+  $("pinBtn").onclick = function () { pin = $("pinIn").value.trim(); if (!pin) return; localStorage.setItem("wdtci-pin", pin); $("pinErr").textContent = ""; load(); };
+  $("pinIn").onkeydown = function (e) { if (e.key === "Enter") $("pinBtn").click(); };
+  $("refresh").onclick = load;
+  $("outBtn").onclick = function () { pin = ""; db = null; cur = null; localStorage.removeItem("wdtci-pin"); $("pinIn").value = ""; segs(); $("meName").textContent = "WDT Coach"; show("pinView"); };
+
+  // ---------- team (admin) ----------
+  function coachPageLink() { return location.origin + location.pathname; }
+  function coachMsg(name, p) { return t("coachMsg", { n: name, l: coachPageLink(), p: p }); }
+  function renderTeam() {
+    const rows = (db.coaches || []).map(function (c) {
+      const n = db.clients.filter(function (x) { return x.coach === c.name; }).length;
+      const off = String(c.active) === "no";
+      return '<div class="wk" data-n="' + W.esc(c.name) + '"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap"><div><b>' + W.esc(c.name) + "</b> " + (c.role === "admin" ? '<span class="tag y">admin</span> ' : "") + (off ? '<span class="tag r">' + t("inactive") + "</span>" : "") +
+        '<div class="sm mut">' + t("clientsN", { n: n }) + " · " + t("pinLabel") + " <b style=\"color:var(--tx);letter-spacing:1px\">" + W.esc(c.pin || "") + '</b></div></div><div style="display:flex;gap:6px;flex-wrap:wrap">' +
+        '<a class="pill" style="text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(coachMsg(c.name, c.pin)) + '">WhatsApp</a>' +
+        '<button class="pill" type="button" data-act="pin">' + t("newPin") + '</button><button class="pill" type="button" data-act="' + (off ? "on" : "off") + '">' + (off ? t("enable") : t("disable")) + "</button></div></div></div>";
+    }).join("");
+    $("teamList").innerHTML = rows || '<div class="empty">' + t("none") + "</div>";
+  }
+  $("teamBtn").onclick = function () { renderTeam(); $("coachOut").innerHTML = ""; show("teamView"); };
+  $("teamBack").onclick = function () { renderList(); show("listView"); };
+  $("teamList").onclick = function (e) {
+    const b = e.target.closest("button[data-act]"); if (!b) return;
+    const name = b.closest("[data-n]").dataset.n, act = b.dataset.act;
+    b.disabled = true;
+    W.api({ action: "editCoach", pin: pin, name: name, data: act === "pin" ? { newPin: true } : { active: act === "on" ? "yes" : "no" } }).then(function () { return load(); }).then(renderTeam).catch(function () { b.disabled = false; });
+  };
+  $("coachForm").onsubmit = function (e) {
+    e.preventDefault();
+    const name = $("c_name").value.trim(); if (!name) return;
+    const btn = e.submitter; if (btn) btn.disabled = true;
+    W.api({ action: "addCoach", pin: pin, data: { name: name, role: sv.c_role || "coach" } }).then(function (r) {
+      if (btn) btn.disabled = false;
+      if (!r || !r.ok) { $("coachOut").textContent = r && r.error === "exists" ? t("exists") : t("netErr"); return; }
+      $("c_name").value = "";
+      const msg = coachMsg(name, r.pin);
+      $("coachOut").innerHTML = '<p style="color:var(--tx);font-weight:600">' + W.esc(t("coachMade", { n: name })) + '</p><div class="prep" style="text-align:left">' + W.esc(msg) + '</div><a class="btn" style="text-decoration:none;text-align:center" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(msg) + '">' + t("wa") + "</a>";
+      load().then(renderTeam);
+    }).catch(function () { if (btn) btn.disabled = false; $("coachOut").textContent = t("netErr"); });
+  };
+
+  function of(list, key) { return list.filter(function (x) { return x.key === key; }); }
+  function sorted(list) { return list.slice().sort(function (a, b) { return a.date < b.date ? -1 : 1; }); }
+  function delta(a, b) { if (W.num(a) == null || W.num(b) == null) return null; return Math.round((b - a) * 10) / 10; }
+  function sgn(v, u) { return v == null ? "–" : (v > 0 ? "+" : "") + v + (u || ""); }
+  function summary(c) {
+    const daily = of(db.daily, c.key), weekly = sorted(of(db.weekly, c.key));
+    const last = daily.map(function (d) { return d.date; }).concat(weekly.map(function (w) { return w.date; })).sort().pop();
+    const ago = last ? W.daysBetween(last, W.iso()) : null;
+    const weeks = W.weeks(daily, weekly);
+    const tw = weeks.filter(function (w) { return w.monday === W.monday(W.iso()); })[0];
+    return { daily: daily, weekly: weekly, last: last, ago: ago, weeks: weeks, tw: tw, g: W.guarantee(c, daily, weekly), streak: W.streak(daily),
+      dW: weekly.length ? delta(weekly[0].weight, weekly[weekly.length - 1].weight) : null, dWa: weekly.length ? delta(weekly[0].waist, weekly[weekly.length - 1].waist) : null };
+  }
+  function agoTxt(s) { return s.ago == null ? t("never") : s.ago === 0 ? t("today") : t("daysAgo", { n: s.ago }); }
+
+  // ---------- list ----------
+  function renderList() {
+    const q = $("q").value.toLowerCase();
+    const cs = db.clients.filter(function (c) { return (!coachF || c.coach === coachF) && (!q || String(c.name).toLowerCase().indexOf(q) >= 0); })
+      .map(function (c) { return { c: c, s: summary(c) }; })
+      .sort(function (a, b) { const ia = String(a.c.active) === "no", ib = String(b.c.active) === "no"; if (ia !== ib) return ia ? 1 : -1; return (b.s.ago == null ? 999 : b.s.ago) - (a.s.ago == null ? 999 : a.s.ago); });
+    $("list").innerHTML = cs.length ? cs.map(function (x) {
+      const c = x.c, s = x.s, g = s.g;
+      const lateCls = s.ago == null || s.ago >= 2 ? "r" : "g";
+      return '<button class="cl" type="button" data-k="' + W.esc(c.key) + '"' + (String(c.active) === "no" ? ' style="opacity:.5"' : "") + '><div class="row"><b>' + W.esc(c.name) + '</b><span class="tag">' + W.esc(c.coach || "") + "</span></div>" +
+        '<div class="row sm" style="margin-top:8px"><span class="mut">' + t("lastIn") + '</span><span class="tag ' + lateCls + '">' + agoTxt(s) + "</span></div>" +
+        '<div class="row sm" style="margin-top:6px"><span>' + t("wt") + " <b>" + sgn(s.dW, " kg") + "</b> · " + t("waist") + " <b>" + sgn(s.dWa, " cm") + '</b></span><span class="mut">' + t("streak", { n: s.streak }) + "</span></div>" +
+        (g && !g.done && g.day > 0 ? '<div class="row sm" style="margin-top:6px"><span class="mut">' + t("day", { d: g.day }) + '</span><span class="tag ' + (g.onTrack ? "g" : "y") + '">' + (g.onTrack ? t("onTrack") : t("offTrack")) + "</span></div>" : "") +
+        '<div class="sm mut" style="margin-top:6px">' + t("thisWeek", { n: s.tw ? s.tw.days : 0, s: s.tw ? s.tw.shakeDays : 0 }) + "</div></button>";
+    }).join("") : '<div class="empty">' + t("none") + "</div>";
+  }
+  $("q").oninput = renderList;
+  $("list").onclick = function (e) { const b = e.target.closest(".cl"); if (!b) return; cur = db.clients.filter(function (c) { return c.key === b.dataset.k; })[0]; weekSel = null; renderDetail(); show("detView"); };
+  $("backBtn").onclick = function () { cur = null; renderList(); show("listView"); };
+
+  // ---------- add / edit ----------
+  const F = ["name", "start", "age", "height", "goalWeight", "kcal", "protein", "water", "steps", "goal", "note"];
+  function openForm(c) {
+    editing = c || null;
+    $("addH").textContent = c ? t("editH") : t("addH");
+    F.forEach(function (k) { $("a_" + k).value = c && c[k] != null ? c[k] : ""; });
+    if (!c) $("a_start").value = W.iso();
+    setSv("a_coach", c ? c.coach : (coachF || db.me.name)); setSv("a_sex", c ? c.sex : ""); setSv("a_active", c ? (String(c.active) === "no" ? "no" : "yes") : "yes");
+    $("addOut").innerHTML = ""; show("addView");
+  }
+  $("addBtn").onclick = function () { openForm(null); };
+  $("addCancel").onclick = function () { if (editing) { renderDetail(); show("detView"); } else show("listView"); };
+  $("addView").onsubmit = function (e) {
+    e.preventDefault();
+    const d = { coach: isAdmin() ? (sv.a_coach || db.me.name) : db.me.name, sex: sv.a_sex || "" };
+    F.forEach(function (k) { d[k] = $("a_" + k).value.trim(); });
+    const btn = e.submitter; if (btn) btn.disabled = true;
+    const body = editing ? { action: "editClient", pin: pin, key: editing.key, data: Object.assign(d, { active: sv.a_active || "yes" }) } : { action: "addClient", pin: pin, data: d };
+    W.api(body).then(function (r) {
+      if (btn) btn.disabled = false;
+      if (!r || !r.ok) { $("addOut").textContent = t("netErr"); return; }
+      const key = editing ? editing.key : r.key;
+      return load().then(function () {
+        cur = db.clients.filter(function (c) { return c.key === key; })[0];
+        if (editing) { renderDetail(); show("detView"); }
+        else { $("addOut").innerHTML = '<p style="color:var(--tx);font-weight:600">' + t("created") + "</p>" + linkBlock(cur); bindLink(cur); show("addView"); }
+      });
+    }).catch(function () { if (btn) btn.disabled = false; $("addOut").textContent = t("netErr"); });
+  };
+  function clientLink(c, en) { return location.origin + location.pathname.replace(/coach\/[^/]*$/, "") + "?k=" + c.key + (en ? "&lang=en" : ""); }
+  function linkBlock(c) {
+    return '<div class="linkbox" id="lk">' + W.esc(clientLink(c)) + '</div><div class="grid2"><button class="btn y" type="button" id="lkCopy">' + t("copy") + '</button><a class="btn" style="text-align:center;text-decoration:none" id="lkWa" target="_blank" rel="noopener">' + t("wa") + "</a></div>" +
+      '<p class="sm"><a href="#" id="lkEn">' + t("linkEn") + "</a></p>";
+  }
+  function bindLink(c) {
+    const msg = function (en) { const L = en ? T.en : T.ms; return L.waMsg.split("{n}").join(String(c.name).split(" ")[0]).split("{l}").join(clientLink(c, en)).split("{k}").join(c.key); };
+    let en = false;
+    const upd = function () { $("lk").textContent = clientLink(c, en); $("lkWa").href = "https://wa.me/?text=" + encodeURIComponent(msg(en)); };
+    upd();
+    $("lkCopy").onclick = function () { navigator.clipboard.writeText(msg(en)).then(function () { $("lkCopy").textContent = t("copied"); setTimeout(function () { $("lkCopy").textContent = t("copy"); }, 1500); }); };
+    $("lkEn").onclick = function (e) { e.preventDefault(); en = !en; upd(); };
+  }
+
+  // ---------- detail ----------
+  function renderDetail() {
+    const c = cur; if (!c) return;
+    const s = summary(c), g = s.g;
+    const weeks = s.weeks;
+    if (!weekSel) weekSel = weeks.length ? weeks[weeks.length - 1].monday : W.monday(W.iso());
+    const w = weeks.filter(function (x) { return x.monday === weekSel; })[0] || { logs: [], days: 0, shakeDays: 0, workouts: 0, avgWater: null, avgSteps: null };
+    const ws = s.weekly;
+    const first = ws[0] || {}, last = ws[ws.length - 1] || {};
+    const pts = function (k) { return ws.map(function (x) { return { x: x.date, y: W.num(x[k]) }; }); };
+    const recent = weeks.slice(-8);
+    const lab = function (x) { return W.fmt(x.monday, lang); };
+    // auto call summary
+    const ask = [];
+    if (w.days < 5) ask.push(t("askCheck"));
+    if (w.days && w.shakeDays < w.days) ask.push(t("askShake"));
+    if (c.water && w.avgWater != null && w.avgWater < c.water) ask.push(t("askWater"));
+    ask.push(t("askHard"));
+    const prep = t("prep", { n: c.name, c: g ? t("day", { d: g.day }) + " · " + (g.onTrack ? t("onTrack") : t("offTrack")) : "Coach " + (c.coach || ""), wk: W.fmt(weekSel, lang), d: w.days, s: w.shakeDays, wo: w.workouts,
+      wa: w.avgWater == null ? "–" : w.avgWater.toFixed(1), st: w.avgSteps == null ? "–" : Math.round(w.avgSteps), w0: first.weight || "–", w1: last.weight || "–", dw: sgn(s.dW, " kg"), p0: first.waist || "–", p1: last.waist || "–", dp: sgn(s.dWa, " cm"), last: agoTxt(s), ask: ask.join("; ") });
+    const weekOpts = weeks.map(function (x) { return '<option value="' + x.monday + '"' + (x.monday === weekSel ? " selected" : "") + ">" + W.fmt(x.monday, lang) + " – " + W.fmt(W.addDays(x.monday, 6), lang) + "</option>"; }).reverse().join("");
+    const yes = function (v) { return v === "yes" || v === true || v === "TRUE" ? "✓" : v === "no" ? "✗" : ""; };
+    const dailyRows = w.logs.map(function (d) {
+      return "<tr><td><b>" + W.esc(W.fmt(d.date, lang)) + "</b></td><td>" + W.esc(d.shakes) + "</td><td>" + [d.breakfast, d.lunch, d.dinner, d.snacks].map(function (m, i) { return m ? "<div><span class=\"mut\">" + ["B", "L", "D", "S"][i] + ":</span> " + W.esc(m) + "</div>" : ""; }).join("") + "</td><td>" + W.esc(d.water) + "</td><td>" + W.esc(d.steps) + "</td><td>" + yes(d.workout) + " " + W.esc(d.workoutNote || "") + "</td><td>" + W.esc(d.sleep) + "</td><td>" + W.esc(d.energy || "–") + "/" + W.esc(d.hunger || "–") + "</td><td>" + W.esc(d.notes || "") + "</td></tr>";
+    }).join("");
+    const weeklyRows = ws.slice().reverse().map(function (x) {
+      const ph = x.photo && x.photo !== "demo" && /^https:\/\//.test(x.photo) ? ' <a href="' + W.esc(x.photo) + '" target="_blank" rel="noopener">📷 ' + t("photo") + "</a>" : (x.photo ? " 📷" : "");
+      return "<tr><td><b>" + W.esc(W.fmt(x.date, lang)) + "</b>" + ph + "</td><td>" + W.esc(x.weight) + "</td><td>" + W.esc(x.waist) + "</td><td>" + W.esc(x.hip) + "</td><td>" + [x.chest, x.arm, x.thigh].map(W.esc).join(" / ") + "</td><td>" + W.esc(x.bodyfat || "–") + " / " + W.esc(x.muscle || "–") + "</td><td>" + W.esc(x.wins || "") + (x.struggles ? '<div class="mut">' + W.esc(x.struggles) + "</div>" : "") + "</td><td>" + W.esc(x.rating || "") + "</td></tr>";
+    }).join("");
+    const latest = last.date ? last : null;
+    $("det").innerHTML =
+      '<div class="card"><div style="display:flex;justify-content:space-between;gap:10px;align-items:start;flex-wrap:wrap"><div><h2>' + W.esc(c.name) + '</h2><div class="sm mut">Coach ' + W.esc(c.coach || "") + (c.age ? " · " + W.esc(c.age) + "y" : "") + (c.height ? " · " + W.esc(c.height) + " cm" : "") + (c.start ? " · start " + W.esc(W.fmt(c.start, lang)) : "") + "</div>" +
+      (c.goal ? '<div class="sm" style="margin-top:4px">🎯 ' + W.esc(c.goal) + "</div>" : "") + (c.kcal || c.protein ? '<div class="sm mut">' + (c.kcal ? W.esc(c.kcal) + " kcal" : "") + (c.protein ? " · " + W.esc(c.protein) + "g protein" : "") + "</div>" : "") + (c.note ? '<div class="sm mut" style="margin-top:4px">🔒 ' + W.esc(c.note) + "</div>" : "") +
+      '</div><div style="display:flex;gap:8px"><button class="pill" type="button" id="editBtn">' + t("edit") + '</button><button class="pill" type="button" id="linkBtn">' + t("link") + "</button></div></div>" +
+      '<div id="linkArea" class="hide"></div>' +
+      '<div class="tiles"><div class="tile"><b class="' + (s.dW < 0 ? "good" : s.dW > 0 ? "bad" : "") + '">' + sgn(s.dW) + '</b><small>kg</small></div><div class="tile"><b class="' + (s.dWa < 0 ? "good" : s.dWa > 0 ? "bad" : "") + '">' + sgn(s.dWa) + '</b><small>cm ' + t("waist").toLowerCase() + '</small></div><div class="tile"><b>' + (g ? g.day : "–") + '</b><small>' + (g ? (g.onTrack ? t("onTrack") : t("offTrack")) : "") + "</small></div></div>" +
+      '<h3 style="margin-top:6px">' + t("prepH") + '</h3><div class="prep">' + W.esc(prep) + "</div></div>" +
+      '<div class="cols"><div class="card"><h3>' + t("wt") + " (kg)</h3>" + W.lineChart(pts("weight"), { goal: W.num(c.goalWeight), goalLabel: lang === "en" ? "goal" : "sasaran", empty: t("none"), lang: lang }) + "</div>" +
+      '<div class="card"><h3>' + t("waist") + " (cm)</h3>" + W.lineChart(pts("waist"), { color: "#FFD200", empty: t("none"), lang: lang }) + "</div>" +
+      '<div class="card"><h3>Shake / 7</h3>' + W.barChart(recent.map(function (x) { return { x: lab(x), y: x.shakeDays, label: x.shakeDays + "/7" }; }), { max: 7, target: 7, empty: t("none") }) + "</div>" +
+      '<div class="card"><h3>' + t("thWater") + " (L)</h3>" + W.barChart(recent.map(function (x) { return { x: lab(x), y: x.avgWater }; }), { dp: 1, target: W.num(c.water), color: "#3aa0ff", empty: t("none") }) + "</div>" +
+      '<div class="card"><h3>' + t("thSteps") + "</h3>" + W.barChart(recent.map(function (x) { return { x: lab(x), y: x.avgSteps, label: x.avgSteps == null ? "–" : (x.avgSteps / 1000).toFixed(1) + "k" }; }), { target: W.num(c.steps), color: "#3ecf6e", empty: t("none") }) + "</div>" +
+      '<div class="card"><h3>' + t("thHip") + " · " + t("thBody") + "</h3>" + ["hip", "thigh", "arm", "chest"].filter(function (k) { return ws.some(function (x) { return W.num(x[k]) != null; }); }).map(function (k, i) { return '<div class="sm mut">' + t({ hip: "thHip", thigh: "thigh", arm: "arm", chest: "chest" }[k]) + "</div>" + W.lineChart(pts(k), { h: 110, color: ["#ff8a3d", "#b78cff", "#3aa0ff", "#3ecf6e"][i], lang: lang }); }).join("") + "</div></div>" +
+      '<div class="card"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><h3 style="margin:0">' + t("weekSel") + '</h3><select id="weekSel" style="width:auto">' + weekOpts + "</select></div>" +
+      '<div class="chips" style="margin:10px 0"><span class="chip">' + t("thisWeek", { n: w.days, s: w.shakeDays }).replace(/^[^:]+: /, "") + '</span><span class="chip">' + t("thWo") + " " + w.workouts + "x</span>" + (w.avgWater != null ? '<span class="chip">💧 ' + w.avgWater.toFixed(1) + " L</span>" : "") + (w.avgSteps != null ? '<span class="chip">👣 ' + Math.round(w.avgSteps) + "</span>" : "") + (w.avgSleep != null ? '<span class="chip">😴 ' + w.avgSleep.toFixed(1) + "h</span>" : "") + "</div>" +
+      (dailyRows ? '<div class="scroll"><table class="t"><tr><th>' + [t("thDate"), t("thShake"), t("thFood"), t("thWater"), t("thSteps"), t("thWo"), t("thSleep"), t("thEn"), t("thNote")].join("</th><th>") + "</th></tr>" + dailyRows + "</table></div>" : '<div class="empty">' + t("none") + "</div>") + "</div>" +
+      '<div class="card"><h3>' + t("weeklyH") + "</h3>" + (weeklyRows ? '<div class="scroll"><table class="t"><tr><th>' + [t("thDate"), t("thW"), t("thWa"), t("thHip"), t("thBody"), t("thIb"), t("thWins"), t("thRate")].join("</th><th>") + "</th></tr>" + weeklyRows + "</table></div>" : '<div class="empty">' + t("none") + "</div>") +
+      (latest ? '<label class="f" for="noteIn">' + t("noteH") + " · " + W.esc(W.fmt(latest.date, lang)) + '</label><textarea id="noteIn">' + W.esc(latest.coachNote || "") + '</textarea><button class="btn" type="button" id="noteBtn">' + t("noteSave") + '</button><div class="saved" id="noteOut"></div>' : "") + "</div>";
+    $("weekSel").onchange = function () { weekSel = this.value; renderDetail(); };
+    $("editBtn").onclick = function () { openForm(c); };
+    $("linkBtn").onclick = function () { const a = $("linkArea"); a.classList.toggle("hide"); if (!a.innerHTML) { a.innerHTML = linkBlock(c); bindLink(c); } };
+    if (latest) $("noteBtn").onclick = function () {
+      const note = $("noteIn").value.trim();
+      $("noteBtn").disabled = true;
+      W.api({ action: "note", pin: pin, key: c.key, date: latest.date, note: note }).then(function (r) {
+        $("noteBtn").disabled = false;
+        if (r && r.ok) { latest.coachNote = note; $("noteOut").textContent = t("noteSaved"); } else $("noteOut").textContent = t("netErr");
+      }).catch(function () { $("noteBtn").disabled = false; $("noteOut").textContent = t("netErr"); });
+    };
+  }
+
+  applyLang();
+  load();
+})();
+</script>
+</body>
+</html>

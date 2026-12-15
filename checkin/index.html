@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b0b0b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="WDT Check-in">
+<title>WDT Check-in</title>
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" id="mf" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+<script src="config.js"></script>
+<script src="lib.js"></script>
+</head>
+<body>
+<div id="demoBar" class="demo hide"></div>
+<header class="top"><div class="wrap">
+  <div class="logo" aria-hidden="true"></div>
+  <div class="who"><b id="hName">WDT Check-in</b><small id="hSub"></small></div>
+  <span id="sync" class="sync"></span>
+  <button class="pill" id="langBtn" type="button">EN</button>
+</div></header>
+<div class="stripe"></div>
+
+<!-- LOGIN -->
+<main id="login" class="wrap hide">
+  <div class="card" style="margin-top:28px">
+    <h2 data-t="loginH"></h2>
+    <p class="mut" data-t="loginP"></p>
+    <label class="f" for="codeIn" data-t="code"></label>
+    <input id="codeIn" autocomplete="off" autocapitalize="characters" maxlength="12" placeholder="ABCD2345" style="text-transform:uppercase;letter-spacing:3px;font-weight:800">
+    <button class="btn" id="codeBtn" type="button" data-t="enter"></button>
+    <div class="saved bad" id="codeErr"></div>
+  </div>
+</main>
+
+<!-- APP -->
+<main id="app" class="wrap hide">
+
+  <!-- DAILY -->
+  <section id="tDaily">
+    <div class="datebar">
+      <button type="button" id="dPrev" aria-label="prev">‹</button>
+      <div class="center"><b id="dLabel"></b><div class="sm mut" id="dSub"></div></div>
+      <button type="button" id="dNext" aria-label="next">›</button>
+    </div>
+
+    <div class="card hi" id="guarCard"></div>
+    <div class="card hide" id="installCard"></div>
+
+    <form id="dForm" class="card" autocomplete="off">
+      <h3 data-t="dShake"></h3>
+      <div class="seg" data-field="shakes" data-opts="0,1,2,3"></div>
+
+      <h3 style="margin-top:20px" data-t="dFood"></h3>
+      <p class="sm mut" style="margin:-4px 0 0" data-t="dFoodP"></p>
+      <label class="f" for="breakfast" data-t="breakfast"></label><input id="breakfast" name="breakfast">
+      <label class="f" for="lunch" data-t="lunch"></label><input id="lunch" name="lunch">
+      <label class="f" for="dinner" data-t="dinner"></label><input id="dinner" name="dinner">
+      <label class="f" for="snacks" data-t="snacks"></label><input id="snacks" name="snacks">
+
+      <label class="f" data-t="water"></label>
+      <div class="step"><button type="button" data-step="water" data-d="-0.25">−</button><input id="water" name="water" inputmode="decimal" value="0"><button type="button" data-step="water" data-d="0.25">+</button></div>
+      <div class="sm mut" id="waterHint"></div>
+
+      <div class="grid2">
+        <div><label class="f" for="steps" data-t="steps"></label><input id="steps" name="steps" inputmode="numeric" placeholder="6000"></div>
+        <div><label class="f" for="sleep" data-t="sleep"></label><input id="sleep" name="sleep" inputmode="decimal" placeholder="7"></div>
+      </div>
+
+      <label class="f" data-t="workout"></label>
+      <div class="seg" data-field="workout" data-opts="yes,no"></div>
+      <input id="workoutNote" name="workoutNote" style="margin-top:8px" data-ph="workoutPh">
+
+      <label class="f" data-t="energy"></label>
+      <div class="seg" data-field="energy" data-opts="1,2,3,4,5"></div>
+      <label class="f" data-t="hunger"></label>
+      <div class="seg" data-field="hunger" data-opts="1,2,3,4,5"></div>
+
+      <label class="f" for="notes" data-t="notes"></label><textarea id="notes" name="notes" data-ph="notesPh"></textarea>
+      <button class="btn" type="submit" data-t="saveDay"></button>
+      <div class="saved" id="dSaved"></div>
+    </form>
+  </section>
+
+  <!-- WEEKLY -->
+  <section id="tWeekly" class="hide">
+    <div class="card" style="margin-top:14px">
+      <h2 data-t="wH"></h2>
+      <p class="mut sm" data-t="wP"></p>
+      <div id="wLastNote"></div>
+    </div>
+    <form id="wForm" class="card" autocomplete="off">
+      <label class="f" for="wDate" data-t="wDate"></label><input type="date" id="wDate" name="date">
+      <div class="grid3">
+        <div><label class="f" for="weight" data-t="weight"></label><input id="weight" name="weight" inputmode="decimal" required></div>
+        <div><label class="f" for="height" data-t="height"></label><input id="height" name="height" inputmode="decimal"></div>
+        <div><label class="f" for="age" data-t="age"></label><input id="age" name="age" inputmode="numeric"></div>
+      </div>
+      <h3 style="margin-top:20px" data-t="measure"></h3>
+      <p class="sm mut" style="margin:-4px 0 0" data-t="measureP"></p>
+      <div class="grid2">
+        <div><label class="f" for="waist" data-t="waist"></label><input id="waist" name="waist" inputmode="decimal" required></div>
+        <div><label class="f" for="hip" data-t="hip"></label><input id="hip" name="hip" inputmode="decimal"></div>
+        <div><label class="f" for="chest" data-t="chest"></label><input id="chest" name="chest" inputmode="decimal"></div>
+        <div><label class="f" for="arm" data-t="arm"></label><input id="arm" name="arm" inputmode="decimal"></div>
+        <div><label class="f" for="thigh" data-t="thigh"></label><input id="thigh" name="thigh" inputmode="decimal"></div>
+      </div>
+      <details style="margin-top:14px"><summary class="sm" style="cursor:pointer" data-t="inbody"></summary>
+        <div class="grid3">
+          <div><label class="f" for="bodyfat" data-t="bodyfat"></label><input id="bodyfat" name="bodyfat" inputmode="decimal"></div>
+          <div><label class="f" for="muscle" data-t="muscle"></label><input id="muscle" name="muscle" inputmode="decimal"></div>
+          <div><label class="f" for="visceral" data-t="visceral"></label><input id="visceral" name="visceral" inputmode="decimal"></div>
+        </div>
+      </details>
+      <label class="f" data-t="photo"></label>
+      <input type="file" id="photo" accept="image/*" capture="environment">
+      <div class="sm mut" id="photoState"></div>
+      <img id="photoPrev" class="photo-prev hide" alt="">
+      <label class="f" for="wins" data-t="wins"></label><textarea id="wins" name="wins"></textarea>
+      <label class="f" for="struggles" data-t="struggles"></label><textarea id="struggles" name="struggles"></textarea>
+      <label class="f" data-t="rating"></label>
+      <div class="seg" data-field="rating" data-opts="1,2,3,4,5"></div>
+      <button class="btn" type="submit" data-t="saveWeek"></button>
+      <div class="saved" id="wSaved"></div>
+    </form>
+  </section>
+
+  <!-- PROGRESS -->
+  <section id="tProg" class="hide">
+    <div class="tiles" id="pTiles"></div>
+    <div class="card"><h3 data-t="cWeight"></h3><div id="cWeight"></div></div>
+    <div class="card"><h3 data-t="cWaist"></h3><div id="cWaist"></div></div>
+    <div class="card"><h3 data-t="cShake"></h3><div id="cShake"></div></div>
+    <div class="card"><h3 data-t="cWater"></h3><div id="cWater"></div></div>
+    <div class="card"><h3 data-t="cSteps"></h3><div id="cSteps"></div></div>
+    <div class="card"><h3 data-t="cBody"></h3><div id="cBody"></div></div>
+    <div class="card"><h3 data-t="cWeeks"></h3><div id="pWeeks"></div></div>
+  </section>
+</main>
+
+<nav class="tabs hide" id="tabs">
+  <button type="button" data-tab="tDaily" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18M8 15l2.5 2.5L16 13"/></svg><span data-t="tabDaily"></span></button>
+  <button type="button" data-tab="tWeekly"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 7l2 12h12l2-12M9 11v4M15 11v4M12 11v4"/><path d="M8 7a4 4 0 0 1 8 0"/></svg><span data-t="tabWeekly"></span></button>
+  <button type="button" data-tab="tProg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 20h18"/><path d="M4 16l5-5 4 3 7-8"/><path d="M15 6h5v5"/></svg><span data-t="tabProg"></span></button>
+</nav>
+
+<script>
+(function () {
+  const W = window.WDT;
+  const T = {
+    ms: {
+      loginH: "Masukkan kod anda", loginP: "Coach WDT anda akan beri kod 8 huruf anda. Lepas masuk, telefon akan ingat.", code: "Kod check-in", enter: "Masuk", badCode: "Kod tak jumpa. Semak semula atau tanya coach anda.", netErr: "Tiada internet. Cuba lagi sekejap.",
+      tabDaily: "Harian", tabWeekly: "Mingguan", tabProg: "Progress",
+      today: "Hari ini", yesterday: "Semalam", logged: "✓ Dah check-in", notLogged: "Belum check-in",
+      dShake: "Shake hari ini", dFood: "Apa anda makan?", dFoodP: "Tulis ringkas je, contoh: nasi separuh + ayam bakar + sayur.", breakfast: "Sarapan", lunch: "Makan tengah hari", dinner: "Makan malam", snacks: "Snek / minuman manis",
+      water: "Air (liter)", waterT: "Sasaran: {n} L", steps: "Langkah", sleep: "Tidur (jam)", workout: "Bersenam hari ini?", workoutPh: "Apa senaman? (contoh: WDT app 30 min)", yes: "Ya", no: "Tidak",
+      energy: "Tenaga (1 = penat, 5 = bertenaga)", hunger: "Lapar (1 = kenyang, 5 = sangat lapar)", notes: "Nota untuk coach", notesPh: "Apa-apa yang coach patut tahu?", saveDay: "Simpan check-in harian",
+      savedOk: "Disimpan ✓", savedQ: "Disimpan dalam telefon. Akan dihantar bila ada internet.",
+      wH: "Check-in mingguan", wP: "Isi seminggu sekali, masa call dengan coach. Ukur pagi, sebelum makan, guna pita ukur yang sama.", wDate: "Tarikh", weight: "Berat (kg)", height: "Tinggi (cm)", age: "Umur",
+      measure: "Ukuran badan (cm)", measureP: "Pinggang: paras pusat. Pinggul: bahagian paling besar.", waist: "Pinggang", hip: "Pinggul", chest: "Dada", arm: "Lengan", thigh: "Peha",
+      inbody: "Ada bacaan InBody / penimbang pintar? (pilihan)", bodyfat: "Lemak %", muscle: "Otot (kg)", visceral: "Lemak viseral",
+      photo: "Gambar progress (depan, badan penuh)", photoP: "Wajib untuk jaminan 30 hari. Gambar hanya coach boleh tengok.", photoDone: "✓ Gambar minggu ini dah dihantar", photoNew: "Gambar baru dipilih",
+      wins: "Apa yang berjaya minggu ni?", struggles: "Apa yang susah minggu ni?", rating: "Minggu ni berapa markah? (1-5)", saveWeek: "Simpan check-in mingguan", needWW: "Isi berat dan pinggang dulu.",
+      coachNote: "Nota coach", cWeight: "Berat (kg)", cWaist: "Pinggang (cm)", cShake: "Hari ada shake (setiap minggu)", cWater: "Purata air sehari (L)", cSteps: "Purata langkah sehari", cBody: "Ukuran lain (cm)", cWeeks: "Minggu demi minggu",
+      tWeight: "kg berat", tWaist: "cm pinggang", tStreak: "hari berturut", noData: "Belum ada data. Isi check-in mingguan pertama.", noDaily: "Belum ada check-in harian.",
+      wk: "Minggu {d}", days: "{n}/7 hari check-in", shakeDays: "shake {n}/7", workouts: "senam {n}x",
+      gH: "Jaminan pinggang 30 hari", gDay: "Hari {d} / 30", gOk: "Anda on track. Teruskan shake setiap hari dan check-in mingguan dengan gambar.", gMiss: "Ada {m} hari tanpa shake. Untuk jaminan, shake mesti setiap hari.", gCheck: "Check-in mingguan dengan gambar: {c}/{w}.", gDone: "30 hari selesai. Coach akan semak pinggang anda masa call.", gNone: "Tarikh mula belum diset oleh coach.",
+      inst: "Pasang app di telefon", instAnd: "Tekan butang ni untuk letak di skrin utama.", instIos: "iPhone: tekan butang Share (kotak anak panah) di Safari, kemudian \"Add to Home Screen\".", instBtn: "Pasang", later: "Nanti",
+      demo: "MOD DEMO: data hanya dalam telefon ini. Kod contoh DEMO2026."
+    },
+    en: {
+      loginH: "Enter your code", loginP: "Your WDT coach will give you your 8-letter code. Your phone remembers it after this.", code: "Check-in code", enter: "Enter", badCode: "Code not found. Check it again or ask your coach.", netErr: "No internet. Try again in a moment.",
+      tabDaily: "Daily", tabWeekly: "Weekly", tabProg: "Progress",
+      today: "Today", yesterday: "Yesterday", logged: "✓ Checked in", notLogged: "Not checked in yet",
+      dShake: "Shakes today", dFood: "What did you eat?", dFoodP: "Keep it short, e.g. half rice + grilled chicken + veg.", breakfast: "Breakfast", lunch: "Lunch", dinner: "Dinner", snacks: "Snacks / sweet drinks",
+      water: "Water (litres)", waterT: "Target: {n} L", steps: "Steps", sleep: "Sleep (hours)", workout: "Worked out today?", workoutPh: "What workout? (e.g. WDT app 30 min)", yes: "Yes", no: "No",
+      energy: "Energy (1 = tired, 5 = great)", hunger: "Hunger (1 = full, 5 = very hungry)", notes: "Note for your coach", notesPh: "Anything your coach should know?", saveDay: "Save daily check-in",
+      savedOk: "Saved ✓", savedQ: "Saved on your phone. It will send when you are back online.",
+      wH: "Weekly check-in", wP: "Fill this once a week, during your call with your coach. Measure in the morning, before eating, with the same tape.", wDate: "Date", weight: "Weight (kg)", height: "Height (cm)", age: "Age",
+      measure: "Body measurements (cm)", measureP: "Waist: at the belly button. Hips: the widest part.", waist: "Waist", hip: "Hips", chest: "Chest", arm: "Arm", thigh: "Thigh",
+      inbody: "Have an InBody / smart scale reading? (optional)", bodyfat: "Body fat %", muscle: "Muscle (kg)", visceral: "Visceral fat",
+      photo: "Progress photo (front, full body)", photoP: "Needed for the 30-day guarantee. Only your coach can see it.", photoDone: "✓ This week's photo is sent", photoNew: "New photo selected",
+      wins: "What went well this week?", struggles: "What was hard this week?", rating: "Rate your week (1-5)", saveWeek: "Save weekly check-in", needWW: "Fill in weight and waist first.",
+      coachNote: "Coach's note", cWeight: "Weight (kg)", cWaist: "Waist (cm)", cShake: "Days with a shake (per week)", cWater: "Average water a day (L)", cSteps: "Average steps a day", cBody: "Other measurements (cm)", cWeeks: "Week by week",
+      tWeight: "kg weight", tWaist: "cm waist", tStreak: "day streak", noData: "No data yet. Fill in your first weekly check-in.", noDaily: "No daily check-ins yet.",
+      wk: "Week of {d}", days: "{n}/7 days checked in", shakeDays: "shake {n}/7", workouts: "workouts {n}x",
+      gH: "30-day waist guarantee", gDay: "Day {d} / 30", gOk: "You are on track. Keep the daily shake and weekly check-in with a photo.", gMiss: "{m} day(s) without a shake. For the guarantee, the shake has to be daily.", gCheck: "Weekly check-ins with photo: {c}/{w}.", gDone: "30 days done. Your coach will check your waist on the call.", gNone: "Your coach hasn't set your start date yet.",
+      inst: "Install the app on your phone", instAnd: "Tap this button to put it on your home screen.", instIos: "iPhone: tap the Share button (box with arrow) in Safari, then \"Add to Home Screen\".", instBtn: "Install", later: "Later",
+      demo: "DEMO MODE: data stays on this phone only. Sample code DEMO2026."
+    }
+  };
+  const qs = new URLSearchParams(location.search);
+  let lang = qs.get("lang") === "en" ? "en" : (qs.get("lang") === "ms" ? "ms" : (localStorage.getItem("wdtci-lang") || "ms"));
+  const t = function (k, v) { let s = (T[lang][k] != null ? T[lang][k] : k); if (v) Object.keys(v).forEach(function (x) { s = s.replace("{" + x + "}", v[x]); }); return s; };
+  const $ = function (id) { return document.getElementById(id); };
+  let key = (qs.get("k") || localStorage.getItem("wdtci-key") || "").toUpperCase().trim();
+  let data = null;      // {client, daily, weekly}
+  let day = W.iso();
+  let photoData = null;
+
+  // ---------- i18n ----------
+  function applyLang() {
+    document.documentElement.lang = lang === "en" ? "en" : "ms";
+    document.querySelectorAll("[data-t]").forEach(function (el) { el.textContent = t(el.dataset.t); });
+    document.querySelectorAll("[data-ph]").forEach(function (el) { el.placeholder = t(el.dataset.ph); });
+    $("langBtn").textContent = lang === "en" ? "BM" : "EN";
+    if (W.DEMO) { $("demoBar").textContent = t("demo"); $("demoBar").classList.remove("hide"); }
+    buildSegs();
+    if (data) renderAll();
+  }
+  $("langBtn").onclick = function () { lang = lang === "en" ? "ms" : "en"; localStorage.setItem("wdtci-lang", lang); applyLang(); setManifest(); };
+
+  // ---------- segmented buttons ----------
+  const segVal = {};
+  function buildSegs() {
+    document.querySelectorAll(".seg").forEach(function (seg) {
+      const f = seg.dataset.field;
+      seg.innerHTML = seg.dataset.opts.split(",").map(function (o) {
+        const lab = o === "yes" ? t("yes") : o === "no" ? t("no") : o;
+        return '<button type="button" data-v="' + o + '"' + (String(segVal[f]) === o ? ' class="on"' : "") + ">" + lab + "</button>";
+      }).join("");
+      seg.onclick = function (e) {
+        const b = e.target.closest("button"); if (!b) return;
+        segVal[f] = String(segVal[f]) === b.dataset.v ? "" : b.dataset.v;
+        seg.querySelectorAll("button").forEach(function (x) { x.classList.toggle("on", x.dataset.v === String(segVal[f])); });
+      };
+    });
+  }
+  function setSeg(f, v) { segVal[f] = v == null ? "" : String(v); document.querySelectorAll('.seg[data-field="' + f + '"] button').forEach(function (x) { x.classList.toggle("on", x.dataset.v === segVal[f]); }); }
+  document.querySelectorAll("[data-step]").forEach(function (b) {
+    b.onclick = function () { const i = $(b.dataset.step); i.value = Math.max(0, Math.round(((W.num(i.value) || 0) + parseFloat(b.dataset.d)) * 100) / 100); };
+  });
+
+  // ---------- tabs ----------
+  $("tabs").onclick = function (e) {
+    const b = e.target.closest("button"); if (!b) return;
+    $("tabs").querySelectorAll("button").forEach(function (x) { x.classList.toggle("on", x === b); });
+    ["tDaily", "tWeekly", "tProg"].forEach(function (id) { $(id).classList.toggle("hide", id !== b.dataset.tab); });
+    if (b.dataset.tab === "tProg") renderProgress();
+    window.scrollTo(0, 0);
+  };
+
+  // ---------- load ----------
+  function cacheKey() { return "wdtci-cache-" + key; }
+  function start() {
+    applyLang();
+    if (!key) return showLogin();
+    try { data = JSON.parse(localStorage.getItem(cacheKey())); } catch (e) {}
+    if (data) showApp();
+    W.flush().then(function () { return W.api({ action: "me", key: key }); }).then(function (r) {
+      if (r && r.ok) { data = { client: r.client, daily: r.daily, weekly: r.weekly }; mergeQueue(); saveCache(); localStorage.setItem("wdtci-key", key); showApp(); }
+      else if (r && r.error === "nokey") { localStorage.removeItem("wdtci-key"); localStorage.removeItem(cacheKey()); key = ""; data = null; showLogin(t("badCode")); }
+    }).catch(function () { if (!data) showLogin(t("netErr")); updateSync(); });
+  }
+  function mergeQueue() {   // show unsent entries on top of server data
+    W.queue().forEach(function (q) {
+      if (q.key !== key) return;
+      const list = q.action === "daily" ? data.daily : q.action === "weekly" ? data.weekly : null;
+      if (!list) return;
+      const i = list.findIndex(function (x) { return x.date === q.data.date; });
+      const row = Object.assign({}, i >= 0 ? list[i] : { key: key }, q.data, q.photo ? { photo: "pending" } : {});
+      if (i >= 0) list[i] = row; else list.push(row);
+    });
+  }
+  function saveCache() { localStorage.setItem(cacheKey(), JSON.stringify(data)); }
+  function showLogin(err) {
+    $("login").classList.remove("hide"); $("app").classList.add("hide"); $("tabs").classList.add("hide");
+    $("codeErr").textContent = err || ""; $("hName").textContent = "WDT Check-in"; $("hSub").textContent = "";
+  }
+  $("codeBtn").onclick = function () {
+    const c = $("codeIn").value.toUpperCase().replace(/[^A-Z0-9]/g, "");
+    if (c.length < 6) return;
+    $("codeBtn").disabled = true;
+    W.api({ action: "me", key: c }).then(function (r) {
+      $("codeBtn").disabled = false;
+      if (r && r.ok) { key = c; data = { client: r.client, daily: r.daily, weekly: r.weekly }; localStorage.setItem("wdtci-key", key); saveCache(); history.replaceState(null, "", "?k=" + key + (lang === "en" ? "&lang=en" : "")); showApp(); }
+      else $("codeErr").textContent = t("badCode");
+    }).catch(function () { $("codeBtn").disabled = false; $("codeErr").textContent = t("netErr"); });
+  };
+  function showApp() {
+    $("login").classList.add("hide"); $("app").classList.remove("hide"); $("tabs").classList.remove("hide");
+    setManifest(); renderAll(); showInstall();
+  }
+  function renderAll() {
+    const c = data.client;
+    $("hName").textContent = c.name || "WDT Check-in";
+    $("hSub").textContent = (c.coach ? "Coach " + c.coach : "") + (W.DEMO ? " · demo" : "");
+    renderDay(); renderGuarantee(); renderWeeklyForm(); updateSync();
+    if (!$("tProg").classList.contains("hide")) renderProgress();
+  }
+  function updateSync() {
+    const n = W.queue().filter(function (q) { return q.key === key; }).length;
+    $("sync").textContent = n ? "⏳ " + n : ""; $("sync").className = "sync" + (n ? " wait" : "");
+  }
+
+  // ---------- daily ----------
+  function renderDay() {
+    const today = W.iso();
+    const diff = W.daysBetween(day, today);
+    $("dLabel").textContent = diff === 0 ? t("today") : diff === 1 ? t("yesterday") : W.parse(day).toLocaleDateString(lang === "en" ? "en-GB" : "ms-MY", { weekday: "long" });
+    const row = data.daily.filter(function (d) { return d.date === day; })[0];
+    $("dSub").textContent = W.fmt(day, lang) + " · " + (row ? t("logged") : t("notLogged"));
+    $("dNext").disabled = diff <= 0; $("dPrev").disabled = diff >= 6;
+    const r = row || {};
+    ["breakfast", "lunch", "dinner", "snacks", "steps", "sleep", "workoutNote", "notes"].forEach(function (k) { $(k).value = r[k] != null ? r[k] : ""; });
+    $("water").value = r.water != null && r.water !== "" ? r.water : 0;
+    setSeg("shakes", r.shakes); setSeg("workout", r.workout); setSeg("energy", r.energy); setSeg("hunger", r.hunger);
+    $("waterHint").textContent = data.client.water ? t("waterT", { n: data.client.water }) : "";
+    $("dSaved").textContent = "";
+  }
+  $("dPrev").onclick = function () { day = W.addDays(day, -1); renderDay(); };
+  $("dNext").onclick = function () { day = W.addDays(day, 1); renderDay(); };
+  $("dForm").onsubmit = function (e) {
+    e.preventDefault();
+    const d = { date: day, shakes: segVal.shakes || "", workout: segVal.workout || "", energy: segVal.energy || "", hunger: segVal.hunger || "" };
+    ["breakfast", "lunch", "dinner", "snacks", "workoutNote", "notes"].forEach(function (k) { d[k] = $(k).value.trim(); });
+    ["water", "steps", "sleep"].forEach(function (k) { const n = W.num($(k).value); d[k] = n == null ? "" : n; });
+    send({ action: "daily", key: key, data: d }, $("dSaved"));
+  };
+  function send(body, out) {
+    const list = body.action === "daily" ? data.daily : data.weekly;
+    const i = list.findIndex(function (x) { return x.date === body.data.date; });
+    const row = Object.assign({}, i >= 0 ? list[i] : { key: key }, body.data, body.photo ? { photo: "pending" } : {});
+    if (i >= 0) list[i] = row; else list.push(row);
+    saveCache(); W.enqueue(body); updateSync();
+    out.textContent = "…";
+    W.flush().then(function (left) {
+      out.textContent = left ? t("savedQ") : t("savedOk");
+      if (!left && body.photo) { row.photo = row.photo === "pending" ? "sent" : row.photo; saveCache(); }
+      updateSync(); renderGuarantee(); if (body.action === "daily") $("dSub").textContent = W.fmt(day, lang) + " · " + t("logged");
+    });
+  }
+  window.addEventListener("online", function () { W.flush().then(updateSync); });
+
+  // ---------- guarantee ----------
+  function renderGuarantee() {
+    const g = W.guarantee(data.client, data.daily, data.weekly);
+    if (!g) { $("guarCard").innerHTML = "<h3>" + t("gH") + '</h3><p class="mut sm" style="margin:0">' + t("gNone") + "</p>"; return; }
+    let msg = g.done ? t("gDone") : (g.missed ? t("gMiss", { m: g.missed }) : t("gOk"));
+    $("guarCard").innerHTML = '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><h3>' + t("gH") + '</h3><b class="disp" style="color:var(--yel);font-size:20px">' + t("gDay", { d: g.day }) + '</b></div><div class="bar"><i style="width:' + (g.day / 30 * 100) + '%"></i></div>' +
+      '<p class="sm" style="margin:8px 0 0">' + W.esc(msg) + " " + W.esc(t("gCheck", { c: g.checks, w: Math.max(g.weeksDue, g.checks) })) + "</p>";
+  }
+
+  // ---------- weekly ----------
+  function renderWeeklyForm() {
+    const c = data.client;
+    const ws = data.weekly.slice().sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+    const last = ws[ws.length - 1];
+    const thisWeek = last && W.monday(last.date) === W.monday(W.iso()) ? last : null;   // already filled this week: edit it
+    const r = thisWeek || {};
+    $("wDate").value = r.date || W.iso(); $("wDate").max = W.iso();
+    ["weight", "waist", "hip", "chest", "arm", "thigh", "bodyfat", "muscle", "visceral", "wins", "struggles"].forEach(function (k) {
+      $(k).value = r[k] != null ? r[k] : "";
+      const prev = (thisWeek ? ws[ws.length - 2] : last) || {};
+      if (["wins", "struggles"].indexOf(k) < 0) $(k).placeholder = prev[k] != null && prev[k] !== "" ? String(prev[k]) : "";
+    });
+    $("height").value = r.height || (last && last.height) || c.height || "";
+    $("age").value = r.age || (last && last.age) || c.age || "";
+    setSeg("rating", r.rating);
+    photoData = null; $("photo").value = ""; $("photoPrev").classList.add("hide");
+    $("photoState").textContent = r.photo ? t("photoDone") : t("photoP");
+    const notes = ws.filter(function (x) { return x.coachNote; });
+    const n = notes[notes.length - 1];
+    $("wLastNote").innerHTML = n ? '<div class="note"><b>' + t("coachNote") + " · " + W.fmt(n.date, lang) + "</b><br>" + W.esc(n.coachNote) + "</div>" : "";
+  }
+  $("photo").onchange = function () {
+    const f = this.files && this.files[0]; if (!f) return;
+    W.shrink(f, 1000).then(function (url) { photoData = url; $("photoPrev").src = url; $("photoPrev").classList.remove("hide"); $("photoState").textContent = t("photoNew"); });
+  };
+  $("wForm").onsubmit = function (e) {
+    e.preventDefault();
+    if (W.num($("weight").value) == null || W.num($("waist").value) == null) { $("wSaved").textContent = t("needWW"); return; }
+    const d = { date: $("wDate").value || W.iso(), rating: segVal.rating || "" };
+    ["weight", "height", "age", "waist", "hip", "chest", "arm", "thigh", "bodyfat", "muscle", "visceral"].forEach(function (k) { const n = W.num($(k).value); d[k] = n == null ? "" : n; });
+    ["wins", "struggles"].forEach(function (k) { d[k] = $(k).value.trim(); });
+    const body = { action: "weekly", key: key, data: d };
+    if (photoData) body.photo = photoData;
+    send(body, $("wSaved"));
+    photoData = null;
+    setTimeout(function () { $("photoState").textContent = t("photoDone"); }, 300);
+  };
+
+  // ---------- progress ----------
+  function renderProgress() {
+    const ws = data.weekly.slice().sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+    const weeks = W.weeks(data.daily, data.weekly);
+    const first = ws[0] || {}, last = ws[ws.length - 1] || {};
+    const dW = W.num(last.weight) != null && W.num(first.weight) != null ? Math.round((last.weight - first.weight) * 10) / 10 : null;
+    const dWa = W.num(last.waist) != null && W.num(first.waist) != null ? Math.round((last.waist - first.waist) * 10) / 10 : null;
+    const sign = function (v) { return v == null ? "–" : (v > 0 ? "+" : "") + v; };
+    const gain = /naik|gain|tambah/i.test(data.client.goal || "");
+    const cls = function (v) { return v == null || v === 0 ? "" : ((gain ? v > 0 : v < 0) ? "good" : "bad"); };
+    $("pTiles").innerHTML = '<div class="tile"><b class="' + cls(dW) + '">' + sign(dW) + "</b><small>" + t("tWeight") + '</small></div><div class="tile"><b class="' + cls(dWa) + '">' + sign(dWa) + "</b><small>" + t("tWaist") + '</small></div><div class="tile"><b>' + W.streak(data.daily) + "</b><small>" + t("tStreak") + "</small></div>";
+    const pts = function (k) { return ws.map(function (x) { return { x: x.date, y: W.num(x[k]) }; }); };
+    $("cWeight").innerHTML = W.lineChart(pts("weight"), { unit: "", goal: W.num(data.client.goalWeight), goalLabel: lang === "en" ? "goal" : "sasaran", empty: t("noData"), lang: lang, label: t("cWeight") });
+    $("cWaist").innerHTML = W.lineChart(pts("waist"), { color: "#FFD200", empty: t("noData"), lang: lang, label: t("cWaist") });
+    const recent = weeks.slice(-8);
+    const lab = function (w) { return W.fmt(w.monday, lang); };
+    $("cShake").innerHTML = W.barChart(recent.map(function (w) { return { x: lab(w), y: w.shakeDays, label: w.shakeDays + "/7" }; }), { max: 7, target: 7, empty: t("noDaily"), label: t("cShake") });
+    $("cWater").innerHTML = W.barChart(recent.map(function (w) { return { x: lab(w), y: w.avgWater }; }), { dp: 1, target: W.num(data.client.water), color: "#3aa0ff", empty: t("noDaily"), label: t("cWater") });
+    $("cSteps").innerHTML = W.barChart(recent.map(function (w) { return { x: lab(w), y: w.avgSteps, label: w.avgSteps == null ? "–" : (w.avgSteps / 1000).toFixed(1) + "k" }; }), { target: W.num(data.client.steps), color: "#3ecf6e", empty: t("noDaily"), label: t("cSteps") });
+    const body = [["hip", "#ff8a3d"], ["thigh", "#b78cff"], ["arm", "#3aa0ff"], ["chest", "#3ecf6e"]].filter(function (k) { return ws.some(function (x) { return W.num(x[k[0]]) != null; }); });
+    $("cBody").innerHTML = body.length ? body.map(function (k) { return '<div class="sm" style="margin-top:6px"><b>' + t(k[0]) + "</b></div>" + W.lineChart(pts(k[0]), { color: k[1], h: 120, lang: lang }); }).join("") : '<div class="empty">' + t("noData") + "</div>";
+    $("pWeeks").innerHTML = weeks.length ? weeks.slice().reverse().map(function (w) {
+      const c = w.check || {};
+      return '<div class="wk"><b>' + t("wk", { d: W.fmt(w.monday, lang) }) + "</b>" + (c.weight ? ' <span class="mut sm">· ' + c.weight + " kg · " + (c.waist || "–") + " cm</span>" : "") +
+        '<div class="chips"><span class="chip">' + t("days", { n: w.days }) + '</span><span class="chip">' + t("shakeDays", { n: w.shakeDays }) + '</span><span class="chip">' + t("workouts", { n: w.workouts }) + "</span>" +
+        (w.avgWater != null ? '<span class="chip">💧 ' + w.avgWater.toFixed(1) + " L</span>" : "") + (w.avgSteps != null ? '<span class="chip">👣 ' + Math.round(w.avgSteps) + "</span>" : "") + "</div>" +
+        (c.coachNote ? '<div class="note"><b>' + t("coachNote") + "</b><br>" + W.esc(c.coachNote) + "</div>" : "") + "</div>";
+    }).join("") : '<div class="empty">' + t("noDaily") + "</div>";
+  }
+
+  // ---------- install (PWA) ----------
+  function setManifest() {
+    if (!key) return;
+    const base = location.origin + location.pathname.replace(/[^/]*$/, "");
+    const m = { name: "WDT Check-in", short_name: "WDT Check-in", start_url: base + "?k=" + key + (lang === "en" ? "&lang=en" : ""), scope: base, display: "standalone", background_color: "#0b0b0b", theme_color: "#0b0b0b",
+      icons: [{ src: base + "icon-192.png", sizes: "192x192", type: "image/png" }, { src: base + "icon-512.png", sizes: "512x512", type: "image/png", purpose: "any maskable" }] };
+    $("mf").href = "data:application/manifest+json," + encodeURIComponent(JSON.stringify(m));
+    if (location.search.indexOf("k=") < 0) history.replaceState(null, "", "?k=" + key + (lang === "en" ? "&lang=en" : ""));
+  }
+  let deferred = null;
+  window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); deferred = e; showInstall(); });
+  function showInstall() {
+    const standalone = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+    const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    if (standalone || localStorage.getItem("wdtci-noinstall") || (!deferred && !ios) || !data) { $("installCard").classList.add("hide"); return; }
+    $("installCard").innerHTML = '<div class="install"><div class="logo"></div><div><b>' + t("inst") + '</b><div class="sm mut">' + (deferred ? t("instAnd") : t("instIos")) + "</div></div></div>" +
+      '<div class="grid2">' + (deferred ? '<button class="btn y" type="button" id="instGo">' + t("instBtn") + "</button>" : "<span></span>") + '<button class="btn ghost" type="button" id="instNo">' + t("later") + "</button></div>";
+    $("installCard").classList.remove("hide");
+    if ($("instGo")) $("instGo").onclick = function () { deferred.prompt(); deferred.userChoice.then(function () { deferred = null; showInstall(); }); };
+    $("instNo").onclick = function () { localStorage.setItem("wdtci-noinstall", "1"); showInstall(); };
+  }
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function () {});
+
+  start();
+})();
+</script>
+</body>
+</html>
