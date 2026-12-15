@@ -37,6 +37,7 @@ function Wait-Ready($id) {
   throw "Container $id was not ready in time."
 }
 function Get-Page {
+  if ($cfg.fb_page_id -and $cfg.fb_page_token) { return [pscustomobject]@{ id = $cfg.fb_page_id; name = 'Page from config'; access_token = $cfg.fb_page_token; tasks = @('CREATE_CONTENT') } }
   $pages = (Graph GET 'me/accounts' @{ fields = 'id,name,access_token,tasks' }).data
   if ($cfg.fb_page_id) { $pages = @($pages | Where-Object { $_.id -eq $cfg.fb_page_id }) }
   if ($pages.Count -eq 1) { return $pages[0] }
