@@ -1,5 +1,5 @@
 // WDT Check-in: works offline. Network first, cached copy when there is no signal.
-const CACHE = "wdtci-v1";
+const CACHE = "wdtci-v2";
 const SHELL = ["./", "index.html", "app.css", "lib.js", "config.js", "icon-192.png", "icon-512.png", "manifest.webmanifest"];
 self.addEventListener("install", function (e) { e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(SHELL); }).then(function () { return self.skipWaiting(); })); });
 self.addEventListener("activate", function (e) {

@@ -89,6 +89,7 @@
       <button class="btn" type="submit" data-t="saveDay"></button>
       <div class="saved" id="dSaved"></div>
     </form>
+    <p class="center sm"><a href="#" id="howLink" class="hide" data-t="howInstall"></a></p>
   </section>
 
   <!-- WEEKLY -->
@@ -161,50 +162,56 @@
   const W = window.WDT;
   const T = {
     ms: {
-      loginH: "Masukkan kod anda", loginP: "Coach WDT anda akan beri kod 8 huruf anda. Lepas masuk, telefon akan ingat.", code: "Kod check-in", enter: "Masuk", badCode: "Kod tak jumpa. Semak semula atau tanya coach anda.", netErr: "Tiada internet. Cuba lagi sekejap.",
+      loginH: "Masukkan kod you", loginP: "Coach you bagi kod 8 huruf. Masuk sekali je, lepas tu telefon ingat.", code: "Kod", enter: "Masuk", badCode: "Kod tak jumpa. Semak balik, atau tanya coach.", netErr: "Takde internet. Cuba lagi sekejap.",
       tabDaily: "Harian", tabWeekly: "Mingguan", tabProg: "Progress",
-      today: "Hari ini", yesterday: "Semalam", logged: "✓ Dah check-in", notLogged: "Belum check-in",
-      dQuick: "Isi sekurang-kurangnya 3 hari seminggu, 20 saat je. Mealform tetap hantar dalam group macam biasa.", more: "Makan, tenaga & nota (pilihan) ›",
-      dShake: "Shake hari ini", dFoodP: "Kalau nak, tulis ringkas apa anda makan (contoh: nasi separuh + ayam bakar + sayur).", breakfast: "Sarapan", lunch: "Makan tengah hari", dinner: "Makan malam", snacks: "Snek / minuman manis",
-      water: "Air (liter)", waterT: "Sasaran: {n} L", steps: "Langkah", sleep: "Tidur (jam)", workout: "Bersenam hari ini?", workoutPh: "Apa senaman? (contoh: WDT app 30 min)", yes: "Ya", no: "Tidak",
-      energy: "Tenaga (1 = penat, 5 = bertenaga)", hunger: "Lapar (1 = kenyang, 5 = sangat lapar)", notes: "Nota untuk coach", notesPh: "Apa-apa yang coach patut tahu?", saveDay: "Simpan check-in harian",
-      savedOk: "Disimpan ✓", savedQ: "Disimpan dalam telefon. Akan dihantar bila ada internet.",
-      wH: "Check-in mingguan", wP: "Isi seminggu sekali, masa call dengan coach. Ukur pagi, sebelum makan, guna pita ukur yang sama.", wDate: "Tarikh", weight: "Berat (kg)", height: "Tinggi (cm)", age: "Umur",
-      measure: "Ukuran badan (cm)", measureP: "Pinggang: paras pusat. Pinggul: bahagian paling besar.", waist: "Pinggang", hip: "Pinggul", chest: "Dada", arm: "Lengan", thigh: "Peha",
-      inbody: "Ada bacaan InBody / penimbang pintar? (pilihan)", bodyfat: "Lemak %", muscle: "Otot (kg)", visceral: "Lemak viseral",
-      photo: "Gambar progress (depan, badan penuh)", photoP: "Wajib untuk jaminan 30 hari. Gambar hanya coach boleh tengok.", photoDone: "✓ Gambar minggu ini dah dihantar", photoNew: "Gambar baru dipilih",
-      wins: "Apa yang berjaya minggu ni?", struggles: "Apa yang susah minggu ni?", rating: "Minggu ni berapa markah? (1-5)", saveWeek: "Simpan check-in mingguan", needWW: "Isi berat dan pinggang dulu.",
-      nsvH: "Kemenangan selain penimbang", nsvP: "Tekan semua yang betul minggu ni.", nsv_clothes: "👖 Baju/seluar longgar", nsv_energy: "⚡ Lebih bertenaga", nsv_sleep: "😴 Tidur lebih lena", nsv_compliment: "💬 Orang puji", nsv_craving: "🍩 Kurang craving", nsv_strength: "💪 Senaman lebih kuat", nsv_mood: "🙂 Mood lebih baik",
-      coachNote: "Nota coach", cWeight: "Berat (kg)", cWaist: "Pinggang (cm)", cShake: "Hari ada shake (setiap minggu)", cWater: "Purata air sehari (L)", cSteps: "Purata langkah sehari", cBody: "Ukuran lain (cm)", cWeeks: "Minggu demi minggu",
-      tWeight: "kg berat", tWaist: "cm pinggang", tStreak: "hari berturut", noData: "Belum ada data. Isi check-in mingguan pertama.", noDaily: "Belum ada check-in harian.",
-      wk: "Minggu {d}", days: "{n}/7 hari check-in", shakeDays: "shake {n}/7", workouts: "senam {n}x",
-      gH: "Jaminan pinggang 30 hari", gDay: "Hari {d} / 30", gOk: "On track. Syarat: shake setiap hari (hantar mealform dalam group) + check-in mingguan dengan gambar.", gLate: "Check-in mingguan dengan gambar belum cukup. Isi hari ni supaya jaminan kekal.", gCheck: "Check-in mingguan dengan gambar: {c}/{w}.", wkDays: "Minggu ni: {n}/{m} check-in harian", gDone: "30 hari selesai. Coach akan semak pinggang anda masa call.", gNone: "Tarikh mula belum diset oleh coach.",
-      inst: "Pasang app di telefon", instAnd: "Tekan butang ni untuk letak di skrin utama.", instIos: "iPhone: tekan butang Share (kotak anak panah) di Safari, kemudian \"Add to Home Screen\".", instBtn: "Pasang", later: "Nanti",
-      fc: "Kalau konsisten: ~{v} menjelang {d} (anggaran, ikut pace anda sekarang).", fcFlat: "Belum turun minggu ni. Fokus minggu depan: ikut nota coach, dan kita tengok semula masa call.", fcGainFlat: "Belum naik minggu ni. Fokus minggu depan: ikut nota coach.",
-      demo: "MOD DEMO: data hanya dalam telefon ini. Kod contoh DEMO2026."
+      today: "Hari ni", yesterday: "Semalam", logged: "Dah isi", notLogged: "Belum isi",
+      dQuick: "Isi 3 hari seminggu. 20 saat je. Mealform hantar dalam group macam biasa.", more: "Makan, tenaga, nota (tak wajib)",
+      dShake: "Berapa shake hari ni?", dFoodP: "Tulis ringkas. Contoh: nasi separuh, ayam bakar, sayur.", breakfast: "Sarapan", lunch: "Makan tengah hari", dinner: "Makan malam", snacks: "Snek atau air manis",
+      water: "Air (liter)", waterT: "Sasaran {n} L", steps: "Langkah", sleep: "Tidur (jam)", workout: "Senaman hari ni?", workoutPh: "Senaman apa? Contoh: WDT app 30 minit", yes: "Ya", no: "Tak",
+      energy: "Tenaga (1 penat, 5 rasa kuat)", hunger: "Lapar (1 kenyang, 5 lapar sangat)", notes: "Nota untuk coach", notesPh: "Ada apa-apa coach patut tahu?", saveDay: "Simpan",
+      savedOk: "Dah simpan", savedQ: "Dah simpan dalam telefon. Bila ada internet, dia hantar sendiri.",
+      wH: "Check-in mingguan", wP: "Isi seminggu sekali, masa call dengan coach. Ukur waktu pagi, sebelum makan. Guna pita ukur yang sama.", wDate: "Tarikh", weight: "Berat (kg)", height: "Tinggi (cm)", age: "Umur",
+      measure: "Ukuran badan (cm)", measureP: "Pinggang: ukur paras pusat. Pinggul: bahagian paling besar.", waist: "Pinggang", hip: "Pinggul", chest: "Dada", arm: "Lengan", thigh: "Peha",
+      inbody: "Ada nombor InBody? (tak wajib)", bodyfat: "Lemak %", muscle: "Otot (kg)", visceral: "Lemak viseral",
+      photo: "Gambar progress", photoP: "Berdiri depan, nampak badan penuh. Wajib untuk jaminan 30 hari. Coach je boleh tengok.", photoDone: "Gambar minggu ni dah hantar", photoNew: "Gambar dah pilih",
+      wins: "Apa yang menjadi minggu ni?", struggles: "Apa yang susah minggu ni?", rating: "Minggu ni, berapa markah? (1 hingga 5)", saveWeek: "Simpan", needWW: "Isi berat dan pinggang dulu.",
+      nsvH: "Perubahan selain berat", nsvP: "Tekan yang betul untuk you minggu ni.", nsv_clothes: "Seluar longgar", nsv_energy: "Lebih bertenaga", nsv_sleep: "Tidur lebih lena", nsv_compliment: "Orang puji", nsv_craving: "Kurang craving", nsv_strength: "Senaman lebih kuat", nsv_mood: "Mood lebih baik",
+      coachNote: "Nota coach", cWeight: "Berat (kg)", cWaist: "Pinggang (cm)", cShake: "Hari ada shake, setiap minggu", cWater: "Air sehari, purata (L)", cSteps: "Langkah sehari, purata", cBody: "Ukuran lain (cm)", cWeeks: "Setiap minggu",
+      tWeight: "kg berat", tWaist: "cm pinggang", tStreak: "hari berturut", noData: "Belum ada nombor. Isi check-in mingguan dulu.", noDaily: "Belum ada check-in harian.",
+      chipWater: "air ~{v} L", chipSteps: "~{v} langkah", wk: "Minggu {d}", days: "isi {n} hari", shakeDays: "shake {n} hari", workouts: "senaman {n} kali",
+      gH: "Jaminan pinggang 30 hari", gDay: "Hari {d} / 30", gOk: "On track. Syarat dia dua je: shake setiap hari (hantar mealform dalam group), dan check-in mingguan dengan gambar.", gLate: "Check-in mingguan dengan gambar belum cukup. Isi hari ni supaya jaminan you kekal.", gCheck: "Check-in mingguan dengan gambar: {c} daripada {w}.", wkDays: "Minggu ni: {n} daripada {m} check-in", gDone: "Dah 30 hari. Coach semak pinggang you masa call.", gNone: "Coach belum set tarikh mula you.",
+      iH: "Letak app ni kat skrin telefon", iP: "Lepas ni tekan ikon WDT je. Tak payah cari link lagi.", iBtn: "Pasang app", iAnd: "Telefon Android", iIos: "iPhone",
+      a1: "Tekan 3 titik kat atas, sebelah kanan.", a2: "Kalau ada \"Buka dalam Chrome\", tekan. Lepas tu tekan 3 titik sekali lagi.", a3: "Tekan \"Tambah ke skrin utama\" atau \"Install app\". Siap.",
+      i1: "Kalau link buka dalam WhatsApp, tekan ikon kompas atau \"Buka dalam Safari\".", i2: "Tekan butang Share kat bawah. Dia kotak dengan anak panah ke atas.", i3: "Tekan \"Add to Home Screen\", lepas tu \"Add\". Siap.",
+      iEasy: "Susah? Takpe. Tekan je link dalam WhatsApp setiap kali nak isi. Atau minta coach tolong masa call.", later: "Nanti", howInstall: "Cara letak app kat skrin telefon",
+      fc: "Kalau konsisten, ~{v} pada {d}. Ni anggaran ikut pace you sekarang. Hasil setiap orang berbeza.", fcFlat: "Minggu ni belum turun. Ikut nota coach, kita tengok sama-sama masa call.", fcGainFlat: "Minggu ni belum naik. Ikut nota coach, kita tengok masa call.",
+      demo: "DEMO: nombor simpan dalam telefon ni je. Kod contoh DEMO2026."
     },
     en: {
-      loginH: "Enter your code", loginP: "Your WDT coach will give you your 8-letter code. Your phone remembers it after this.", code: "Check-in code", enter: "Enter", badCode: "Code not found. Check it again or ask your coach.", netErr: "No internet. Try again in a moment.",
+      loginH: "Enter your code", loginP: "Your coach gives you an 8-letter code. You only enter it once. Your phone remembers it.", code: "Code", enter: "Enter", badCode: "Code not found. Check it, or ask your coach.", netErr: "No internet. Try again in a minute.",
       tabDaily: "Daily", tabWeekly: "Weekly", tabProg: "Progress",
-      today: "Today", yesterday: "Yesterday", logged: "✓ Checked in", notLogged: "Not checked in yet",
-      dQuick: "Fill this in at least 3 days a week, it takes 20 seconds. Keep sending your mealform in the group as usual.", more: "Meals, energy & note (optional) ›",
-      dShake: "Shakes today", dFoodP: "If you like, note briefly what you ate (e.g. half rice + grilled chicken + veg).", breakfast: "Breakfast", lunch: "Lunch", dinner: "Dinner", snacks: "Snacks / sweet drinks",
-      water: "Water (litres)", waterT: "Target: {n} L", steps: "Steps", sleep: "Sleep (hours)", workout: "Worked out today?", workoutPh: "What workout? (e.g. WDT app 30 min)", yes: "Yes", no: "No",
-      energy: "Energy (1 = tired, 5 = great)", hunger: "Hunger (1 = full, 5 = very hungry)", notes: "Note for your coach", notesPh: "Anything your coach should know?", saveDay: "Save daily check-in",
-      savedOk: "Saved ✓", savedQ: "Saved on your phone. It will send when you are back online.",
-      wH: "Weekly check-in", wP: "Fill this once a week, during your call with your coach. Measure in the morning, before eating, with the same tape.", wDate: "Date", weight: "Weight (kg)", height: "Height (cm)", age: "Age",
-      measure: "Body measurements (cm)", measureP: "Waist: at the belly button. Hips: the widest part.", waist: "Waist", hip: "Hips", chest: "Chest", arm: "Arm", thigh: "Thigh",
-      inbody: "Have an InBody / smart scale reading? (optional)", bodyfat: "Body fat %", muscle: "Muscle (kg)", visceral: "Visceral fat",
-      photo: "Progress photo (front, full body)", photoP: "Needed for the 30-day guarantee. Only your coach can see it.", photoDone: "✓ This week's photo is sent", photoNew: "New photo selected",
-      wins: "What went well this week?", struggles: "What was hard this week?", rating: "Rate your week (1-5)", saveWeek: "Save weekly check-in", needWW: "Fill in weight and waist first.",
-      nsvH: "Wins beyond the scale", nsvP: "Tap everything that's true this week.", nsv_clothes: "👖 Clothes looser", nsv_energy: "⚡ More energy", nsv_sleep: "😴 Sleeping better", nsv_compliment: "💬 Got a compliment", nsv_craving: "🍩 Fewer cravings", nsv_strength: "💪 Stronger workouts", nsv_mood: "🙂 Better mood",
-      coachNote: "Coach's note", cWeight: "Weight (kg)", cWaist: "Waist (cm)", cShake: "Days with a shake (per week)", cWater: "Average water a day (L)", cSteps: "Average steps a day", cBody: "Other measurements (cm)", cWeeks: "Week by week",
-      tWeight: "kg weight", tWaist: "cm waist", tStreak: "day streak", noData: "No data yet. Fill in your first weekly check-in.", noDaily: "No daily check-ins yet.",
-      wk: "Week of {d}", days: "{n}/7 days checked in", shakeDays: "shake {n}/7", workouts: "workouts {n}x",
-      gH: "30-day waist guarantee", gDay: "Day {d} / 30", gOk: "On track. The rules: a shake every day (send your mealform in the group) + a weekly check-in with a photo.", gLate: "A weekly check-in with a photo is missing. Fill it in today to keep the guarantee.", gCheck: "Weekly check-ins with photo: {c}/{w}.", wkDays: "This week: {n}/{m} daily check-ins", gDone: "30 days done. Your coach will check your waist on the call.", gNone: "Your coach hasn't set your start date yet.",
-      inst: "Install the app on your phone", instAnd: "Tap this button to put it on your home screen.", instIos: "iPhone: tap the Share button (box with arrow) in Safari, then \"Add to Home Screen\".", instBtn: "Install", later: "Later",
-      fc: "If you stay consistent: ~{v} by {d} (estimate, based on your pace so far).", fcFlat: "No drop this week. Next week's focus: follow your coach's note, and we'll review it on the call.", fcGainFlat: "No gain this week. Next week's focus: follow your coach's note.",
-      demo: "DEMO MODE: data stays on this phone only. Sample code DEMO2026."
+      today: "Today", yesterday: "Yesterday", logged: "Done", notLogged: "Not filled in yet",
+      dQuick: "Fill this in 3 days a week. It takes 20 seconds. Keep sending your mealform in the group.", more: "Meals, energy, note (optional)",
+      dShake: "How many shakes today?", dFoodP: "Keep it short. Example: half rice, grilled chicken, veg.", breakfast: "Breakfast", lunch: "Lunch", dinner: "Dinner", snacks: "Snacks or sweet drinks",
+      water: "Water (litres)", waterT: "Target {n} L", steps: "Steps", sleep: "Sleep (hours)", workout: "Did you work out today?", workoutPh: "What did you do? Example: WDT app 30 min", yes: "Yes", no: "No",
+      energy: "Energy (1 tired, 5 strong)", hunger: "Hunger (1 full, 5 very hungry)", notes: "Note for your coach", notesPh: "Anything your coach should know?", saveDay: "Save",
+      savedOk: "Saved", savedQ: "Saved on your phone. It sends by itself when you're back online.",
+      wH: "Weekly check-in", wP: "Fill this in once a week, during your call with your coach. Measure in the morning, before you eat. Use the same tape every time.", wDate: "Date", weight: "Weight (kg)", height: "Height (cm)", age: "Age",
+      measure: "Body measurements (cm)", measureP: "Waist: at your belly button. Hips: the widest part.", waist: "Waist", hip: "Hips", chest: "Chest", arm: "Arm", thigh: "Thigh",
+      inbody: "Got InBody numbers? (optional)", bodyfat: "Body fat %", muscle: "Muscle (kg)", visceral: "Visceral fat",
+      photo: "Progress photo", photoP: "Stand facing the camera, full body in the photo. You need it for the 30-day guarantee. Only your coach sees it.", photoDone: "This week's photo is sent", photoNew: "Photo picked",
+      wins: "What went well this week?", struggles: "What was hard this week?", rating: "Score your week (1 to 5)", saveWeek: "Save", needWW: "Fill in your weight and waist first.",
+      nsvH: "Changes besides your weight", nsvP: "Tap the ones that are true for you this week.", nsv_clothes: "Pants feel looser", nsv_energy: "More energy", nsv_sleep: "Sleeping better", nsv_compliment: "Got a compliment", nsv_craving: "Fewer cravings", nsv_strength: "Stronger workouts", nsv_mood: "Better mood",
+      coachNote: "Coach's note", cWeight: "Weight (kg)", cWaist: "Waist (cm)", cShake: "Days with a shake, each week", cWater: "Water a day, average (L)", cSteps: "Steps a day, average", cBody: "Other measurements (cm)", cWeeks: "Each week",
+      tWeight: "kg weight", tWaist: "cm waist", tStreak: "days in a row", noData: "No numbers yet. Fill in your first weekly check-in.", noDaily: "No daily check-ins yet.",
+      chipWater: "water ~{v} L", chipSteps: "~{v} steps", wk: "Week of {d}", days: "filled in {n} days", shakeDays: "shake on {n} days", workouts: "{n} workouts",
+      gH: "30-day waist guarantee", gDay: "Day {d} / 30", gOk: "On track. There are 2 rules: a shake every day (send your mealform in the group), and a weekly check-in with a photo.", gLate: "A weekly check-in with a photo is missing. Fill it in today to keep your guarantee.", gCheck: "Weekly check-ins with photo: {c} of {w}.", wkDays: "This week: {n} of {m} check-ins", gDone: "30 days done. Your coach checks your waist on the call.", gNone: "Your coach hasn't set your start date yet.",
+      iH: "Put this app on your home screen", iP: "Then you just tap the WDT icon. No more looking for the link.", iBtn: "Install app", iAnd: "Android phone", iIos: "iPhone",
+      a1: "Tap the 3 dots at the top right.", a2: "If you see \"Open in Chrome\", tap it. Then tap the 3 dots again.", a3: "Tap \"Add to Home screen\" or \"Install app\". Done.",
+      i1: "If the link opened inside WhatsApp, tap the compass icon or \"Open in Safari\".", i2: "Tap the Share button at the bottom. It's a box with an arrow pointing up.", i3: "Tap \"Add to Home Screen\", then \"Add\". Done.",
+      iEasy: "Too hard? That's fine. Just tap the link in WhatsApp each time. Or ask your coach to help on your call.", later: "Later", howInstall: "How to put the app on your home screen",
+      fc: "If you stay consistent, ~{v} by {d}. This is an estimate based on your pace so far. Results differ for everyone.", fcFlat: "No drop this week. Follow your coach's note, and we'll look at it together on the call.", fcGainFlat: "No gain this week. Follow your coach's note, and we'll look at it on the call.",
+      demo: "DEMO: numbers stay on this phone only. Sample code DEMO2026."
     }
   };
   const qs = new URLSearchParams(location.search);
@@ -224,7 +231,7 @@
     $("langBtn").textContent = lang === "en" ? "BM" : "EN";
     if (W.DEMO) { $("demoBar").textContent = t("demo"); $("demoBar").classList.remove("hide"); }
     buildSegs();
-    if (data) renderAll();
+    if (data) { renderAll(); showInstall(); }
   }
   $("langBtn").onclick = function () { lang = lang === "en" ? "ms" : "en"; localStorage.setItem("wdtci-lang", lang); applyLang(); setManifest(); };
 
@@ -422,7 +429,7 @@
     const pts = function (k) { return ws.map(function (x) { return { x: x.date, y: W.num(x[k]) }; }); };
     const fw = W.forecast(ws, "weight", { gain: gain, goal: W.num(data.client.goalWeight), cap: gain ? 0.5 : 1 });
     const fwa = gain ? { why: "gain" } : W.forecast(ws, "waist", { cap: 1 });
-    const fcTxt = function (f, u) { return f.w8 ? '<span style="color:var(--yel)">' + W.esc(t("fc", { v: f.w8.y + " " + u, d: W.fmt(f.w8.x, lang) })) + "</span>" : f.why === "flat" ? '<span class="mut">' + W.esc(gain ? t("fcGainFlat") : t("fcFlat")) + "</span>" : ""; };
+    const fcTxt = function (f, u) { return f.w8 ? '<span class="ftxt" style="display:block">' + W.esc(t("fc", { v: f.w8.y + " " + u, d: W.fmt(f.w8.x, lang) })) + "</span>" : f.why === "flat" ? '<span class="ftxt" style="display:block">' + W.esc(gain ? t("fcGainFlat") : t("fcFlat")) + "</span>" : ""; };
     $("fWeight").innerHTML = fcTxt(fw, "kg"); $("fWaist").innerHTML = fwa.why === "gain" ? "" : fcTxt(fwa, "cm");
     $("cWeight").innerHTML = W.lineChart(pts("weight"), { proj: fw, unit: "", goal: W.num(data.client.goalWeight), goalLabel: lang === "en" ? "goal" : "sasaran", empty: t("noData"), lang: lang, label: t("cWeight") });
     $("cWaist").innerHTML = W.lineChart(pts("waist"), { proj: fwa, color: "#FFD200", empty: t("noData"), lang: lang, label: t("cWaist") });
@@ -437,7 +444,7 @@
       const c = w.check || {};
       return '<div class="wk"><b>' + t("wk", { d: W.fmt(w.monday, lang) }) + "</b>" + (c.weight ? ' <span class="mut sm">· ' + c.weight + " kg · " + (c.waist || "–") + " cm</span>" : "") +
         '<div class="chips"><span class="chip">' + t("days", { n: w.days }) + '</span><span class="chip">' + t("shakeDays", { n: w.shakeDays }) + '</span><span class="chip">' + t("workouts", { n: w.workouts }) + "</span>" +
-        (w.avgWater != null ? '<span class="chip">💧 ' + w.avgWater.toFixed(1) + " L</span>" : "") + (w.avgSteps != null ? '<span class="chip">👣 ' + Math.round(w.avgSteps) + "</span>" : "") + "</div>" +
+        (w.avgWater != null ? '<span class="chip">' + t("chipWater", { v: w.avgWater.toFixed(1) }) + "</span>" : "") + (w.avgSteps != null ? '<span class="chip">' + t("chipSteps", { v: Math.round(w.avgSteps) }) + "</span>" : "") + "</div>" +
         (c.nsv ? '<div class="chips">' + String(c.nsv).split(",").filter(Boolean).map(function (k) { return '<span class="chip" style="border-color:#5a4a00">' + W.esc(t("nsv_" + k)) + "</span>"; }).join("") + "</div>" : "") +
         (c.coachNote ? '<div class="note"><b>' + t("coachNote") + "</b><br>" + W.esc(c.coachNote) + "</div>" : "") + "</div>";
     }).join("") : '<div class="empty">' + t("noDaily") + "</div>";
@@ -454,16 +461,39 @@
   }
   let deferred = null;
   window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); deferred = e; showInstall(); });
-  function showInstall() {
+  const ICON = {
+    dots: '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>',
+    chrome: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M14 3h7v7M21 3l-9 9"/></svg>',
+    add: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg>',
+    compass: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>',
+    share: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5v10h14V11h-1"/></svg>'
+  };
+  let showOther = false;
+  function steps(list) {
+    return '<ol style="list-style:none;padding:0;margin:12px 0 0">' + list.map(function (x, i) {
+      return '<li style="display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)"><b style="flex:none;width:28px;height:28px;border-radius:50%;background:var(--yel);color:#000;display:grid;place-items:center;font-size:14px">' + (i + 1) + '</b><span style="flex:none;color:var(--yel)">' + ICON[x[0]] + '</span><span style="font-size:15px">' + W.esc(t(x[1])) + "</span></li>";
+    }).join("") + "</ol>";
+  }
+  function showInstall(force) {
     const standalone = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone;
-    const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
-    if (standalone || localStorage.getItem("wdtci-noinstall") || (!deferred && !ios) || !data) { $("installCard").classList.add("hide"); return; }
-    $("installCard").innerHTML = '<div class="install"><div class="logo"></div><div><b>' + t("inst") + '</b><div class="sm mut">' + (deferred ? t("instAnd") : t("instIos")) + "</div></div></div>" +
-      '<div class="grid2">' + (deferred ? '<button class="btn y" type="button" id="instGo">' + t("instBtn") + "</button>" : "<span></span>") + '<button class="btn ghost" type="button" id="instNo">' + t("later") + "</button></div>";
+    $("howLink").classList.toggle("hide", !!standalone || !data);
+    if (standalone || !data || (localStorage.getItem("wdtci-noinstall") && !force)) { $("installCard").classList.add("hide"); return; }
+    const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    const AND = [["dots", "a1"], ["chrome", "a2"], ["add", "a3"]], IOS = [["compass", "i1"], ["share", "i2"], ["add", "i3"]];
+    let h = '<div class="install"><div class="logo"></div><div><b style="font-size:17px">' + t("iH") + '</b><div class="sm mut">' + t("iP") + "</div></div></div>";
+    if (deferred) h += '<button class="btn y" type="button" id="instGo">' + t("iBtn") + "</button>";
+    else {
+      h += '<div class="sm" style="margin-top:14px;font-weight:700">' + (ios ? t("iIos") : t("iAnd")) + "</div>" + steps(ios ? IOS : AND);
+      h += '<p class="sm" style="margin:8px 0 0"><a href="#" id="instOther">' + (ios ? t("iAnd") : t("iIos")) + " ›</a></p>" + (showOther ? steps(ios ? AND : IOS) : "");
+    }
+    h += '<p class="sm mut" style="margin:14px 0 0">' + t("iEasy") + '</p><button class="btn ghost" type="button" id="instNo">' + t("later") + "</button>";
+    $("installCard").innerHTML = h;
     $("installCard").classList.remove("hide");
     if ($("instGo")) $("instGo").onclick = function () { deferred.prompt(); deferred.userChoice.then(function () { deferred = null; showInstall(); }); };
+    if ($("instOther")) $("instOther").onclick = function (e) { e.preventDefault(); showOther = !showOther; showInstall(true); };
     $("instNo").onclick = function () { localStorage.setItem("wdtci-noinstall", "1"); showInstall(); };
   }
+  $("howLink").onclick = function (e) { e.preventDefault(); localStorage.removeItem("wdtci-noinstall"); showInstall(true); $("installCard").scrollIntoView({ behavior: "smooth" }); };
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function () {});
 
   start();

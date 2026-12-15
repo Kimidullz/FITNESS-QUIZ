@@ -63,9 +63,7 @@
       <button class="pill hide" id="teamBtn" type="button" data-t="team"></button>
       <button class="pill" id="addBtn" type="button" data-t="add" style="background:var(--red);border-color:var(--red)"></button>
     </div>
-    <div class="card hi hide" id="chase"></div>
-    <div class="card hide" id="attn" style="border-color:#5a1a1a;background:linear-gradient(160deg,#2a0c0c,#161616 60%)"></div>
-    <div class="card hide" id="renew" style="border-color:#1d4a2c;background:linear-gradient(160deg,#0c2414,#161616 60%)"></div>
+    <div class="card hide" id="todo"></div>
     <div class="list" id="list"></div>
   </div>
 
@@ -138,72 +136,74 @@
   const W = window.WDT;
   const T = {
     ms: {
-      sub: "Progress klien", pinH: "Coach sahaja", pin: "PIN coach", enter: "Masuk", badPin: "PIN salah.", netErr: "Tak dapat sambung. Cuba lagi.",
+      sub: "Progress klien", pinH: "Untuk coach je", pin: "PIN coach", enter: "Masuk", badPin: "PIN salah.", netErr: "Tak dapat sambung. Cuba lagi.",
       search: "Cari nama klien", all: "Semua", add: "+ Klien baru", addH: "Klien baru", editH: "Edit klien",
-      name: "Nama", coach: "Coach", start: "Tarikh mula program", sex: "Jantina", m: "Lelaki", f: "Perempuan", age: "Umur", height: "Tinggi (cm)", goalWeight: "Berat sasaran (kg)", kcal: "Kalori sasaran", protein: "Protein sasaran (g)", waterT: "Air sasaran (L)", stepsT: "Langkah sasaran", active: "Aktif", yes: "Ya", no: "Tidak",
-      goal: "Matlamat", goalPh: "Contoh: turun 5kg, pinggang -6cm", pnote: "Nota peribadi (klien tak nampak)", pnotePh: "Produk, alahan, waktu kerja...", cancel: "Batal", save: "Simpan",
-      created: "Klien dibuat. Hantar link ni kepada klien (WhatsApp):", copy: "Salin link", copied: "Disalin ✓", wa: "Hantar di WhatsApp", linkEn: "Link versi English",
-      waMsg: "Hai {n}! Ni app check-in WDT anda. Buka link ni, kemudian tekan \"Add to Home Screen\" supaya ia jadi app di telefon:\n{l}\n\nKod anda: {k}\nIsi check-in harian setiap malam (shake, makan, air, langkah) dan check-in mingguan masa call dengan coach.",
-      back: "‹ Semua klien", lastIn: "Check-in terakhir", never: "belum pernah", daysAgo: "{n} hari lepas", today: "hari ini",
-      day: "Hari {d}/30", onTrack: "On track", offTrack: "Tak on track", streak: "{n} hari berturut", thisWeek: "Minggu ni: {n}/7 hari, shake {s}/7",
-      wt: "Berat", waist: "Pinggang", charts: "Graf", weekSel: "Check-in harian minggu", weeklyH: "Check-in mingguan", noteH: "Nota coach untuk minggu ini (klien nampak)", noteSave: "Simpan nota", noteSaved: "Nota disimpan ✓",
-      prepH: "Ringkasan untuk call", photo: "gambar", none: "Tiada data lagi.", edit: "Edit profil", link: "Link klien",
-      thDate: "Tarikh", thShake: "Shake", thFood: "Makan", thWater: "Air", thSteps: "Langkah", thWo: "Senam", thSleep: "Tidur", thEn: "Tenaga/Lapar", thNote: "Nota",
-      thW: "Berat", thWa: "Pinggang", thigh: "Peha", arm: "Lengan", chest: "Dada", thHip: "Pinggul", thBody: "Dada/Lengan/Peha", thIb: "Lemak%/Otot", thWins: "Berjaya / Susah", thRate: "Markah",
-      prep: "{n} · {c}\nMinggu {wk}: check-in {d}/7 hari, shake {s}/7 hari, senam {wo}x, air purata {wa} L, langkah purata {st}.\nBerat {w0} → {w1} kg ({dw}). Pinggang {p0} → {p1} cm ({dp}).\nTerakhir isi: {last}.\nTanya: {ask}",
-      askHard: "apa yang susah minggu ni", askShake: "kenapa ada hari tak ambil shake", askWater: "macam mana nak tambah air", askCheck: "boleh isi check-in setiap malam?",
-      logout: "Keluar", team: "Team coach", teamP: "Setiap coach ada PIN sendiri dan hanya nampak klien mereka. Admin nampak semua.", addCoach: "Tambah coach", role: "Peranan", roleCoach: "Coach (klien sendiri je)", roleAdmin: "Admin (nampak semua)", roleP: "Pilih Admin hanya untuk orang yang patut nampak SEMUA klien (contoh Coach Zara).", addCoachBtn: "Tambah coach & buat PIN",
-      coachMade: "Coach ditambah. Hantar mesej ni kepada {n} (WhatsApp):", exists: "Nama ni dah ada.", newPin: "PIN baru", disable: "Nyahaktif", enable: "Aktifkan", inactive: "tak aktif", clientsN: "{n} klien", pinLabel: "PIN",
-      coachMsg: "Hai {n}! Ni page coach WDT Check-in untuk klien anda:\n{l}\n\nPIN anda: {p}\n(Jangan kongsi PIN ni.) Tekan \"+ Klien baru\" untuk buat link check-in setiap klien.",
+      name: "Nama", coach: "Coach", start: "Tarikh mula program", sex: "Jantina", m: "Lelaki", f: "Perempuan", age: "Umur", height: "Tinggi (cm)", goalWeight: "Berat sasaran (kg)", kcal: "Kalori sasaran", protein: "Protein sasaran (g)", waterT: "Air sasaran (L)", stepsT: "Langkah sasaran", active: "Aktif", yes: "Ya", no: "Tak",
+      goal: "Matlamat", goalPh: "Contoh: turun 5kg, pinggang kurang 6cm", pnote: "Nota peribadi (klien tak nampak)", pnotePh: "Produk, alahan, waktu kerja", cancel: "Batal", save: "Simpan",
+      created: "Klien dah masuk. Hantar mesej ni kat WhatsApp klien:", copy: "Salin mesej", copied: "Dah salin", wa: "Hantar kat WhatsApp", linkEn: "Tukar ke versi English",
+      waMsg: "Hai {n}, ni app check-in WDT you.\n\n1. Tekan link ni: {l}\n2. Tekan lama mesej ni, pilih bintang (star). Senang cari nanti.\n\nTak payah download apa-apa. Isi 3 hari seminggu, 20 saat je. Kod you: {k}",
+      back: "‹ Semua klien", lastIn: "Isi terakhir", never: "belum pernah", daysAgo: "{n} hari lepas", today: "hari ni",
+      day: "Hari {d}/30", onTrack: "On track", offTrack: "Tak on track", streak: "{n} hari berturut", thisWeek: "Minggu ni: {n} hari, shake {s} hari",
+      wt: "Berat", waist: "Pinggang", charts: "Graf", weekSel: "Check-in harian, minggu", weeklyH: "Check-in mingguan", noteH: "Nota coach minggu ni (klien nampak)", noteSave: "Simpan nota", noteSaved: "Nota dah simpan",
+      prepH: "Ringkasan untuk call", photo: "gambar", none: "Belum ada nombor.", edit: "Edit", link: "Link klien",
+      thDate: "Tarikh", thShake: "Shake", thFood: "Makan", thWater: "Air", thSteps: "Langkah", thWo: "Senaman", thSleep: "Tidur", thEn: "Tenaga, lapar", thNote: "Nota",
+      thW: "Berat", thWa: "Pinggang", thigh: "Peha", arm: "Lengan", chest: "Dada", thHip: "Pinggul", thBody: "Dada, lengan, peha", thIb: "Lemak %, otot", thWins: "Menjadi, susah", thRate: "Markah",
+      prep: "{n}, {c}\nMinggu {wk}: isi {d} hari, shake {s} hari, senaman {wo} kali, air ~{wa} L sehari, langkah ~{st} sehari.\nBerat {w0} jadi {w1} kg ({dw}). Pinggang {p0} jadi {p1} cm ({dp}).\nIsi terakhir: {last}.\nTanya: {ask}",
+      askHard: "apa yang susah minggu ni", askShake: "kenapa ada hari takde shake", askWater: "macam mana nak tambah air", askCheck: "boleh isi 3 hari seminggu",
+      logout: "Keluar", team: "Team coach", teamP: "Setiap coach ada PIN sendiri. Dia nampak klien dia je. Admin nampak semua.", addCoach: "Tambah coach", role: "Peranan", roleCoach: "Coach (klien sendiri je)", roleAdmin: "Admin (nampak semua)", roleP: "Pilih Admin untuk orang yang patut nampak SEMUA klien je, contoh Coach Zara.", addCoachBtn: "Tambah coach, buat PIN",
+      coachMade: "Coach dah masuk. Hantar mesej ni kat WhatsApp {n}:", exists: "Nama ni dah ada.", newPin: "PIN baru", disable: "Tutup", enable: "Buka", inactive: "tutup", clientsN: "{n} klien", pinLabel: "PIN",
+      coachMsg: "Hai {n}, ni page coach WDT Check-in untuk klien you:\n{l}\n\nPIN you: {p}\nJangan kongsi PIN ni. Tekan \"+ Klien baru\" untuk buat link setiap klien.",
       admin: "admin",
-      end: "Tarikh tamat program", m1: "1 bln", m2: "2 bln", m3: "3 bln", m4: "4 bln", endsIn: "tamat {d}",
-      renewH: "Renewal call", renewP: "Program hampir tamat. Call mereka dengan kad progress, tunjuk hasil, tawar sambung.", renewLeft: "{n} hari lagi", renewToday: "tamat hari ini", renewPast: "dah tamat {n} hari", openC: "Buka",
-      remR: "Hai {n}! Coach {c} ni 😊 Program anda tinggal {d} hari. Jom set call 15 minit, kita tengok progress anda sama-sama dan plan langkah seterusnya. Bila free?",
-      attnH: "Perlu perhatian", attnP: "Klien ni mungkin nak putus asa. Call atau mesej dulu sebelum terlambat.",
-      a_up2: "berat naik 2 minggu berturut", a_rating: "markah minggu {r}/5", a_sleep: "tidur purata {v}j", a_hunger: "selalu lapar ({v}/5)", a_energy: "tenaga rendah ({v}/5)",
-      nsvT: "Menang", nsv_clothes: "baju longgar", nsv_energy: "lebih bertenaga", nsv_sleep: "tidur lena", nsv_compliment: "orang puji", nsv_craving: "kurang craving", nsv_strength: "lebih kuat", nsv_mood: "mood baik",
-      dashCoach: "Coach", dashActive: "Klien aktif", dashRate: "Isi ≥3x minggu lepas", dashWaist: "Purata pinggang", dashWeight: "Purata berat", dashChase: "Belum isi", dashAttn: "Perhatian", dashRenew: "Renewal",
-      phone: "WhatsApp klien (peribadi)", chaseH: "Belum isi · perlu mesej", chaseP: "Tekan WhatsApp untuk hantar peringatan yang dah siap ditulis.", chaseD: "{n} hari tak isi harian", chaseW: "check-in mingguan lewat", chaseNone: "belum pernah isi",
-      remD: "Hai {n}! Coach {c} ni 😊 Dah {d} hari tak nampak check-in harian dalam app. Ambil 20 saat je untuk isi hari ni ya (shake, air, langkah):\n{l}",
-      remN: "Hai {n}! Coach {c} ni 😊 Belum nampak check-in pertama anda dalam app. Buka link ni, tekan \"Add to Home Screen\", dan isi hari ni (20 saat je):\n{l}",
-      remW: "Hai {n}! Coach {c} ni 😊 Jom isi check-in mingguan (berat, pinggang + gambar), kita tengok progress sama-sama:\n{l}",
-      wkMin: "Minggu ni: {n}/{m} check-in", card: "Kad progress", backClient: "‹ Balik ke klien", cardH: "Kad progress mingguan", cardP: "Hantar kepada klien dalam WhatsApp. Kalau nak post sebagai testimoni, minta izin klien dulu.", focus: "Fokus minggu depan (keluar bila belum ada anggaran)", focusDef: "Shake setiap hari + jalan 15 minit lepas makan",
-      share: "Kongsi", download: "Muat turun",
-      demo: "MOD DEMO: data hanya dalam browser ni. PIN demo: Kimi 1234 (admin), Zara 1111, Mel 2222. Klien contoh DEMO2026."
+      startW: "mula", end: "Tarikh habis program", m1: "1 bln", m2: "2 bln", m3: "3 bln", m4: "4 bln", endsIn: "habis {d}",
+      todoH: "Perlu buat hari ni ({n})",
+      renewH: "Renewal call", renewLeft: "tinggal {n} hari", renewToday: "habis hari ni", renewPast: "dah habis {n} hari", openC: "Buka",
+      remR: "Hai {n}, Coach {c} ni. Program you tinggal {d} hari. Jom set call 15 minit. Kita tengok progress you, lepas tu plan langkah seterusnya. Bila you free?",
+      attnH: "Perlu perhatian",
+      a_up2: "berat naik 2 minggu berturut", a_rating: "markah minggu {r}/5", a_sleep: "tidur ~{v} jam", a_hunger: "selalu lapar ({v}/5)", a_energy: "tenaga rendah ({v}/5)",
+      nsvT: "Perubahan", nsv_clothes: "seluar longgar", nsv_energy: "lebih bertenaga", nsv_sleep: "tidur lena", nsv_compliment: "orang puji", nsv_craving: "kurang craving", nsv_strength: "lebih kuat", nsv_mood: "mood baik",
+      dashCoach: "Coach", dashActive: "Klien aktif", dashRate: "Isi 3x minggu lepas", dashWaist: "Pinggang, purata", dashWeight: "Berat, purata", dashChase: "Belum isi", dashAttn: "Perhatian", dashRenew: "Renewal",
+      phone: "WhatsApp klien (peribadi)", chaseH: "Belum isi", chaseD: "{n} hari tak isi", chaseW: "check-in mingguan lewat", chaseNone: "belum pernah isi",
+      remD: "Hai {n}, Coach {c} ni. Dah {d} hari saya tak nampak check-in you. Isi hari ni ya, 20 saat je:\n{l}",
+      remN: "Hai {n}, Coach {c} ni. Saya belum nampak check-in pertama you. Tekan link ni, isi hari ni. 20 saat je:\n{l}",
+      remW: "Hai {n}, Coach {c} ni. Masa untuk check-in mingguan: berat, pinggang dan gambar. Lepas tu kita tengok progress sama-sama:\n{l}",
+      wkMin: "Minggu ni: {n} daripada {m}", card: "Kad progress", backClient: "‹ Balik ke klien", cardH: "Kad progress mingguan", cardP: "Hantar kat klien dalam WhatsApp. Nak post sebagai testimoni? Minta izin klien dulu.", focus: "Fokus minggu depan (keluar bila belum ada anggaran)", focusDef: "Shake setiap hari, jalan 15 minit lepas makan",
+      share: "Kongsi", download: "Simpan gambar",
+      demo: "DEMO: nombor simpan dalam browser ni je. PIN demo: Kimi 1234 (admin), Zara 1111, Mel 2222. Klien contoh DEMO2026."
     },
     en: {
       sub: "Client progress", pinH: "Coaches only", pin: "Coach PIN", enter: "Enter", badPin: "Wrong PIN.", netErr: "Can't connect. Try again.",
       search: "Search client name", all: "All", add: "+ New client", addH: "New client", editH: "Edit client",
       name: "Name", coach: "Coach", start: "Program start date", sex: "Sex", m: "Male", f: "Female", age: "Age", height: "Height (cm)", goalWeight: "Goal weight (kg)", kcal: "Calorie target", protein: "Protein target (g)", waterT: "Water target (L)", stepsT: "Step target", active: "Active", yes: "Yes", no: "No",
-      goal: "Goal", goalPh: "E.g. lose 5kg, waist -6cm", pnote: "Private note (client can't see)", pnotePh: "Products, allergies, work hours...", cancel: "Cancel", save: "Save",
-      created: "Client created. Send this link to the client (WhatsApp):", copy: "Copy link", copied: "Copied ✓", wa: "Send on WhatsApp", linkEn: "English version link",
-      waMsg: "Hi {n}! Here's your WDT check-in app. Open this link, then tap \"Add to Home Screen\" so it becomes an app on your phone:\n{l}\n\nYour code: {k}\nFill in the daily check-in every night (shake, meals, water, steps) and the weekly check-in during your call with your coach.",
-      back: "‹ All clients", lastIn: "Last check-in", never: "never", daysAgo: "{n} days ago", today: "today",
-      day: "Day {d}/30", onTrack: "On track", offTrack: "Off track", streak: "{n}-day streak", thisWeek: "This week: {n}/7 days, shake {s}/7",
-      wt: "Weight", waist: "Waist", charts: "Charts", weekSel: "Daily check-ins, week of", weeklyH: "Weekly check-ins", noteH: "Coach note for this week (client sees it)", noteSave: "Save note", noteSaved: "Note saved ✓",
-      prepH: "Call summary", photo: "photo", none: "No data yet.", edit: "Edit profile", link: "Client link",
-      thDate: "Date", thShake: "Shake", thFood: "Food", thWater: "Water", thSteps: "Steps", thWo: "Workout", thSleep: "Sleep", thEn: "Energy/Hunger", thNote: "Note",
-      thW: "Weight", thWa: "Waist", thigh: "Thigh", arm: "Arm", chest: "Chest", thHip: "Hips", thBody: "Chest/Arm/Thigh", thIb: "Fat%/Muscle", thWins: "Wins / Struggles", thRate: "Rating",
-      prep: "{n} · {c}\nWeek of {wk}: checked in {d}/7 days, shake {s}/7 days, workouts {wo}x, avg water {wa} L, avg steps {st}.\nWeight {w0} → {w1} kg ({dw}). Waist {p0} → {p1} cm ({dp}).\nLast check-in: {last}.\nAsk: {ask}",
-      askHard: "what was hard this week", askShake: "why some days had no shake", askWater: "how to drink more water", askCheck: "can you check in every night?",
-      logout: "Log out", team: "Coach team", teamP: "Each coach has their own PIN and only sees their own clients. Admins see everyone.", addCoach: "Add a coach", role: "Role", roleCoach: "Coach (own clients only)", roleAdmin: "Admin (sees everyone)", roleP: "Pick Admin only for someone who should see ALL clients (e.g. Coach Zara).", addCoachBtn: "Add coach & make PIN",
-      coachMade: "Coach added. Send this message to {n} (WhatsApp):", exists: "That name already exists.", newPin: "New PIN", disable: "Deactivate", enable: "Activate", inactive: "inactive", clientsN: "{n} clients", pinLabel: "PIN",
-      coachMsg: "Hi {n}! Here's the WDT Check-in coach page for your clients:\n{l}\n\nYour PIN: {p}\n(Don't share this PIN.) Tap \"+ New client\" to make a check-in link for each client.",
+      goal: "Goal", goalPh: "Example: lose 5kg, waist down 6cm", pnote: "Private note (client can't see it)", pnotePh: "Products, allergies, work hours", cancel: "Cancel", save: "Save",
+      created: "Client added. Send this message to the client on WhatsApp:", copy: "Copy message", copied: "Copied", wa: "Send on WhatsApp", linkEn: "Switch to BM version",
+      waMsg: "Hi {n}, this is your WDT check-in app.\n\n1. Tap this link: {l}\n2. Press and hold this message, then tap the star. That way it's easy to find.\n\nNothing to download. Fill it in 3 days a week, it takes 20 seconds. Your code: {k}",
+      back: "‹ All clients", lastIn: "Last filled in", never: "never", daysAgo: "{n} days ago", today: "today",
+      day: "Day {d}/30", onTrack: "On track", offTrack: "Off track", streak: "{n} days in a row", thisWeek: "This week: {n} days, shake on {s} days",
+      wt: "Weight", waist: "Waist", charts: "Charts", weekSel: "Daily check-ins, week of", weeklyH: "Weekly check-ins", noteH: "Coach note for this week (client sees it)", noteSave: "Save note", noteSaved: "Note saved",
+      prepH: "Call summary", photo: "photo", none: "No numbers yet.", edit: "Edit", link: "Client link",
+      thDate: "Date", thShake: "Shake", thFood: "Food", thWater: "Water", thSteps: "Steps", thWo: "Workout", thSleep: "Sleep", thEn: "Energy, hunger", thNote: "Note",
+      thW: "Weight", thWa: "Waist", thigh: "Thigh", arm: "Arm", chest: "Chest", thHip: "Hips", thBody: "Chest, arm, thigh", thIb: "Fat %, muscle", thWins: "Went well, hard", thRate: "Score",
+      prep: "{n}, {c}\nWeek of {wk}: filled in {d} days, shake on {s} days, {wo} workouts, ~{wa} L water a day, ~{st} steps a day.\nWeight {w0} to {w1} kg ({dw}). Waist {p0} to {p1} cm ({dp}).\nLast filled in: {last}.\nAsk: {ask}",
+      askHard: "what was hard this week", askShake: "why some days had no shake", askWater: "how to drink more water", askCheck: "can you fill it in 3 days a week",
+      logout: "Log out", team: "Coach team", teamP: "Each coach has their own PIN and only sees their own clients. Admins see everyone.", addCoach: "Add a coach", role: "Role", roleCoach: "Coach (own clients only)", roleAdmin: "Admin (sees everyone)", roleP: "Pick Admin only for someone who should see ALL clients, like Coach Zara.", addCoachBtn: "Add coach, make PIN",
+      coachMade: "Coach added. Send this message to {n} on WhatsApp:", exists: "That name is already used.", newPin: "New PIN", disable: "Turn off", enable: "Turn on", inactive: "off", clientsN: "{n} clients", pinLabel: "PIN",
+      coachMsg: "Hi {n}, here's the WDT Check-in coach page for your clients:\n{l}\n\nYour PIN: {p}\nDon't share this PIN. Tap \"+ New client\" to make a link for each client.",
       admin: "admin",
-      end: "Program end date", m1: "1 mo", m2: "2 mo", m3: "3 mo", m4: "4 mo", endsIn: "ends {d}",
-      renewH: "Renewal call", renewP: "Program ending soon. Call them with their progress card, show the results, offer to continue.", renewLeft: "{n} days left", renewToday: "ends today", renewPast: "ended {n} days ago", openC: "Open",
-      remR: "Hi {n}! Coach {c} here 😊 Your program has {d} days left. Let's set a 15-minute call to look at your progress together and plan your next step. When are you free?",
-      attnH: "Needs attention", attnP: "These clients might be about to give up. Call or message them before it's too late.",
-      a_up2: "weight up 2 weeks in a row", a_rating: "rated the week {r}/5", a_sleep: "sleeping {v}h on average", a_hunger: "often hungry ({v}/5)", a_energy: "low energy ({v}/5)",
-      nsvT: "Wins", nsv_clothes: "clothes looser", nsv_energy: "more energy", nsv_sleep: "sleeping better", nsv_compliment: "got a compliment", nsv_craving: "fewer cravings", nsv_strength: "stronger", nsv_mood: "better mood",
-      dashCoach: "Coach", dashActive: "Active clients", dashRate: "Filled ≥3x last week", dashWaist: "Avg waist", dashWeight: "Avg weight", dashChase: "Not filled", dashAttn: "Attention", dashRenew: "Renewal",
-      phone: "Client WhatsApp (private)", chaseH: "Not filled in · message them", chaseP: "Tap WhatsApp to send a reminder that's already written.", chaseD: "{n} days without a daily check-in", chaseW: "weekly check-in overdue", chaseNone: "never filled in",
-      remD: "Hi {n}! Coach {c} here 😊 I haven't seen your daily check-in in the app for {d} days. It takes 20 seconds, fill in today's please (shake, water, steps):\n{l}",
-      remN: "Hi {n}! Coach {c} here 😊 I haven't seen your first check-in in the app yet. Open this link, tap \"Add to Home Screen\", and fill in today's (20 seconds):\n{l}",
-      remW: "Hi {n}! Coach {c} here 😊 Time for your weekly check-in (weight, waist + photo), let's look at your progress together:\n{l}",
-      wkMin: "This week: {n}/{m} check-ins", card: "Progress card", backClient: "‹ Back to client", cardH: "Weekly progress card", cardP: "Send it to the client on WhatsApp. To post it as a testimonial, ask the client first.", focus: "Next week's focus (shows when there's no forecast yet)", focusDef: "Shake every day + 15-minute walk after meals",
-      share: "Share", download: "Download",
-      demo: "DEMO MODE: data stays in this browser only. Demo PINs: Kimi 1234 (admin), Zara 1111, Mel 2222. Sample client DEMO2026."
+      startW: "started", end: "Program end date", m1: "1 mo", m2: "2 mo", m3: "3 mo", m4: "4 mo", endsIn: "ends {d}",
+      todoH: "To do today ({n})",
+      renewH: "Renewal call", renewLeft: "{n} days left", renewToday: "ends today", renewPast: "ended {n} days ago", openC: "Open",
+      remR: "Hi {n}, Coach {c} here. Your program has {d} days left. Let's set a 15-minute call. We'll look at your progress and plan your next step. When are you free?",
+      attnH: "Needs attention",
+      a_up2: "weight up 2 weeks in a row", a_rating: "scored the week {r}/5", a_sleep: "sleeping ~{v} hours", a_hunger: "often hungry ({v}/5)", a_energy: "low energy ({v}/5)",
+      nsvT: "Changes", nsv_clothes: "pants looser", nsv_energy: "more energy", nsv_sleep: "sleeping better", nsv_compliment: "got a compliment", nsv_craving: "fewer cravings", nsv_strength: "stronger", nsv_mood: "better mood",
+      dashCoach: "Coach", dashActive: "Active clients", dashRate: "Filled in 3x last week", dashWaist: "Waist, average", dashWeight: "Weight, average", dashChase: "Not filled in", dashAttn: "Attention", dashRenew: "Renewal",
+      phone: "Client WhatsApp (private)", chaseH: "Not filled in", chaseD: "{n} days not filled in", chaseW: "weekly check-in late", chaseNone: "never filled in",
+      remD: "Hi {n}, Coach {c} here. I haven't seen your check-in for {d} days. Fill in today's please, it takes 20 seconds:\n{l}",
+      remN: "Hi {n}, Coach {c} here. I haven't seen your first check-in yet. Tap this link and fill in today's. 20 seconds:\n{l}",
+      remW: "Hi {n}, Coach {c} here. Time for your weekly check-in: weight, waist and a photo. Then we'll look at your progress together:\n{l}",
+      wkMin: "This week: {n} of {m}", card: "Progress card", backClient: "‹ Back to client", cardH: "Weekly progress card", cardP: "Send it to the client on WhatsApp. Want to post it as a testimonial? Ask the client first.", focus: "Next week's focus (shows when there's no estimate yet)", focusDef: "Shake every day, 15-minute walk after meals",
+      share: "Share", download: "Save image",
+      demo: "DEMO: numbers stay in this browser only. Demo PINs: Kimi 1234 (admin), Zara 1111, Mel 2222. Sample client DEMO2026."
     }
   };
   let lang = localStorage.getItem("wdtci-coach-lang") || "ms";
@@ -354,64 +354,55 @@
   // ---------- list ----------
   function firstName(c) { return String(c.name || "").replace(/\s*\(.*\)$/, "").split(" ")[0]; }
   function waLink(c, text) { const p = String(c.phone || "").replace(/\D/g, ""); return "https://wa.me/" + (p ? p.replace(/^0/, "60") : "") + "?text=" + encodeURIComponent(text); }
-  function renderChase() {
-    const rows = db.clients.filter(function (c) { return !coachF || c.coach === coachF; }).map(function (c) {
-      return { c: c, x: W.chase(c, of(db.daily, c.key), of(db.weekly, c.key)) };
-    }).filter(function (r) { return r.x; }).sort(function (a, b) { return (b.x.daily || 0) - (a.x.daily || 0); });
-    if (!rows.length) { $("chase").classList.add("hide"); return; }
-    $("chase").classList.remove("hide");
-    $("chase").innerHTML = "<h3>" + t("chaseH") + " (" + rows.length + ')</h3><p class="sm mut" style="margin:0 0 4px">' + t("chaseP") + "</p>" + rows.map(function (r) {
+  function waBtn(c, msg) { return '<a class="pill" style="text-decoration:none;white-space:nowrap" target="_blank" rel="noopener" href="' + W.esc(waLink(c, msg)) + '">WhatsApp</a>'; }
+  function openBtn(c) { return '<button class="pill" type="button" data-open="' + W.esc(c.key) + '">' + t("openC") + "</button>"; }
+  function nameRow(c, why, btns) {
+    return '<div class="row-act"><div><b>' + W.esc(c.name) + '</b> <span class="mut sm">· ' + W.esc(c.coach || "") + '</span><div class="why">' + W.esc(why) + '</div></div><div style="display:flex;gap:6px">' + btns + "</div></div>";
+  }
+  function visible() { return db.clients.filter(function (c) { return !coachF || c.coach === coachF; }); }
+  function attnWhy(x) {
+    const v = { sleep: x.sleep, hunger: x.hunger, energy: x.energy };
+    return x.why.map(function (k) { return t("a_" + k, { r: x.rating, v: v[k] != null ? Math.round(v[k] * 10) / 10 : "" }); }).join(", ");
+  }
+  function renewTxt(x) { return x.left > 0 ? t("renewLeft", { n: x.left }) : x.left === 0 ? t("renewToday") : t("renewPast", { n: -x.left }); }
+  function renderTodo() {
+    const vis = visible();
+    const chase = vis.map(function (c) { return { c: c, x: W.chase(c, of(db.daily, c.key), of(db.weekly, c.key)) }; }).filter(function (r) { return r.x; }).sort(function (a, b) { return (b.x.daily || 0) - (a.x.daily || 0); });
+    const attn = vis.map(function (c) { return { c: c, x: W.attention(c, of(db.daily, c.key), of(db.weekly, c.key)) }; }).filter(function (r) { return r.x; });
+    const renew = vis.map(function (c) { return { c: c, x: W.renewal(c) }; }).filter(function (r) { return r.x; }).sort(function (a, b) { return a.x.left - b.x.left; });
+    const n = chase.length + attn.length + renew.length;
+    $("todo").classList.toggle("hide", !n);
+    if (!n) return;
+    let h = "<h3>" + t("todoH", { n: n }) + "</h3>";
+    if (chase.length) h += '<div class="grp"><h4><span class="dot" style="background:var(--yel)"></span>' + t("chaseH") + "</h4>" + chase.map(function (r) {
       const c = r.c, x = r.x, why = [];
       if (x.daily) why.push(x.lastD ? t("chaseD", { n: x.daily }) : t("chaseNone"));
       if (x.weekly) why.push(t("chaseW"));
-      const coachName = c.coach || (db.me && db.me.name) || "";
-      const msg = x.daily && !x.lastD ? t("remN", { n: firstName(c), c: coachName, l: clientLink(c) }) : x.daily ? t("remD", { n: firstName(c), c: coachName, d: x.daily, l: clientLink(c) }) : t("remW", { n: firstName(c), c: coachName, l: clientLink(c) });
-      return '<div class="wk" style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div><b>' + W.esc(c.name) + '</b> <span class="mut sm">· ' + W.esc(c.coach || "") + '</span><div class="sm" style="color:#ff8f8f">' + W.esc(why.join(" · ")) + '</div></div><a class="pill" style="text-decoration:none;background:#1f8f4e;border-color:#1f8f4e;white-space:nowrap" target="_blank" rel="noopener" href="' + W.esc(waLink(c, msg)) + '">WhatsApp</a></div>';
-    }).join("");
+      const cn = c.coach || (db.me && db.me.name) || "";
+      const msg = x.daily && !x.lastD ? t("remN", { n: firstName(c), c: cn, l: clientLink(c) }) : x.daily ? t("remD", { n: firstName(c), c: cn, d: x.daily, l: clientLink(c) }) : t("remW", { n: firstName(c), c: cn, l: clientLink(c) });
+      return nameRow(c, why.join(", "), waBtn(c, msg));
+    }).join("") + "</div>";
+    if (attn.length) h += '<div class="grp"><h4><span class="dot" style="background:#ff8a8a"></span>' + t("attnH") + "</h4>" + attn.map(function (r) { return nameRow(r.c, attnWhy(r.x), openBtn(r.c)); }).join("") + "</div>";
+    if (renew.length) h += '<div class="grp"><h4><span class="dot" style="background:var(--ok)"></span>' + t("renewH") + "</h4>" + renew.map(function (r) {
+      const msg = t("remR", { n: firstName(r.c), c: r.c.coach || "", d: Math.max(0, r.x.left) });
+      return nameRow(r.c, renewTxt(r.x) + ", " + W.fmt(r.x.end, lang), openBtn(r.c) + waBtn(r.c, msg));
+    }).join("") + "</div>";
+    $("todo").innerHTML = h;
   }
-  function nameRow(c, why, btns) {
-    return '<div class="wk" style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div><b>' + W.esc(c.name) + '</b> <span class="mut sm">· ' + W.esc(c.coach || "") + '</span><div class="sm" style="color:#ffb0b0">' + W.esc(why) + '</div></div><div style="display:flex;gap:6px">' + btns + "</div></div>";
-  }
-  function openBtn(c) { return '<button class="pill" type="button" data-open="' + W.esc(c.key) + '">' + t("openC") + "</button>"; }
-  function visible() { return db.clients.filter(function (c) { return !coachF || c.coach === coachF; }); }
-  function attnWhy(x) {
-    return x.why.map(function (k) { return t("a_" + k, { r: x.rating, v: { sleep: x.sleep, hunger: x.hunger, energy: x.energy }[k] != null ? (Math.round({ sleep: x.sleep, hunger: x.hunger, energy: x.energy }[k] * 10) / 10) : "" }); }).join(" · ");
-  }
-  function renderAttn() {
-    const rows = visible().map(function (c) { return { c: c, x: W.attention(c, of(db.daily, c.key), of(db.weekly, c.key)) }; }).filter(function (r) { return r.x; });
-    $("attn").classList.toggle("hide", !rows.length);
-    if (!rows.length) return;
-    $("attn").innerHTML = "<h3>⚠️ " + t("attnH") + " (" + rows.length + ')</h3><p class="sm mut" style="margin:0 0 4px">' + t("attnP") + "</p>" +
-      rows.map(function (r) { return nameRow(r.c, attnWhy(r.x), openBtn(r.c)); }).join("");
-  }
-  function renewTxt(x) { return x.left > 0 ? t("renewLeft", { n: x.left }) : x.left === 0 ? t("renewToday") : t("renewPast", { n: -x.left }); }
-  function renderRenew() {
-    const rows = visible().map(function (c) { return { c: c, x: W.renewal(c) }; }).filter(function (r) { return r.x; }).sort(function (a, b) { return a.x.left - b.x.left; });
-    $("renew").classList.toggle("hide", !rows.length);
-    if (!rows.length) return;
-    $("renew").innerHTML = "<h3>🔁 " + t("renewH") + " (" + rows.length + ')</h3><p class="sm mut" style="margin:0 0 4px">' + t("renewP") + "</p>" +
-      rows.map(function (r) {
-        const msg = t("remR", { n: firstName(r.c), c: r.c.coach || "", d: Math.max(0, r.x.left) });
-        return nameRow(r.c, renewTxt(r.x) + " · " + W.fmt(r.x.end, lang), openBtn(r.c) + '<a class="pill" style="text-decoration:none;background:#1f8f4e;border-color:#1f8f4e" target="_blank" rel="noopener" href="' + W.esc(waLink(r.c, msg)) + '">WhatsApp</a>');
-      }).join("");
-  }
-  ["attn", "renew"].forEach(function (id) {
-    $(id).onclick = function (e) { const b = e.target.closest("[data-open]"); if (!b) return; cur = db.clients.filter(function (c) { return c.key === b.dataset.open; })[0]; weekSel = null; renderDetail(); show("detView"); };
-  });
   function renderList() {
-    renderChase(); renderAttn(); renderRenew();
+    renderTodo();
     const q = $("q").value.toLowerCase();
     const cs = db.clients.filter(function (c) { return (!coachF || c.coach === coachF) && (!q || String(c.name).toLowerCase().indexOf(q) >= 0); })
       .map(function (c) { return { c: c, s: summary(c) }; })
       .sort(function (a, b) { const ia = String(a.c.active) === "no", ib = String(b.c.active) === "no"; if (ia !== ib) return ia ? 1 : -1; return (b.s.ago == null ? 999 : b.s.ago) - (a.s.ago == null ? 999 : a.s.ago); });
     $("list").innerHTML = cs.length ? cs.map(function (x) {
       const c = x.c, s = x.s, g = s.g;
-      const lateCls = s.ago == null || s.ago >= 2 ? "r" : "g";
-      return '<button class="cl" type="button" data-k="' + W.esc(c.key) + '"' + (String(c.active) === "no" ? ' style="opacity:.5"' : "") + '><div class="row"><b>' + W.esc(c.name) + '</b><span class="tag">' + W.esc(c.coach || "") + "</span></div>" +
-        '<div class="row sm" style="margin-top:8px"><span class="mut">' + t("lastIn") + '</span><span class="tag ' + lateCls + '">' + agoTxt(s) + "</span></div>" +
-        '<div class="row sm" style="margin-top:6px"><span>' + t("wt") + " <b>" + sgn(s.dW, " kg") + "</b> · " + t("waist") + " <b>" + sgn(s.dWa, " cm") + '</b></span><span class="mut">' + t("streak", { n: s.streak }) + "</span></div>" +
-        (g && !g.done && g.day > 0 ? '<div class="row sm" style="margin-top:6px"><span class="mut">' + t("day", { d: g.day }) + '</span><span class="tag ' + (g.onTrack ? "g" : "y") + '">' + (g.onTrack ? t("onTrack") : t("offTrack")) + "</span></div>" : "") +
-        '<div class="sm" style="margin-top:6px"><span class="' + (s.tw && s.tw.days >= W.MIN_DAYS ? "good" : "mut") + '">' + t("wkMin", { n: s.tw ? s.tw.days : 0, m: W.MIN_DAYS }) + "</span></div></button>";
+      const late = s.ago == null || s.ago >= 3;
+      const arrow = function (v, u) { return v == null ? "–" : (v < 0 ? "↓ " : v > 0 ? "↑ " : "") + Math.abs(v) + " " + u; };
+      return '<button class="cl" type="button" data-k="' + W.esc(c.key) + '"' + (String(c.active) === "no" ? ' style="opacity:.5"' : "") + '><div class="row"><b>' + W.esc(c.name) + '</b><span class="mut sm">' + W.esc(c.coach || "") + "</span></div>" +
+        '<div class="sm" style="margin-top:10px">' + t("wt") + " <b>" + arrow(s.dW, "kg") + "</b> &nbsp;·&nbsp; " + t("waist") + " <b>" + arrow(s.dWa, "cm") + "</b></div>" +
+        '<div class="sm" style="margin-top:6px;' + (late ? "color:#ff8a8a" : "color:var(--mut)") + '">' + t("lastIn") + ": " + agoTxt(s) + "</div>" +
+        '<div class="sm mut" style="margin-top:4px">' + t("wkMin", { n: s.tw ? s.tw.days : 0, m: W.MIN_DAYS }) + (g && !g.done && g.day > 0 ? " &nbsp;·&nbsp; " + t("day", { d: g.day }) + (g.onTrack ? "" : ", " + t("offTrack").toLowerCase()) : "") + "</div></button>";
     }).join("") : '<div class="empty">' + t("none") + "</div>";
   }
   $("q").oninput = renderList;
@@ -487,7 +478,7 @@
       return "<tr><td><b>" + W.esc(W.fmt(d.date, lang)) + "</b></td><td>" + W.esc(d.shakes) + "</td><td>" + [d.breakfast, d.lunch, d.dinner, d.snacks].map(function (m, i) { return m ? "<div><span class=\"mut\">" + ["B", "L", "D", "S"][i] + ":</span> " + W.esc(m) + "</div>" : ""; }).join("") + "</td><td>" + W.esc(d.water) + "</td><td>" + W.esc(d.steps) + "</td><td>" + yes(d.workout) + " " + W.esc(d.workoutNote || "") + "</td><td>" + W.esc(d.sleep) + "</td><td>" + W.esc(d.energy || "–") + "/" + W.esc(d.hunger || "–") + "</td><td>" + W.esc(d.notes || "") + "</td></tr>";
     }).join("");
     const weeklyRows = ws.slice().reverse().map(function (x) {
-      const ph = x.photo && x.photo !== "demo" && /^https:\/\//.test(x.photo) ? ' <a href="' + W.esc(x.photo) + '" target="_blank" rel="noopener">📷 ' + t("photo") + "</a>" : (x.photo ? " 📷" : "");
+      const ph = x.photo && x.photo !== "demo" && /^https:\/\//.test(x.photo) ? ' <a href="' + W.esc(x.photo) + '" target="_blank" rel="noopener">' + t("photo") + "</a>" : (x.photo ? ' <span class="mut sm">' + t("photo") + "</span>" : "");
       return "<tr><td><b>" + W.esc(W.fmt(x.date, lang)) + "</b>" + ph + "</td><td>" + W.esc(x.weight) + "</td><td>" + W.esc(x.waist) + "</td><td>" + W.esc(x.hip) + "</td><td>" + [x.chest, x.arm, x.thigh].map(W.esc).join(" / ") + "</td><td>" + W.esc(x.bodyfat || "–") + " / " + W.esc(x.muscle || "–") + "</td><td>" + (x.nsv ? '<div style="color:var(--yel)">' + String(x.nsv).split(",").filter(Boolean).map(function (k) { return W.esc(t("nsv_" + k)); }).join(", ") + "</div>" : "") + W.esc(x.wins || "") + (x.struggles ? '<div class="mut">' + W.esc(x.struggles) + "</div>" : "") + "</td><td>" + W.esc(x.rating || "") + "</td></tr>";
     }).join("");
     const latest = last.date ? last : null;
@@ -495,12 +486,12 @@
     const fw = W.forecast(ws, "weight", { gain: gain, goal: W.num(c.goalWeight), cap: gain ? 0.5 : 1 });
     const fwa = gain ? {} : W.forecast(ws, "waist", { cap: 1 });
     $("det").innerHTML =
-      '<div class="card"><div style="display:flex;justify-content:space-between;gap:10px;align-items:start;flex-wrap:wrap"><div><h2>' + W.esc(c.name) + '</h2><div class="sm mut">Coach ' + W.esc(c.coach || "") + (c.age ? " · " + W.esc(c.age) + "y" : "") + (c.height ? " · " + W.esc(c.height) + " cm" : "") + (c.start ? " · start " + W.esc(W.fmt(c.start, lang)) : "") + (c.end ? " · " + W.esc(t("endsIn", { d: W.fmt(c.end, lang) })) : "") + "</div>" +
-      (c.goal ? '<div class="sm" style="margin-top:4px">🎯 ' + W.esc(c.goal) + "</div>" : "") + (c.kcal || c.protein ? '<div class="sm mut">' + (c.kcal ? W.esc(c.kcal) + " kcal" : "") + (c.protein ? " · " + W.esc(c.protein) + "g protein" : "") + "</div>" : "") + (c.note ? '<div class="sm mut" style="margin-top:4px">🔒 ' + W.esc(c.note) + "</div>" : "") +
+      '<div class="card"><div style="display:flex;justify-content:space-between;gap:10px;align-items:start;flex-wrap:wrap"><div><h2>' + W.esc(c.name) + '</h2><div class="sm mut">Coach ' + W.esc(c.coach || "") + (c.age ? " · " + W.esc(c.age) + "y" : "") + (c.height ? " · " + W.esc(c.height) + " cm" : "") + (c.start ? " · " + t("startW") + " " + W.esc(W.fmt(c.start, lang)) : "") + (c.end ? " · " + W.esc(t("endsIn", { d: W.fmt(c.end, lang) })) : "") + "</div>" +
+      (c.goal ? '<div class="sm" style="margin-top:4px">' + t("goal") + ": " + W.esc(c.goal) + "</div>" : "") + (c.kcal || c.protein ? '<div class="sm mut">' + (c.kcal ? W.esc(c.kcal) + " kcal" : "") + (c.protein ? " · " + W.esc(c.protein) + "g protein" : "") + "</div>" : "") + (c.note ? '<div class="sm mut" style="margin-top:4px">' + t("pnote") + ": " + W.esc(c.note) + "</div>" : "") +
       '</div><div style="display:flex;gap:8px"><button class="pill" type="button" id="editBtn">' + t("edit") + '</button><button class="pill" type="button" id="linkBtn">' + t("link") + '</button><button class="pill" type="button" id="cardBtn" style="background:var(--yel);color:#000;border-color:var(--yel)">' + t("card") + "</button></div></div>" +
       '<div id="linkArea" class="hide"></div>' +
-      '<div class="tiles"><div class="tile"><b class="' + (s.dW < 0 ? "good" : s.dW > 0 ? "bad" : "") + '">' + sgn(s.dW) + '</b><small>kg</small></div><div class="tile"><b class="' + (s.dWa < 0 ? "good" : s.dWa > 0 ? "bad" : "") + '">' + sgn(s.dWa) + '</b><small>cm ' + t("waist").toLowerCase() + '</small></div><div class="tile"><b>' + (g ? g.day : "–") + '</b><small>' + (g ? (g.onTrack ? t("onTrack") : t("offTrack")) : "") + "</small></div></div>" +
-      (function () { const a = W.attention(c, s.daily, ws), r = W.renewal(c); return (a ? '<div class="note" style="border-color:#ff6b6b;background:#2a0c0c">⚠️ ' + W.esc(attnWhy(a)) + "</div>" : "") + (r ? '<div class="note" style="border-color:#3ecf6e;background:#0c2414">🔁 ' + t("renewH") + ": " + W.esc(renewTxt(r)) + "</div>" : ""); })() +
+      '<div class="tiles"><div class="tile"><b>' + sgn(s.dW) + '</b><small>kg ' + t("wt").toLowerCase() + '</small></div><div class="tile"><b>' + sgn(s.dWa) + '</b><small>cm ' + t("waist").toLowerCase() + '</small></div><div class="tile"><b>' + (g ? g.day : "–") + '</b><small>' + (g ? (g.onTrack ? t("onTrack") : t("offTrack")) : "") + "</small></div></div>" +
+      (function () { const a = W.attention(c, s.daily, ws), r = W.renewal(c); return (a ? '<div class="note" style="border-color:#ff8a8a"><b>' + t("attnH") + ":</b> " + W.esc(attnWhy(a)) + "</div>" : "") + (r ? '<div class="note" style="border-color:var(--ok)"><b>' + t("renewH") + ":</b> " + W.esc(renewTxt(r)) + "</div>" : ""); })() +
       '<h3 style="margin-top:6px">' + t("prepH") + '</h3><div class="prep">' + W.esc(prep) + "</div></div>" +
       '<div class="cols"><div class="card"><h3>' + t("wt") + " (kg)</h3>" + W.lineChart(pts("weight"), { proj: fw, goal: W.num(c.goalWeight), goalLabel: lang === "en" ? "goal" : "sasaran", empty: t("none"), lang: lang }) + "</div>" +
       '<div class="card"><h3>' + t("waist") + " (cm)</h3>" + W.lineChart(pts("waist"), { proj: fwa, color: "#FFD200", empty: t("none"), lang: lang }) + "</div>" +
@@ -509,7 +500,7 @@
       '<div class="card"><h3>' + t("thSteps") + "</h3>" + W.barChart(recent.map(function (x) { return { x: lab(x), y: x.avgSteps, label: x.avgSteps == null ? "–" : (x.avgSteps / 1000).toFixed(1) + "k" }; }), { target: W.num(c.steps), color: "#3ecf6e", empty: t("none") }) + "</div>" +
       '<div class="card"><h3>' + t("thHip") + " · " + t("thBody") + "</h3>" + ["hip", "thigh", "arm", "chest"].filter(function (k) { return ws.some(function (x) { return W.num(x[k]) != null; }); }).map(function (k, i) { return '<div class="sm mut">' + t({ hip: "thHip", thigh: "thigh", arm: "arm", chest: "chest" }[k]) + "</div>" + W.lineChart(pts(k), { h: 110, color: ["#ff8a3d", "#b78cff", "#3aa0ff", "#3ecf6e"][i], lang: lang }); }).join("") + "</div></div>" +
       '<div class="card"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><h3 style="margin:0">' + t("weekSel") + '</h3><select id="weekSel" style="width:auto">' + weekOpts + "</select></div>" +
-      '<div class="chips" style="margin:10px 0"><span class="chip">' + t("thisWeek", { n: w.days, s: w.shakeDays }).replace(/^[^:]+: /, "") + '</span><span class="chip">' + t("thWo") + " " + w.workouts + "x</span>" + (w.avgWater != null ? '<span class="chip">💧 ' + w.avgWater.toFixed(1) + " L</span>" : "") + (w.avgSteps != null ? '<span class="chip">👣 ' + Math.round(w.avgSteps) + "</span>" : "") + (w.avgSleep != null ? '<span class="chip">😴 ' + w.avgSleep.toFixed(1) + "h</span>" : "") + "</div>" +
+      '<div class="chips" style="margin:10px 0"><span class="chip">' + t("thisWeek", { n: w.days, s: w.shakeDays }).replace(/^[^:]+: /, "") + '</span><span class="chip">' + t("thWo") + " " + w.workouts + "x</span>" + (w.avgWater != null ? '<span class="chip">' + t("thWater") + " ~" + w.avgWater.toFixed(1) + " L</span>" : "") + (w.avgSteps != null ? '<span class="chip">' + t("thSteps") + " ~" + Math.round(w.avgSteps) + "</span>" : "") + (w.avgSleep != null ? '<span class="chip">' + t("thSleep") + " ~" + w.avgSleep.toFixed(1) + "h</span>" : "") + "</div>" +
       (dailyRows ? '<div class="scroll"><table class="t"><tr><th>' + [t("thDate"), t("thShake"), t("thFood"), t("thWater"), t("thSteps"), t("thWo"), t("thSleep"), t("thEn"), t("thNote")].join("</th><th>") + "</th></tr>" + dailyRows + "</table></div>" : '<div class="empty">' + t("none") + "</div>") + "</div>" +
       '<div class="card"><h3>' + t("weeklyH") + "</h3>" + (weeklyRows ? '<div class="scroll"><table class="t"><tr><th>' + [t("thDate"), t("thW"), t("thWa"), t("thHip"), t("thBody"), t("thIb"), t("thWins"), t("thRate")].join("</th><th>") + "</th></tr>" + weeklyRows + "</table></div>" : '<div class="empty">' + t("none") + "</div>") +
       (latest ? '<label class="f" for="noteIn">' + t("noteH") + " · " + W.esc(W.fmt(latest.date, lang)) + '</label><textarea id="noteIn">' + W.esc(latest.coachNote || "") + '</textarea><button class="btn" type="button" id="noteBtn">' + t("noteSave") + '</button><div class="saved" id="noteOut"></div>' : "") + "</div>";
@@ -529,8 +520,8 @@
 
   // ---------- weekly progress card (1080x1350 image) ----------
   const CT = {
-    ms: { prog: "PROGRESS MINGGU", wt: "BERAT", wa: "PINGGANG", fcH: "KALAU KONSISTEN", fcL: "menjelang", fcNote: "Anggaran ikut pace anda sekarang, bukan janji.", focusH: "FOKUS MINGGU DEPAN", start: "Mula", now: "Sekarang", waistW: "pinggang" },
-    en: { prog: "PROGRESS WEEK", wt: "WEIGHT", wa: "WAIST", fcH: "IF YOU STAY CONSISTENT", fcL: "by", fcNote: "Estimate based on your current pace, not a promise.", focusH: "NEXT WEEK'S FOCUS", start: "Start", now: "Now", waistW: "waist" }
+    ms: { prog: "PROGRESS MINGGU", wt: "BERAT", wa: "PINGGANG", fcH: "KALAU KONSISTEN", fcL: "pada", fcNote: "Anggaran ikut pace you sekarang. Hasil setiap orang berbeza.", focusH: "FOKUS MINGGU DEPAN", start: "Mula", now: "Sekarang", waistW: "pinggang" },
+    en: { prog: "PROGRESS WEEK", wt: "WEIGHT", wa: "WAIST", fcH: "IF YOU STAY CONSISTENT", fcL: "by", fcNote: "Estimate based on your pace so far. Results differ for everyone.", focusH: "NEXT WEEK'S FOCUS", start: "Start", now: "Now", waistW: "waist" }
   };
   let cardC = null, cardLang = "ms";
   function openCard(c) {
@@ -569,7 +560,7 @@
       g.fillStyle = "#161616"; roundRect(g, x, 420, 450, 230, 26); g.fill();
       g.fillStyle = "#9a9a9a"; g.font = font(MAN, 28, 800); g.fillText(label, x + 34, 475);
       const d = W.num(a) != null && W.num(b) != null ? Math.round((b - a) * 10) / 10 : null;
-      g.fillStyle = d == null ? "#fff" : ((gain && label === L.wt) ? d > 0 : d < 0) ? "#3ecf6e" : d === 0 ? "#fff" : "#ff6b6b";
+      g.fillStyle = "#fff";
       g.font = font(ANTON, 96); g.fillText(d == null ? "–" : (d > 0 ? "+" : "") + d + " " + unit, x + 30, 580);
       g.fillStyle = "#cfcfcf"; g.font = font(MAN, 28, 600); g.fillText(L.start + " " + (a || "–") + "  →  " + L.now + " " + (b || "–"), x + 34, 625);
     }
@@ -586,10 +577,10 @@
       const X = function (p) { return box.x + 60 + (W.parse(p.x).getTime() - t0) / (t1 - t0) * (box.w - 140); };
       const Y = function (p) { return box.y + 50 + (hi - p.y) / (hi - lo) * (box.h - 110); };
       g.strokeStyle = "#2a2a2a"; g.lineWidth = 2; for (let i = 0; i < 4; i++) { const yy = box.y + 50 + i * (box.h - 110) / 3; g.beginPath(); g.moveTo(box.x + 40, yy); g.lineTo(box.x + box.w - 40, yy); g.stroke(); }
-      g.strokeStyle = "#E30613"; g.lineWidth = 8; g.lineJoin = "round"; g.lineCap = "round"; g.beginPath(); pts.forEach(function (p, i) { if (i) g.lineTo(X(p), Y(p)); else g.moveTo(X(p), Y(p)); }); g.stroke();
-      pts.forEach(function (p) { g.fillStyle = "#E30613"; g.beginPath(); g.arc(X(p), Y(p), 11, 0, 7); g.fill(); });
+      g.strokeStyle = "#FFD200"; g.lineWidth = 7; g.lineJoin = "round"; g.lineCap = "round"; g.beginPath(); pts.forEach(function (p, i) { if (i) g.lineTo(X(p), Y(p)); else g.moveTo(X(p), Y(p)); }); g.stroke();
+      pts.forEach(function (p) { g.fillStyle = "#FFD200"; g.beginPath(); g.arc(X(p), Y(p), 11, 0, 7); g.fill(); });
       if (proj.length) {
-        g.setLineDash([16, 14]); g.strokeStyle = "#FFD200"; g.lineWidth = 6; g.beginPath(); proj.forEach(function (p, i) { if (i) g.lineTo(X(p), Y(p)); else g.moveTo(X(p), Y(p)); }); g.stroke(); g.setLineDash([]);
+        g.setLineDash([14, 16]); g.strokeStyle = "rgba(255,210,0,.55)"; g.lineWidth = 6; g.beginPath(); proj.forEach(function (p, i) { if (i) g.lineTo(X(p), Y(p)); else g.moveTo(X(p), Y(p)); }); g.stroke(); g.setLineDash([]);
         const e = proj[2]; g.strokeStyle = "#FFD200"; g.lineWidth = 5; g.beginPath(); g.arc(X(e), Y(e), 13, 0, 7); g.stroke();
         g.fillStyle = "#FFD200"; g.font = font(MAN, 30, 800); g.textAlign = "right"; g.fillText("~" + e.y + " kg", X(e) + 10, Y(e) - 26); g.textAlign = "left";
       }
@@ -599,12 +590,12 @@
     }
     // forecast or focus
     const fy = 1050;
-    g.fillStyle = "#231d00"; roundRect(g, 70, fy, 940, 190, 26); g.fill(); g.strokeStyle = "#5a4a00"; g.lineWidth = 2; g.stroke();
+    g.fillStyle = "#161616"; roundRect(g, 70, fy, 940, 190, 26); g.fill();
     if (fw.w8) {
       g.fillStyle = "#FFD200"; g.font = font(ANTON, 46); g.fillText(L.fcH, 104, fy + 66);
       let line = "~" + fw.w8.y + " kg" + (fwa && fwa.w8 ? " · " + L.waistW + " ~" + fwa.w8.y + " cm" : "") + " " + L.fcL + " " + W.fmt(fw.w8.x, cardLang);
       g.fillStyle = "#fff"; g.font = font(MAN, fit(g, line, 870, 40, MAN), 800); g.fillText(line, 104, fy + 122);
-      g.fillStyle = "#b9a86a"; g.font = font(MAN, 24, 600); g.fillText(L.fcNote, 104, fy + 164);
+      g.fillStyle = "#9a9a9a"; g.font = font(MAN, 24, 600); g.fillText(L.fcNote, 104, fy + 164);
     } else {
       g.fillStyle = "#FFD200"; g.font = font(ANTON, 46); g.fillText(L.focusH, 104, fy + 66);
       const f = $("cardFocus").value.trim() || T[cardLang].focusDef;

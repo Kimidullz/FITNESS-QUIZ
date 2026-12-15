@@ -165,22 +165,20 @@
     if (x0 === x1) { x0 -= 3 * 864e5; x1 += 3 * 864e5; }
     const X = function (t) { return pl + (t - x0) / (x1 - x0) * (w - pl - pr); };
     const Y = function (v) { return pt + (hi - v) / (hi - lo) * (h - pt - pb); };
-    const col = o.color || "#E30613";
+    const col = "#FFD200";   // one data colour everywhere (quiet design): yellow = your numbers
     let s = '<svg viewBox="0 0 ' + w + " " + h + '" class="chart" role="img" aria-label="' + W.esc(o.label || "") + '">';
     for (let i = 0; i <= 3; i++) {
       const v = lo + (hi - lo) * i / 3, y = Y(v);
       s += '<line x1="' + pl + '" x2="' + (w - pr) + '" y1="' + y + '" y2="' + y + '" class="grid"/><text x="' + (pl - 6) + '" y="' + (y + 4) + '" class="ax" text-anchor="end">' + v.toFixed(o.dp == null ? 1 : o.dp) + "</text>";
     }
-    if (o.goal != null) s += '<line x1="' + pl + '" x2="' + (w - pr) + '" y1="' + Y(o.goal) + '" y2="' + Y(o.goal) + '" class="goal"/><text x="' + (w - pr) + '" y="' + (Y(o.goal) - 5) + '" class="ax goalt" text-anchor="end">' + W.esc(o.goalLabel || "goal") + " " + o.goal + "</text>";
+    if (o.goal != null) s += '<line x1="' + pl + '" x2="' + (w - pr) + '" y1="' + Y(o.goal) + '" y2="' + Y(o.goal) + '" class="goal"/><text x="' + pl + 4 + '" y="' + (Y(o.goal) - 5) + '" class="ax">' + W.esc(o.goalLabel || "goal") + " " + o.goal + "</text>";
     const path = pts.map(function (p, i) { return (i ? "L" : "M") + X(xs[i]).toFixed(1) + " " + Y(p.y).toFixed(1); }).join(" ");
-    if (pts.length > 1) s += '<path d="' + path + " L" + X(xs[xs.length - 1]).toFixed(1) + " " + (h - pb) + " L" + X(xs[0]).toFixed(1) + " " + (h - pb) + ' Z" fill="' + col + '" opacity=".10"/>';
-    s += '<path d="' + path + '" fill="none" stroke="' + col + '" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>';
-    pts.forEach(function (p, i) { s += '<circle cx="' + X(xs[i]) + '" cy="' + Y(p.y) + '" r="' + (i === pts.length - 1 ? 4.5 : 3) + '" fill="' + col + '"/>'; });
+    s += '<path d="' + path + '" fill="none" stroke="' + col + '" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
+    pts.forEach(function (p, i) { s += '<circle cx="' + X(xs[i]) + '" cy="' + Y(p.y) + '" r="4" fill="' + (i === pts.length - 1 ? col : "#161616") + '" stroke="' + col + '" stroke-width="2"><title>' + W.esc(W.fmt(p.x, o.lang)) + ": " + p.y + (o.unit || "") + "</title></circle>"; });
     if (proj) {
       const px = proj.map(function (p) { return X(W.parse(p.x).getTime()).toFixed(1) + " " + Y(p.y).toFixed(1); });
-      s += '<path d="M' + px.join(" L") + '" fill="none" stroke="' + col + '" stroke-width="2" stroke-dasharray="5 5" opacity=".8"/>';
-      s += '<circle cx="' + px[2].split(" ")[0] + '" cy="' + px[2].split(" ")[1] + '" r="4" fill="none" stroke="' + col + '" stroke-width="2"/>';
-      s += '<text x="' + (w - pr) + '" y="' + (Y(proj[2].y) + 16) + '" class="ax" text-anchor="end" style="fill:' + col + '">~' + proj[2].y + (o.unit || "") + "</text>";
+      s += '<path d="M' + px.join(" L") + '" fill="none" stroke="' + col + '" stroke-width="2" stroke-dasharray="4 5" opacity=".55"/>';
+      s += '<text x="' + (w - pr) + '" y="' + (Y(proj[2].y) + 16) + '" class="ax" text-anchor="end">~' + proj[2].y + (o.unit || "") + "</text>";
     }
     const last = pts[pts.length - 1];
     s += '<text x="' + Math.min(X(xs[xs.length - 1]), w - pr - 4) + '" y="' + (Y(last.y) - 9) + '" class="val" text-anchor="end">' + last.y + (o.unit || "") + "</text>";
@@ -197,8 +195,8 @@
     if (o.target) { const ty = pt + (1 - o.target / max) * (h - pt - pb); s += '<line x1="' + pl + '" x2="' + (w - pr) + '" y1="' + ty + '" y2="' + ty + '" class="goal"/>'; }
     bars.forEach(function (b, i) {
       const v = b.y || 0, bh = v / max * (h - pt - pb), x = pl + i * bw + bw * 0.18, y = h - pb - bh;
-      const hit = o.target ? v >= o.target : true;
-      s += '<rect x="' + x + '" y="' + y + '" width="' + bw * 0.64 + '" height="' + Math.max(bh, 1) + '" rx="3" fill="' + (hit ? (o.color || "#E30613") : "#555") + '"/>';
+      const now = i === bars.length - 1;   // this week stands out, older weeks recede
+      s += '<rect x="' + x + '" y="' + y + '" width="' + bw * 0.64 + '" height="' + Math.max(bh, 1) + '" rx="4" fill="' + (now ? "#FFD200" : "#4a4a4a") + '"><title>' + W.esc(b.x) + ": " + (b.label != null ? b.label : (o.dp ? v.toFixed(o.dp) : Math.round(v))) + "</title></rect>";
       s += '<text x="' + (x + bw * 0.32) + '" y="' + (y - 4) + '" class="val sm" text-anchor="middle">' + (b.label != null ? b.label : (o.dp ? v.toFixed(o.dp) : Math.round(v))) + "</text>";
       s += '<text x="' + (x + bw * 0.32) + '" y="' + (h - 7) + '" class="ax" text-anchor="middle">' + W.esc(b.x) + "</text>";
     });
@@ -223,7 +221,7 @@
   };
 
   // ---------- demo backend (localStorage) ----------
-  const DK = "wdtci-demo-db4";
+  const DK = "wdtci-demo-db5";
   function db() {
     let d; try { d = JSON.parse(localStorage.getItem(DK)); } catch (e) {}
     if (!d) { d = seed(); localStorage.setItem(DK, JSON.stringify(d)); }
@@ -240,7 +238,7 @@
       d.Daily.push({ key: "DEMO2026", date: W.addDays(start, i), shakes: i % 7 === 3 ? 1 : 2, breakfast: m[0], lunch: m[1], dinner: m[2], snacks: m[3], water: 1.8 + (i % 4) * 0.3, steps: 5200 + (i * 173) % 4800, workout: i % 2 ? "yes" : "no", workoutNote: i % 2 ? "WDT app 30 min" : "", sleep: 6 + (i % 3) * 0.5, energy: 3 + (i % 3), hunger: 2 + (i % 2), notes: "" });
     }
     [[0, 69.8, 88], [7, 69.0, 86.5], [14, 68.4, 85.5], [21, 67.9, 84]].forEach(function (x) {
-      d.Weekly.push({ key: "DEMO2026", date: W.addDays(start, x[0]), weight: x[1], height: 158, age: 31, waist: x[2], hip: 102 - x[0] / 7, chest: 92, arm: 30, thigh: 58 - x[0] / 14, bodyfat: "", muscle: "", visceral: "", photo: "demo", wins: "Konsisten shake", struggles: "Hujung minggu makan luar", rating: 4, coachNote: x[0] ? "Bagus! Teruskan jalan kaki lepas makan." : "", nsv: x[0] ? "clothes,energy" : "" });
+      d.Weekly.push({ key: "DEMO2026", date: W.addDays(start, x[0]), weight: x[1], height: 158, age: 31, waist: x[2], hip: 102 - x[0] / 7, chest: 92, arm: 30, thigh: 58 - x[0] / 14, bodyfat: "", muscle: "", visceral: "", photo: "demo", wins: "Konsisten shake", struggles: "Hujung minggu makan luar", rating: 4, coachNote: x[0] ? "Bagus. Teruskan jalan kaki lepas makan." : "", nsv: x[0] ? "clothes,energy" : "" });
     });
     // a client who needs attention (weight up 2 weeks, poor sleep, low rating)
     const s2 = W.addDays(W.iso(), -30);
