@@ -1,0 +1,16 @@
+videos.pexels.com
+images.pexels.com
+api.pexels.com
+mixkit.co
+assets.mixkit.co
+huggingface.co
+cdn-lfs.hf.co
+cas-bridge.xethub.hf.co
+cas-server.xethub.hf.co
+us.gcp.cdn.hf.co
+us.aws.cdn.hf.co
+github.com
+objects.githubusercontent.com
+release-assets.githubusercontent.com
+fonts.googleapis.com
+fonts.gstatic.com
