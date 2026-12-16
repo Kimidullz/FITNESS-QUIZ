@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b0b0b">
+<title>WDT Coach · Check-in</title>
+<link rel="icon" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../app.css">
+<style>
+  body{padding-bottom:40px}.wrap{max-width:980px}
+  .logo{background-image:url(../icon-192.png)}
+  .bar2{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px}
+  .bar2 input{flex:1;min-width:160px}
+  .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px;margin-top:14px}
+  .cl{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;cursor:pointer;text-align:left;color:var(--tx);font:inherit;width:100%}
+  .cl:hover{border-color:#555}.cl b{font-size:16px}
+  .cl .row{display:flex;justify-content:space-between;gap:8px;align-items:center}
+  .tag{font-size:11.5px;font-weight:800;border-radius:99px;padding:3px 8px;background:#262626}
+  .tag.r{background:#3a0d0f;color:#ff7b7b}.tag.g{background:#0e2e1a;color:#5fe08f}.tag.y{background:#332a00;color:var(--yel)}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:760px){.cols{grid-template-columns:1fr}}
+  .scroll{overflow-x:auto}
+  .back{margin-top:14px}
+  .linkbox{background:var(--card2);border:1px dashed #555;border-radius:10px;padding:10px;word-break:break-all;font-size:14px;margin-top:8px}
+  #coachF button{flex:0 0 auto;padding:11px 14px}
+  .prep{white-space:pre-wrap;font-size:14px;background:var(--card2);border-radius:10px;padding:12px;margin-top:8px}
+</style>
+<script src="../config.js"></script>
+<script src="../lib.js"></script>
+</head>
+<body>
+<div id="demoBar" class="demo hide"></div>
+<header class="top"><div class="wrap">
+  <div class="logo" aria-hidden="true"></div>
+  <div class="who"><b id="meName">WDT Coach</b><small id="meSub" data-t="sub"></small></div>
+  <button class="pill" id="refresh" type="button" title="Refresh">↻</button>
+  <button class="pill hide" id="outBtn" type="button" data-t="logout"></button>
+  <button class="pill" id="langBtn" type="button">EN</button>
+</div></header>
+<div class="stripe"></div>
+
+<main class="wrap">
+  <!-- PIN -->
+  <div id="pinView" class="card hide" style="max-width:420px;margin:30px auto">
+    <h2 data-t="pinH"></h2>
+    <label class="f" for="pinIn" data-t="pin"></label>
+    <input id="pinIn" type="password" autocomplete="current-password">
+    <button class="btn" id="pinBtn" type="button" data-t="enter"></button>
+    <div class="saved bad" id="pinErr"></div>
+  </div>
+
+  <!-- LIST -->
+  <div id="listView" class="hide">
+    <div class="bar2">
+      <input id="q" data-ph="search">
+      <div class="seg" id="coachF" style="flex:0 0 auto"></div>
+      <button class="pill hide" id="teamBtn" type="button" data-t="team"></button>
+      <button class="pill" id="addBtn" type="button" data-t="add" style="background:var(--red);border-color:var(--red)"></button>
+    </div>
+    <div class="card hide" id="todo"></div>
+    <div class="list" id="list"></div>
+  </div>
+
+  <!-- ADD / EDIT -->
+  <form id="addView" class="card hide" autocomplete="off" style="max-width:640px">
+    <h2 id="addH"></h2>
+    <div class="grid2">
+      <div><label class="f" for="a_name" data-t="name"></label><input id="a_name" required></div>
+      <div id="a_coachWrap"><label class="f" data-t="coach"></label><div class="seg" id="a_coach"></div></div>
+      <div><label class="f" for="a_start" data-t="start"></label><input id="a_start" type="date"></div>
+      <div><label class="f" for="a_end" data-t="end"></label><input id="a_end" type="date"><div class="seg" id="a_len" style="margin-top:6px"></div></div>
+      <div><label class="f" data-t="sex"></label><div class="seg" id="a_sex"></div></div>
+      <div><label class="f" for="a_age" data-t="age"></label><input id="a_age" inputmode="numeric"></div>
+      <div><label class="f" for="a_height" data-t="height"></label><input id="a_height" inputmode="decimal"></div>
+      <div><label class="f" for="a_goalWeight" data-t="goalWeight"></label><input id="a_goalWeight" inputmode="decimal"></div>
+      <div><label class="f" for="a_kcal" data-t="kcal"></label><input id="a_kcal" inputmode="numeric"></div>
+      <div><label class="f" for="a_protein" data-t="protein"></label><input id="a_protein" inputmode="numeric"></div>
+      <div><label class="f" for="a_water" data-t="waterT"></label><input id="a_water" inputmode="decimal" placeholder="2.5"></div>
+      <div><label class="f" for="a_steps" data-t="stepsT"></label><input id="a_steps" inputmode="numeric" placeholder="8000"></div>
+      <div><label class="f" data-t="active"></label><div class="seg" id="a_active"></div></div>
+      <div><label class="f" for="a_phone" data-t="phone"></label><input id="a_phone" inputmode="tel" placeholder="012-345 6789"></div>
+    </div>
+    <label class="f" for="a_goal" data-t="goal"></label><input id="a_goal" data-ph="goalPh">
+    <label class="f" for="a_note" data-t="pnote"></label><textarea id="a_note" data-ph="pnotePh"></textarea>
+    <div class="grid2"><button class="btn ghost" type="button" id="addCancel" data-t="cancel"></button><button class="btn" type="submit" data-t="save"></button></div>
+    <div class="saved" id="addOut"></div>
+  </form>
+
+  <!-- TEAM (admin) -->
+  <div id="teamView" class="hide">
+    <button class="pill back" type="button" id="teamBack" data-t="back"></button>
+    <div class="card">
+      <h2 data-t="team"></h2>
+      <p class="sm mut" data-t="teamP"></p>
+      <div id="teamDash" class="scroll" style="margin:10px 0 6px"></div>
+      <div id="teamList"></div>
+    </div>
+    <form class="card" id="coachForm" autocomplete="off" style="max-width:640px">
+      <h3 data-t="addCoach"></h3>
+      <label class="f" for="c_name" data-t="name"></label><input id="c_name" required>
+      <label class="f" data-t="role"></label><div class="seg" id="c_role"></div>
+      <p class="sm mut" data-t="roleP"></p>
+      <button class="btn" type="submit" data-t="addCoachBtn"></button>
+      <div class="saved" id="coachOut"></div>
+    </form>
+  </div>
+
+  <!-- PROGRESS CARD -->
+  <div id="cardView" class="hide">
+    <button class="pill back" type="button" id="cardBack" data-t="backClient"></button>
+    <div class="card" style="max-width:560px">
+      <h2 data-t="cardH"></h2>
+      <p class="sm mut" data-t="cardP"></p>
+      <div class="seg" id="cardLang" style="max-width:220px"></div>
+      <label class="f" for="cardFocus" data-t="focus"></label><input id="cardFocus" maxlength="90">
+      <canvas id="cardCv" width="1080" height="1350" style="width:100%;border-radius:12px;margin-top:14px;border:1px solid #333"></canvas>
+      <div class="grid2"><button class="btn y" type="button" id="cardShare" data-t="share"></button><button class="btn ghost" type="button" id="cardDl" data-t="download"></button></div>
+    </div>
+  </div>
+
+  <!-- DETAIL -->
+  <div id="detView" class="hide">
+    <button class="pill back" type="button" id="backBtn" data-t="back"></button>
+    <div id="det"></div>
+  </div>
+</main>
+
+<script>
+(function () {
+  const W = window.WDT;
+  const T = {
+    ms: {
+      sub: "Progress klien", pinH: "Untuk coach je", pin: "PIN coach", enter: "Masuk", badPin: "PIN salah.", netErr: "Tak dapat sambung. Cuba lagi.",
+      search: "Cari nama klien", all: "Semua", add: "+ Klien baru", addH: "Klien baru", editH: "Edit klien",
+      name: "Nama", coach: "Coach", start: "Tarikh mula program", sex: "Jantina", m: "Lelaki", f: "Perempuan", age: "Umur", height: "Tinggi (cm)", goalWeight: "Berat sasaran (kg)", kcal: "Kalori sasaran", protein: "Protein sasaran (g)", waterT: "Air sasaran (L)", stepsT: "Langkah sasaran", active: "Aktif", yes: "Ya", no: "Tak",
+      goal: "Matlamat", goalPh: "Contoh: turun 5kg, pinggang kurang 6cm", pnote: "Nota peribadi (klien tak nampak)", pnotePh: "Produk, alahan, waktu kerja", cancel: "Batal", save: "Simpan",
+      created: "Klien dah masuk. Hantar mesej ni kat WhatsApp klien:", copy: "Salin mesej", copied: "Dah salin", wa: "Hantar kat WhatsApp", linkEn: "Tukar ke versi English",
+      waMsg: "Hai {n}, ni app check-in WDT you.\n\n1. Tekan link ni: {l}\n2. Tekan lama mesej ni, pilih bintang (star). Senang cari nanti.\n\nTak payah download apa-apa. Isi 3 hari seminggu, 20 saat je. Kod you: {k}",
+      back: "‹ Semua klien", lastIn: "Isi terakhir", never: "belum pernah", daysAgo: "{n} hari lepas", today: "hari ni",
+      day: "Hari {d}/30", onTrack: "On track", offTrack: "Tak on track", streak: "{n} hari berturut", thisWeek: "Minggu ni: {n} hari, shake {s} hari",
+      wt: "Berat", waist: "Pinggang", charts: "Graf", weekSel: "Check-in harian, minggu", weeklyH: "Check-in mingguan", noteH: "Nota coach minggu ni (klien nampak)", noteSave: "Simpan nota", noteSaved: "Nota dah simpan",
+      prepH: "Ringkasan untuk call", photo: "gambar", none: "Belum ada nombor.", edit: "Edit", link: "Link klien",
+      thDate: "Tarikh", thShake: "Shake", thFood: "Makan", thWater: "Air", thSteps: "Langkah", thWo: "Senaman", thSleep: "Tidur", thEn: "Tenaga, lapar", thNote: "Nota",
+      thW: "Berat", thWa: "Pinggang", thigh: "Peha", arm: "Lengan", chest: "Dada", thHip: "Pinggul", thBody: "Dada, lengan, peha", thIb: "Lemak %, otot", thWins: "Menjadi, susah", thRate: "Markah",
+      prep: "{n}, {c}\nMinggu {wk}: isi {d} hari, shake {s} hari, senaman {wo} kali, air ~{wa} L sehari, langkah ~{st} sehari.\nBerat {w0} jadi {w1} kg ({dw}). Pinggang {p0} jadi {p1} cm ({dp}).\nIsi terakhir: {last}.\nTanya: {ask}",
+      askHard: "apa yang susah minggu ni", askShake: "kenapa ada hari takde shake", askWater: "macam mana nak tambah air", askCheck: "boleh isi 3 hari seminggu",
+      logout: "Keluar", team: "Team coach", teamP: "Setiap coach ada PIN sendiri. Dia nampak klien dia je. Admin nampak semua.", addCoach: "Tambah coach", role: "Peranan", roleCoach: "Coach (klien sendiri je)", roleAdmin: "Admin (nampak semua)", roleP: "Pilih Admin untuk orang yang patut nampak SEMUA klien je, contoh Coach Zara.", addCoachBtn: "Tambah coach, buat PIN",
+      coachMade: "Coach dah masuk. Hantar mesej ni kat WhatsApp {n}:", exists: "Nama ni dah ada.", newPin: "PIN baru", disable: "Tutup", enable: "Buka", inactive: "tutup", clientsN: "{n} klien", pinLabel: "PIN",
+      coachMsg: "Hai {n}, ni page coach WDT Check-in untuk klien you:\n{l}\n\nPIN you: {p}\nJangan kongsi PIN ni. Tekan \"+ Klien baru\" untuk buat link setiap klien.",
+      admin: "admin",
+      startW: "mula", stepsDay: "Langkah setiap hari, minggu {d}", end: "Tarikh habis program", m1: "1 bln", m2: "2 bln", m3: "3 bln", m4: "4 bln", endsIn: "habis {d}",
+      todoH: "Perlu buat hari ni ({n})",
+      renewH: "Renewal call", renewLeft: "tinggal {n} hari", renewToday: "habis hari ni", renewPast: "dah habis {n} hari", openC: "Buka",
+      remR: "Hai {n}, Coach {c} ni. Program you tinggal {d} hari. Jom set call 15 minit. Kita tengok progress you, lepas tu plan langkah seterusnya. Bila you free?",
+      attnH: "Perlu perhatian", mealH: "Makan, anggaran kalori (coach je nampak)", mealPh: "Paste mealform hari tu dari WhatsApp group", mealPhoto: "Tambah gambar mealform", mealPhotoOn: "1 gambar dipilih", mealBtn: "Kira kalori", mealWait: "Tengah kira, ~10 saat…", mealOk: "Siap: ~{k} kcal, ~{p} g protein.", mealErr: "Tak dapat kira sekarang. Cuba lagi.", mealOff: "Kira kalori perlukan API key dalam Sheet script.", mealEmpty: "Paste mealform dulu.", mealAdd: "Paste lagi untuk hari yang sama, ia ditambah ke hari tu.", mealAvg: "Purata ~{k} kcal sehari", mealProt: "~{p} g protein sehari", mealTgt: "sasaran {n}", mealDays: "{n} hari dikira", mealNone: "Belum ada mealform minggu ni.", mealFoot: "Anggaran je. Guna untuk nampak corak, bukan nombor tepat.", mealDate: "Hari", mealLine: "Garis putus-putus: sasaran {n} kcal", mealText: "Mealform", replyH: "Balasan untuk semak", replyWhy: "Check-in {d}. Draf balasan dah siap.", draftHint: "Draf dah siap. Baca, ubah kalau perlu, lepas tu tekan Hantar. Klien nampak lepas you hantar.", draftWait: "Draf balasan siap dalam ~5 minit. Muat semula page nanti.", noteSend: "Hantar ke klien",
+      a_up2: "berat naik 2 minggu berturut", a_rating: "markah minggu {r}/5", a_sleep: "tidur ~{v} jam", a_hunger: "selalu lapar ({v}/5)", a_energy: "tenaga rendah ({v}/5)",
+      nsvT: "Perubahan", nsv_clothes: "seluar longgar", nsv_energy: "lebih bertenaga", nsv_sleep: "tidur lena", nsv_compliment: "orang puji", nsv_craving: "kurang craving", nsv_strength: "lebih kuat", nsv_mood: "mood baik",
+      dashCoach: "Coach", dashActive: "Klien aktif", dashRate: "Isi 3x minggu lepas", dashWaist: "Pinggang, purata", dashWeight: "Berat, purata", dashChase: "Belum isi", dashAttn: "Perhatian", dashRenew: "Renewal",
+      phone: "WhatsApp klien (peribadi)", chaseH: "Belum isi", chaseD: "{n} hari tak isi", chaseW: "check-in mingguan lewat", chaseNone: "belum pernah isi",
+      remD: "Hai {n}, Coach {c} ni. Dah {d} hari saya tak nampak check-in you. Isi hari ni ya, 20 saat je:\n{l}",
+      remN: "Hai {n}, Coach {c} ni. Saya belum nampak check-in pertama you. Tekan link ni, isi hari ni. 20 saat je:\n{l}",
+      remW: "Hai {n}, Coach {c} ni. Masa untuk check-in mingguan: berat, pinggang dan gambar. Lepas tu kita tengok progress sama-sama:\n{l}",
+      wkMin: "Minggu ni: {n} daripada {m}", card: "Kad progress", backClient: "‹ Balik ke klien", cardH: "Kad progress mingguan", cardP: "Hantar kat klien dalam WhatsApp. Nak post sebagai testimoni? Minta izin klien dulu.", focus: "Fokus minggu depan (keluar bila belum ada anggaran)", focusDef: "Shake setiap hari, jalan 15 minit lepas makan",
+      share: "Kongsi", download: "Simpan gambar",
+      demo: "DEMO: nombor simpan dalam browser ni je. PIN demo: Kimi 1234 (admin), Zara 1111, Mel 2222. Klien contoh DEMO2026."
+    },
+    en: {
+      sub: "Client progress", pinH: "Coaches only", pin: "Coach PIN", enter: "Enter", badPin: "Wrong PIN.", netErr: "Can't connect. Try again.",
+      search: "Search client name", all: "All", add: "+ New client", addH: "New client", editH: "Edit client",
+      name: "Name", coach: "Coach", start: "Program start date", sex: "Sex", m: "Male", f: "Female", age: "Age", height: "Height (cm)", goalWeight: "Goal weight (kg)", kcal: "Calorie target", protein: "Protein target (g)", waterT: "Water target (L)", stepsT: "Step target", active: "Active", yes: "Yes", no: "No",
+      goal: "Goal", goalPh: "Example: lose 5kg, waist down 6cm", pnote: "Private note (client can't see it)", pnotePh: "Products, allergies, work hours", cancel: "Cancel", save: "Save",
+      created: "Client added. Send this message to the client on WhatsApp:", copy: "Copy message", copied: "Copied", wa: "Send on WhatsApp", linkEn: "Switch to BM version",
+      waMsg: "Hi {n}, this is your WDT check-in app.\n\n1. Tap this link: {l}\n2. Press and hold this message, then tap the star. That way it's easy to find.\n\nNothing to download. Fill it in 3 days a week, it takes 20 seconds. Your code: {k}",
+      back: "‹ All clients", lastIn: "Last filled in", never: "never", daysAgo: "{n} days ago", today: "today",
+      day: "Day {d}/30", onTrack: "On track", offTrack: "Off track", streak: "{n} days in a row", thisWeek: "This week: {n} days, shake on {s} days",
+      wt: "Weight", waist: "Waist", charts: "Charts", weekSel: "Daily check-ins, week of", weeklyH: "Weekly check-ins", noteH: "Coach note for this week (client sees it)", noteSave: "Save note", noteSaved: "Note saved",
+      prepH: "Call summary", photo: "photo", none: "No numbers yet.", edit: "Edit", link: "Client link",
+      thDate: "Date", thShake: "Shake", thFood: "Food", thWater: "Water", thSteps: "Steps", thWo: "Workout", thSleep: "Sleep", thEn: "Energy, hunger", thNote: "Note",
+      thW: "Weight", thWa: "Waist", thigh: "Thigh", arm: "Arm", chest: "Chest", thHip: "Hips", thBody: "Chest, arm, thigh", thIb: "Fat %, muscle", thWins: "Went well, hard", thRate: "Score",
+      prep: "{n}, {c}\nWeek of {wk}: filled in {d} days, shake on {s} days, {wo} workouts, ~{wa} L water a day, ~{st} steps a day.\nWeight {w0} to {w1} kg ({dw}). Waist {p0} to {p1} cm ({dp}).\nLast filled in: {last}.\nAsk: {ask}",
+      askHard: "what was hard this week", askShake: "why some days had no shake", askWater: "how to drink more water", askCheck: "can you fill it in 3 days a week",
+      logout: "Log out", team: "Coach team", teamP: "Each coach has their own PIN and only sees their own clients. Admins see everyone.", addCoach: "Add a coach", role: "Role", roleCoach: "Coach (own clients only)", roleAdmin: "Admin (sees everyone)", roleP: "Pick Admin only for someone who should see ALL clients, like Coach Zara.", addCoachBtn: "Add coach, make PIN",
+      coachMade: "Coach added. Send this message to {n} on WhatsApp:", exists: "That name is already used.", newPin: "New PIN", disable: "Turn off", enable: "Turn on", inactive: "off", clientsN: "{n} clients", pinLabel: "PIN",
+      coachMsg: "Hi {n}, here's the WDT Check-in coach page for your clients:\n{l}\n\nYour PIN: {p}\nDon't share this PIN. Tap \"+ New client\" to make a link for each client.",
+      admin: "admin",
+      startW: "started", stepsDay: "Steps each day, week of {d}", end: "Program end date", m1: "1 mo", m2: "2 mo", m3: "3 mo", m4: "4 mo", endsIn: "ends {d}",
+      todoH: "To do today ({n})",
+      renewH: "Renewal call", renewLeft: "{n} days left", renewToday: "ends today", renewPast: "ended {n} days ago", openC: "Open",
+      remR: "Hi {n}, Coach {c} here. Your program has {d} days left. Let's set a 15-minute call. We'll look at your progress and plan your next step. When are you free?",
+      attnH: "Needs attention", mealH: "Food, estimated calories (coaches only)", mealPh: "Paste that day's mealform from the WhatsApp group", mealPhoto: "Add a mealform picture", mealPhotoOn: "1 picture chosen", mealBtn: "Count calories", mealWait: "Counting, ~10 seconds…", mealOk: "Done: ~{k} kcal, ~{p} g protein.", mealErr: "Couldn't count it right now. Try again.", mealOff: "Calorie counting needs the API key in the Sheet script.", mealEmpty: "Paste a mealform first.", mealAdd: "Paste again for the same day and it adds to that day.", mealAvg: "Average ~{k} kcal a day", mealProt: "~{p} g protein a day", mealTgt: "target {n}", mealDays: "{n} days counted", mealNone: "No mealforms this week yet.", mealFoot: "Estimates only. Use them to spot patterns, not exact numbers.", mealDate: "Day", mealLine: "Dotted line: target {n} kcal", mealText: "Mealform", replyH: "Replies to check", replyWhy: "Check-in {d}. Reply draft is ready.", draftHint: "Draft is ready. Read it, edit if needed, then tap Send. The client sees it only after you send it.", draftWait: "A reply draft will be ready in ~5 minutes. Reload the page later.", noteSend: "Send to client",
+      a_up2: "weight up 2 weeks in a row", a_rating: "scored the week {r}/5", a_sleep: "sleeping ~{v} hours", a_hunger: "often hungry ({v}/5)", a_energy: "low energy ({v}/5)",
+      nsvT: "Changes", nsv_clothes: "pants looser", nsv_energy: "more energy", nsv_sleep: "sleeping better", nsv_compliment: "got a compliment", nsv_craving: "fewer cravings", nsv_strength: "stronger", nsv_mood: "better mood",
+      dashCoach: "Coach", dashActive: "Active clients", dashRate: "Filled in 3x last week", dashWaist: "Waist, average", dashWeight: "Weight, average", dashChase: "Not filled in", dashAttn: "Attention", dashRenew: "Renewal",
+      phone: "Client WhatsApp (private)", chaseH: "Not filled in", chaseD: "{n} days not filled in", chaseW: "weekly check-in late", chaseNone: "never filled in",
+      remD: "Hi {n}, Coach {c} here. I haven't seen your check-in for {d} days. Fill in today's please, it takes 20 seconds:\n{l}",
+      remN: "Hi {n}, Coach {c} here. I haven't seen your first check-in yet. Tap this link and fill in today's. 20 seconds:\n{l}",
+      remW: "Hi {n}, Coach {c} here. Time for your weekly check-in: weight, waist and a photo. Then we'll look at your progress together:\n{l}",
+      wkMin: "This week: {n} of {m}", card: "Progress card", backClient: "‹ Back to client", cardH: "Weekly progress card", cardP: "Send it to the client on WhatsApp. Want to post it as a testimonial? Ask the client first.", focus: "Next week's focus (shows when there's no estimate yet)", focusDef: "Shake every day, 15-minute walk after meals",
+      share: "Share", download: "Save image",
+      demo: "DEMO: numbers stay in this browser only. Demo PINs: Kimi 1234 (admin), Zara 1111, Mel 2222. Sample client DEMO2026."
+    }
+  };
+  let lang = localStorage.getItem("wdtci-coach-lang") || "ms";
+  const t = function (k, v) { let s = T[lang][k] != null ? T[lang][k] : k; if (v) Object.keys(v).forEach(function (x) { s = s.split("{" + x + "}").join(v[x]); }); return s; };
+  const $ = function (id) { return document.getElementById(id); };
+  let pin = localStorage.getItem("wdtci-pin") || "";
+  let db = null, coachF = localStorage.getItem("wdtci-coachf") || "", cur = null, editing = null, weekSel = null;
+  const views = ["pinView", "listView", "addView", "detView", "teamView", "cardView"];
+  function show(v) { views.forEach(function (x) { $(x).classList.toggle("hide", x !== v); }); window.scrollTo(0, 0); }
+
+  function applyLang() {
+    document.documentElement.lang = lang === "en" ? "en" : "ms";
+    document.querySelectorAll("[data-t]").forEach(function (el) { el.textContent = t(el.dataset.t); });
+    document.querySelectorAll("[data-ph]").forEach(function (el) { el.placeholder = t(el.dataset.ph); });
+    $("langBtn").textContent = lang === "en" ? "BM" : "EN";
+    if (W.DEMO) { $("demoBar").textContent = t("demo"); $("demoBar").classList.remove("hide"); }
+    segs();
+    if (db) { renderList(); if (!$("detView").classList.contains("hide")) renderDetail(); }
+  }
+  $("langBtn").onclick = function () { lang = lang === "en" ? "ms" : "en"; localStorage.setItem("wdtci-coach-lang", lang); applyLang(); };
+
+  // segmented helpers
+  const sv = {};
+  function seg(id, opts, labels, onChange) {
+    const el = $(id);
+    el.innerHTML = opts.map(function (o, i) { return '<button type="button" data-v="' + o + '"' + (sv[id] === o ? ' class="on"' : "") + ">" + labels[i] + "</button>"; }).join("");
+    el.onclick = function (e) { const b = e.target.closest("button"); if (!b) return; sv[id] = b.dataset.v; el.querySelectorAll("button").forEach(function (x) { x.classList.toggle("on", x === b); }); if (onChange) onChange(b.dataset.v); };
+  }
+  function setSv(id, v) { sv[id] = v; $(id).querySelectorAll("button").forEach(function (x) { x.classList.toggle("on", x.dataset.v === v); }); }
+  function isAdmin() { return db && db.me && db.me.role === "admin"; }
+  function coachNames() {
+    const n = [db && db.me && db.me.role === "admin" ? db.me.name : "Kimi"];
+    ((db && db.coaches) || []).forEach(function (c) { if (String(c.active) !== "no" && n.indexOf(String(c.name)) < 0) n.push(String(c.name)); });
+    if (db) db.clients.forEach(function (c) { if (c.coach && n.indexOf(String(c.coach)) < 0) n.push(String(c.coach)); });
+    return n;
+  }
+  function segs() {
+    sv.coachF = coachF;
+    const names = coachNames();
+    if (coachF && names.indexOf(coachF) < 0) coachF = sv.coachF = "";
+    seg("coachF", [""].concat(names), [t("all")].concat(names), function (v) { coachF = v; localStorage.setItem("wdtci-coachf", v); renderList(); });
+    $("coachF").classList.toggle("hide", !isAdmin());
+    $("teamBtn").classList.toggle("hide", !isAdmin());
+    $("a_coachWrap").classList.toggle("hide", !isAdmin());
+    seg("a_coach", names, names);
+    seg("a_sex", ["m", "f"], [t("m"), t("f")]);
+    seg("a_active", ["yes", "no"], [t("yes"), t("no")]);
+    seg("a_len", ["1", "2", "3", "4"], [t("m1"), t("m2"), t("m3"), t("m4")], function (v) { const st = $("a_start").value || W.iso(); const d = W.parse(st); d.setMonth(d.getMonth() + +v); d.setDate(d.getDate() - 1); $("a_end").value = W.iso(d); });
+    seg("c_role", ["coach", "admin"], [t("roleCoach"), t("roleAdmin")]);
+    if (!sv.c_role) setSv("c_role", "coach");
+    if (db && db.me) { $("meName").textContent = "Coach " + db.me.name; $("meSub").textContent = t("sub") + (isAdmin() ? " · " + t("admin") : ""); }
+    $("outBtn").classList.toggle("hide", !db);
+  }
+
+  // ---------- load ----------
+  function load() {
+    if (!pin) { show("pinView"); return Promise.resolve(); }
+    $("refresh").disabled = true;
+    return W.api({ action: "list", pin: pin }).then(function (r) {
+      $("refresh").disabled = false;
+      if (!r || !r.ok) { if (r && r.error === "pin") { pin = ""; localStorage.removeItem("wdtci-pin"); $("pinErr").textContent = t("badPin"); show("pinView"); } return; }
+      db = r;
+      segs();
+      if (cur) { cur = db.clients.filter(function (c) { return c.key === cur.key; })[0] || null; }
+      if (cur && !$("detView").classList.contains("hide")) renderDetail();
+      else if (!$("teamView").classList.contains("hide")) renderTeam();
+      else if ($("addView").classList.contains("hide")) { renderList(); show("listView"); }
+    }).catch(function () { $("refresh").disabled = false; $("pinErr").textContent = t("netErr"); if (!db) show("pinView"); });
+  }
+  $("pinBtn").onclick = function () { pin = $("pinIn").value.trim(); if (!pin) return; localStorage.setItem("wdtci-pin", pin); $("pinErr").textContent = ""; load(); };
+  $("pinIn").onkeydown = function (e) { if (e.key === "Enter") $("pinBtn").click(); };
+  $("refresh").onclick = load;
+  $("outBtn").onclick = function () { pin = ""; db = null; cur = null; localStorage.removeItem("wdtci-pin"); $("pinIn").value = ""; segs(); $("meName").textContent = "WDT Coach"; show("pinView"); };
+
+  // ---------- team (admin) ----------
+  function coachPageLink() { return location.origin + location.pathname; }
+  function coachMsg(name, p) { return t("coachMsg", { n: name, l: coachPageLink(), p: p }); }
+  function renderDash() {
+    const names = coachNames();
+    const lastMon = W.addDays(W.monday(W.iso()), -7), lastSun = W.addDays(lastMon, 6);
+    const rows = names.map(function (n) {
+      const cs = db.clients.filter(function (c) { return c.coach === n && String(c.active) !== "no"; });
+      let filled = 0, ch = 0, at = 0, rn = 0; const dW = [], dWa = [];
+      cs.forEach(function (c) {
+        const d = of(db.daily, c.key), w = sorted(of(db.weekly, c.key));
+        if (d.filter(function (x) { return x.date >= lastMon && x.date <= lastSun; }).length >= W.MIN_DAYS) filled++;
+        if (W.chase(c, d, w)) ch++;
+        if (W.attention(c, d, w)) at++;
+        if (W.renewal(c)) rn++;
+        const ww = w.filter(function (x) { return W.num(x.weight) != null; }), wa = w.filter(function (x) { return W.num(x.waist) != null; });
+        if (ww.length >= 2) dW.push(ww[ww.length - 1].weight - ww[0].weight);
+        if (wa.length >= 2) dWa.push(wa[wa.length - 1].waist - wa[0].waist);
+      });
+      const avg = function (a, u) { return a.length ? sgn(Math.round(a.reduce(function (x, y) { return x + y; }, 0) / a.length * 10) / 10, u) : "–"; };
+      return "<tr><td><b>" + W.esc(n) + "</b></td><td>" + cs.length + "</td><td>" + (cs.length ? Math.round(filled / cs.length * 100) + "%" : "–") + "</td><td>" + avg(dWa, " cm") + "</td><td>" + avg(dW, " kg") + "</td><td" + (ch ? ' style="color:#ff8f8f"' : "") + ">" + ch + "</td><td" + (at ? ' style="color:#ff8f8f"' : "") + ">" + at + "</td><td>" + rn + "</td></tr>";
+    }).join("");
+    $("teamDash").innerHTML = '<table class="t"><tr><th>' + [t("dashCoach"), t("dashActive"), t("dashRate"), t("dashWaist"), t("dashWeight"), t("dashChase"), t("dashAttn"), t("dashRenew")].join("</th><th>") + "</th></tr>" + rows + "</table>";
+  }
+  function renderTeam() {
+    renderDash();
+    const rows = (db.coaches || []).map(function (c) {
+      const n = db.clients.filter(function (x) { return x.coach === c.name; }).length;
+      const off = String(c.active) === "no";
+      return '<div class="wk" data-n="' + W.esc(c.name) + '"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap"><div><b>' + W.esc(c.name) + "</b> " + (c.role === "admin" ? '<span class="tag y">admin</span> ' : "") + (off ? '<span class="tag r">' + t("inactive") + "</span>" : "") +
+        '<div class="sm mut">' + t("clientsN", { n: n }) + " · " + t("pinLabel") + " <b style=\"color:var(--tx);letter-spacing:1px\">" + W.esc(c.pin || "") + '</b></div></div><div style="display:flex;gap:6px;flex-wrap:wrap">' +
+        '<a class="pill" style="text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(coachMsg(c.name, c.pin)) + '">WhatsApp</a>' +
+        '<button class="pill" type="button" data-act="pin">' + t("newPin") + '</button><button class="pill" type="button" data-act="' + (off ? "on" : "off") + '">' + (off ? t("enable") : t("disable")) + "</button></div></div></div>";
+    }).join("");
+    $("teamList").innerHTML = rows || '<div class="empty">' + t("none") + "</div>";
+  }
+  $("teamBtn").onclick = function () { renderTeam(); $("coachOut").innerHTML = ""; show("teamView"); };
+  $("teamBack").onclick = function () { renderList(); show("listView"); };
+  $("teamList").onclick = function (e) {
+    const b = e.target.closest("button[data-act]"); if (!b) return;
+    const name = b.closest("[data-n]").dataset.n, act = b.dataset.act;
+    b.disabled = true;
+    W.api({ action: "editCoach", pin: pin, name: name, data: act === "pin" ? { newPin: true } : { active: act === "on" ? "yes" : "no" } }).then(function () { return load(); }).then(renderTeam).catch(function () { b.disabled = false; });
+  };
+  $("coachForm").onsubmit = function (e) {
+    e.preventDefault();
+    const name = $("c_name").value.trim(); if (!name) return;
+    const btn = e.submitter; if (btn) btn.disabled = true;
+    W.api({ action: "addCoach", pin: pin, data: { name: name, role: sv.c_role || "coach" } }).then(function (r) {
+      if (btn) btn.disabled = false;
+      if (!r || !r.ok) { $("coachOut").textContent = r && r.error === "exists" ? t("exists") : t("netErr"); return; }
+      $("c_name").value = "";
+      const msg = coachMsg(name, r.pin);
+      $("coachOut").innerHTML = '<p style="color:var(--tx);font-weight:600">' + W.esc(t("coachMade", { n: name })) + '</p><div class="prep" style="text-align:left">' + W.esc(msg) + '</div><a class="btn" style="text-decoration:none;text-align:center" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(msg) + '">' + t("wa") + "</a>";
+      load().then(renderTeam);
+    }).catch(function () { if (btn) btn.disabled = false; $("coachOut").textContent = t("netErr"); });
+  };
+
+  function of(list, key) { return list.filter(function (x) { return x.key === key; }); }
+  function sorted(list) { return list.slice().sort(function (a, b) { return a.date < b.date ? -1 : 1; }); }
+  function delta(a, b) { if (W.num(a) == null || W.num(b) == null) return null; return Math.round((b - a) * 10) / 10; }
+  function sgn(v, u) { return v == null ? "–" : (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v) + (u || ""); }
+  function summary(c) {
+    const daily = of(db.daily, c.key), weekly = sorted(of(db.weekly, c.key));
+    const last = daily.map(function (d) { return d.date; }).concat(weekly.map(function (w) { return w.date; })).sort().pop();
+    const ago = last ? W.daysBetween(last, W.iso()) : null;
+    const weeks = W.weeks(daily, weekly);
+    const tw = weeks.filter(function (w) { return w.monday === W.monday(W.iso()); })[0];
+    return { daily: daily, weekly: weekly, last: last, ago: ago, weeks: weeks, tw: tw, g: W.guarantee(c, daily, weekly), streak: W.streak(daily),
+      dW: weekly.length ? delta(weekly[0].weight, weekly[weekly.length - 1].weight) : null, dWa: weekly.length ? delta(weekly[0].waist, weekly[weekly.length - 1].waist) : null };
+  }
+  function agoTxt(s) { return s.ago == null ? t("never") : s.ago === 0 ? t("today") : t("daysAgo", { n: s.ago }); }
+
+  // ---------- list ----------
+  function firstName(c) { return String(c.name || "").replace(/\s*\(.*\)$/, "").split(" ")[0]; }
+  function waLink(c, text) { const p = String(c.phone || "").replace(/\D/g, ""); return "https://wa.me/" + (p ? p.replace(/^0/, "60") : "") + "?text=" + encodeURIComponent(text); }
+  function waBtn(c, msg) { return '<a class="pill" style="text-decoration:none;white-space:nowrap" target="_blank" rel="noopener" href="' + W.esc(waLink(c, msg)) + '">WhatsApp</a>'; }
+  function openBtn(c) { return '<button class="pill" type="button" data-open="' + W.esc(c.key) + '">' + t("openC") + "</button>"; }
+  function nameRow(c, why, btns) {
+    return '<div class="row-act"><div><b>' + W.esc(c.name) + '</b> <span class="mut sm">· ' + W.esc(c.coach || "") + '</span><div class="why">' + W.esc(why) + '</div></div><div style="display:flex;gap:6px">' + btns + "</div></div>";
+  }
+  function visible() { return db.clients.filter(function (c) { return !coachF || c.coach === coachF; }); }
+  function attnWhy(x) {
+    const v = { sleep: x.sleep, hunger: x.hunger, energy: x.energy };
+    return x.why.map(function (k) { return t("a_" + k, { r: x.rating, v: v[k] != null ? Math.round(v[k] * 10) / 10 : "" }); }).join(", ");
+  }
+  function renewTxt(x) { return x.left > 0 ? t("renewLeft", { n: x.left }) : x.left === 0 ? t("renewToday") : t("renewPast", { n: -x.left }); }
+  function renderTodo() {
+    const vis = visible();
+    const chase = vis.map(function (c) { return { c: c, x: W.chase(c, of(db.daily, c.key), of(db.weekly, c.key)) }; }).filter(function (r) { return r.x; }).sort(function (a, b) { return (b.x.daily || 0) - (a.x.daily || 0); });
+    const attn = vis.map(function (c) { return { c: c, x: W.attention(c, of(db.daily, c.key), of(db.weekly, c.key)) }; }).filter(function (r) { return r.x; });
+    const renew = vis.map(function (c) { return { c: c, x: W.renewal(c) }; }).filter(function (r) { return r.x; }).sort(function (a, b) { return a.x.left - b.x.left; });
+    const since = W.addDays(W.iso(), -10);
+    const replies = vis.map(function (c) { const l = sorted(of(db.weekly, c.key)).pop(); return { c: c, w: l }; })
+      .filter(function (r) { return r.w && r.w.date >= since && r.w.aiDraft && r.w.aiDraft !== "-" && !r.w.coachNote; });
+    const n = chase.length + attn.length + renew.length + replies.length;
+    $("todo").classList.toggle("hide", !n);
+    if (!n) return;
+    let h = "<h3>" + t("todoH", { n: n }) + "</h3>";
+    if (chase.length) h += '<div class="grp"><h4><span class="dot" style="background:var(--yel)"></span>' + t("chaseH") + "</h4>" + chase.map(function (r) {
+      const c = r.c, x = r.x, why = [];
+      if (x.daily) why.push(x.lastD ? t("chaseD", { n: x.daily }) : t("chaseNone"));
+      if (x.weekly) why.push(t("chaseW"));
+      const cn = c.coach || (db.me && db.me.name) || "";
+      const msg = x.daily && !x.lastD ? t("remN", { n: firstName(c), c: cn, l: clientLink(c) }) : x.daily ? t("remD", { n: firstName(c), c: cn, d: x.daily, l: clientLink(c) }) : t("remW", { n: firstName(c), c: cn, l: clientLink(c) });
+      return nameRow(c, why.join(", "), waBtn(c, msg));
+    }).join("") + "</div>";
+    if (replies.length) h += '<div class="grp"><h4><span class="dot" style="background:#ddd"></span>' + t("replyH") + "</h4>" + replies.map(function (r) { return nameRow(r.c, t("replyWhy", { d: W.fmt(r.w.date, lang) }), openBtn(r.c)); }).join("") + "</div>";
+    if (attn.length) h += '<div class="grp"><h4><span class="dot" style="background:#ff8a8a"></span>' + t("attnH") + "</h4>" + attn.map(function (r) { return nameRow(r.c, attnWhy(r.x), openBtn(r.c)); }).join("") + "</div>";
+    if (renew.length) h += '<div class="grp"><h4><span class="dot" style="background:var(--ok)"></span>' + t("renewH") + "</h4>" + renew.map(function (r) {
+      const msg = t("remR", { n: firstName(r.c), c: r.c.coach || "", d: Math.max(0, r.x.left) });
+      return nameRow(r.c, renewTxt(r.x) + ", " + W.fmt(r.x.end, lang), openBtn(r.c) + waBtn(r.c, msg));
+    }).join("") + "</div>";
+    $("todo").innerHTML = h;
+  }
+  $("todo").onclick = function (e) { const b = e.target.closest("[data-open]"); if (!b) return; cur = db.clients.filter(function (c) { return c.key === b.dataset.open; })[0]; weekSel = null; renderDetail(); show("detView"); };
+  function renderList() {
+    renderTodo();
+    const q = $("q").value.toLowerCase();
+    const cs = db.clients.filter(function (c) { return (!coachF || c.coach === coachF) && (!q || String(c.name).toLowerCase().indexOf(q) >= 0); })
+      .map(function (c) { return { c: c, s: summary(c) }; })
+      .sort(function (a, b) { const ia = String(a.c.active) === "no", ib = String(b.c.active) === "no"; if (ia !== ib) return ia ? 1 : -1; return (b.s.ago == null ? 999 : b.s.ago) - (a.s.ago == null ? 999 : a.s.ago); });
+    $("list").innerHTML = cs.length ? cs.map(function (x) {
+      const c = x.c, s = x.s, g = s.g;
+      const late = s.ago == null || s.ago >= 3;
+      const arrow = function (v, u) { return v == null ? "–" : (v < 0 ? "↓ " : v > 0 ? "↑ " : "") + Math.abs(v) + " " + u; };
+      return '<button class="cl" type="button" data-k="' + W.esc(c.key) + '"' + (String(c.active) === "no" ? ' style="opacity:.5"' : "") + '><div class="row"><b>' + W.esc(c.name) + '</b><span class="mut sm">' + W.esc(c.coach || "") + "</span></div>" +
+        '<div class="sm" style="margin-top:10px">' + t("wt") + " <b>" + arrow(s.dW, "kg") + "</b> &nbsp;·&nbsp; " + t("waist") + " <b>" + arrow(s.dWa, "cm") + "</b></div>" +
+        '<div class="sm" style="margin-top:6px;' + (late ? "color:#ff8a8a" : "color:var(--mut)") + '">' + t("lastIn") + ": " + agoTxt(s) + "</div>" +
+        '<div class="sm mut" style="margin-top:4px">' + t("wkMin", { n: s.tw ? s.tw.days : 0, m: W.MIN_DAYS }) + (g && !g.done && g.day > 0 ? " &nbsp;·&nbsp; " + t("day", { d: g.day }) + (g.onTrack ? "" : ", " + t("offTrack").toLowerCase()) : "") + "</div></button>";
+    }).join("") : '<div class="empty">' + t("none") + "</div>";
+  }
+  $("q").oninput = renderList;
+  $("list").onclick = function (e) { const b = e.target.closest(".cl"); if (!b) return; cur = db.clients.filter(function (c) { return c.key === b.dataset.k; })[0]; weekSel = null; renderDetail(); show("detView"); };
+  $("backBtn").onclick = function () { cur = null; renderList(); show("listView"); };
+
+  // ---------- add / edit ----------
+  const F = ["name", "start", "end", "age", "height", "goalWeight", "kcal", "protein", "water", "steps", "goal", "note", "phone"];
+  function openForm(c) {
+    editing = c || null;
+    $("addH").textContent = c ? t("editH") : t("addH");
+    F.forEach(function (k) { $("a_" + k).value = c && c[k] != null ? c[k] : ""; });
+    if (!c) $("a_start").value = W.iso();
+    setSv("a_coach", c ? c.coach : (coachF || db.me.name)); setSv("a_sex", c ? c.sex : ""); setSv("a_active", c ? (String(c.active) === "no" ? "no" : "yes") : "yes");
+    $("addOut").innerHTML = ""; show("addView");
+  }
+  $("addBtn").onclick = function () { openForm(null); };
+  $("addCancel").onclick = function () { if (editing) { renderDetail(); show("detView"); } else show("listView"); };
+  $("addView").onsubmit = function (e) {
+    e.preventDefault();
+    const d = { coach: isAdmin() ? (sv.a_coach || db.me.name) : db.me.name, sex: sv.a_sex || "" };
+    F.forEach(function (k) { d[k] = $("a_" + k).value.trim(); });
+    const btn = e.submitter; if (btn) btn.disabled = true;
+    const body = editing ? { action: "editClient", pin: pin, key: editing.key, data: Object.assign(d, { active: sv.a_active || "yes" }) } : { action: "addClient", pin: pin, data: d };
+    W.api(body).then(function (r) {
+      if (btn) btn.disabled = false;
+      if (!r || !r.ok) { $("addOut").textContent = t("netErr"); return; }
+      const key = editing ? editing.key : r.key;
+      return load().then(function () {
+        cur = db.clients.filter(function (c) { return c.key === key; })[0];
+        if (editing) { renderDetail(); show("detView"); }
+        else { $("addOut").innerHTML = '<p style="color:var(--tx);font-weight:600">' + t("created") + "</p>" + linkBlock(cur); bindLink(cur); show("addView"); }
+      });
+    }).catch(function () { if (btn) btn.disabled = false; $("addOut").textContent = t("netErr"); });
+  };
+  function clientLink(c, en) { return location.origin + location.pathname.replace(/coach\/[^/]*$/, "") + "?k=" + c.key + (en ? "&lang=en" : ""); }
+  function linkBlock(c) {
+    return '<div class="linkbox" id="lk">' + W.esc(clientLink(c)) + '</div><div class="grid2"><button class="btn y" type="button" id="lkCopy">' + t("copy") + '</button><a class="btn" style="text-align:center;text-decoration:none" id="lkWa" target="_blank" rel="noopener">' + t("wa") + "</a></div>" +
+      '<p class="sm"><a href="#" id="lkEn">' + t("linkEn") + "</a></p>";
+  }
+  function bindLink(c) {
+    const msg = function (en) { const L = en ? T.en : T.ms; return L.waMsg.split("{n}").join(String(c.name).split(" ")[0]).split("{l}").join(clientLink(c, en)).split("{k}").join(c.key); };
+    let en = false;
+    const upd = function () { $("lk").textContent = clientLink(c, en); $("lkWa").href = "https://wa.me/?text=" + encodeURIComponent(msg(en)); };
+    upd();
+    $("lkCopy").onclick = function () { navigator.clipboard.writeText(msg(en)).then(function () { $("lkCopy").textContent = t("copied"); setTimeout(function () { $("lkCopy").textContent = t("copy"); }, 1500); }); };
+    $("lkEn").onclick = function (e) { e.preventDefault(); en = !en; upd(); };
+  }
+
+  // ---------- detail ----------
+  // ---------- mealform calories (coach only) ----------
+  let mealPhoto = null;
+  function mealCard(c) {
+    const meals = of(db.meals || [], c.key);
+    const wk = meals.filter(function (m) { return m.date >= weekSel && m.date <= W.addDays(weekSel, 6) && W.num(m.kcal) != null; }).sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+    const tgt = W.num(c.kcal), ptgt = W.num(c.protein);
+    let h = '<div class="card"><h3>' + t("mealH") + "</h3>";
+    if (wk.length) {
+      const avg = function (k) { return Math.round(wk.reduce(function (a, m) { return a + (W.num(m[k]) || 0); }, 0) / wk.length); };
+      const bars = W.dayBars(meals, weekSel, 7, "kcal", lang).map(function (b) { b.label = b.y == null ? "–" : String(Math.round(b.y)); return b; });
+      const ti = bars.findIndex(function (b) { return b.day === W.iso(); });
+      const mx = Math.max.apply(null, bars.map(function (b) { return b.y || 0; }).concat([tgt || 0]));
+      h += '<div style="max-width:520px">' + W.barChart(bars, { target: tgt, max: mx * 1.1, hi: ti >= 0 ? ti : -1, label: t("mealH") }) + (tgt ? '<div class="ftxt">' + t("mealLine", { n: tgt }) + "</div>" : "") + "</div>" +
+        '<div class="chips" style="margin:8px 0"><span class="chip">' + t("mealAvg", { k: avg("kcal") }) + (tgt ? " · " + t("mealTgt", { n: tgt }) : "") + '</span><span class="chip">' + t("mealProt", { p: avg("protein") }) + (ptgt ? " · " + t("mealTgt", { n: ptgt + " g" }) : "") + '</span><span class="chip">' + t("mealDays", { n: wk.length }) + "</span></div>" +
+        wk.slice().reverse().map(function (m) {
+          let items = []; try { items = JSON.parse(m.items || "[]"); } catch (e) {}
+          return '<details class="meal"><summary><b>' + W.esc(W.fmt(m.date, lang)) + "</b> · ~" + W.esc(m.kcal) + " kcal · ~" + W.esc(m.protein) + " g protein" + (m.tip ? '<div class="sm mut">' + W.esc(m.tip) + "</div>" : "") + "</summary>" +
+            (items.length ? '<table class="t">' + items.map(function (x) { return "<tr><td class=\"mut\">" + W.esc(x.meal || "") + "</td><td>" + W.esc(x.food) + "</td><td>~" + W.esc(x.kcal) + " kcal</td><td>~" + W.esc(x.protein) + " g</td></tr>"; }).join("") + "</table>" : "") +
+            '<p class="sm mut" style="white-space:pre-wrap;margin:6px 0 0">' + W.esc(m.text || "") + "</p></details>";
+        }).join("") + '<p class="sm mut" style="margin:8px 0 0">' + t("mealFoot") + "</p>";
+    } else h += '<div class="empty">' + t("mealNone") + "</div>";
+    const def = W.iso() >= weekSel && W.iso() <= W.addDays(weekSel, 6) ? W.iso() : W.addDays(weekSel, 6);
+    h += '<div class="mealform"><div class="grid2"><div><label class="f" for="mealDate">' + t("mealDate") + '</label><input type="date" id="mealDate" value="' + def + '" max="' + W.iso() + '"></div><div></div></div>' +
+      '<label class="f" for="mealText">' + t("mealText") + '</label><textarea id="mealText" rows="4" placeholder="' + W.esc(t("mealPh")) + '"></textarea>' +
+      '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px"><button class="pill" type="button" id="mealPhotoBtn">' + t("mealPhoto") + '</button><input type="file" id="mealFile" accept="image/*" hidden><span class="sm mut" id="mealPhotoState"></span></div>' +
+      '<button class="btn" type="button" id="mealBtn">' + t("mealBtn") + '</button><div class="saved" id="mealOut">' + (db.smart || W.DEMO ? t("mealAdd") : t("mealOff")) + "</div></div></div>";
+    return h;
+  }
+  function bindMeal(c) {
+    mealPhoto = null;
+    $("mealPhotoBtn").onclick = function () { $("mealFile").click(); };
+    $("mealFile").onchange = function () {
+      const f = this.files && this.files[0]; this.value = ""; if (!f) return;
+      W.shrink(f, 1400).then(function (u) { mealPhoto = u; $("mealPhotoState").textContent = t("mealPhotoOn"); });
+    };
+    $("mealBtn").onclick = function () {
+      const date = $("mealDate").value, text = $("mealText").value.trim();
+      if (!text && !mealPhoto) { $("mealOut").textContent = t("mealEmpty"); return; }
+      $("mealBtn").disabled = true; $("mealOut").textContent = t("mealWait");
+      W.api({ action: "meal", pin: pin, key: c.key, date: date, text: text, photo: mealPhoto || "", lang: lang }).then(function (r) {
+        $("mealBtn").disabled = false;
+        if (!r || !r.ok) { $("mealOut").textContent = t(r && r.error === "off" ? "mealOff" : "mealErr"); return; }
+        db.meals = (db.meals || []).filter(function (m) { return !(m.key === c.key && m.date === date); }).concat([r.meal]);
+        weekSel = W.monday(date); renderDetail();
+        $("mealOut").textContent = t("mealOk", { k: r.meal.kcal, p: r.meal.protein });
+      }).catch(function () { $("mealBtn").disabled = false; $("mealOut").textContent = t("mealErr"); });
+    };
+  }
+  function renderDetail() {
+    const c = cur; if (!c) return;
+    const s = summary(c), g = s.g;
+    const weeks = s.weeks;
+    if (!weekSel) weekSel = weeks.length ? weeks[weeks.length - 1].monday : W.monday(W.iso());
+    const w = weeks.filter(function (x) { return x.monday === weekSel; })[0] || { logs: [], days: 0, shakeDays: 0, workouts: 0, avgWater: null, avgSteps: null };
+    const ws = s.weekly;
+    const first = ws[0] || {}, last = ws[ws.length - 1] || {};
+    const pts = function (k) { return ws.map(function (x) { return { x: x.date, y: W.num(x[k]) }; }); };
+    const recent = weeks.slice(-8);
+    const lab = function (x) { return W.fmt(x.monday, lang); };
+    // auto call summary
+    const ask = [];
+    if (w.days < 5) ask.push(t("askCheck"));
+    if (w.days && w.shakeDays < w.days) ask.push(t("askShake"));
+    if (c.water && w.avgWater != null && w.avgWater < c.water) ask.push(t("askWater"));
+    ask.push(t("askHard"));
+    const prep = t("prep", { n: c.name, c: g ? t("day", { d: g.day }) + " · " + (g.onTrack ? t("onTrack") : t("offTrack")) : "Coach " + (c.coach || ""), wk: W.fmt(weekSel, lang), d: w.days, s: w.shakeDays, wo: w.workouts,
+      wa: w.avgWater == null ? "–" : w.avgWater.toFixed(1), st: w.avgSteps == null ? "–" : Math.round(w.avgSteps), w0: first.weight || "–", w1: last.weight || "–", dw: sgn(s.dW, " kg"), p0: first.waist || "–", p1: last.waist || "–", dp: sgn(s.dWa, " cm"), last: agoTxt(s), ask: ask.join("; ") });
+    const weekOpts = weeks.map(function (x) { return '<option value="' + x.monday + '"' + (x.monday === weekSel ? " selected" : "") + ">" + W.fmt(x.monday, lang) + " – " + W.fmt(W.addDays(x.monday, 6), lang) + "</option>"; }).reverse().join("");
+    const yes = function (v) { return v === "yes" || v === true || v === "TRUE" ? "✓" : v === "no" ? "✗" : ""; };
+    const dailyRows = w.logs.map(function (d) {
+      return "<tr><td><b>" + W.esc(W.fmt(d.date, lang)) + "</b></td><td>" + W.esc(d.shakes) + "</td><td>" + [d.breakfast, d.lunch, d.dinner, d.snacks].map(function (m, i) { return m ? "<div><span class=\"mut\">" + ["B", "L", "D", "S"][i] + ":</span> " + W.esc(m) + "</div>" : ""; }).join("") + "</td><td>" + W.esc(d.water) + "</td><td>" + W.esc(d.steps) + "</td><td>" + yes(d.workout) + " " + W.esc(d.workoutNote || "") + "</td><td>" + W.esc(d.sleep) + "</td><td>" + W.esc(d.energy || "–") + "/" + W.esc(d.hunger || "–") + "</td><td>" + W.esc(d.notes || "") + "</td></tr>";
+    }).join("");
+    const weeklyRows = ws.slice().reverse().map(function (x) {
+      const ph = x.photo && x.photo !== "demo" && /^https:\/\//.test(x.photo) ? ' <a href="' + W.esc(x.photo) + '" target="_blank" rel="noopener">' + t("photo") + "</a>" : (x.photo ? ' <span class="mut sm">' + t("photo") + "</span>" : "");
+      return "<tr><td><b>" + W.esc(W.fmt(x.date, lang)) + "</b>" + ph + "</td><td>" + W.esc(x.weight) + "</td><td>" + W.esc(x.waist) + "</td><td>" + W.esc(x.hip) + "</td><td>" + [x.chest, x.arm, x.thigh].map(W.esc).join(" / ") + "</td><td>" + W.esc(x.bodyfat || "–") + " / " + W.esc(x.muscle || "–") + "</td><td>" + (x.nsv ? '<div style="color:var(--yel)">' + String(x.nsv).split(",").filter(Boolean).map(function (k) { return W.esc(t("nsv_" + k)); }).join(", ") + "</div>" : "") + W.esc(x.wins || "") + (x.struggles ? '<div class="mut">' + W.esc(x.struggles) + "</div>" : "") + "</td><td>" + W.esc(x.rating || "") + "</td></tr>";
+    }).join("");
+    const latest = last.date ? last : null;
+    const gain = /naik|gain|tambah/i.test(c.goal || "");
+    const fw = W.forecast(ws, "weight", { gain: gain, goal: W.num(c.goalWeight), cap: gain ? 0.5 : 1 });
+    const fwa = gain ? {} : W.forecast(ws, "waist", { cap: 1 });
+    $("det").innerHTML =
+      '<div class="card"><div style="display:flex;justify-content:space-between;gap:10px;align-items:start;flex-wrap:wrap"><div><h2>' + W.esc(c.name) + '</h2><div class="sm mut">Coach ' + W.esc(c.coach || "") + (c.age ? " · " + W.esc(c.age) + "y" : "") + (c.height ? " · " + W.esc(c.height) + " cm" : "") + (c.start ? " · " + t("startW") + " " + W.esc(W.fmt(c.start, lang)) : "") + (c.end ? " · " + W.esc(t("endsIn", { d: W.fmt(c.end, lang) })) : "") + "</div>" +
+      (c.goal ? '<div class="sm" style="margin-top:4px">' + t("goal") + ": " + W.esc(c.goal) + "</div>" : "") + (c.kcal || c.protein ? '<div class="sm mut">' + (c.kcal ? W.esc(c.kcal) + " kcal" : "") + (c.protein ? " · " + W.esc(c.protein) + "g protein" : "") + "</div>" : "") + (c.note ? '<div class="sm mut" style="margin-top:4px">' + t("pnote") + ": " + W.esc(c.note) + "</div>" : "") +
+      '</div><div style="display:flex;gap:8px"><button class="pill" type="button" id="editBtn">' + t("edit") + '</button><button class="pill" type="button" id="linkBtn">' + t("link") + '</button><button class="pill" type="button" id="cardBtn" style="background:var(--yel);color:#000;border-color:var(--yel)">' + t("card") + "</button></div></div>" +
+      '<div id="linkArea" class="hide"></div>' +
+      '<div class="tiles"><div class="tile"><b>' + sgn(s.dW) + '</b><small>kg ' + t("wt").toLowerCase() + '</small></div><div class="tile"><b>' + sgn(s.dWa) + '</b><small>cm ' + t("waist").toLowerCase() + '</small></div><div class="tile"><b>' + (g ? g.day : "–") + '</b><small>' + (g ? (g.onTrack ? t("onTrack") : t("offTrack")) : "") + "</small></div></div>" +
+      (function () { const a = W.attention(c, s.daily, ws), r = W.renewal(c); return (a ? '<div class="note" style="border-color:#ff8a8a"><b>' + t("attnH") + ":</b> " + W.esc(attnWhy(a)) + "</div>" : "") + (r ? '<div class="note" style="border-color:var(--ok)"><b>' + t("renewH") + ":</b> " + W.esc(renewTxt(r)) + "</div>" : ""); })() +
+      '<h3 style="margin-top:6px">' + t("prepH") + '</h3><div class="prep">' + W.esc(prep) + "</div></div>" +
+      '<div class="cols"><div class="card"><h3>' + t("wt") + " (kg)</h3>" + W.lineChart(pts("weight"), { proj: fw, goal: W.num(c.goalWeight), goalLabel: lang === "en" ? "goal" : "sasaran", empty: t("none"), lang: lang }) + "</div>" +
+      '<div class="card"><h3>' + t("waist") + " (cm)</h3>" + W.lineChart(pts("waist"), { proj: fwa, color: "#FFD200", empty: t("none"), lang: lang }) + "</div>" +
+      '<div class="card"><h3>Shake / 7</h3>' + W.barChart(recent.map(function (x) { return { x: lab(x), y: x.shakeDays, label: x.shakeDays + "/7" }; }), { max: 7, target: 7, empty: t("none") }) + "</div>" +
+      '<div class="card"><h3>' + t("thWater") + " (L)</h3>" + W.barChart(recent.map(function (x) { return { x: lab(x), y: x.avgWater }; }), { dp: 1, target: W.num(c.water), color: "#3aa0ff", empty: t("none") }) + "</div>" +
+      '<div class="card"><h3>' + t("stepsDay", { d: W.fmt(weekSel, lang) }) + "</h3>" + (function () { const sd = W.dayBars(s.daily, weekSel, 7, "steps", lang); const ti = sd.findIndex(function (b) { return b.day === W.iso(); }); return sd.some(function (b) { return b.y != null; }) ? W.barChart(sd, { target: W.num(c.steps), hi: ti >= 0 ? ti : -1 }) : '<div class="empty">' + t("none") + "</div>"; })() + "</div>" +
+      '<div class="card"><h3>' + t("thHip") + " · " + t("thBody") + "</h3>" + ["hip", "thigh", "arm", "chest"].filter(function (k) { return ws.some(function (x) { return W.num(x[k]) != null; }); }).map(function (k, i) { return '<div class="sm mut">' + t({ hip: "thHip", thigh: "thigh", arm: "arm", chest: "chest" }[k]) + "</div>" + W.lineChart(pts(k), { h: 110, color: ["#ff8a3d", "#b78cff", "#3aa0ff", "#3ecf6e"][i], lang: lang }); }).join("") + "</div></div>" +
+      '<div class="card"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><h3 style="margin:0">' + t("weekSel") + '</h3><select id="weekSel" style="width:auto">' + weekOpts + "</select></div>" +
+      '<div class="chips" style="margin:10px 0"><span class="chip">' + t("thisWeek", { n: w.days, s: w.shakeDays }).replace(/^[^:]+: /, "") + '</span><span class="chip">' + t("thWo") + " " + w.workouts + "x</span>" + (w.avgWater != null ? '<span class="chip">' + t("thWater") + " ~" + w.avgWater.toFixed(1) + " L</span>" : "") + (w.avgSteps != null ? '<span class="chip">' + t("thSteps") + " ~" + Math.round(w.avgSteps) + "</span>" : "") + (w.avgSleep != null ? '<span class="chip">' + t("thSleep") + " ~" + w.avgSleep.toFixed(1) + "h</span>" : "") + "</div>" +
+      (dailyRows ? '<div class="scroll"><table class="t"><tr><th>' + [t("thDate"), t("thShake"), t("thFood"), t("thWater"), t("thSteps"), t("thWo"), t("thSleep"), t("thEn"), t("thNote")].join("</th><th>") + "</th></tr>" + dailyRows + "</table></div>" : '<div class="empty">' + t("none") + "</div>") + "</div>" +
+      mealCard(c) +
+      '<div class="card"><h3>' + t("weeklyH") + "</h3>" + (weeklyRows ? '<div class="scroll"><table class="t"><tr><th>' + [t("thDate"), t("thW"), t("thWa"), t("thHip"), t("thBody"), t("thIb"), t("thWins"), t("thRate")].join("</th><th>") + "</th></tr>" + weeklyRows + "</table></div>" : '<div class="empty">' + t("none") + "</div>") +
+      (latest ? (function () {
+        const draft = !latest.coachNote && latest.aiDraft && latest.aiDraft !== "-" ? latest.aiDraft : "";
+        const wait = !latest.coachNote && !latest.aiDraft && db.smart && latest.date >= W.addDays(W.iso(), -10);
+        return '<label class="f" for="noteIn">' + t("noteH") + " · " + W.esc(W.fmt(latest.date, lang)) + "</label>" +
+          (draft ? '<p class="sm draft">' + t("draftHint") + "</p>" : wait ? '<p class="sm mut" style="margin:0 0 6px">' + t("draftWait") + "</p>" : "") +
+          '<textarea id="noteIn"' + (draft ? ' rows="6"' : "") + ">" + W.esc(latest.coachNote || draft) + '</textarea><button class="btn" type="button" id="noteBtn">' + t(draft ? "noteSend" : "noteSave") + '</button><div class="saved" id="noteOut"></div>';
+      })() : "") + "</div>";
+    $("weekSel").onchange = function () { weekSel = this.value; renderDetail(); };
+    bindMeal(c);
+    $("editBtn").onclick = function () { openForm(c); };
+    $("cardBtn").onclick = function () { openCard(c); };
+    $("linkBtn").onclick = function () { const a = $("linkArea"); a.classList.toggle("hide"); if (!a.innerHTML) { a.innerHTML = linkBlock(c); bindLink(c); } };
+    if (latest) $("noteBtn").onclick = function () {
+      const note = $("noteIn").value.trim();
+      $("noteBtn").disabled = true;
+      W.api({ action: "note", pin: pin, key: c.key, date: latest.date, note: note }).then(function (r) {
+        $("noteBtn").disabled = false;
+        if (r && r.ok) { latest.coachNote = note; $("noteOut").textContent = t("noteSaved"); $("noteBtn").textContent = t("noteSave"); const h = document.querySelector(".draft"); if (h) h.remove(); renderTodo(); } else $("noteOut").textContent = t("netErr");
+      }).catch(function () { $("noteBtn").disabled = false; $("noteOut").textContent = t("netErr"); });
+    };
+  }
+
+  // ---------- weekly progress card (1080x1350 image) ----------
+  const CT = {
+    ms: { prog: "PROGRESS MINGGU", wt: "BERAT", wa: "PINGGANG", fcH: "KALAU KONSISTEN", fcL: "pada", fcNote: "Anggaran ikut pace you sekarang. Hasil setiap orang berbeza.", focusH: "FOKUS MINGGU DEPAN", start: "Mula", now: "Sekarang", waistW: "pinggang" },
+    en: { prog: "PROGRESS WEEK", wt: "WEIGHT", wa: "WAIST", fcH: "IF YOU STAY CONSISTENT", fcL: "by", fcNote: "Estimate based on your pace so far. Results differ for everyone.", focusH: "NEXT WEEK'S FOCUS", start: "Start", now: "Now", waistW: "waist" }
+  };
+  let cardC = null, cardLang = "ms";
+  function openCard(c) {
+    cardC = c; cardLang = lang;
+    sv.cardLang = cardLang;
+    seg("cardLang", ["ms", "en"], ["BM", "English"], function (v) { cardLang = v; $("cardFocus").value = cardLang === "en" ? T.en.focusDef : T.ms.focusDef; drawCard(); });
+    const notes = sorted(of(db.weekly, c.key)).filter(function (x) { return x.coachNote; });
+    $("cardFocus").value = notes.length ? String(notes[notes.length - 1].coachNote).slice(0, 90) : t("focusDef");
+    show("cardView");
+    (document.fonts ? Promise.all([document.fonts.load("italic 80px Anton"), document.fonts.load("700 40px Manrope"), document.fonts.load("800 40px Manrope")]) : Promise.resolve()).then(drawCard, drawCard);
+  }
+  $("cardFocus").oninput = function () { drawCard(); };
+  $("cardBack").onclick = function () { renderDetail(); show("detView"); };
+  function drawCard() {
+    const c = cardC; if (!c) return;
+    const L = CT[cardLang], cv = $("cardCv"), g = cv.getContext("2d");
+    const ws = sorted(of(db.weekly, c.key));
+    const first = ws[0] || {}, last = ws[ws.length - 1] || {};
+    const gain = /naik|gain|tambah/i.test(c.goal || "");
+    const fw = W.forecast(ws, "weight", { gain: gain, goal: W.num(c.goalWeight), cap: gain ? 0.5 : 1 });
+    const fwa = gain ? {} : W.forecast(ws, "waist", { cap: 1 });
+    const startDate = c.start || first.date || W.iso();
+    const weekNo = last.date ? Math.max(1, Math.floor(W.daysBetween(String(startDate).slice(0, 10), last.date) / 7) + 1) : 1;
+    const ANTON = "italic 400 {s}px Anton, Impact, sans-serif", MAN = "{w} {s}px Manrope, Arial, sans-serif";
+    const font = function (tpl, sz, w) { return tpl.replace("{s}", sz).replace("{w}", w || 700); };
+    // background
+    g.fillStyle = "#0b0b0b"; g.fillRect(0, 0, 1080, 1350);
+    g.save(); g.translate(1080, 0); g.rotate(Math.PI / 4.2);
+    g.fillStyle = "#FFD200"; g.fillRect(-40, 60, 520, 34); g.fillStyle = "#E30613"; g.fillRect(-40, 104, 520, 34); g.restore();
+    g.fillStyle = "#fff"; g.font = font(ANTON, 54); g.fillText("WDT", 70, 110);
+    g.fillStyle = "#9a9a9a"; g.font = font(MAN, 26, 700); g.fillText("#WEDOTRANSFORMATIONS", 70, 150);
+    g.fillStyle = "#FFD200"; g.font = font(ANTON, 50); g.fillText(L.prog + " " + weekNo, 70, 250);
+    g.fillStyle = "#fff"; g.font = font(ANTON, 120); g.fillText(firstName(c).toUpperCase().slice(0, 14), 66, 375);
+    // stat blocks
+    function stat(x, label, a, b, unit) {
+      g.fillStyle = "#161616"; roundRect(g, x, 420, 450, 230, 26); g.fill();
+      g.fillStyle = "#9a9a9a"; g.font = font(MAN, 28, 800); g.fillText(label, x + 34, 475);
+      const d = W.num(a) != null && W.num(b) != null ? Math.round((b - a) * 10) / 10 : null;
+      g.fillStyle = "#fff";
+      g.font = font(ANTON, 96); g.fillText(d == null ? "–" : (d > 0 ? "+" : d < 0 ? "−" : "") + Math.abs(d) + " " + unit, x + 30, 580);
+      g.fillStyle = "#cfcfcf"; g.font = font(MAN, 28, 600); g.fillText(L.start + " " + (a || "–") + "  →  " + L.now + " " + (b || "–"), x + 34, 625);
+    }
+    stat(70, L.wt, first.weight, last.weight, "kg"); stat(560, L.wa, first.waist, last.waist, "cm");
+    // chart
+    const pts = ws.filter(function (x) { return W.num(x.weight) != null; }).map(function (x) { return { x: x.date, y: W.num(x.weight) }; });
+    const box = { x: 70, y: 690, w: 940, h: 330 };
+    g.fillStyle = "#161616"; roundRect(g, box.x, box.y, box.w, box.h, 26); g.fill();
+    if (pts.length) {
+      const proj = fw.w8 ? [fw.from, fw.w4, fw.w8] : [];
+      const all = pts.concat(proj), ys = all.map(function (p) { return p.y; });
+      let lo = Math.min.apply(null, ys), hi = Math.max.apply(null, ys); const pad = Math.max((hi - lo) * .15, 1); lo -= pad; hi += pad;
+      const ts = all.map(function (p) { return W.parse(p.x).getTime(); }); let t0 = Math.min.apply(null, ts), t1 = Math.max.apply(null, ts); if (t0 === t1) { t0 -= 3 * 864e5; t1 += 3 * 864e5; }
+      const X = function (p) { return box.x + 60 + (W.parse(p.x).getTime() - t0) / (t1 - t0) * (box.w - 140); };
+      const Y = function (p) { return box.y + 50 + (hi - p.y) / (hi - lo) * (box.h - 110); };
+      g.strokeStyle = "#2a2a2a"; g.lineWidth = 2; for (let i = 0; i < 4; i++) { const yy = box.y + 50 + i * (box.h - 110) / 3; g.beginPath(); g.moveTo(box.x + 40, yy); g.lineTo(box.x + box.w - 40, yy); g.stroke(); }
+      g.strokeStyle = "#FFD200"; g.lineWidth = 7; g.lineJoin = "round"; g.lineCap = "round"; g.beginPath(); pts.forEach(function (p, i) { if (i) g.lineTo(X(p), Y(p)); else g.moveTo(X(p), Y(p)); }); g.stroke();
+      pts.forEach(function (p) { g.fillStyle = "#FFD200"; g.beginPath(); g.arc(X(p), Y(p), 11, 0, 7); g.fill(); });
+      if (proj.length) {
+        g.setLineDash([14, 16]); g.strokeStyle = "rgba(255,210,0,.55)"; g.lineWidth = 6; g.beginPath(); proj.forEach(function (p, i) { if (i) g.lineTo(X(p), Y(p)); else g.moveTo(X(p), Y(p)); }); g.stroke(); g.setLineDash([]);
+        const e = proj[2]; g.strokeStyle = "#FFD200"; g.lineWidth = 5; g.beginPath(); g.arc(X(e), Y(e), 13, 0, 7); g.stroke();
+        g.fillStyle = "#FFD200"; g.font = font(MAN, 30, 800); g.textAlign = "right"; g.fillText("~" + e.y + " kg", X(e) + 10, Y(e) - 26); g.textAlign = "left";
+      }
+      const lp = pts[pts.length - 1]; g.fillStyle = "#fff"; g.font = font(MAN, 32, 800); g.textAlign = "center"; g.fillText(lp.y + " kg", X(lp), Y(lp) - 26); g.textAlign = "left";
+      g.fillStyle = "#8a8a8a"; g.font = font(MAN, 24, 600); g.fillText(W.fmt(pts[0].x, cardLang), box.x + 40, box.y + box.h - 22);
+      g.textAlign = "right"; g.fillText(W.fmt(all[all.length - 1].x, cardLang), box.x + box.w - 40, box.y + box.h - 22); g.textAlign = "left";
+    }
+    // forecast or focus
+    const fy = 1050;
+    g.fillStyle = "#161616"; roundRect(g, 70, fy, 940, 190, 26); g.fill();
+    if (fw.w8) {
+      g.fillStyle = "#FFD200"; g.font = font(ANTON, 46); g.fillText(L.fcH, 104, fy + 66);
+      let line = "~" + fw.w8.y + " kg" + (fwa && fwa.w8 ? " · " + L.waistW + " ~" + fwa.w8.y + " cm" : "") + " " + L.fcL + " " + W.fmt(fw.w8.x, cardLang);
+      g.fillStyle = "#fff"; g.font = font(MAN, fit(g, line, 870, 40, MAN), 800); g.fillText(line, 104, fy + 122);
+      g.fillStyle = "#9a9a9a"; g.font = font(MAN, 24, 600); g.fillText(L.fcNote, 104, fy + 164);
+    } else {
+      g.fillStyle = "#FFD200"; g.font = font(ANTON, 46); g.fillText(L.focusH, 104, fy + 66);
+      const f = $("cardFocus").value.trim() || T[cardLang].focusDef;
+      wrap(g, f, 104, fy + 120, 870, 44, font(MAN, 36, 800), "#fff", 2);
+    }
+    g.fillStyle = "#9a9a9a"; g.font = font(MAN, 28, 700); g.fillText("Coach " + (c.coach || ""), 70, 1300);
+    g.textAlign = "right"; g.fillText("WeDoTransformations", 1010, 1300); g.textAlign = "left";
+  }
+  function roundRect(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+  function fit(g, text, maxW, size, tpl) { let s = size; while (s > 22) { g.font = tpl.replace("{s}", s).replace("{w}", 800); if (g.measureText(text).width <= maxW) break; s -= 2; } return s; }
+  function wrap(g, text, x, y, maxW, lh, f, col, maxLines) {
+    g.font = f; g.fillStyle = col; const words = text.split(" "); let line = "", n = 0;
+    for (let i = 0; i < words.length; i++) {
+      const test = line ? line + " " + words[i] : words[i];
+      if (g.measureText(test).width > maxW && line) { g.fillText(line, x, y + n * lh); n++; line = words[i]; if (n >= maxLines) return; } else line = test;
+    }
+    if (line && n < maxLines) g.fillText(line, x, y + n * lh);
+  }
+  function cardName() { return "WDT-progress-" + firstName(cardC).replace(/[^\w-]/g, "") + "-" + W.iso() + ".png"; }
+  $("cardDl").onclick = function () { const a = document.createElement("a"); a.download = cardName(); a.href = $("cardCv").toDataURL("image/png"); a.click(); };
+  $("cardShare").onclick = function () {
+    $("cardCv").toBlob(function (b) {
+      const f = new File([b], cardName(), { type: "image/png" });
+      if (navigator.canShare && navigator.canShare({ files: [f] })) navigator.share({ files: [f] }).catch(function () {});
+      else $("cardDl").click();
+    }, "image/png");
+  };
+
+  applyLang();
+  load();
+})();
+</script>
+</body>
+</html>
