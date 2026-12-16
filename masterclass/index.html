@@ -47,7 +47,7 @@ footer{background:#0b0b0b;color:#bbb;padding:18px;margin-top:40px;font-size:14px
 <p data-l="bm" style="font-size:14px;margin:10px 0 0">Skill .zip: muat turun di laptop, kemudian upload di claude.ai (Bahagian 2). Jangan unzip. Kecuali StudioVideo.zip: unzip (Bahagian 4).</p>
 <p data-l="en" hidden style="font-size:14px;margin:10px 0 0">Skill .zip files: download on your laptop, then upload at claude.ai (Section 2). Don't unzip. StudioVideo.zip is the exception: unzip it (Section 4).</p>
 </section>
-<nav class="scroll" data-l="bm"><a href="#b1">AI ialah alat (baca ni dulu)</a><a href="#b2">Apa anda dapat hari ni</a><a href="#b3">Setup Claude + Claude in Chrome</a><a href="#b4">Studio Video</a><a href="#b5">Belajar dari video viral (bukan meniru)</a><a href="#b6">Skrip yang ada "anda"</a><a href="#b7">Skill Chrome</a><a href="#b8">Jimat usage Claude Pro (supaya tak habis dalam seminggu)</a><a href="#b9">30 prompt salin-tampal</a><a href="#b10">Peraturan selamat (wajib baca)</a><a href="#b11">Lepas masterclass</a></nav><nav class="scroll" data-l="en" hidden><a href="#e1">AI is a tool (read this first)</a><a href="#e2">What you get today</a><a href="#e3">Set up Claude + Claude in Chrome</a><a href="#e4">Studio Video</a><a href="#e5">Learn from viral videos (not copy them)</a><a href="#e6">Scripts with "you" in them</a><a href="#e7">Chrome skills</a><a href="#e8">Save your Claude Pro usage (so it lasts the week)</a><a href="#e9">30 copy-paste prompts</a><a href="#e10">Safety rules (must read)</a><a href="#e11">After the masterclass</a></nav>
+<nav class="scroll" data-l="bm"><a href="#b1">AI ialah alat (baca ni dulu)</a><a href="#b2">Apa anda dapat hari ni</a><a href="#b3">Setup Claude + Claude in Chrome</a><a href="#b4">Studio Video</a><a href="#b5">Pilihan cloud</a><a href="#b6">Belajar dari video viral (bukan meniru)</a><a href="#b7">Skrip yang ada "anda"</a><a href="#b8">Skill Chrome</a><a href="#b9">Jimat usage Claude Pro (supaya tak habis dalam seminggu)</a><a href="#b10">30 prompt salin-tampal</a><a href="#b11">Peraturan selamat (wajib baca)</a><a href="#b12">Lepas masterclass</a></nav><nav class="scroll" data-l="en" hidden><a href="#e1">AI is a tool (read this first)</a><a href="#e2">What you get today</a><a href="#e3">Set up Claude + Claude in Chrome</a><a href="#e4">Studio Video</a><a href="#e5">Cloud option</a><a href="#e6">Learn from viral videos (not copy them)</a><a href="#e7">Scripts with "you" in them</a><a href="#e8">Chrome skills</a><a href="#e9">Save your Claude Pro usage (so it lasts the week)</a><a href="#e10">30 copy-paste prompts</a><a href="#e11">Safety rules (must read)</a><a href="#e12">After the masterclass</a></nav>
 <article data-l="bm">
 <p>Kit ni untuk anda bawa balik dan guna terus. Fokus utama: <strong>edit video dengan Claude</strong> (caption, B-roll, potong jeda) dan <strong>belajar dari video viral tanpa meniru</strong>. Follow up, lead dan DM pula jalan dalam Chrome.</p>
 <p><strong>Dalam kit ni:</strong></p>
@@ -55,7 +55,10 @@ footer{background:#0b0b0b;color:#bbb;padding:18px;margin-top:40px;font-size:14px
 <li>AI ialah alat (baca ni dulu)</li>
 <li>Apa anda dapat hari ni, dan kerja manual yang anda tak payah buat lagi</li>
 <li>Setup Claude + Claude in Chrome</li>
-<li>Studio Video: masukkan video, Claude edit</li>
+<li>Studio Video: masukkan video, Claude edit (dan video tanpa muka)<ul>
+<li>4B. Pilihan cloud: GitHub + projek Claude</li>
+</ul>
+</li>
 <li>Belajar dari video viral (link TikTok / IG / YouTube)</li>
 <li>Skrip yang ada "anda": Cerita Dumbify + 18 jenis hook</li>
 <li>Skill Chrome: follow up WhatsApp, jawab lead, DM follower</li>
@@ -91,9 +94,15 @@ footer{background:#0b0b0b;color:#bbb;padding:18px;margin-top:40px;font-size:14px
 <tbody>
 <tr>
 <td><strong>StudioVideo.zip</strong> (folder)</td>
-<td>Masukkan video, Claude potong jeda, letak caption ikut perkataan, tajuk hook, zoom, B-roll, eksport 9:16 + 4:5</td>
+<td>Masukkan video, Claude potong jeda, ikut muka anda, letak caption tebal, kotak hook dan CTA, B-roll dan muzik, eksport 9:16 + 4:5</td>
 <td>Potong satu-satu, taip caption, cari B-roll, resize</td>
 <td>1-2 jam → ~10 minit setiap video</td>
+</tr>
+<tr>
+<td>(dalam Studio Video) <code>prompt/</code></td>
+<td>Video tanpa muka: salin prompt, tukar topik sahaja, Claude buat video animasi</td>
+<td>Buat animasi sendiri</td>
+<td>Pilihan</td>
 </tr>
 <tr>
 <td>(dalam Studio Video)</td>
@@ -229,38 +238,138 @@ Platform: TikTok / IG / FB / WhatsApp
 </code></pre>
 <hr />
 <h2 id="b4">4. Studio Video: masukkan video, Claude edit</h2>
-<p>Studio Video ialah satu folder dalam laptop anda. Claude (tab <strong>Code</strong> dalam Claude desktop app, termasuk dalam Pro) guna alat percuma <strong>ffmpeg</strong> dan <strong>Whisper</strong> untuk edit video <strong>dalam laptop anda sendiri</strong>. Video tak dimuat naik ke mana-mana, dan kerja berat dibuat oleh komputer anda, jadi <strong>jimat usage Claude</strong>.</p>
-<p><strong>Apa Studio Video buat:</strong></p>
+<p>Studio Video ialah satu folder dalam laptop anda. Claude (tab <strong>Code</strong> dalam Claude desktop app, termasuk dalam Pro) guna alat percuma (ffmpeg, Whisper, OpenCV) untuk edit video <strong>dalam laptop anda sendiri</strong>. Tiada apa di-upload, dan komputer anda buat kerja berat, jadi <strong>jimat usage Claude</strong>.</p>
+<h3>Sebelum edit: edit tak boleh selamatkan video yang lemah</h3>
+<p>AI boleh buat video nampak cantik. Tapi kalau 3 benda ni lemah, edit macam mana pun video takkan menjadi:</p>
+<ol>
+<li><strong>Skrip:</strong> ayat pertama yang buat orang berhenti, dan cerita anda yang betul.</li>
+<li><strong>Storyboard:</strong> apa yang orang nampak, ikut urutan, satu idea satu video.</li>
+<li><strong>CTA:</strong> satu permintaan jelas di hujung (komen satu perkataan, DM, link di bio).</li>
+</ol>
+<p>Betulkan 3 ni dulu (Bahagian 6 bantu). Studio Video akan semak dan beritahu dengan baik kalau ada yang tertinggal.</p>
+<h3>Apa Studio Video buat (nampak macam diedit orang, bukan AI)</h3>
 <ul>
-<li>Potong jeda dan "emm", "aaa"</li>
-<li>Caption ikut perkataan (3 gaya: <strong>tebal</strong>, <strong>kotak</strong>, <strong>minimal</strong>), satu perkataan penting diwarnakan</li>
-<li>Tajuk hook dalam kotak di 3 saat pertama</li>
-<li>Zoom masuk pada setiap potongan kedua (nampak macam 2 kamera)</li>
-<li>B-roll automatik: bila anda sebut "nasi lemak", fail <code>nasi-lemak.mp4</code> dalam folder broll keluar 1.8 saat</li>
-<li>Eksport <strong>9:16</strong> (Reels/TikTok) dan <strong>4:5</strong> (feed IG), fail caption <code>.srt</code> untuk CapCut</li>
+<li><strong>Potong jeda dan "umm"</strong>, tapi tak pernah di tengah perkataan, dan tinggal sedikit nafas supaya bunyi natural.</li>
+<li><strong>Ikut muka anda</strong> setiap frame. Tukar shot jauh, sederhana dan dekat hanya bila anda mula ayat baru atau sebut "yang pertama / kedua / ketiga", dan zoom keluar bila tangan anda bergerak.</li>
+<li><strong>Caption tebal yang senang baca</strong> (putih dengan garis hitam), frasa pendek, satu perkataan penting warna kuning. Betulkan perkataan yang salah dengar.</li>
+<li><strong>Kotak tajuk hook</strong> di awal dan <strong>kotak CTA</strong> di hujung (contoh "KOMEN SARAPAN").</li>
+<li><strong>B-roll pada perkataan yang tepat:</strong> bila anda sebut "ayam", fail <code>ayam.mp4</code> keluar skrin penuh. Namakan fail <code>salad_kad.mp4</code> untuk tunjuk sebagai gambar kecil di bawah caption.</li>
+<li><strong>Muzik</strong> (bebas royalti, dari folder <code>muzik</code>) perlahan di bawah suara anda. Kekuatan bunyi sudah betul untuk IG dan TikTok.</li>
+<li>Eksport <strong>9:16</strong> (Reels/TikTok) dan <strong>4:5</strong> (feed IG), serta fail caption <code>.srt</code>.</li>
 </ul>
-<p><strong>Setup (sekali, ~15 minit):</strong></p>
+<p><strong>Contoh sebenar:</strong> video cakap tentang sarapan 77 saat jadi reel siap 73 saat dengan satu arahan, lebih kurang 2 minit dalam laptop. Tengok <em>contoh-edit.mp4</em> di halaman kit.</p>
+<h3>Susun atur skrin: setiap benda ada tempatnya</h3>
+<ul>
+<li>Kotak tajuk <strong>di atas kepala</strong>.</li>
+<li>Mata lebih kurang <strong>1/3 dari atas</strong>.</li>
+<li>Caption <strong>betul-betul bawah dagu</strong>.</li>
+<li>Gambar <strong>di bawah caption</strong>.</li>
+<li>Biarkan <strong>tepi kanan dan bawah</strong> kosong: Instagram dan TikTok letak butang dan caption anda di situ.</li>
+</ul>
+<p>Studio Video ikut susunan ni untuk anda. Gambar <code>safe-zone-guide.png</code> dalam folder boleh guna untuk semak mana-mana video.</p>
+<h3>Setup (sekali, ~15 minit)</h3>
 <ol>
-<li>Pasang <strong>Claude desktop app</strong> (claude.com/download) dan log masuk.</li>
+<li>Install <strong>Claude desktop app</strong> (claude.com/download) dan log masuk.</li>
 <li>Unzip <strong>StudioVideo.zip</strong> ke Desktop.</li>
-<li>Claude app → tab <strong>Code</strong> → pilih folder <strong>StudioVideo</strong>. Bila ditanya sama ada percaya folder ni, pilih <strong>Yes</strong>.</li>
-<li>Taip: <strong>setup studio</strong>. Claude semak Python dan ffmpeg. Kalau tiada ffmpeg: Windows <code>winget install Gyan.FFmpeg</code>, Mac <code>brew install ffmpeg</code>. Kali pertama ia muat turun model Whisper (~500 MB, sekali sahaja).</li>
+<li>Claude app → tab <strong>Code</strong> → pilih folder <strong>StudioVideo</strong>. Bila ditanya sama ada percaya folder ini, pilih <strong>Yes</strong>.</li>
+<li>Taip: <strong>setup studio</strong>. Claude semak Python dan ffmpeg dan install yang lain. Tiada ffmpeg? Windows <code>winget install Gyan.FFmpeg</code>, Mac <code>brew install ffmpeg</code>. Kali pertama, ia muat turun model Whisper (~500 MB, sekali sahaja).</li>
+<li>(Pilihan) B-roll percuma: daftar di <strong>pexels.com/api</strong> (percuma), salin API key dan tampal dalam chat. Claude simpan dan boleh muat turun klip stok percuma untuk anda.</li>
 </ol>
-<p><strong>Guna setiap hari:</strong></p>
+<h3>Guna setiap hari</h3>
 <ol>
-<li>Rakam video di telefon (talking head, cahaya depan muka). Pindah ke folder <strong>masuk</strong>.</li>
-<li>(Pilihan) Rakam B-roll 2-3 saat: makanan, shake, penimbang, gym, before/after. Letak dalam folder <strong>broll</strong>, <strong>namakan ikut perkataan yang anda sebut</strong>: <code>nasi-lemak.mp4</code>, <code>shake.jpg</code>, <code>timbang.mp4</code>.</li>
-<li>Taip: <strong>edit video saya</strong>. Claude baca transkrip, betulkan perkataan salah dengar, bagi 3 pilihan hook, tanya gaya caption.</li>
-<li>Pilih, Claude render sekali. Video siap dalam folder <strong>siap</strong>.</li>
-<li><strong>Tonton dulu</strong>, tambah muzik dalam IG/TikTok/CapCut (muzik berlesen dari app, jangan letak lirik atas skrin), <strong>anda post sendiri</strong>.</li>
+<li>Rakam di telefon (cakap ke kamera, cahaya di depan muka, telefon paras mata). Pindah ke folder <strong>masuk</strong>.</li>
+<li>B-roll: klip 2-3 saat anda sendiri paling bagus (dapur anda, shake anda, penimbang anda). Letak dalam <strong>broll</strong>, namakan ikut perkataan yang anda sebut: <code>nasi-lemak.mp4</code>, <code>shake.jpg</code>. Tiada klip? Taip <em>"cari B-roll percuma untuk ayam dan telur"</em>.</li>
+<li>Taip: <strong>edit video saya</strong>. Claude baca transkrip, betulkan perkataan, dan beri 3 pilihan tajuk hook dan satu ayat CTA.</li>
+<li>Pilih; Claude render sekali. Video siap ada dalam <strong>siap</strong>.</li>
+<li><strong>Tengok penuh di telefon dulu</strong>, kemudian <strong>post sendiri</strong>.</li>
 </ol>
-<p><strong>Ayat yang boleh anda taip:</strong> <em>"edit video saya, gaya kotak, tak payah zoom"</em> · <em>"potong kurang sikit, ini video cerita sedih"</em> · <em>"warnakan perkataan protein dan 7kg"</em> · <em>"buat 4:5 sekali"</em>.</p>
-<p><strong>Software lain (kalau nak edit manual, semua percuma):</strong> Edits (Instagram, ada teleprompter), CapCut, Canva, editor dalam TikTok, DaVinci Resolve (PC).</p>
+<p><strong>Boleh taip:</strong> <em>"potong kurang, ni cerita emosi"</em> · <em>"warnakan perkataan protein dan 7kg"</em> · <em>"muzik perlahan lagi"</em> · <em>"tukar kotak hujung jadi DM PLAN"</em>.</p>
+<p><strong>Software percuma lain untuk edit manual:</strong> Edits (Instagram, ada teleprompter), CapCut, Canva, editor TikTok, DaVinci Resolve (PC).</p>
 <blockquote>
-<p>Studio Video hanya berjalan di laptop (Windows/Mac), bukan telefon. Pasang skill GitHub lain hanya dari sumber yang anda percaya.</p>
+<p>Studio Video jalan di laptop (Windows/Mac), bukan telefon. B-roll dari Pexels percuma digunakan; jangan guna video orang lain atau lagu radio.</p>
 </blockquote>
+<h3>Giliran anda: edit video sendiri hari ni</h3>
+<p>Dalam bilik, semua orang edit video <strong>sendiri</strong>. Anda belajar dengan buat sekali.</p>
+<ol>
+<li>Rakam 30-45 saat di telefon: <strong>satu ayat hook, satu tip, satu ajakan</strong> (contoh <em>"komen SARAPAN"</em>). Tempat senyap, muka kena cahaya.</li>
+<li>Hantar ke laptop: WhatsApp Web, hantar kepada diri sendiri <strong>sebagai dokumen</strong> (hantar biasa jadikan video kabur). Muat turun dan letak dalam <strong>masuk</strong>.</li>
+<li>Dalam tab Code taip: <strong>edit video saya</strong>. Jawab soalan Claude (hook, CTA, perkataan untuk diwarnakan) dengan ayat anda sendiri.</li>
+<li>Buka <strong>siap</strong>, hantar fail 9:16 balik ke telefon, tengok skrin penuh.</li>
+<li>Betulkan satu benda dan edit lagi: perkataan salah dengar (<em>"fix risap=result"</em>), hook baru, atau perkataan B-roll.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Kalau jadi macam ni</th>
+<th>Buat ni</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Render lambat</td>
+<td>Biasa untuk laptop lama: 2-4 minit untuk 45 saat. Tulis caption sementara tunggu</td>
+</tr>
+<tr>
+<td>Perkataan salah dalam caption</td>
+<td>Taip <em>"fix salah=betul"</em> dan edit lagi</td>
+</tr>
+<tr>
+<td>Video kabur lepas WhatsApp</td>
+<td>Hantar sebagai dokumen</td>
+</tr>
+<tr>
+<td>Muka tak di-zoom</td>
+<td>Muka terlalu kecil atau gelap: rakam lebih dekat, menghadap tingkap</td>
+</tr>
+<tr>
+<td>B-roll tak keluar</td>
+<td>Pexels key belum ada, atau nama fail tak sama dengan perkataan yang anda sebut</td>
+</tr>
+</tbody>
+</table>
+<h3>Malu depan kamera? Voiceover + animasi</h3>
+<p>Anda boleh buat video <strong>tanpa muka</strong>: suara sendiri atau suara AI (ElevenLabs), dengan animasi yang Claude tulis sebagai kod.</p>
+<ul>
+<li><strong>Bagus untuk:</strong> views, likes, follower baru, terangkan topik dengan mudah.</li>
+<li><strong>Tak cukup untuk:</strong> dapat client yang bayar. Orang beli dari orang yang mereka <strong>percaya</strong>: siapa anda, apa anda tawarkan, hasil anda. Guna video tanpa muka untuk dikenali, dan video muka untuk bina kepercayaan (sekurang-kurangnya seminggu sekali).</li>
+<li><strong>ElevenLabs:</strong> pelan percuma (10,000 kredit sebulan) untuk latihan sahaja, tak boleh guna untuk bisnes. Pelan Starter (lebih kurang USD6 sebulan) boleh guna untuk bisnes. Semak harga di elevenlabs.io/pricing.</li>
+<li><strong>Cara:</strong> dalam Studio Video, buka <code>prompt/Faceless-Video-Prompts-EN-BM.md</code>. Salin satu prompt dan tukar <strong>topik sahaja</strong>. Ada 3 prompt: video terangkan dengan voiceover, reel tulisan sahaja, dan carta nombor. Claude tulis skrip dulu dan tunggu OK anda.</li>
+</ul>
+<p><strong>Contoh prompt (tukar topik sahaja):</strong></p>
+<pre><code>Buatkan video animasi 9:16, 30 saat, tentang: [TOPIK]. Untuk: [siapa]. Bahasa: [Melayu/English].
+Tulis dulu skrip voiceover 75 patah perkataan dan tunggu OK saya. Lepas tu selaraskan setiap babak
+dengan fail voiceover saya dalam folder masuk, bina animasi guna kod HTML (tulisan besar, bentuk
+ringkas, warna saya), letak caption, dan simpan MP4 dalam siap. Tutup dengan: [CTA anda].
+</code></pre>
 <hr />
-<h2 id="b5">5. Belajar dari video viral (bukan meniru)</h2>
+<h2 id="b5">4B. Pilihan cloud: GitHub + projek Claude (claude.ai/code)</h2>
+<p>Nak Claude simpan kerja anda dengan selamat dan boleh buka dari mana-mana komputer? Guna <strong>folder GitHub peribadi</strong> dengan Claude di web.</p>
+<ol>
+<li><strong>github.com/signup</strong> → buat akaun percuma.</li>
+<li><strong>github.com/new</strong> → nama: <code>my-videos</code> → pilih <strong>Private</strong> → Create.</li>
+<li><strong>claude.ai/connect-github</strong> → <strong>Authorize</strong>. (Kalau folder tak keluar: github.com/apps/claude → Install → pilih <code>my-videos</code>.)</li>
+<li><strong>claude.ai/code</strong> → pilih <code>my-videos</code>.</li>
+<li>Klik <strong>gear ⚙</strong> → Network: <strong>Limited</strong> → tanda <strong>Allow package managers</strong> → tampal senarai ni dalam <strong>Allowed domains</strong> (juga dalam fail kit <code>allowed-domains.txt</code>):</li>
+</ol>
+<pre><code>videos.pexels.com
+images.pexels.com
+api.pexels.com
+mixkit.co
+assets.mixkit.co
+huggingface.co
+cdn-lfs.hf.co
+cas-bridge.xethub.hf.co
+cas-server.xethub.hf.co
+us.gcp.cdn.hf.co
+us.aws.cdn.hf.co
+github.com
+objects.githubusercontent.com
+release-assets.githubusercontent.com
+fonts.googleapis.com
+fonts.gstatic.com
+</code></pre>
+<p><strong>Kenapa?</strong> Claude di cloud dikunci untuk keselamatan: ia hanya boleh buka laman web dalam senarai ni (B-roll percuma, muzik percuma, model caption, font dan GitHub). Studio Video dalam laptop anda tak perlukan senarai ni.</p>
+<h2 id="b6">5. Belajar dari video viral (bukan meniru)</h2>
 <p>Jumpa video yang meletup? Dalam Studio Video, taip:</p>
 <p><strong>tengok video ni [link TikTok / Instagram / YouTube]</strong></p>
 <p>Claude muat turun untuk dikaji sahaja, buat transkrip, kira berapa kali potong, ambil 12 gambar frame, kemudian terangkan:
@@ -345,7 +454,7 @@ Platform: TikTok / IG / FB / WhatsApp
 </table>
 <p><strong>Yang semua video viral buat:</strong> hook atas skrin dalam saat pertama · caption sentiasa ada · muka/footage sendiri · B-roll bila sebut benda · nombor · satu CTA di hujung · cerita sebenar lebih penting dari skrip sempurna.</p>
 <hr />
-<h2 id="b6">6. Skrip yang ada "anda": Cerita Dumbify + 18 jenis hook</h2>
+<h2 id="b7">6. Skrip yang ada "anda": Cerita Dumbify + 18 jenis hook</h2>
 <p>Skill <strong>cerita-dumbify</strong> tak terus tulis. Ia tanya dulu (3 soalan minimum):</p>
 <ol>
 <li>Video ni untuk siapa?</li>
@@ -458,7 +567,7 @@ Platform: TikTok / IG / FB / WhatsApp
 </table>
 <p>Rangka 18 prinsip ini dari carousel "Science of Viral Hooks" (@creatorzone.io); contoh ditulis semula untuk coach. <strong>Hook mesti benar:</strong> kalau video tak tunaikan janji hook, jangan guna.</p>
 <hr />
-<h2 id="b7">7. Skill Chrome: follow up, lead, DM</h2>
+<h2 id="b8">7. Skill Chrome: follow up, lead, DM</h2>
 <p>Skill ni jalan dalam <strong>panel Claude in Chrome</strong>, dalam tab yang anda dah log masuk. Isi skrip dengan gaya anda (tempat kosong [NAMA], [PROGRAM], [HARGA]), atau beritahu Claude: <em>"Untuk Mesej 1, guna ayat ni: ..."</em>.</p>
 <table>
 <thead>
@@ -484,7 +593,7 @@ Platform: TikTok / IG / FB / WhatsApp
 </table>
 <p><strong>Edit skrip dalam fail:</strong> unzip, buka <code>references/skrip-bm.md</code> dengan Notepad, tukar ayat, zip semula folder, upload semula.</p>
 <hr />
-<h2 id="b8">8. Jimat usage Claude Pro (supaya tak habis dalam seminggu)</h2>
+<h2 id="b9">8. Jimat usage Claude Pro (supaya tak habis dalam seminggu)</h2>
 <p>Claude Pro ada <strong>had sesi 5 jam</strong> dan <strong>had mingguan</strong>. Kedua-duanya dikongsi antara chat, Claude in Chrome dan tab Code. Semak baki di <strong>Settings → Usage</strong>. Kalau salah guna, had mingguan boleh habis dalam 2-3 hari.</p>
 <p><strong>10 tip:</strong></p>
 <ol>
@@ -500,7 +609,7 @@ Platform: TikTok / IG / FB / WhatsApp
 <li><strong>Hujung minggu semak:</strong> <em>"Apa yang saya buat minggu ni yang paling banyak guna usage?"</em> dan kurangkan yang tak bawa hasil.</li>
 </ol>
 <hr />
-<h2 id="b9">9. 30 prompt salin-tampal</h2>
+<h2 id="b10">9. 30 prompt salin-tampal</h2>
 <p>Tukar bahagian dalam [kurungan]. Boleh guna dalam claude.ai biasa atau dalam panel Claude in Chrome.</p>
 <h3>01 Follow Up WhatsApp</h3>
 <ol>
@@ -551,7 +660,7 @@ Platform: TikTok / IG / FB / WhatsApp
 <li><em>Tulis pelan 7 hari "cabaran kecil" untuk group support saya: satu tugas mudah setiap hari dengan mesej pagi.</em></li>
 </ol>
 <hr />
-<h2 id="b10">10. Peraturan selamat (wajib baca)</h2>
+<h2 id="b11">10. Peraturan selamat (wajib baca)</h2>
 <p>WhatsApp, Instagram, Facebook dan TikTok tak suka mesej pukal atau automatik. Akaun boleh disekat jika nampak macam spam. Jadi:</p>
 <ol>
 <li><strong>Mesej orang yang kenal anda sahaja:</strong> pelanggan, follower, orang yang komen atau isi borang. <strong>Jangan sekali-kali cold-DM</strong> atau guna senarai nombor yang dibeli.</li>
@@ -571,7 +680,7 @@ Platform: TikTok / IG / FB / WhatsApp
 </li>
 </ol>
 <hr />
-<h2 id="b11">11. Lepas masterclass</h2>
+<h2 id="b12">11. Lepas masterclass</h2>
 <ul>
 <li><strong>Minggu 1:</strong> setup Studio Video. Rakam 3 video dengan cerita anda sendiri, edit dengan Studio Video, post.</li>
 <li><strong>Minggu 2:</strong> setiap hari kaji 1 video viral (<em>tengok video ni</em>), buat versi anda. Hidupkan <strong>follow up WhatsApp</strong> (mode Manual).</li>
@@ -586,7 +695,10 @@ Platform: TikTok / IG / FB / WhatsApp
 <li>AI is a tool (read this first)</li>
 <li>What you get today, and the manual work you can stop doing</li>
 <li>Set up Claude + Claude in Chrome</li>
-<li>Studio Video: put a video in, Claude edits it</li>
+<li>Studio Video: put a video in, Claude edits it (plus no-face videos)<ul>
+<li>4B. Cloud option: GitHub + Claude project</li>
+</ul>
+</li>
 <li>Learn from viral videos (TikTok / IG / YouTube links)</li>
 <li>Scripts with "you" in them: Cerita Dumbify + 18 hook types</li>
 <li>Chrome skills: WhatsApp follow-up, answering leads, DMs</li>
@@ -622,9 +734,15 @@ Platform: TikTok / IG / FB / WhatsApp
 <tbody>
 <tr>
 <td><strong>StudioVideo.zip</strong> (folder)</td>
-<td>Put a video in; Claude cuts pauses, adds word captions, a hook title, zoom, B-roll, exports 9:16 + 4:5</td>
+<td>Put a video in; Claude cuts pauses, follows your face, adds bold captions, hook and CTA boxes, B-roll and music, exports 9:16 + 4:5</td>
 <td>Cutting by hand, typing captions, finding B-roll, resizing</td>
 <td>1-2 hours → ~10 minutes per video</td>
+</tr>
+<tr>
+<td>(inside Studio Video) <code>prompt/</code></td>
+<td>No-face videos: copy a prompt, change only the topic, Claude makes an animated video</td>
+<td>Making animations by hand</td>
+<td>Optional</td>
 </tr>
 <tr>
 <td>(inside Studio Video)</td>
@@ -760,38 +878,138 @@ Platforms: TikTok / IG / FB / WhatsApp
 </code></pre>
 <hr />
 <h2 id="e4">4. Studio Video: put a video in, Claude edits it</h2>
-<p>Studio Video is a folder on your laptop. Claude (the <strong>Code</strong> tab in the Claude desktop app, included in Pro) uses the free tools <strong>ffmpeg</strong> and <strong>Whisper</strong> to edit your video <strong>on your own laptop</strong>. Nothing is uploaded, and your computer does the heavy work, so it <strong>saves Claude usage</strong>.</p>
-<p><strong>What Studio Video does:</strong></p>
+<p>Studio Video is a folder on your laptop. Claude (the <strong>Code</strong> tab in the Claude desktop app, included in Pro) uses free tools (ffmpeg, Whisper, OpenCV) to edit your video <strong>on your own laptop</strong>. Nothing is uploaded, and your computer does the heavy work, so it <strong>saves Claude usage</strong>.</p>
+<h3>Before you edit: editing can't save a weak video</h3>
+<p>AI can make a video look good. But if these 3 are weak, no edit will make it work:</p>
+<ol>
+<li><strong>Script:</strong> a first line that makes people stay, and your real story.</li>
+<li><strong>Storyboard:</strong> what they see, in what order, one idea per video.</li>
+<li><strong>CTA:</strong> one clear ask at the end (comment a word, DM, link in bio).</li>
+</ol>
+<p>Get these right first (Section 6 helps). Studio Video checks them and tells you kindly if one is missing.</p>
+<h3>What Studio Video does (looks hand-edited, not AI-made)</h3>
 <ul>
-<li>Cuts pauses and "umm", "aaa"</li>
-<li>Word-by-word captions (3 styles: <strong>tebal</strong> bold, <strong>kotak</strong> boxed, <strong>minimal</strong>), with one key word coloured</li>
-<li>A hook title box for the first 3 seconds</li>
-<li>Punch-in zoom on every second cut (looks like 2 cameras)</li>
-<li>Automatic B-roll: when you say "nasi lemak", the file <code>nasi-lemak.mp4</code> in the broll folder shows for 1.8 seconds</li>
-<li>Exports <strong>9:16</strong> (Reels/TikTok) and <strong>4:5</strong> (IG feed), plus an <code>.srt</code> caption file for CapCut</li>
+<li><strong>Cuts pauses and "umm"</strong>, but never in the middle of a word, and leaves a small breath so it sounds natural.</li>
+<li><strong>Follows your face</strong> every frame. It switches between wide, medium and close-up shots only when you start a new sentence or say "the first / second / third", and pulls back when your hands move.</li>
+<li><strong>Bold, easy-to-read captions</strong> (white with a black outline), short phrases, one key word in yellow. Fixes misheard words for you.</li>
+<li><strong>Hook title box</strong> at the start and a <strong>CTA box</strong> at the end (e.g. "COMMENT BREAKFAST").</li>
+<li><strong>B-roll at the right word:</strong> when you say "chicken", your <code>chicken.mp4</code> appears full screen. Name a file <code>salad_kad.mp4</code> to show it as a small picture under the captions instead.</li>
+<li><strong>Music</strong> (royalty-free, from the <code>muzik</code> folder) plays quietly under your voice. Volume is set right for IG and TikTok.</li>
+<li>Exports <strong>9:16</strong> (Reels/TikTok) and <strong>4:5</strong> (IG feed), plus an <code>.srt</code> caption file.</li>
 </ul>
-<p><strong>Setup (once, ~15 minutes):</strong></p>
+<p><strong>Real example:</strong> a 77-second breakfast talking video became a finished 73-second reel with one command, in about 2 minutes on a laptop. See <em>contoh-edit.mp4</em> on the kit page.</p>
+<h3>Screen layout: everything has a place</h3>
+<ul>
+<li>Title box <strong>above the head</strong>.</li>
+<li>Eyes about <strong>1/3 from the top</strong>.</li>
+<li>Captions <strong>just under the chin</strong>.</li>
+<li>Pictures <strong>below the captions</strong>.</li>
+<li>Keep the <strong>right side and the bottom</strong> empty: Instagram and TikTok put buttons and your description there.</li>
+</ul>
+<p>Studio Video follows this for you. The picture <code>safe-zone-guide.png</code> in the folder lets you check any video by eye.</p>
+<h3>Setup (once, ~15 minutes)</h3>
 <ol>
 <li>Install the <strong>Claude desktop app</strong> (claude.com/download) and log in.</li>
 <li>Unzip <strong>StudioVideo.zip</strong> to your Desktop.</li>
 <li>Claude app → <strong>Code</strong> tab → choose the <strong>StudioVideo</strong> folder. When asked whether to trust the folder, choose <strong>Yes</strong>.</li>
-<li>Type: <strong>setup studio</strong>. Claude checks Python and ffmpeg. No ffmpeg? Windows <code>winget install Gyan.FFmpeg</code>, Mac <code>brew install ffmpeg</code>. The first time, it downloads the Whisper model (~500 MB, once only).</li>
+<li>Type: <strong>setup studio</strong>. Claude checks Python and ffmpeg and installs the rest. No ffmpeg? Windows <code>winget install Gyan.FFmpeg</code>, Mac <code>brew install ffmpeg</code>. The first time, it downloads the Whisper model (~500 MB, once only).</li>
+<li>(Optional) Free B-roll: sign up at <strong>pexels.com/api</strong> (free), copy your API key and paste it in the chat. Claude saves it and can download free stock clips for you.</li>
 </ol>
-<p><strong>Daily use:</strong></p>
+<h3>Daily use</h3>
 <ol>
-<li>Record on your phone (talking head, light in front of your face). Move it to the <strong>masuk</strong> folder.</li>
-<li>(Optional) Record 2-3 second B-roll: food, shake, scale, gym, before/after. Put it in <strong>broll</strong>, <strong>named after a word you say</strong>: <code>nasi-lemak.mp4</code>, <code>shake.jpg</code>, <code>timbang.mp4</code>.</li>
-<li>Type: <strong>edit my video</strong>. Claude reads the transcript, fixes misheard words, gives 3 hook options and asks which caption style.</li>
+<li>Record on your phone (talking head, light in front of your face, phone at eye level). Move it to the <strong>masuk</strong> folder.</li>
+<li>B-roll: your own 2-3 second clips are best (your kitchen, your shake, your scale). Put them in <strong>broll</strong>, named after a word you say: <code>nasi-lemak.mp4</code>, <code>shake.jpg</code>. No clips? Type <em>"find free B-roll for chicken and eggs"</em>.</li>
+<li>Type: <strong>edit my video</strong>. Claude reads the transcript, fixes misheard words, and gives you 3 hook titles and a CTA line to choose from.</li>
 <li>Choose; Claude renders once. The finished video is in <strong>siap</strong>.</li>
-<li><strong>Watch it first</strong>, add music in IG/TikTok/CapCut (licensed music from the app, never lyrics on screen), and <strong>post it yourself</strong>.</li>
+<li><strong>Watch it fully on your phone first</strong>, then <strong>post it yourself</strong>.</li>
 </ol>
-<p><strong>Things you can type:</strong> <em>"edit my video, kotak style, no zoom"</em> · <em>"cut less, this is an emotional story"</em> · <em>"colour the words protein and 7kg"</em> · <em>"make a 4:5 too"</em>.</p>
-<p><strong>Other software (for manual editing, all free):</strong> Edits (Instagram, has a teleprompter), CapCut, Canva, the TikTok editor, DaVinci Resolve (PC).</p>
+<p><strong>Things you can type:</strong> <em>"cut less, this is an emotional story"</em> · <em>"colour the words protein and 7kg"</em> · <em>"music quieter"</em> · <em>"change the end box to DM PLAN"</em>.</p>
+<p><strong>Other free software for manual editing:</strong> Edits (Instagram, has a teleprompter), CapCut, Canva, the TikTok editor, DaVinci Resolve (PC).</p>
 <blockquote>
-<p>Studio Video runs on a laptop (Windows/Mac), not a phone. Only install other GitHub skills from sources you trust.</p>
+<p>Studio Video runs on a laptop (Windows/Mac), not a phone. B-roll from Pexels is free to use; never use other people's videos or songs from the radio.</p>
 </blockquote>
+<h3>Your turn: edit your own video today</h3>
+<p>In the room, everyone edits <strong>their own</strong> clip. You learn it by doing it once.</p>
+<ol>
+<li>Record 30-45 seconds on your phone: <strong>one hook line, one tip, one ask</strong> (e.g. <em>"comment BREAKFAST"</em>). Quiet corner, face in the light.</li>
+<li>Send it to your laptop: WhatsApp Web, send it to yourself <strong>as a document</strong> (a normal video send makes it blurry). Download it and put it in <strong>masuk</strong>.</li>
+<li>In the Code tab type: <strong>edit my video</strong>. Answer Claude's questions (hook, CTA, words to colour) in your own words.</li>
+<li>Open <strong>siap</strong>, send the 9:16 file back to your phone, watch it full screen.</li>
+<li>Fix one thing and edit again: a misheard word (<em>"fix risap=result"</em>), a new hook, or a B-roll word.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>If this happens</th>
+<th>Do this</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Render is slow</td>
+<td>Normal on older laptops: 2-4 minutes for 45 seconds. Write your caption meanwhile</td>
+</tr>
+<tr>
+<td>Wrong words in captions</td>
+<td>Type <em>"fix wrongword=rightword"</em> and edit again</td>
+</tr>
+<tr>
+<td>Video looks blurry after WhatsApp</td>
+<td>Send it as a document instead</td>
+</tr>
+<tr>
+<td>No zoom on the face</td>
+<td>Face too small or dark: record closer, facing a window</td>
+</tr>
+<tr>
+<td>No B-roll appears</td>
+<td>Pexels key missing, or the file name doesn't match a word you say</td>
+</tr>
+</tbody>
+</table>
+<h3>Shy on camera? Voiceover + animation</h3>
+<p>You can make videos <strong>without your face</strong>: your own voice or an AI voice (ElevenLabs), with animation that Claude writes as code.</p>
+<ul>
+<li><strong>Good for:</strong> views, likes, new followers, explaining a topic simply.</li>
+<li><strong>Not enough for:</strong> getting paying clients. People buy from someone they <strong>trust</strong>: who you are, what you offer, your results. Use faceless videos to get seen, and face videos to build trust (at least one a week).</li>
+<li><strong>ElevenLabs:</strong> the free plan (10,000 credits a month) is for practice only, with no business use. The Starter plan (about USD6 a month) allows business use. Check the price at elevenlabs.io/pricing.</li>
+<li><strong>How:</strong> in Studio Video, open <code>prompt/Faceless-Video-Prompts-EN-BM.md</code>. Copy a prompt and change <strong>only the topic</strong>. There are 3 prompts: an explainer with voiceover, a text-only reel, and a number chart. Claude writes the script first and waits for your OK.</li>
+</ul>
+<p><strong>Example prompt (change only the topic):</strong></p>
+<pre><code>Make a 30-second 9:16 animated video about: [TOPIC]. For: [who]. Language: [Malay/English].
+First write a 75-word voiceover script and wait for my OK. Then time each scene to my voiceover
+file in the masuk folder, build the animation in HTML code (big text, simple shapes, my colours),
+add captions, and save the MP4 in siap. End with: [your CTA].
+</code></pre>
 <hr />
-<h2 id="e5">5. Learn from viral videos (not copy them)</h2>
+<h2 id="e5">4B. Cloud option: GitHub + Claude project (claude.ai/code)</h2>
+<p>Want Claude to keep your work safe and reach it from any computer? Use a <strong>private GitHub folder</strong> with Claude on the web.</p>
+<ol>
+<li><strong>github.com/signup</strong> → create a free account.</li>
+<li><strong>github.com/new</strong> → name: <code>my-videos</code> → choose <strong>Private</strong> → Create.</li>
+<li><strong>claude.ai/connect-github</strong> → <strong>Authorize</strong>. (If your folder doesn't show: github.com/apps/claude → Install → pick <code>my-videos</code>.)</li>
+<li><strong>claude.ai/code</strong> → choose <code>my-videos</code>.</li>
+<li>Click the <strong>gear ⚙</strong> → Network: <strong>Limited</strong> → tick <strong>Allow package managers</strong> → paste this list into <strong>Allowed domains</strong> (also in the kit file <code>allowed-domains.txt</code>):</li>
+</ol>
+<pre><code>videos.pexels.com
+images.pexels.com
+api.pexels.com
+mixkit.co
+assets.mixkit.co
+huggingface.co
+cdn-lfs.hf.co
+cas-bridge.xethub.hf.co
+cas-server.xethub.hf.co
+us.gcp.cdn.hf.co
+us.aws.cdn.hf.co
+github.com
+objects.githubusercontent.com
+release-assets.githubusercontent.com
+fonts.googleapis.com
+fonts.gstatic.com
+</code></pre>
+<p><strong>Why?</strong> Cloud Claude is locked for safety: it can only open the websites on this list (free B-roll, free music, the caption model, fonts and GitHub). Studio Video on your own laptop doesn't need this list.</p>
+<h2 id="e6">5. Learn from viral videos (not copy them)</h2>
 <p>Found a video that blew up? In Studio Video, type:</p>
 <p><strong>study this video [TikTok / Instagram / YouTube link]</strong></p>
 <p>Claude downloads it for study only, transcribes it, counts the cuts, grabs 12 frames, then explains:
@@ -876,7 +1094,7 @@ Platforms: TikTok / IG / FB / WhatsApp
 </table>
 <p><strong>What every viral one does:</strong> a hook on screen in the first second · captions always on · own face/footage · B-roll when you name a thing · numbers · one CTA at the end · a real story matters more than a perfect script.</p>
 <hr />
-<h2 id="e6">6. Scripts with "you" in them: Cerita Dumbify + 18 hook types</h2>
+<h2 id="e7">6. Scripts with "you" in them: Cerita Dumbify + 18 hook types</h2>
 <p>The <strong>cerita-dumbify</strong> skill doesn't write straight away. It asks first (3 questions minimum):</p>
 <ol>
 <li>Who is this video for?</li>
@@ -989,7 +1207,7 @@ Platforms: TikTok / IG / FB / WhatsApp
 </table>
 <p>The 18-principle framework is from the "Science of Viral Hooks" carousel (@creatorzone.io); the examples are rewritten for coaches. <strong>A hook must be true:</strong> if the video doesn't pay it off, don't use it.</p>
 <hr />
-<h2 id="e7">7. Chrome skills: follow-up, leads, DMs</h2>
+<h2 id="e8">7. Chrome skills: follow-up, leads, DMs</h2>
 <p>These run in the <strong>Claude in Chrome panel</strong>, inside tabs you're logged in to. Fill the scripts in your own style (blanks [NAME], [PROGRAM], [PRICE]), or tell Claude: <em>"For Message 1, use this line: ..."</em>.</p>
 <table>
 <thead>
@@ -1015,7 +1233,7 @@ Platforms: TikTok / IG / FB / WhatsApp
 </table>
 <p><strong>Edit the scripts in the file:</strong> unzip, open <code>references/scripts-en.md</code> in Notepad, change the lines, zip the folder again, upload again.</p>
 <hr />
-<h2 id="e8">8. Save your Claude Pro usage (so it lasts the week)</h2>
+<h2 id="e9">8. Save your Claude Pro usage (so it lasts the week)</h2>
 <p>Claude Pro has a <strong>5-hour session limit</strong> and a <strong>weekly limit</strong>. Both are shared across chat, Claude in Chrome and the Code tab. Check what's left in <strong>Settings → Usage</strong>. Used carelessly, the weekly limit can run out in 2-3 days.</p>
 <p><strong>10 tips:</strong></p>
 <ol>
@@ -1031,7 +1249,7 @@ Platforms: TikTok / IG / FB / WhatsApp
 <li><strong>Weekly check:</strong> <em>"What did I do this week that used the most usage?"</em> and cut what didn't bring results.</li>
 </ol>
 <hr />
-<h2 id="e9">9. 30 copy-paste prompts</h2>
+<h2 id="e10">9. 30 copy-paste prompts</h2>
 <p>Change the parts in [brackets]. Works in normal claude.ai or in the Claude in Chrome panel.</p>
 <h3>01 WhatsApp follow-up</h3>
 <ol>
@@ -1082,7 +1300,7 @@ Platforms: TikTok / IG / FB / WhatsApp
 <li><em>Write a 7-day "small challenge" plan for my support group: one easy task a day with a morning message.</em></li>
 </ol>
 <hr />
-<h2 id="e10">10. Safety rules (must read)</h2>
+<h2 id="e11">10. Safety rules (must read)</h2>
 <p>WhatsApp, Instagram, Facebook and TikTok don't like bulk or automated messages. Accounts that look like spam can be blocked. So:</p>
 <ol>
 <li><strong>Only message people who know you:</strong> customers, followers, commenters, people who filled your form. <strong>Never cold-DM</strong> or use bought number lists.</li>
@@ -1102,7 +1320,7 @@ Platforms: TikTok / IG / FB / WhatsApp
 </li>
 </ol>
 <hr />
-<h2 id="e11">11. After the masterclass</h2>
+<h2 id="e12">11. After the masterclass</h2>
 <ul>
 <li><strong>Week 1:</strong> set up Studio Video. Record 3 videos with your own story, edit them with Studio Video, post.</li>
 <li><strong>Week 2:</strong> study 1 viral video a day (<em>study this video</em>) and make your version. Turn on <strong>WhatsApp follow-up</strong> (Manual mode).</li>
