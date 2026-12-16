@@ -397,7 +397,7 @@
     if (!g) { $("guarCard").innerHTML = "<h3>" + t("gH") + '</h3><p class="mut sm" style="margin:0">' + t("gNone") + "</p>" + weekLine(W.thisWeekDays(data.daily)); return; }
     const wd = W.thisWeekDays(data.daily);
     const msg = g.done ? t("gDone") : (g.onTrack ? t("gOk") : t("gLate"));
-    $("guarCard").innerHTML = '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><h3>' + t("gH") + '</h3><b class="disp" style="color:var(--yel);font-size:20px">' + t("gDay", { d: g.day }) + '</b></div><div class="bar"><i style="width:' + (g.day / 30 * 100) + '%"></i></div>' +
+    $("guarCard").innerHTML = '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><h3>' + t("gH") + '</h3><b class="disp" style="color:var(--yel);font-size:17px">' + t("gDay", { d: g.day }) + '</b></div><div class="bar"><i style="width:' + (g.day / 30 * 100) + '%"></i></div>' +
       '<p class="sm" style="margin:8px 0 0">' + W.esc(msg) + " " + W.esc(t("gCheck", { c: g.checks, w: Math.max(g.weeksDue, g.checks) })) + "</p>" + weekLine(wd);
   }
   function weekLine(wd) {
@@ -409,7 +409,7 @@
   // ---------- weekly ----------
   let nsvSel = {};
   function renderNsv() {
-    $("nsv").innerHTML = W.NSV.map(function (k) { return '<button type="button" class="chip" data-k="' + k + '" style="cursor:pointer;font:600 14px Manrope,sans-serif;padding:8px 12px;' + (nsvSel[k] ? "background:var(--yel);color:#000;border-color:var(--yel)" : "color:var(--tx)") + '">' + t("nsv_" + k) + "</button>"; }).join("");
+    $("nsv").innerHTML = W.NSV.map(function (k) { return '<button type="button" class="chip" data-k="' + k + '" style="cursor:pointer;font:600 13px Manrope,sans-serif;padding:7px 11px;' + (nsvSel[k] ? "background:var(--yel);color:#000;border-color:var(--yel)" : "color:var(--tx)") + '">' + t("nsv_" + k) + "</button>"; }).join("");
   }
   $("nsv").onclick = function (e) { const b = e.target.closest("button"); if (!b) return; nsvSel[b.dataset.k] = !nsvSel[b.dataset.k]; renderNsv(); };
   function renderWeeklyForm() {
