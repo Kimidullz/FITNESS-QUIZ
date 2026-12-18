@@ -4,6 +4,8 @@
 
 **Voice:** your own voice, or ElevenLabs. Free plan = 10,000 credits a month for practice, no business use. Starter plan (about USD6 a month, check elevenlabs.io/pricing) allows business use.
 
+**Style (free, 86 looks):** AI Style Atlas, https://www.futurepedia.io/resources/ai-style-atlas/view. Pick a style, tap Copy prompt, paste it into Claude first, then paste one prompt below with your topic. / Pilih gaya di AI Style Atlas, tekan Copy prompt, tampal dalam Claude dulu, kemudian tampal prompt di bawah dengan topik anda.
+
 **Where:** Claude desktop app > Code tab > open your StudioVideo folder. Paste a prompt. Change only the words in [brackets].
 
 ---
