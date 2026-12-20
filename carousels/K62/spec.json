@@ -1,0 +1,8 @@
+{"handle": "@transformwithkimi", "slides": [
+ {"type": "cover", "shout": "LUNCH", "headline": ["7-Eleven", "bawah 500", "kcal?"], "box": ["Boleh.", "Dua barang je.", "Ada protein."], "teaser": "Apa saya beli →", "save": "SAVE THIS."},
+ {"type": "chart", "headline": ["Kalori lunch", "you vs ni"], "note": "Anggaran kcal, satu hidangan.", "bars": [["SANDWICH + SOYA", 380, "~380", "good"], ["+ ONIGIRI TUNA", 570, "~570", "good"], ["NASI LEMAK AYAM GORENG", 650, "~650", "bad"]], "foot": "Anggaran (USDA), ikut jenama dan saiz."},
+ {"type": "point", "chip": "BARANG 1", "headline": ["Sandwich", "telur mayo"], "big": "~300", "unit": "kcal", "sub": "~12 g protein. Protein dan karbo, satu pek."},
+ {"type": "point", "chip": "BARANG 2", "headline": ["Susu soya", "tanpa gula"], "big": "~80", "unit": "kcal", "sub": "~7 g protein lagi. Jumlah ~19 g."},
+ {"type": "vs", "headline": ["Sama sekotak.", "Gula lain."], "left": ["Susu soya", "tanpa gula", "~80 kcal"], "right": ["Susu coklat", "sekotak", "~190 kcal"], "takeaway": ["Gula ~24 g sekotak.", "Yang ni saya letak balik."]},
+ {"type": "end", "headline": ["Kedai bawah", "office pun", "**boleh**."], "tag": "Tag geng office yang lunch kat 7-Eleven.", "cta": "Nak plan ikut kedai? Quiz 2 minit, link in bio.", "disclaimer": "Kalori anggaran. Hasil setiap orang berbeza."}
+]}
