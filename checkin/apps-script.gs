@@ -33,7 +33,7 @@ const COACH_STYLE = "Warm, short, practical. Like a coach texting on WhatsApp.";
 const TABS = {
   Coaches: ["name", "pin", "role", "active", "created"],
   Clients: ["key", "name", "coach", "start", "sex", "age", "height", "goal", "goalWeight", "kcal", "protein", "water", "steps", "active", "created", "note", "phone", "end"],
-  Daily: ["ts", "key", "date", "shakes", "breakfast", "lunch", "dinner", "snacks", "water", "steps", "workout", "workoutNote", "sleep", "energy", "hunger", "notes"],
+  Daily: ["ts", "key", "date", "shakes", "breakfast", "lunch", "dinner", "snacks", "water", "steps", "workout", "workoutNote", "sleep", "energy", "hunger", "notes", "weight"],
   Weekly: ["ts", "key", "date", "weight", "height", "age", "waist", "hip", "chest", "arm", "thigh", "bodyfat", "muscle", "visceral", "photo", "wins", "struggles", "rating", "coachNote", "nsv", "lang", "aiDraft"],
   Meals: ["ts", "key", "date", "text", "kcal", "protein", "items", "tip", "by"]
 };
@@ -58,6 +58,9 @@ function doGet() { return out_({ ok: true, app: "wdt-checkin" }); }
 function doPost(e) {
   let req;
   try { req = JSON.parse(e.postData.contents); } catch (err) { return out_({ ok: false, error: "bad request" }); }
+  if (req.action === "photos") {   // reading 2 photos from Drive can take a few seconds: no lock needed, nothing is written
+    try { return out_(photos_(req)); } catch (err) { return out_({ ok: false, error: "photo" }); }
+  }
   if (req.action === "meal") {   // coach pastes a mealform: slow AI call first, then a short lock to save
     try { return out_(meal_(req)); } catch (err) { return out_({ ok: false, error: String(err && err.message || err) }); }
   }
@@ -400,4 +403,25 @@ function meal_(r) {
   lock.waitLock(20000);
   try { upsert_("Meals", c.key, row); } finally { lock.releaseLock(); }
   return { ok: true, meal: Object.assign({ key: c.key }, row) };
+}
+
+// First and latest weekly check-in photo, for the side-by-side view. A client sees their own; a coach sees their clients'.
+function photos_(r) {
+  const c = findClient_(r.key);
+  if (!c || String(c.active) === "no") return { ok: false, error: "nokey" };
+  if (r.pin !== undefined && r.pin !== "") {
+    const me = coachFor_(r.pin);
+    if (!me || (me.role !== "admin" && String(c.coach) !== me.name)) return { ok: false, error: "nokey" };
+  }
+  const ws = rows_("Weekly", c.key).filter(function (w) { return /\/d\/[\w-]+/.test(String(w.photo || "")); })
+    .sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+  const pick = function (w) {
+    try {
+      const id = /\/d\/([\w-]+)/.exec(String(w.photo))[1];
+      const b = DriveApp.getFileById(id).getBlob();
+      return { date: w.date, weight: w.weight, waist: w.waist, img: "data:" + b.getContentType() + ";base64," + Utilities.base64Encode(b.getBytes()) };
+    } catch (e) { return null; }
+  };
+  if (!ws.length) return { ok: true, first: null, last: null };
+  return { ok: true, first: pick(ws[0]), last: ws.length > 1 ? pick(ws[ws.length - 1]) : null };
 }

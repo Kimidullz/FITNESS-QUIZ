@@ -69,3 +69,10 @@ table.t{width:100%;border-collapse:collapse;font-size:13px}table.t th,table.t td
 .btn.shot{margin-top:0;display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;padding:10px}.btn.shot svg{width:20px;height:20px}
 .draft{margin:0 0 6px;padding:8px 10px;border-left:3px solid var(--yel);background:var(--card2);border-radius:6px}
 .meal{border-top:1px solid var(--line);padding:8px 0}.meal summary{cursor:pointer}.mealform{border-top:1px solid var(--line);margin-top:12px;padding-top:4px}
+.wkrow{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.big{font:800 26px Manrope,sans-serif;letter-spacing:-.5px}.big small{font-size:14px;color:var(--mut);font-weight:600}
+.mid{font:700 15px Manrope,sans-serif}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:520px}.pair.one{grid-template-columns:1fr;max-width:62%}
+.pair figure{margin:0}.pair img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;background:var(--card2);display:block}
+.pair figcaption{font-size:12px;color:var(--mut);margin-top:6px;line-height:1.35}.pair figcaption b{color:var(--tx)}
+.key{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin-top:6px}.key i{display:inline-block;width:14px;height:3px;border-radius:2px;background:var(--yel);vertical-align:middle;margin-right:5px}.key i.d{width:6px;height:6px;border-radius:50%;background:#6a6a6a}
