@@ -1,11 +1,129 @@
 {
  "handle": "@transformwithkimi",
  "slides": [
-  {"type": "cover", "shout": "KOPI", "headline": ["Sama kopi,", "~5 atau", "~280 kcal?"], "box": ["Kopi tak salah.", "Yang kedai letak", "dalam cawan."], "teaser": "Tangga kopi →", "save": "SAVE THIS."},
-  {"type": "chart", "headline": ["Tangga kopi", "kedai you"], "note": "Anggaran kcal, 1 gelas.", "bars": [["KOPI O KOSONG", 5, "~5", "good"], ["KOPI O", 60, "~60", "good"], ["KOPI AIS", 170, "~170", "bad"], ["SPANISH LATTE AIS", 280, "~280", "bad"]], "foot": "Anggaran, ikut kedai dan saiz cawan."},
-  {"type": "vs", "headline": ["Sama kopi ais.", "Susu lain."], "left": ["Kopi C ais", "kosong", "~60 kcal"], "right": ["Kopi ais", "susu pekat", "~170 kcal"], "takeaway": ["Susu cair, tanpa gula.", "Rasa kopi masih ada."]},
-  {"type": "vs", "headline": ["Sama latte.", "Gula lain."], "left": ["Latte ais", "tanpa gula", "~130 kcal"], "right": ["Spanish latte", "ais", "~280 kcal"], "takeaway": ["~280 = hampir", "sekeping roti canai (~300)."]},
-  {"type": "point", "chip": "SEMINGGU", "headline": ["Tukar 1 cawan", "sehari"], "big": "~1,050", "unit": "kcal", "sub": "Jimat ~150 sehari. Kopi pagi masih ada."},
-  {"type": "end", "headline": ["Sebut satu", "perkataan:", "**kosong**."], "tag": "Tag kawan yang minum 3 kopi sehari.", "cta": "Nak target kalori you? Quiz 2 minit, link in bio.", "disclaimer": "Kalori anggaran. Hasil setiap orang berbeza."}
+  {
+   "type": "cover",
+   "shout": "KOPI",
+   "headline": [
+    "Sama kopi,",
+    "~5 atau",
+    "~280 kcal?"
+   ],
+   "box": [
+    "Kopi tak salah.",
+    "Yang kedai letak",
+    "dalam cawan."
+   ],
+   "teaser": "Tangga kopi →",
+   "save": "SAVE THIS.",
+   "pic": "https://cdn.jsdelivr.net/gh/Kimidullz/FITNESS-QUIZ@ig-media/carousels/K63/photos/cover.jpg"
+  },
+  {
+   "type": "chart",
+   "headline": [
+    "Tangga kopi",
+    "kedai you"
+   ],
+   "note": "Anggaran kcal, 1 gelas.",
+   "bars": [
+    [
+     "KOPI O KOSONG",
+     5,
+     "~5",
+     "good",
+     "https://cdn.jsdelivr.net/gh/Kimidullz/FITNESS-QUIZ@ig-media/carousels/K63/photos/kopio.jpg"
+    ],
+    [
+     "KOPI O",
+     60,
+     "~60",
+     "good",
+     "https://cdn.jsdelivr.net/gh/Kimidullz/FITNESS-QUIZ@ig-media/carousels/K63/photos/kopio.jpg"
+    ],
+    [
+     "KOPI AIS",
+     170,
+     "~170",
+     "bad",
+     "https://cdn.jsdelivr.net/gh/Kimidullz/FITNESS-QUIZ@ig-media/carousels/K63/photos/kopiais.jpg"
+    ],
+    [
+     "SPANISH LATTE AIS",
+     280,
+     "~280",
+     "bad",
+     "https://cdn.jsdelivr.net/gh/Kimidullz/FITNESS-QUIZ@ig-media/carousels/K63/photos/spanish.jpg"
+    ]
+   ],
+   "foot": "Anggaran, ikut kedai dan saiz cawan."
+  },
+  {
+   "type": "vs",
+   "headline": [
+    "Sama kopi ais.",
+    "Susu lain."
+   ],
+   "left": [
+    "Kopi C ais",
+    "kosong",
+    "~60 kcal"
+   ],
+   "right": [
+    "Kopi ais",
+    "susu pekat",
+    "~170 kcal"
+   ],
+   "takeaway": [
+    "Susu cair, tanpa gula.",
+    "Rasa kopi masih ada."
+   ],
+   "left_pic": "https://cdn.jsdelivr.net/gh/Kimidullz/FITNESS-QUIZ@ig-media/carousels/K63/photos/kopic.jpg",
+   "right_pic": "https://cdn.jsdelivr.net/gh/Kimidullz/FITNESS-QUIZ@ig-media/carousels/K63/photos/kopiais.jpg"
+  },
+  {
+   "type": "vs",
+   "headline": [
+    "Sama latte.",
+    "Gula lain."
+   ],
+   "left": [
+    "Latte ais",
+    "tanpa gula",
+    "~130 kcal"
+   ],
+   "right": [
+    "Spanish latte",
+    "~280 kcal"
+   ],
+   "takeaway": [
+    "~280 = hampir",
+    "sekeping roti canai (~300)."
+   ],
+   "left_pic": "https://cdn.jsdelivr.net/gh/Kimidullz/FITNESS-QUIZ@ig-media/carousels/K63/photos/latte.jpg",
+   "right_pic": "https://cdn.jsdelivr.net/gh/Kimidullz/FITNESS-QUIZ@ig-media/carousels/K63/photos/spanish.jpg"
+  },
+  {
+   "type": "point",
+   "chip": "SEMINGGU",
+   "headline": [
+    "Tukar 1 cawan",
+    "sehari"
+   ],
+   "big": "~1,050",
+   "unit": "kcal",
+   "sub": "Jimat ~150 sehari. Kopi pagi masih ada."
+  },
+  {
+   "type": "end",
+   "headline": [
+    "Sebut satu",
+    "perkataan:",
+    "**kosong**."
+   ],
+   "tag": "Tag kawan yang minum 3 kopi sehari.",
+   "cta": "Nak target kalori you? Quiz 2 minit, link in bio.",
+   "disclaimer": "Kalori anggaran. Hasil setiap orang berbeza.",
+   "pic": "https://cdn.jsdelivr.net/gh/Kimidullz/FITNESS-QUIZ@ig-media/carousels/K63/photos/kopio.jpg"
+  }
  ]
 }
