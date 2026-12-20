@@ -16,7 +16,7 @@
    ],
    "teaser": "Apa saya beli →",
    "save": "SAVE THIS.",
-   "pic": "Sandwich"
+   "pic": "https://cdn.jsdelivr.net/gh/Kimidullz/FITNESS-QUIZ@ig-media/carousels/K62/photos/cover.jpg"
   },
   {
    "type": "chart",
@@ -31,21 +31,21 @@
      380,
      "~380",
      "good",
-     "Sandwich"
+     "https://cdn.jsdelivr.net/gh/Kimidullz/FITNESS-QUIZ@ig-media/carousels/K62/photos/sandwich.jpg"
     ],
     [
      "+ ONIGIRI TUNA",
      570,
      "~570",
      "good",
-     "Rice ball"
+     "https://cdn.jsdelivr.net/gh/Kimidullz/FITNESS-QUIZ@ig-media/carousels/K62/photos/onigiri.jpg"
     ],
     [
      "NASI LEMAK AYAM GORENG",
      650,
      "~650",
      "bad",
-     "Cooked rice"
+     "https://cdn.jsdelivr.net/gh/Kimidullz/FITNESS-QUIZ@ig-media/carousels/K62/photos/nasilemak.jpg"
     ]
    ],
    "foot": "Anggaran (USDA), ikut jenama dan saiz."
@@ -59,8 +59,7 @@
    ],
    "big": "~300",
    "unit": "kcal",
-   "sub": "~12 g protein. Protein dan karbo, satu pek.",
-   "pic": "Sandwich"
+   "sub": "~12 g protein. Protein dan karbo, satu pek."
   },
   {
    "type": "point",
@@ -71,8 +70,7 @@
    ],
    "big": "~80",
    "unit": "kcal",
-   "sub": "~7 g protein lagi. Jumlah ~19 g.",
-   "pic": "Glass of milk"
+   "sub": "~7 g protein lagi. Jumlah ~19 g."
   },
   {
    "type": "vs",
@@ -94,8 +92,8 @@
     "Gula ~24 g sekotak.",
     "Yang ni saya letak balik."
    ],
-   "left_pic": "Glass of milk",
-   "right_pic": "Beverage box"
+   "left_pic": "https://cdn.jsdelivr.net/gh/Kimidullz/FITNESS-QUIZ@ig-media/carousels/K62/photos/soyglass.jpg",
+   "right_pic": "https://cdn.jsdelivr.net/gh/Kimidullz/FITNESS-QUIZ@ig-media/carousels/K62/photos/chocmilk.jpg"
   },
   {
    "type": "end",
@@ -106,8 +104,7 @@
    ],
    "tag": "Tag geng office yang lunch kat 7-Eleven.",
    "cta": "Nak plan ikut kedai? Quiz 2 minit, link in bio.",
-   "disclaimer": "Kalori anggaran. Hasil setiap orang berbeza.",
-   "pic": "Convenience store"
+   "disclaimer": "Kalori anggaran. Hasil setiap orang berbeza."
   }
  ]
 }
