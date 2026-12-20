@@ -422,6 +422,9 @@ function photos_(r) {
       return { date: w.date, weight: w.weight, waist: w.waist, img: "data:" + b.getContentType() + ";base64," + Utilities.base64Encode(b.getBytes()) };
     } catch (e) { return null; }
   };
-  if (!ws.length) return { ok: true, first: null, last: null };
-  return { ok: true, first: pick(ws[0]), last: ws.length > 1 ? pick(ws[ws.length - 1]) : null };
+  if (!ws.length) return { ok: true, first: null, last: null, list: [] };
+  // r.a / r.b = the two check-in dates to compare (default: first vs latest)
+  const at = function (d) { return ws.filter(function (w) { return String(w.date) === String(d); })[0]; };
+  const a = (r.a && at(r.a)) || ws[0], b = (r.b && at(r.b)) || ws[ws.length - 1];
+  return { ok: true, list: ws.map(function (w) { return { date: w.date, weight: w.weight, waist: w.waist }; }), first: pick(a), last: a === b ? null : pick(b) };
 }
