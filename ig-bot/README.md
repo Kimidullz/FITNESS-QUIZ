@@ -44,10 +44,10 @@ Secrets (Worker > Settings > Variables and Secrets, type **Secret**):
 | Name | Where it comes from |
 | --- | --- |
 | `ANTHROPIC_API_KEY` | console.anthropic.com > API Keys |
-| `IG_ACCESS_TOKEN` | Meta app > Instagram > API setup with Instagram login > Generate token |
-| `IG_USER_ID` | Shown next to the account on the same page |
+| `IG_ACCESS_TOKEN` | Meta app > Instagram API > API setup with Unified login > Generate access tokens (system-user token, never expires) |
+| `IG_USER_ID` | The Instagram professional account ID shown next to the account on the same page |
 | `APP_SECRET` | Meta app > App settings > Basic > App secret |
-| `INSTAGRAM_APP_SECRET` | Meta app > Instagram > API setup > Instagram app secret |
+| `INSTAGRAM_APP_SECRET` | Only for Instagram Login apps; leave unset |
 | `WEBHOOK_VERIFY_TOKEN` | Any random word, pasted again in Meta's webhook settings |
 | `LOG_KEY` | Any random word, used to open the log page |
 
@@ -59,7 +59,7 @@ Secrets (Worker > Settings > Variables and Secrets, type **Secret**):
    - Privacy policy URL `https://<worker>.workers.dev/privacy`, data deletion URL `https://<worker>.workers.dev/data-deletion`, then **Publish** (real webhooks only arrive when the app is Live).
 4. Comment a keyword from another IG account and check the log.
 
-If the app only offers "API setup with Unified login" (apps made after Oct 2026), set `GRAPH_HOST=graph.facebook.com` and use that page's token and Instagram account ID.
+The app "Coach Kimi DM Bot" (business portfolio "Coach Kimi") uses Unified login, so `GRAPH_HOST=graph.facebook.com`. For an older Instagram Login app set `GRAPH_HOST=graph.instagram.com`; the weekly cron then refreshes its 60-day token.
 
 ## Test
 

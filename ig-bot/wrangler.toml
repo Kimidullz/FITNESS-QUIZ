@@ -10,7 +10,8 @@ binding = "BOT_KV"
 id = "PASTE_KV_ID_HERE"
 
 [vars]
-GRAPH_HOST = "graph.instagram.com"
+# Unified login (apps made after Oct 2026) = graph.facebook.com; Instagram Login = graph.instagram.com
+GRAPH_HOST = "graph.facebook.com"
 GRAPH_VERSION = "v25.0"
 IG_USERNAME = "coachkimii_"
 CLAUDE_MODEL = "claude-opus-5-5"
