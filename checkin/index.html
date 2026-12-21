@@ -67,9 +67,10 @@
       <div class="sm mut" id="waterHint"></div>
 
       <div class="grid2">
-        <div><label class="f" for="steps" data-t="steps"></label><input id="steps" name="steps" inputmode="numeric" placeholder="6000"></div>
+        <div><label class="f" for="dWeight"><span data-t="dWeight"></span> <small data-t="opt"></small></label><input id="dWeight" name="dWeight" inputmode="decimal" placeholder="68.5"></div>
         <div><label class="f" for="sleep" data-t="sleep"></label><input id="sleep" name="sleep" inputmode="decimal" placeholder="7"></div>
       </div>
+      <label class="f" for="steps" data-t="steps"></label><input id="steps" name="steps" inputmode="numeric" placeholder="6000">
       <div id="shotRow" class="hide" style="margin-top:8px">
         <button type="button" class="btn ghost shot" id="stepsShot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span data-t="stepsShot"></span></button>
         <input type="file" id="stepsFile" accept="image/*" hidden>
@@ -95,6 +96,7 @@
       <button class="btn" type="submit" data-t="saveDay"></button>
       <div class="saved" id="dSaved"></div>
     </form>
+    <div class="card hide" id="wkAvg"></div>
     <p class="center sm"><a href="#" id="howLink" class="hide" data-t="howInstall"></a></p>
   </section>
 
@@ -148,7 +150,10 @@
   <!-- PROGRESS -->
   <section id="tProg" class="hide">
     <div class="tiles" id="pTiles"></div>
-    <div class="card"><h3 data-t="cWeight"></h3><div id="cWeight"></div><div class="sm" id="fWeight"></div></div>
+    <div class="card"><h3 data-t="bodyH"></h3><div id="pBody"></div></div>
+    <div class="card" id="pPhotos"></div>
+    <div class="card hide" id="pWkAvg"></div>
+    <div class="card"><h3 data-t="cWeight"></h3><div id="cWeight"></div><div class="ftxt" id="cWeightKey"></div><div class="sm" id="fWeight"></div></div>
     <div class="card"><h3 data-t="cWaist"></h3><div id="cWaist"></div><div class="sm" id="fWaist"></div></div>
     <div class="card"><h3 data-t="cShake"></h3><div id="cShake"></div></div>
     <div class="card"><h3 data-t="cWater"></h3><div id="cWater"></div></div>
@@ -174,7 +179,7 @@
       today: "Hari ni", yesterday: "Semalam", logged: "Dah isi", notLogged: "Belum isi",
       dQuick: "Isi 3 hari seminggu. 20 saat je. Mealform hantar dalam group macam biasa.", more: "Makan, tenaga, nota (tak wajib)",
       dShake: "Berapa shake hari ni?", dFoodP: "Tulis ringkas. Contoh: nasi separuh, ayam bakar, sayur.", breakfast: "Sarapan", lunch: "Makan tengah hari", dinner: "Makan malam", snacks: "Snek atau air manis",
-      water: "Air (liter)", waterT: "Sasaran {n} L", steps: "Langkah", stepsShot: "Isi langkah dari screenshot", stepsHelp: "Screenshot nombor langkah dalam phone you, lepas tu tekan butang ni.", stepsReading: "Tengah baca gambar…", stepsGot: "Dapat {n} langkah. Semak nombor, lepas tu tekan Simpan.", stepsNo: "Tak nampak nombor langkah dalam gambar tu. Cuba gambar lain, atau taip sendiri.", stepsErr: "Tak dapat baca sekarang. Taip sendiri dulu.", stepsLimit: "Dah banyak kali cuba. Taip sendiri dulu.", winH: "{n} check-in minggu ni. Cukup.", winP: "Ni yang ubah badan: benda kecil, buat selalu. Lebih dari 3 pun bagus.", wWinH: "Check-in mingguan siap.", wWinP: "Coach you baca dan balas dalam app ni. Nota coach keluar dalam tab Progress.", sleep: "Tidur (jam)", workout: "Senaman hari ni?", workoutPh: "Senaman apa? Contoh: WDT app 30 minit", yes: "Ya", no: "Tak",
+      water: "Air (liter)", waterT: "Sasaran {n} L", steps: "Langkah", bodyH: "Badan you: mula vs sekarang", bodyNote: "Bentuk ni dilukis ikut ukuran pita you. Tekan main untuk tengok perubahan setiap minggu.", bodyEst: "Bahagian yang belum diukur, dianggar ikut pinggang.", bodyNone: "Isi ukuran pinggang masa check-in mingguan. Bentuk badan you keluar sini.", bodyOne: "Ni bentuk badan you minggu pertama. Lepas check-in minggu depan, you nampak beza dia.", bodyLost: "Yang dah hilang", bodyGain: "Yang dah bertambah", bodyWeek: "Minggu {n}", bodyPlay: "Main", dWeight: "Berat pagi ni (kg)", opt: "(tak wajib)", wkAvgH: "Berat purata minggu ni", wkAvgLast: "Minggu lepas", wkAvgDown: "Turun {v} kg dari minggu lepas", wkAvgUp: "Naik {v} kg dari minggu lepas", wkAvgSame: "Sama macam minggu lepas", wkAvgN: "Timbang {n} hari minggu ni. Lagi banyak hari, lagi tepat purata dia.", wkAvgWhy: "Berat naik turun setiap hari sebab air dan makanan. Purata seminggu tunjuk arah sebenar.", trendKey: "Titik kelabu: setiap kali timbang. Garis kuning: purata 7 hari.", phH: "Gambar: mula vs terkini", phBtn: "Tunjuk gambar", phWait: "Tengah ambil gambar…", phNone: "Belum ada gambar. Tambah gambar masa check-in mingguan.", phOne: "Baru ada 1 gambar. Gambar minggu depan keluar sebelah ni.", phErr: "Tak dapat buka gambar sekarang. Cuba lagi.", phStart: "Mula", phNow: "Terkini", phWipe: "Geser", phSide: "Sebelah-menyebelah", phPickA: "Gambar kiri", phPickB: "Banding dengan", phPriv: "Gambar ni peribadi. Hanya you dan coach you nampak.", chipAvg: "purata ~{v} kg", stepsShot: "Isi langkah dari screenshot", stepsHelp: "Screenshot nombor langkah dalam phone you, lepas tu tekan butang ni.", stepsReading: "Tengah baca gambar…", stepsGot: "Dapat {n} langkah. Semak nombor, lepas tu tekan Simpan.", stepsNo: "Tak nampak nombor langkah dalam gambar tu. Cuba gambar lain, atau taip sendiri.", stepsErr: "Tak dapat baca sekarang. Taip sendiri dulu.", stepsLimit: "Dah banyak kali cuba. Taip sendiri dulu.", winH: "{n} check-in minggu ni. Cukup.", winP: "Ni yang ubah badan: benda kecil, buat selalu. Lebih dari 3 pun bagus.", wWinH: "Check-in mingguan siap.", wWinP: "Coach you baca dan balas dalam app ni. Nota coach keluar dalam tab Progress.", sleep: "Tidur (jam)", workout: "Senaman hari ni?", workoutPh: "Senaman apa? Contoh: WDT app 30 minit", yes: "Ya", no: "Tak",
       energy: "Tenaga (1 penat, 5 rasa kuat)", hunger: "Lapar (1 kenyang, 5 lapar sangat)", notes: "Nota untuk coach", notesPh: "Ada apa-apa coach patut tahu?", saveDay: "Simpan",
       savedOk: "Dah simpan", savedQ: "Dah simpan dalam telefon. Bila ada internet, dia hantar sendiri.",
       wH: "Check-in mingguan", wP: "Isi seminggu sekali, masa call dengan coach. Ukur waktu pagi, sebelum makan. Guna pita ukur yang sama.", wDate: "Tarikh", weight: "Berat (kg)", height: "Tinggi (cm)", age: "Umur",
@@ -200,7 +205,7 @@
       today: "Today", yesterday: "Yesterday", logged: "Done", notLogged: "Not filled in yet",
       dQuick: "Fill this in 3 days a week. It takes 20 seconds. Keep sending your mealform in the group.", more: "Meals, energy, note (optional)",
       dShake: "How many shakes today?", dFoodP: "Keep it short. Example: half rice, grilled chicken, veg.", breakfast: "Breakfast", lunch: "Lunch", dinner: "Dinner", snacks: "Snacks or sweet drinks",
-      water: "Water (litres)", waterT: "Target {n} L", steps: "Steps", stepsShot: "Fill in steps from a screenshot", stepsHelp: "Take a screenshot of the step count on your phone, then tap this button.", stepsReading: "Reading the picture…", stepsGot: "Got {n} steps. Check the number, then tap Save.", stepsNo: "Couldn't see a step count in that picture. Try another one, or type it in.", stepsErr: "Can't read it right now. Type it in for now.", stepsLimit: "That's a lot of tries. Type it in for now.", winH: "{n} check-ins this week. Done.", winP: "This is what changes your body: small things, done often. More than 3 is a bonus.", wWinH: "Weekly check-in done.", wWinP: "Your coach reads it and replies here. Their note shows in the Progress tab.", sleep: "Sleep (hours)", workout: "Did you work out today?", workoutPh: "What did you do? Example: WDT app 30 min", yes: "Yes", no: "No",
+      water: "Water (litres)", waterT: "Target {n} L", steps: "Steps", bodyH: "Your body: start vs now", bodyNote: "This shape is drawn from your tape measurements. Tap play to watch it change week by week.", bodyEst: "Parts you haven't measured are estimated from your waist.", bodyNone: "Add your waist at the weekly check-in. Your body shape shows up here.", bodyOne: "This is your shape in week 1. After next week's check-in, you'll see the difference.", bodyLost: "What's gone", bodyGain: "What you've built", bodyWeek: "Week {n}", bodyPlay: "Play", dWeight: "Weight this morning (kg)", opt: "(optional)", wkAvgH: "Average weight this week", wkAvgLast: "Last week", wkAvgDown: "Down {v} kg from last week", wkAvgUp: "Up {v} kg from last week", wkAvgSame: "Same as last week", wkAvgN: "You weighed in on {n} days this week. More days means a truer average.", wkAvgWhy: "Weight moves up and down every day because of water and food. The weekly average shows the real direction.", trendKey: "Grey dots: each weigh-in. Yellow line: 7-day average.", phH: "Photos: start vs now", phBtn: "Show photos", phWait: "Getting your photos…", phNone: "No photos yet. Add one at your weekly check-in.", phOne: "Only 1 photo so far. Next week's photo will show next to it.", phErr: "Can't open the photos right now. Try again.", phStart: "Start", phNow: "Now", phWipe: "Slide", phSide: "Side by side", phPickA: "Left photo", phPickB: "Compare with", phPriv: "These photos are private. Only you and your coach can see them.", chipAvg: "average ~{v} kg", stepsShot: "Fill in steps from a screenshot", stepsHelp: "Take a screenshot of the step count on your phone, then tap this button.", stepsReading: "Reading the picture…", stepsGot: "Got {n} steps. Check the number, then tap Save.", stepsNo: "Couldn't see a step count in that picture. Try another one, or type it in.", stepsErr: "Can't read it right now. Type it in for now.", stepsLimit: "That's a lot of tries. Type it in for now.", winH: "{n} check-ins this week. Done.", winP: "This is what changes your body: small things, done often. More than 3 is a bonus.", wWinH: "Weekly check-in done.", wWinP: "Your coach reads it and replies here. Their note shows in the Progress tab.", sleep: "Sleep (hours)", workout: "Did you work out today?", workoutPh: "What did you do? Example: WDT app 30 min", yes: "Yes", no: "No",
       energy: "Energy (1 tired, 5 strong)", hunger: "Hunger (1 full, 5 very hungry)", notes: "Note for your coach", notesPh: "Anything your coach should know?", saveDay: "Save",
       savedOk: "Saved", savedQ: "Saved on your phone. It sends by itself when you're back online.",
       wH: "Weekly check-in", wP: "Fill this in once a week, during your call with your coach. Measure in the morning, before you eat. Use the same tape every time.", wDate: "Date", weight: "Weight (kg)", height: "Height (cm)", age: "Age",
@@ -317,7 +322,7 @@
     const c = data.client;
     $("hName").textContent = c.name || "WDT Check-in";
     $("hSub").textContent = (c.coach ? "Coach " + c.coach : "") + (W.DEMO ? " · demo" : "");
-    renderDay(); renderGuarantee(); renderWeeklyForm(); updateSync();
+    renderDay(); renderGuarantee(); renderWkAvg(); renderWeeklyForm(); updateSync();
     if (!$("tProg").classList.contains("hide")) renderProgress();
   }
   function updateSync() {
@@ -335,6 +340,7 @@
     $("dNext").disabled = diff <= 0; $("dPrev").disabled = diff >= 6;
     const r = row || {};
     ["breakfast", "lunch", "dinner", "snacks", "steps", "sleep", "workoutNote", "notes"].forEach(function (k) { $(k).value = r[k] != null ? r[k] : ""; });
+    $("dWeight").value = r.weight != null ? r.weight : "";
     $("water").value = r.water != null && r.water !== "" ? r.water : 0;
     setSeg("shakes", r.shakes); setSeg("workout", r.workout); setSeg("energy", r.energy); setSeg("hunger", r.hunger);
     $("waterHint").textContent = data.client.water ? t("waterT", { n: data.client.water }) : "";
@@ -349,6 +355,7 @@
     const d = { date: day, shakes: segVal.shakes || "", workout: segVal.workout || "", energy: segVal.energy || "", hunger: segVal.hunger || "" };
     ["breakfast", "lunch", "dinner", "snacks", "workoutNote", "notes"].forEach(function (k) { d[k] = $(k).value.trim(); });
     ["water", "steps", "sleep"].forEach(function (k) { const n = W.num($(k).value); d[k] = n == null ? "" : n; });
+    const wv = W.num(String($("dWeight").value).replace(",", ".")); d.weight = wv != null && wv > 25 && wv < 300 ? wv : "";
     const before = W.thisWeekDays(data.daily);
     send({ action: "daily", key: key, data: d }, $("dSaved"));
     const after = W.thisWeekDays(data.daily);
@@ -386,7 +393,7 @@
     W.flush().then(function (left) {
       out.textContent = left ? t("savedQ") : t("savedOk");
       if (!left && body.photo) { row.photo = row.photo === "pending" ? "sent" : row.photo; saveCache(); }
-      updateSync(); renderGuarantee(); if (body.action === "daily") $("dSub").textContent = W.fmt(day, lang) + " · " + t("logged");
+      updateSync(); renderGuarantee(); renderWkAvg(); if (body.action === "daily") $("dSub").textContent = W.fmt(day, lang) + " · " + t("logged");
     });
   }
   window.addEventListener("online", function () { W.flush().then(updateSync); });
@@ -400,6 +407,18 @@
     $("guarCard").innerHTML = '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><h3>' + t("gH") + '</h3><b class="disp" style="color:var(--yel);font-size:17px">' + t("gDay", { d: g.day }) + '</b></div><div class="bar"><i style="width:' + (g.day / 30 * 100) + '%"></i></div>' +
       '<p class="sm" style="margin:8px 0 0">' + W.esc(msg) + " " + W.esc(t("gCheck", { c: g.checks, w: Math.max(g.weeksDue, g.checks) })) + "</p>" + weekLine(wd);
   }
+  function wkAvgHtml() {
+    const series = W.weights(data.daily, data.weekly), wc = W.weekCompare(series);
+    if (!wc.cur) return "";
+    const d = wc.delta, tr = d == null ? "" : Math.abs(d) < 0.05 ? t("wkAvgSame") : d < 0 ? t("wkAvgDown", { v: Math.abs(d).toFixed(1) }) : t("wkAvgUp", { v: d.toFixed(1) });
+    const gain = /naik|gain|tambah/i.test(data.client.goal || "");
+    const good = d == null || Math.abs(d) < 0.05 ? "" : ((gain ? d > 0 : d < 0) ? "good" : "");
+    return "<h3>" + t("wkAvgH") + '</h3><div class="wkrow"><div><b class="big">~' + wc.cur.avg.toFixed(1) + " <small>kg</small></b></div>" +
+      (wc.prev ? '<div><div class="sm mut">' + t("wkAvgLast") + '</div><b class="mid mut">~' + wc.prev.avg.toFixed(1) + " kg</b></div>" : "") + "</div>" +
+      (tr ? '<p class="sm ' + good + '" style="margin:6px 0 0;font-weight:700">' + W.esc(tr) + "</p>" : "") +
+      '<p class="sm mut" style="margin:6px 0 0">' + W.esc(t("wkAvgN", { n: wc.cur.n })) + " " + W.esc(t("wkAvgWhy")) + "</p>";
+  }
+  function renderWkAvg() { const h = wkAvgHtml(); $("wkAvg").innerHTML = h; $("wkAvg").classList.toggle("hide", !h); }
   function weekLine(wd) {
     let dots = "";
     for (let i = 0; i < W.MIN_DAYS; i++) dots += '<i class="' + (i < wd ? "on" : "") + '"></i>';
@@ -468,7 +487,11 @@
     const fwa = gain ? { why: "gain" } : W.forecast(ws, "waist", { cap: 1 });
     const fcTxt = function (f, u) { return f.w8 ? '<span class="ftxt" style="display:block">' + W.esc(t("fc", { v: f.w8.y + " " + u, d: W.fmt(f.w8.x, lang) })) + "</span>" : f.why === "flat" ? '<span class="ftxt" style="display:block">' + W.esc(gain ? t("fcGainFlat") : t("fcFlat")) + "</span>" : ""; };
     $("fWeight").innerHTML = fcTxt(fw, "kg"); $("fWaist").innerHTML = fwa.why === "gain" ? "" : fcTxt(fwa, "cm");
-    $("cWeight").innerHTML = W.lineChart(pts("weight"), { proj: fw, unit: "", goal: W.num(data.client.goalWeight), goalLabel: lang === "en" ? "goal" : "sasaran", empty: t("noData"), lang: lang, label: t("cWeight") });
+    const wch = W.weightChart(data.daily, data.weekly, { proj: fw, unit: "", goal: W.num(data.client.goalWeight), goalLabel: lang === "en" ? "goal" : "sasaran", empty: t("noData"), lang: lang, label: t("cWeight") });
+    $("cWeight").innerHTML = wch.svg; $("cWeightKey").textContent = wch.trend ? t("trendKey") : "";
+    const wa = wkAvgHtml(); $("pWkAvg").innerHTML = wa; $("pWkAvg").classList.toggle("hide", !wa);
+    renderPhotos();
+    renderBody(gain);
     $("cWaist").innerHTML = W.lineChart(pts("waist"), { proj: fwa, color: "#FFD200", empty: t("noData"), lang: lang, label: t("cWaist") });
     const recent = weeks.slice(-8);
     const lab = function (w) { return W.fmt(w.monday, lang); };
@@ -481,11 +504,40 @@
     $("pWeeks").innerHTML = weeks.length ? weeks.slice().reverse().map(function (w) {
       const c = w.check || {};
       return '<div class="wk"><b>' + t("wk", { d: W.fmt(w.monday, lang) }) + "</b>" + (c.weight ? ' <span class="mut sm">· ' + c.weight + " kg · " + (c.waist || "–") + " cm</span>" : "") +
-        '<div class="chips"><span class="chip">' + t("days", { n: w.days }) + '</span><span class="chip">' + t("shakeDays", { n: w.shakeDays }) + '</span><span class="chip">' + t("workouts", { n: w.workouts }) + "</span>" +
+        '<div class="chips">' + (function () { const a = W.weekAvg(W.weights(data.daily, data.weekly), w.monday); return a ? '<span class="chip">' + t("chipAvg", { v: a.avg.toFixed(1) }) + "</span>" : ""; })() + '<span class="chip">' + t("days", { n: w.days }) + '</span><span class="chip">' + t("shakeDays", { n: w.shakeDays }) + '</span><span class="chip">' + t("workouts", { n: w.workouts }) + "</span>" +
         (w.avgWater != null ? '<span class="chip">' + t("chipWater", { v: w.avgWater.toFixed(1) }) + "</span>" : "") + (w.avgSteps != null ? '<span class="chip">' + t("chipSteps", { v: Math.round(w.avgSteps) }) + "</span>" : "") + "</div>" +
         (c.nsv ? '<div class="chips">' + String(c.nsv).split(",").filter(Boolean).map(function (k) { return '<span class="chip" style="border-color:#5a4a00">' + W.esc(t("nsv_" + k)) + "</span>"; }).join("") + "</div>" : "") +
         (c.coachNote ? '<div class="note"><b>' + t("coachNote") + "</b><br>" + W.esc(c.coachNote) + "</div>" : "") + "</div>";
     }).join("") : '<div class="empty">' + t("noDaily") + "</div>";
+  }
+
+  // ---------- body figure from tape measurements ----------
+  function renderBody(gain) {
+    const st = W.bodyStates(data.weekly, data.client);
+    const est = st.some(function (x) { return Object.keys(x.est).length; });
+    const hts = data.weekly.map(function (w) { return W.num(w.height); }).filter(function (v) { return v; });
+    W.bodyCard($("pBody"), st, { H: W.num(data.client.height) || hts.pop(), gain: gain, lang: lang, label: t("bodyH"),
+      names: { chest: t("chest"), waist: t("waist"), hip: t("hip"), thigh: t("thigh"), arm: t("arm") },
+      startL: t("phStart"), lostL: t(gain ? "bodyGain" : "bodyLost"), weekL: t("bodyWeek"), waistL: t("waist").toLowerCase(), play: t("bodyPlay"), week: t("bodyWeek", { n: "" }).trim(),
+      note: t("bodyNote") + (est ? " " + t("bodyEst") : ""), one: t("bodyOne"), none: t("bodyNone") });
+  }
+  // ---------- photos: start vs now (loaded only when asked: saves data) ----------
+  let photoCache = null;
+  function renderPhotos() {
+    const has = data.weekly.some(function (w) { return w.photo; });
+    let h = "<h3>" + t("phH") + "</h3>";
+    if (!has) { $("pPhotos").innerHTML = h + '<div class="empty">' + t("phNone") + "</div>"; return; }
+    if (!photoCache) { $("pPhotos").innerHTML = h + '<button class="btn ghost" type="button" id="phBtn" style="margin-top:4px">' + t("phBtn") + '</button><p class="sm mut" style="margin:8px 0 0">' + t("phPriv") + "</p>"; $("phBtn").onclick = loadPhotos; return; }
+    $("pPhotos").innerHTML = h + '<div id="phBox"></div><p class="sm mut" style="margin:8px 0 0">' + t("phPriv") + "</p>";
+    W.photoCompare($("phBox"), photoCache, { start: t("phStart"), now: t("phNow"), one: t("phOne"), none: t("phNone"), lang: lang, wipe: t("phWipe"), side: t("phSide"), pickA: t("phPickA"), pickB: t("phPickB"),
+      fetch: function (a, b) { return W.api({ action: "photos", key: key, a: a, b: b }).then(function (r) { if (r && r.ok) photoCache = r; return r; }); } });
+  }
+  function loadPhotos() {
+    $("phBtn").disabled = true; $("phBtn").textContent = t("phWait");
+    W.api({ action: "photos", key: key }).then(function (r) {
+      if (r && r.ok) { photoCache = r; renderPhotos(); return; }
+      $("phBtn").disabled = false; $("phBtn").textContent = t("phErr");
+    }).catch(function () { $("phBtn").disabled = false; $("phBtn").textContent = t("phErr"); });
   }
 
   // ---------- install (PWA) ----------

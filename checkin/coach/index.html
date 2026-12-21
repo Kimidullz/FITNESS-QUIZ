@@ -136,6 +136,10 @@
   const W = window.WDT;
   const T = {
     ms: {
+      bodyH: "Bentuk badan: mula vs sekarang", bodyNote: "Dilukis ikut ukuran pita klien. Klien nampak benda sama dalam app dia. Tekan main untuk tengok setiap minggu.", bodyEst: "Bahagian yang belum diukur, dianggar ikut pinggang.", bodyNone: "Belum ada ukuran pinggang.", bodyOne: "Baru 1 check-in. Minggu depan nampak beza.", bodyLost: "Yang dah hilang", bodyGain: "Yang dah bertambah", bodyWeek: "Minggu {n}", bodyPlay: "Main",
+      lastWt: "Berat terkini", avgWk: "purata minggu ni", todayIn: "Hari ni: dah isi", todayNo: "Hari ni: belum isi", thKg: "Berat",
+      wkAvgH: "Berat purata minggu ni", wkAvgLast: "minggu lepas", wkAvgDown: "Turun {v} kg dari minggu lepas", wkAvgUp: "Naik {v} kg dari minggu lepas", wkAvgSame: "Sama macam minggu lepas", wkAvgN: "{n} kali timbang minggu ni", wkAvgNone: "Belum timbang minggu ni.",
+      trendKey: "Titik kelabu: setiap kali timbang. Garis kuning: purata 7 hari.", phH: "Gambar: mula vs terkini", phBtn: "Tunjuk gambar", phWait: "Tengah ambil gambar…", phNone: "Belum ada gambar. Klien tambah gambar masa check-in mingguan.", phOne: "Baru ada 1 gambar. Gambar minggu depan keluar sebelah ni.", phErr: "Tak dapat buka gambar sekarang. Cuba lagi.", phStart: "Mula", phNow: "Terkini", phWipe: "Geser", phSide: "Sebelah-menyebelah", phPickA: "Gambar kiri", phPickB: "Banding dengan",
       sub: "Progress klien", pinH: "Untuk coach je", pin: "PIN coach", enter: "Masuk", badPin: "PIN salah.", netErr: "Tak dapat sambung. Cuba lagi.",
       search: "Cari nama klien", all: "Semua", add: "+ Klien baru", addH: "Klien baru", editH: "Edit klien",
       name: "Nama", coach: "Coach", start: "Tarikh mula program", sex: "Jantina", m: "Lelaki", f: "Perempuan", age: "Umur", height: "Tinggi (cm)", goalWeight: "Berat sasaran (kg)", kcal: "Kalori sasaran", protein: "Protein sasaran (g)", waterT: "Air sasaran (L)", stepsT: "Langkah sasaran", active: "Aktif", yes: "Ya", no: "Tak",
@@ -171,6 +175,10 @@
       demo: "DEMO: nombor simpan dalam browser ni je. PIN demo: Kimi 1234 (admin), Zara 1111, Mel 2222. Klien contoh DEMO2026."
     },
     en: {
+      bodyH: "Body shape: start vs now", bodyNote: "Drawn from the client's tape measurements. The client sees the same thing in their app. Tap play to see each week.", bodyEst: "Parts not measured are estimated from the waist.", bodyNone: "No waist measurement yet.", bodyOne: "Only 1 check-in so far. Next week shows the difference.", bodyLost: "What's gone", bodyGain: "What they've built", bodyWeek: "Week {n}", bodyPlay: "Play",
+      lastWt: "Latest weight", avgWk: "this week's average", todayIn: "Today: filled in", todayNo: "Today: not yet", thKg: "Weight",
+      wkAvgH: "Average weight this week", wkAvgLast: "last week", wkAvgDown: "Down {v} kg from last week", wkAvgUp: "Up {v} kg from last week", wkAvgSame: "Same as last week", wkAvgN: "{n} weigh-ins this week", wkAvgNone: "No weigh-ins this week yet.",
+      trendKey: "Grey dots: each weigh-in. Yellow line: 7-day average.", phH: "Photos: start vs now", phBtn: "Show photos", phWait: "Getting the photos…", phNone: "No photos yet. The client adds one at the weekly check-in.", phOne: "Only 1 photo so far. Next week's photo will show next to it.", phErr: "Can't open the photos right now. Try again.", phStart: "Start", phNow: "Now", phWipe: "Slide", phSide: "Side by side", phPickA: "Left photo", phPickB: "Compare with",
       sub: "Client progress", pinH: "Coaches only", pin: "Coach PIN", enter: "Enter", badPin: "Wrong PIN.", netErr: "Can't connect. Try again.",
       search: "Search client name", all: "All", add: "+ New client", addH: "New client", editH: "Edit client",
       name: "Name", coach: "Coach", start: "Program start date", sex: "Sex", m: "Male", f: "Female", age: "Age", height: "Height (cm)", goalWeight: "Goal weight (kg)", kcal: "Calorie target", protein: "Protein target (g)", waterT: "Water target (L)", stepsT: "Step target", active: "Active", yes: "Yes", no: "No",
@@ -346,7 +354,8 @@
     const ago = last ? W.daysBetween(last, W.iso()) : null;
     const weeks = W.weeks(daily, weekly);
     const tw = weeks.filter(function (w) { return w.monday === W.monday(W.iso()); })[0];
-    return { daily: daily, weekly: weekly, last: last, ago: ago, weeks: weeks, tw: tw, g: W.guarantee(c, daily, weekly), streak: W.streak(daily),
+    const series = W.weights(daily, weekly);
+    return { daily: daily, weekly: weekly, last: last, ago: ago, weeks: weeks, tw: tw, g: W.guarantee(c, daily, weekly), streak: W.streak(daily), series: series, lastWt: series.length ? series[series.length - 1] : null, wc: W.weekCompare(series), todayIn: daily.some(function (d) { return d.date === W.iso(); }),
       dW: weekly.length ? delta(weekly[0].weight, weekly[weekly.length - 1].weight) : null, dWa: weekly.length ? delta(weekly[0].waist, weekly[weekly.length - 1].waist) : null };
   }
   function agoTxt(s) { return s.ago == null ? t("never") : s.ago === 0 ? t("today") : t("daysAgo", { n: s.ago }); }
@@ -405,8 +414,9 @@
       const late = s.ago == null || s.ago >= 3;
       const arrow = function (v, u) { return v == null ? "–" : (v < 0 ? "↓ " : v > 0 ? "↑ " : "") + Math.abs(v) + " " + u; };
       return '<button class="cl" type="button" data-k="' + W.esc(c.key) + '"' + (String(c.active) === "no" ? ' style="opacity:.5"' : "") + '><div class="row"><b>' + W.esc(c.name) + '</b><span class="mut sm">' + W.esc(c.coach || "") + "</span></div>" +
-        '<div class="sm" style="margin-top:10px">' + t("wt") + " <b>" + arrow(s.dW, "kg") + "</b> &nbsp;·&nbsp; " + t("waist") + " <b>" + arrow(s.dWa, "cm") + "</b></div>" +
-        '<div class="sm" style="margin-top:6px;' + (late ? "color:#ff8a8a" : "color:var(--mut)") + '">' + t("lastIn") + ": " + agoTxt(s) + "</div>" +
+        (s.lastWt ? '<div class="sm" style="margin-top:10px">' + t("lastWt") + " <b>" + s.lastWt.y + " kg</b>" + (s.wc.cur ? ' <span class="mut">· ' + t("avgWk") + " ~" + s.wc.cur.avg.toFixed(1) + "</span>" : "") + "</div>" : "") +
+        '<div class="sm" style="margin-top:' + (s.lastWt ? 4 : 10) + 'px">' + t("wt") + " <b>" + arrow(s.dW, "kg") + "</b> &nbsp;·&nbsp; " + t("waist") + " <b>" + arrow(s.dWa, "cm") + "</b></div>" +
+        '<div class="sm" style="margin-top:6px;' + (late ? "color:#ff8a8a" : "color:var(--mut)") + '">' + t("lastIn") + ": " + agoTxt(s) + ' &nbsp;·&nbsp; <span style="color:' + (s.todayIn ? "var(--ok)" : "var(--mut)") + '">' + t(s.todayIn ? "todayIn" : "todayNo") + "</span></div>" +
         '<div class="sm mut" style="margin-top:4px">' + t("wkMin", { n: s.tw ? s.tw.days : 0, m: W.MIN_DAYS }) + (g && !g.done && g.day > 0 ? " &nbsp;·&nbsp; " + t("day", { d: g.day }) + (g.onTrack ? "" : ", " + t("offTrack").toLowerCase()) : "") + "</div></button>";
     }).join("") : '<div class="empty">' + t("none") + "</div>";
   }
@@ -528,7 +538,7 @@
     const weekOpts = weeks.map(function (x) { return '<option value="' + x.monday + '"' + (x.monday === weekSel ? " selected" : "") + ">" + W.fmt(x.monday, lang) + " – " + W.fmt(W.addDays(x.monday, 6), lang) + "</option>"; }).reverse().join("");
     const yes = function (v) { return v === "yes" || v === true || v === "TRUE" ? "✓" : v === "no" ? "✗" : ""; };
     const dailyRows = w.logs.map(function (d) {
-      return "<tr><td><b>" + W.esc(W.fmt(d.date, lang)) + "</b></td><td>" + W.esc(d.shakes) + "</td><td>" + [d.breakfast, d.lunch, d.dinner, d.snacks].map(function (m, i) { return m ? "<div><span class=\"mut\">" + ["B", "L", "D", "S"][i] + ":</span> " + W.esc(m) + "</div>" : ""; }).join("") + "</td><td>" + W.esc(d.water) + "</td><td>" + W.esc(d.steps) + "</td><td>" + yes(d.workout) + " " + W.esc(d.workoutNote || "") + "</td><td>" + W.esc(d.sleep) + "</td><td>" + W.esc(d.energy || "–") + "/" + W.esc(d.hunger || "–") + "</td><td>" + W.esc(d.notes || "") + "</td></tr>";
+      return "<tr><td><b>" + W.esc(W.fmt(d.date, lang)) + "</b></td><td>" + W.esc(d.weight || "") + "</td><td>" + W.esc(d.shakes) + "</td><td>" + [d.breakfast, d.lunch, d.dinner, d.snacks].map(function (m, i) { return m ? "<div><span class=\"mut\">" + ["B", "L", "D", "S"][i] + ":</span> " + W.esc(m) + "</div>" : ""; }).join("") + "</td><td>" + W.esc(d.water) + "</td><td>" + W.esc(d.steps) + "</td><td>" + yes(d.workout) + " " + W.esc(d.workoutNote || "") + "</td><td>" + W.esc(d.sleep) + "</td><td>" + W.esc(d.energy || "–") + "/" + W.esc(d.hunger || "–") + "</td><td>" + W.esc(d.notes || "") + "</td></tr>";
     }).join("");
     const weeklyRows = ws.slice().reverse().map(function (x) {
       const ph = x.photo && x.photo !== "demo" && /^https:\/\//.test(x.photo) ? ' <a href="' + W.esc(x.photo) + '" target="_blank" rel="noopener">' + t("photo") + "</a>" : (x.photo ? ' <span class="mut sm">' + t("photo") + "</span>" : "");
@@ -546,7 +556,20 @@
       '<div class="tiles"><div class="tile"><b>' + sgn(s.dW) + '</b><small>kg ' + t("wt").toLowerCase() + '</small></div><div class="tile"><b>' + sgn(s.dWa) + '</b><small>cm ' + t("waist").toLowerCase() + '</small></div><div class="tile"><b>' + (g ? g.day : "–") + '</b><small>' + (g ? (g.onTrack ? t("onTrack") : t("offTrack")) : "") + "</small></div></div>" +
       (function () { const a = W.attention(c, s.daily, ws), r = W.renewal(c); return (a ? '<div class="note" style="border-color:#ff8a8a"><b>' + t("attnH") + ":</b> " + W.esc(attnWhy(a)) + "</div>" : "") + (r ? '<div class="note" style="border-color:var(--ok)"><b>' + t("renewH") + ":</b> " + W.esc(renewTxt(r)) + "</div>" : ""); })() +
       '<h3 style="margin-top:6px">' + t("prepH") + '</h3><div class="prep">' + W.esc(prep) + "</div></div>" +
-      '<div class="cols"><div class="card"><h3>' + t("wt") + " (kg)</h3>" + W.lineChart(pts("weight"), { proj: fw, goal: W.num(c.goalWeight), goalLabel: lang === "en" ? "goal" : "sasaran", empty: t("none"), lang: lang }) + "</div>" +
+      '<div class="card"><h3>' + t("bodyH") + '</h3><div id="dBody"></div></div>' +
+      (function () {
+        const wc = s.wc;
+        let h = '<div class="card"><h3>' + t("wkAvgH") + "</h3>";
+        if (!wc.cur) h += '<p class="sm mut" style="margin:0">' + t("wkAvgNone") + (wc.prev ? " " + t("wkAvgLast") + " ~" + wc.prev.avg.toFixed(1) + " kg" : "") + "</p>";
+        else {
+          const d = wc.delta;
+          h += '<div class="wkrow"><b class="big">~' + wc.cur.avg.toFixed(1) + ' <small>kg</small></b>' + (wc.prev ? '<span class="sm mut">' + t("wkAvgLast") + " ~" + wc.prev.avg.toFixed(1) + " kg</span>" : "") + "</div>" +
+            (d != null ? '<div class="mid" style="margin-top:4px">' + (d < 0 ? "↓ " + t("wkAvgDown", { v: Math.abs(d) }) : d > 0 ? "↑ " + t("wkAvgUp", { v: d }) : t("wkAvgSame")) + "</div>" : "") +
+            '<div class="sm mut" style="margin-top:4px">' + t("wkAvgN", { n: wc.cur.n }) + " · " + wc.cur.lo + "–" + wc.cur.hi + " kg</div>";
+        }
+        return h + '</div><div class="card" id="phCard"><h3>' + t("phH") + '</h3><button class="btn ghost" type="button" id="phBtn" style="margin-top:0">' + t("phBtn") + '</button><div id="phOut"></div></div>';
+      })() +
+      '<div class="cols"><div class="card"><h3>' + t("wt") + " (kg)</h3>" + (function () { const wch = W.weightChart(s.daily, ws, { proj: fw, goal: W.num(c.goalWeight), goalLabel: lang === "en" ? "goal" : "sasaran", empty: t("none"), lang: lang }); return wch.svg + (wch.trend ? '<div class="key"><span><i class="d"></i>' + (lang === "en" ? "each weigh-in" : "setiap timbang") + '</span><span><i></i>' + (lang === "en" ? "7-day average" : "purata 7 hari") + "</span></div>" : ""); })() + "</div>" +
       '<div class="card"><h3>' + t("waist") + " (cm)</h3>" + W.lineChart(pts("waist"), { proj: fwa, color: "#FFD200", empty: t("none"), lang: lang }) + "</div>" +
       '<div class="card"><h3>Shake / 7</h3>' + W.barChart(recent.map(function (x) { return { x: lab(x), y: x.shakeDays, label: x.shakeDays + "/7" }; }), { max: 7, target: 7, empty: t("none") }) + "</div>" +
       '<div class="card"><h3>' + t("thWater") + " (L)</h3>" + W.barChart(recent.map(function (x) { return { x: lab(x), y: x.avgWater }; }), { dp: 1, target: W.num(c.water), color: "#3aa0ff", empty: t("none") }) + "</div>" +
@@ -554,7 +577,7 @@
       '<div class="card"><h3>' + t("thHip") + " · " + t("thBody") + "</h3>" + ["hip", "thigh", "arm", "chest"].filter(function (k) { return ws.some(function (x) { return W.num(x[k]) != null; }); }).map(function (k, i) { return '<div class="sm mut">' + t({ hip: "thHip", thigh: "thigh", arm: "arm", chest: "chest" }[k]) + "</div>" + W.lineChart(pts(k), { h: 110, color: ["#ff8a3d", "#b78cff", "#3aa0ff", "#3ecf6e"][i], lang: lang }); }).join("") + "</div></div>" +
       '<div class="card"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><h3 style="margin:0">' + t("weekSel") + '</h3><select id="weekSel" style="width:auto">' + weekOpts + "</select></div>" +
       '<div class="chips" style="margin:10px 0"><span class="chip">' + t("thisWeek", { n: w.days, s: w.shakeDays }).replace(/^[^:]+: /, "") + '</span><span class="chip">' + t("thWo") + " " + w.workouts + "x</span>" + (w.avgWater != null ? '<span class="chip">' + t("thWater") + " ~" + w.avgWater.toFixed(1) + " L</span>" : "") + (w.avgSteps != null ? '<span class="chip">' + t("thSteps") + " ~" + Math.round(w.avgSteps) + "</span>" : "") + (w.avgSleep != null ? '<span class="chip">' + t("thSleep") + " ~" + w.avgSleep.toFixed(1) + "h</span>" : "") + "</div>" +
-      (dailyRows ? '<div class="scroll"><table class="t"><tr><th>' + [t("thDate"), t("thShake"), t("thFood"), t("thWater"), t("thSteps"), t("thWo"), t("thSleep"), t("thEn"), t("thNote")].join("</th><th>") + "</th></tr>" + dailyRows + "</table></div>" : '<div class="empty">' + t("none") + "</div>") + "</div>" +
+      (dailyRows ? '<div class="scroll"><table class="t"><tr><th>' + [t("thDate"), t("thKg"), t("thShake"), t("thFood"), t("thWater"), t("thSteps"), t("thWo"), t("thSleep"), t("thEn"), t("thNote")].join("</th><th>") + "</th></tr>" + dailyRows + "</table></div>" : '<div class="empty">' + t("none") + "</div>") + "</div>" +
       mealCard(c) +
       '<div class="card"><h3>' + t("weeklyH") + "</h3>" + (weeklyRows ? '<div class="scroll"><table class="t"><tr><th>' + [t("thDate"), t("thW"), t("thWa"), t("thHip"), t("thBody"), t("thIb"), t("thWins"), t("thRate")].join("</th><th>") + "</th></tr>" + weeklyRows + "</table></div>" : '<div class="empty">' + t("none") + "</div>") +
       (latest ? (function () {
@@ -566,6 +589,23 @@
       })() : "") + "</div>";
     $("weekSel").onchange = function () { weekSel = this.value; renderDetail(); };
     bindMeal(c);
+    (function () {
+      const st = W.bodyStates(ws, c), est = st.some(function (x) { return Object.keys(x.est).length; });
+      const hts = ws.map(function (w) { return W.num(w.height); }).filter(function (v) { return v; });
+      W.bodyCard($("dBody"), st, { H: W.num(c.height) || hts.pop(), gain: gain, lang: lang, label: t("bodyH"),
+        names: { chest: t("chest"), waist: t("waist"), hip: t("thHip"), thigh: t("thigh"), arm: t("arm") },
+        startL: t("phStart"), lostL: t(gain ? "bodyGain" : "bodyLost"), weekL: t("bodyWeek"), waistL: t("waist").toLowerCase(), play: t("bodyPlay"), week: t("bodyWeek").replace("{n}", "").trim(),
+        note: t("bodyNote") + (est ? " " + t("bodyEst") : ""), one: t("bodyOne"), none: t("bodyNone") });
+    })();
+    $("phBtn").onclick = function () {
+      const b = this; b.disabled = true; b.textContent = t("phWait");
+      W.api({ action: "photos", pin: pin, key: c.key }).then(function (r) {
+        b.remove();
+        if (!r || !r.ok) { $("phOut").innerHTML = '<p class="sm mut">' + t("phErr") + "</p>"; return; }
+        W.photoCompare($("phOut"), r, { start: t("phStart"), now: t("phNow"), one: t("phOne"), none: t("phNone"), lang: lang, wipe: t("phWipe"), side: t("phSide"), pickA: t("phPickA"), pickB: t("phPickB"),
+          fetch: function (a, b2) { return W.api({ action: "photos", pin: pin, key: c.key, a: a, b: b2 }); } });
+      }).catch(function () { b.disabled = false; b.textContent = t("phBtn"); $("phOut").innerHTML = '<p class="sm mut">' + t("phErr") + "</p>"; });
+    };
     $("editBtn").onclick = function () { openForm(c); };
     $("cardBtn").onclick = function () { openCard(c); };
     $("linkBtn").onclick = function () { const a = $("linkArea"); a.classList.toggle("hide"); if (!a.innerHTML) { a.innerHTML = linkBlock(c); bindLink(c); } };
@@ -629,6 +669,30 @@
     // chart
     const pts = ws.filter(function (x) { return W.num(x.weight) != null; }).map(function (x) { return { x: x.date, y: W.num(x.weight) }; });
     const box = { x: 70, y: 690, w: 940, h: 330 };
+    // body shape from the tape measurements, start (dashed, yellow band = what's gone) vs now
+    const bst = W.bodyStates(ws, c);
+    if (bst.length > 1) {
+      box.w = 600;
+      const bx = 690, bw = 320;
+      g.fillStyle = "#161616"; roundRect(g, bx, box.y, bw, box.h, 26); g.fill();
+      const hts = ws.map(function (w) { return W.num(w.height); }).filter(function (v) { return v; });
+      const H = W.num(c.height) || hts.pop() || (W.bodySex(c) === "m" ? 170 : 158), sc = (box.h - 76) / H;
+      const o = { H: H, s: sc, c: bx + bw / 2, top: box.y + 20 };
+      const draw = function (st, fill, stroke, sw, dash) {
+        const sh = W.bodyShape(st.m, st.sex, o);
+        const parts = [new Path2D(sh.arms[0]), new Path2D(sh.arms[1]), new Path2D(sh.body)];
+        const head = function () { g.beginPath(); g.ellipse(sh.head.cx, sh.head.cy, sh.head.rx, sh.head.ry, 0, 0, 7); };
+        g.lineJoin = "round"; g.strokeStyle = stroke; g.lineWidth = sw * 2; g.setLineDash(dash || []);
+        parts.forEach(function (pp) { g.stroke(pp); }); head(); g.stroke(); g.setLineDash([]);
+        g.fillStyle = fill; parts.forEach(function (pp) { g.fill(pp); }); head(); g.fill();
+      };
+      const first = bst[0], now = bst[bst.length - 1], gainB = /naik|gain|tambah/i.test(c.goal || "");
+      if (gainB) { draw(now, "#8a740b", "#f4f4f4", 3); draw(first, "#262626", "#FFD200", 3, [12, 10]); }
+      else { draw(first, "#8a740b", "#FFD200", 3, [12, 10]); draw(now, "#262626", "#f4f4f4", 3); }
+      g.font = font(MAN, 22, 700); g.textAlign = "center";
+      g.fillStyle = "#FFD200"; g.fillText("- - " + L.start, bx + bw * 0.3, box.y + box.h - 22);
+      g.fillStyle = "#f4f4f4"; g.fillText("— " + L.now, bx + bw * 0.7, box.y + box.h - 22); g.textAlign = "left";
+    }
     g.fillStyle = "#161616"; roundRect(g, box.x, box.y, box.w, box.h, 26); g.fill();
     if (pts.length) {
       const proj = fw.w8 ? [fw.from, fw.w4, fw.w8] : [];

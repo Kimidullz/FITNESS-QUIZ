@@ -133,6 +133,243 @@
     }
     return out;
   };
+  // ---------- weight: daily weigh-ins (optional) + weekly check-ins, smoothed with a 7-day average ----------
+  W.weights = function (daily, weekly) {
+    const by = {};
+    daily.forEach(function (d) { const v = W.num(d.weight); if (v != null) by[d.date] = v; });
+    weekly.forEach(function (d) { const v = W.num(d.weight); if (v != null) by[d.date] = v; });
+    return Object.keys(by).sort().map(function (k) { return { x: k, y: by[k] }; });
+  };
+  W.avg7 = function (series, date) {
+    const from = W.addDays(date, -6), v = series.filter(function (p) { return p.x >= from && p.x <= date; }).map(function (p) { return p.y; });
+    return v.length ? Math.round(v.reduce(function (a, b) { return a + b; }, 0) / v.length * 10) / 10 : null;
+  };
+  W.trend = function (series) { return series.map(function (p) { return { x: p.x, y: W.avg7(series, p.x) }; }); };
+  W.weekAvg = function (series, monday) {
+    const v = series.filter(function (p) { return p.x >= monday && p.x <= W.addDays(monday, 6); }).map(function (p) { return p.y; });
+    if (!v.length) return null;
+    return { avg: Math.round(v.reduce(function (a, b) { return a + b; }, 0) / v.length * 10) / 10, n: v.length, lo: Math.min.apply(null, v), hi: Math.max.apply(null, v) };
+  };
+  // this week's average weight vs last week's (weeks start on Monday)
+  W.weekCompare = function (series, today) {
+    const m = W.monday(today || W.iso());
+    const cur = W.weekAvg(series, m), prev = W.weekAvg(series, W.addDays(m, -7));
+    return { cur: cur, prev: prev, delta: cur && prev ? Math.round((cur.avg - prev.avg) * 10) / 10 : null };
+  };
+  // weight chart: with enough daily weigh-ins, grey dots = each weigh-in and the yellow line = 7-day average
+  W.weightChart = function (daily, weekly, o) {
+    const series = W.weights(daily, weekly);
+    const wk = weekly.filter(function (x) { return W.num(x.weight) != null; }).sort(function (a, b) { return a.date < b.date ? -1 : 1; }).map(function (x) { return { x: x.date, y: W.num(x.weight) }; });
+    if (series.length >= wk.length + 3) return { trend: true, svg: W.lineChart(W.trend(series), Object.assign({}, o, { dots: series, thin: true })) };
+    return { trend: false, svg: W.lineChart(wk, o) };
+  };
+  // ---------- body figure: a front-view outline drawn from the client's own tape measurements ----------
+  // Widths come straight from the tape numbers (no exaggeration). Parts never measured are estimated from the waist and marked est.
+  const BODY_K = ["chest", "waist", "hip", "thigh", "arm"];
+  const BODY_R = { f: { chest: 1.1, hip: 1.22, thigh: 0.68, arm: 0.35 }, m: { chest: 1.08, hip: 1.03, thigh: 0.6, arm: 0.36 } };
+  W.bodySex = function (c) { return String((c && c.sex) || "").toLowerCase().charAt(0) === "m" ? "m" : "f"; };
+  W.bodyStates = function (weekly, client) {
+    const sex = W.bodySex(client);
+    const ws = weekly.filter(function (w) { return W.num(w.waist) != null; }).sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+    const last = {}, lastWa = {}, base = {};
+    BODY_K.forEach(function (k) { const f = ws.filter(function (w) { return W.num(w[k]) != null; })[0]; base[k] = f ? { v: W.num(f[k]), wa: W.num(f.waist) } : null; });
+    return ws.map(function (w) {
+      const wa = W.num(w.waist), m = { waist: wa }, est = {};
+      BODY_K.forEach(function (k) {
+        if (k === "waist") return;
+        const v = W.num(w[k]);
+        if (v != null) { m[k] = v; last[k] = v; lastWa[k] = wa; return; }
+        est[k] = true;
+        if (last[k] != null) m[k] = last[k] * Math.pow(wa / lastWa[k], 0.5);
+        else if (base[k]) m[k] = base[k].v * Math.pow(wa / base[k].wa, 0.5);
+        else m[k] = wa * BODY_R[sex][k];
+      });
+      return { date: w.date, weight: W.num(w.weight), m: m, est: est, sex: sex };
+    });
+  };
+  W.bodyAt = function (states, p) {
+    const i = Math.max(0, Math.min(states.length - 1, Math.floor(p))), j = Math.min(states.length - 1, i + 1), t = p - i;
+    const a = states[i], b = states[j], m = {};
+    BODY_K.forEach(function (k) { m[k] = a.m[k] + (b.m[k] - a.m[k]) * t; });
+    return { m: m, sex: a.sex, date: t < 0.5 ? a.date : b.date, weight: a.weight != null && b.weight != null ? a.weight + (b.weight - a.weight) * t : (t < 0.5 ? a.weight : b.weight), est: t < 0.5 ? a.est : b.est };
+  };
+  function bodyPath(pts, closed) {
+    const n = pts.length, P = function (i) { return closed ? pts[(i + n) % n] : pts[Math.max(0, Math.min(n - 1, i))]; };
+    let d = "M" + pts[0][0].toFixed(1) + " " + pts[0][1].toFixed(1);
+    for (let i = 0; i < (closed ? n : n - 1); i++) {
+      const p0 = P(i - 1), p1 = P(i), p2 = P(i + 1), p3 = P(i + 2);
+      d += "C" + (p1[0] + (p2[0] - p0[0]) / 6).toFixed(1) + " " + (p1[1] + (p2[1] - p0[1]) / 6).toFixed(1) + " " + (p2[0] - (p3[0] - p1[0]) / 6).toFixed(1) + " " + (p2[1] - (p3[1] - p1[1]) / 6).toFixed(1) + " " + p2[0].toFixed(1) + " " + p2[1].toFixed(1);
+    }
+    return d + (closed ? "Z" : "");
+  }
+  // geometry in px: c = centre x, top = y of head top, s = px per cm, H = height in cm
+  W.bodyShape = function (m, sex, o) {
+    const H = o.H, s = o.s, c = o.c, top = o.top, f = sex === "f";
+    const Y = function (fr) { return top + fr * H * s; }, X = function (cm) { return cm * s; };
+    const ch = m.chest * 0.32 / 2, wa = m.waist * 0.33 / 2, hi = m.hip * 0.36 / 2, th = m.thigh * 0.34, ar = m.arm * 0.32;
+    const sh = m.chest * (f ? 0.205 : 0.225), neck = f ? 5.4 : 6.6;
+    const knee = th * 0.52 + 1.2, calf = th * 0.55 + 1.4, ank = f ? 6 : 7;
+    // left half, outer edge going down, then inner leg going up (cm offsets from centre, negative = left)
+    const kneeC = -Math.max(knee / 2 + 0.6, hi * 0.45), ankC = kneeC + 0.6;
+    const thOut = -hi * 0.97, thIn = Math.min(-0.4, thOut + th);
+    const L = [
+      [-neck, 0.138], [-neck * 1.05, 0.162], [-sh * 0.78, 0.178], [-sh, 0.195], [-ch * (f ? 0.96 : 1.04), 0.235],
+      [-ch * (f ? 1.05 : 1.0), 0.275], [-(ch + wa) / 2, 0.33], [-wa, 0.385], [-(wa + hi) / 2 - 0.6, 0.44], [-hi, 0.49],
+      [thOut, 0.56], [kneeC - knee / 2, 0.72], [kneeC - calf / 2 - 0.3, 0.8], [ankC - ank / 2, 0.95], [ankC - ank / 2 - 2.2, 0.99], [ankC - ank / 2 - 1.6, 1.0],
+      [ankC + ank / 2 + 0.4, 1.0], [ankC + ank / 2, 0.95], [kneeC + calf / 2 - 0.6, 0.8], [kneeC + knee / 2, 0.72], [thIn, 0.58], [-0.3, 0.535]
+    ];
+    const R = L.slice().reverse().map(function (p) { return [-p[0], p[1]]; });
+    const body = L.concat([[0, 0.528]], R).map(function (p) { return [c + X(p[0]), Y(p[1])]; });
+    // arms hang beside the body with a small gap so the waist stays visible
+    const arm = function (side) {
+      const j = [[-sh + ar * 0.45, 0.2], [-Math.max(ch, wa + 2.2) - ar * 0.55 - 0.8, 0.385], [-Math.max(hi, wa) - ar * 0.3 - 1.6, 0.5], [-Math.max(hi, wa) - ar * 0.3 - 1.9, 0.565]];
+      const wd = [ar * 1.05, ar * 0.8, ar * 0.5, ar * 0.62];
+      const a = [], b = [];
+      j.forEach(function (p, i) {
+        const q = j[Math.min(i + 1, j.length - 1)], r = j[Math.max(i - 1, 0)];
+        let dx = (q[0] - r[0]) * s, dy = (q[1] - r[1]) * H * s; const len = Math.hypot(dx, dy) || 1; dx /= len; dy /= len;
+        const px = c + side * X(p[0]), py = Y(p[1]), hw = X(wd[i]) / 2;
+        a.push([px - dy * hw * side, py + dx * hw]); b.push([px + dy * hw * side, py - dx * hw]);
+      });
+      const tip = j[j.length - 1];
+      return bodyPath(a.concat([[c + side * X(tip[0]), Y(tip[1]) + X(wd[3]) * 0.55]], b.reverse()), true);
+    };
+    const armOut = function (fr) {
+      const j0 = Math.max(ch, wa + 2.2) + ar * 0.55 + 0.8, t = Math.max(0, Math.min(1, (fr - 0.2) / 0.185));
+      const x = (sh - ar * 0.45) + (j0 - (sh - ar * 0.45)) * t, wd = ar * 1.05 + (ar * 0.8 - ar * 1.05) * t;
+      return c + X(x + wd / 2);
+    };
+    return { body: bodyPath(body, true), arms: [arm(1), arm(-1)], head: { cx: c, cy: Y(0.068), rx: X(f ? 7.4 : 7.9), ry: X(11.2) },
+      lv: { arm: Y(0.3), chest: Y(0.255), waist: Y(0.385), hip: Y(0.49), thigh: Y(0.6) }, edge: { arm: armOut(0.3), chest: armOut(0.255), waist: c + X(wa), hip: c + X(hi), thigh: c + X(hi * 0.95) } };
+  };
+  // arms first, body on top, so one clean outline: a wide stroke under an unstroked fill
+  function bodyDraw(g, fill, stroke, sw, dash) {
+    const parts = function (st) { return '<path d="' + g.arms[0] + '"' + st + '/><path d="' + g.arms[1] + '"' + st + '/><path d="' + g.body + '"' + st + '/><ellipse cx="' + g.head.cx.toFixed(1) + '" cy="' + g.head.cy.toFixed(1) + '" rx="' + g.head.rx.toFixed(1) + '" ry="' + g.head.ry.toFixed(1) + '"' + st + "/>"; };
+    return (stroke ? "<g>" + parts(' fill="none" stroke="' + stroke + '" stroke-width="' + (sw * 2) + '" stroke-linejoin="round"' + (dash ? ' stroke-dasharray="' + dash + '"' : "")) + "</g>" : "") + "<g>" + parts(' fill="' + fill + '"') + "</g>";
+  }
+  // o: { H (height cm), lang, names {chest,waist,hip,thigh,arm}, labels: true, w, h }
+  W.bodySvg = function (now, start, o) {
+    o = o || {};
+    const w = o.w || 320, h = o.h || 400, H = o.H || (now.sex === "m" ? 170 : 158), top = 14, s = (h - top - 12) / H, c = o.labels === false ? w / 2 : 98;
+    const gn = W.bodyShape(now.m, now.sex, { H: H, s: s, c: c, top: top });
+    let svg = '<svg viewBox="0 0 ' + w + " " + h + '" class="bodyfig" role="img" aria-label="' + W.esc(o.label || "") + '">';
+    if (start) {
+      const gs = W.bodyShape(start.m, start.sex, { H: H, s: s, c: c, top: top });
+      // yellow band = what's gone: start shape (dashed yellow edge, band fill) under the current shape
+      // gaining clients: the bigger shape is "now", so the band is what they built
+      svg += o.gain ? bodyDraw(gn, "#8a740b", "#f4f4f4", 1.5, "") + bodyDraw(gs, "#222", "#FFD200", 1.4, "5 4") : bodyDraw(gs, "#8a740b", "#FFD200", 1.4, "5 4") + bodyDraw(gn, "#222", "#f4f4f4", 1.5, "");
+    } else svg += bodyDraw(gn, "#222", "#f4f4f4", 1.5, "");
+    if (o.labels !== false && start) {
+      const nm = o.names || {};
+      let lastY = -99;
+      ["arm", "chest", "waist", "hip", "thigh"].sort(function (a, b) { return gn.lv[a] - gn.lv[b]; }).forEach(function (k) {
+        if ((now.est && now.est[k]) || (start.est && start.est[k])) return;
+        const d = Math.round((now.m[k] - start.m[k]) * 10) / 10;
+        let y = gn.lv[k]; if (y - lastY < 34) y = lastY + 34; lastY = y;
+        const x0 = gn.edge[k] + 3, lx = 196;
+        svg += '<line x1="' + x0.toFixed(1) + '" y1="' + gn.lv[k].toFixed(1) + '" x2="' + (lx - 6) + '" y2="' + y.toFixed(1) + '" stroke="#555" stroke-width="1"/>';
+        svg += '<text x="' + lx + '" y="' + (y - 3).toFixed(1) + '" class="bl">' + W.esc(nm[k] || k) + '</text><text x="' + lx + '" y="' + (y + 13).toFixed(1) + '" class="bv">' + (d < 0 ? "↓ " : d > 0 ? "↑ " : "") + Math.abs(d) + " cm</text>";
+      });
+    }
+    return svg + "</svg>";
+  };
+  // interactive card: slider through every weekly check-in, play button, start outline + "lost" band
+  W.bodyCard = function (el, states, o) {
+    o = o || {};
+    if (!states.length) { el.innerHTML = '<div class="empty">' + W.esc(o.none || "") + "</div>"; return; }
+    const n = states.length, start = states[0];
+    el.innerHTML = '<div class="bodywrap"><div class="bodysvg"></div></div>' +
+      (n > 1 ? '<div class="bodyctl"><button type="button" class="pill bplay" aria-label="' + W.esc(o.play || "Play") + '"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M7 5v14l12-7z" fill="currentColor"/></svg></button><input type="range" class="brange" min="0" max="' + ((n - 1) * 100) + '" value="' + ((n - 1) * 100) + '" aria-label="' + W.esc(o.week || "") + '"></div>' : "") +
+      '<div class="bodycap sm"></div>' +
+      '<div class="key">' + (n > 1 ? '<span><i class="dash"></i>' + W.esc(o.startL || "") + " " + W.esc(W.fmt(start.date, o.lang)) + '</span><span><i class="band"></i>' + W.esc(o.lostL || "") + "</span>" : "") + "</div>" +
+      '<p class="sm mut" style="margin:6px 0 0">' + W.esc(n > 1 ? o.note || "" : o.one || "") + "</p>";
+    const box = el.querySelector(".bodysvg"), cap = el.querySelector(".bodycap"), rng = el.querySelector(".brange"), play = el.querySelector(".bplay");
+    const draw = function (p) {
+      const cur = W.bodyAt(states, p);
+      box.innerHTML = W.bodySvg(cur, n > 1 ? start : null, o);
+      const wk = Math.round(p);
+      cap.innerHTML = "<b>" + W.esc((o.weekL || "").replace("{n}", wk + 1)) + "</b> · " + W.esc(W.fmt(states[wk].date, o.lang)) + (states[wk].weight != null ? " · " + states[wk].weight + " kg" : "") + " · " + W.esc(o.waistL || "") + " " + states[wk].m.waist + " cm";
+    };
+    let raf = 0;
+    const anim = function () {
+      cancelAnimationFrame(raf);
+      const t0 = performance.now(), dur = 900 + (n - 1) * 700;
+      const step = function (t) {
+        let k = Math.min(1, (t - t0) / dur); k = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+        const p = k * (n - 1); rng.value = Math.round(p * 100); draw(p);
+        if (k < 1) raf = requestAnimationFrame(step);
+      };
+      raf = requestAnimationFrame(step);
+    };
+    draw(n - 1);
+    if (n > 1) {
+      rng.oninput = function () { cancelAnimationFrame(raf); draw(rng.value / 100); };
+      play.onclick = anim;
+      const still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!still && "IntersectionObserver" in window) {
+        const io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); setTimeout(anim, 250); } }, { threshold: 0.5 });
+        io.observe(el);
+      }
+    }
+  };
+  // photo compare: drag to wipe between two check-in photos, or side by side; pick any two weeks
+  // o: { start, now, one, none, lang, wipe, side, pickA, pickB, wait, err, fetch(a, b) -> Promise }
+  W.photoCompare = function (el, r, o) {
+    o = o || {};
+    let mode = "wipe";
+    const capTxt = function (p) {
+      const bits = [W.fmt(p.date, o.lang)];
+      if (W.num(p.weight) != null) bits.push(p.weight + " kg");
+      if (W.num(p.waist) != null) bits.push((o.lang === "en" ? "waist " : "pinggang ") + p.waist + " cm");
+      return bits.join(" · ");
+    };
+    const render = function () {
+      if (!r || !r.first) { el.innerHTML = '<div class="empty">' + W.esc(o.none || "") + "</div>"; return; }
+      if (!r.last) { el.innerHTML = W.photoPair(r, o); return; }
+      const list = r.list || [];
+      const opt = function (sel) { return list.map(function (x) { return '<option value="' + W.esc(x.date) + '"' + (x.date === sel ? " selected" : "") + ">" + W.esc(W.fmt(x.date, o.lang)) + (W.num(x.weight) != null ? " · " + x.weight + " kg" : "") + "</option>"; }).join(""); };
+      let h = '<div class="seg phmode"><button type="button" data-m="wipe"' + (mode === "wipe" ? ' class="on"' : "") + ">" + W.esc(o.wipe || "") + '</button><button type="button" data-m="side"' + (mode === "side" ? ' class="on"' : "") + ">" + W.esc(o.side || "") + "</button></div>";
+      if (mode === "wipe") {
+        h += '<div class="wipe"><img draggable="false" src="' + W.esc(r.last.img) + '" alt="' + W.esc(o.now || "") + '"><div class="wtop"><img draggable="false" src="' + W.esc(r.first.img) + '" alt="' + W.esc(o.start || "") + '"></div><i class="wline"></i>' +
+          '<span class="wtag l">' + W.esc(o.start || "") + '</span><span class="wtag r">' + W.esc(o.now || "") + '</span><input type="range" class="wr" min="0" max="100" value="50" aria-label="' + W.esc(o.wipe || "") + '"></div>' +
+          '<div class="wcap"><div><b>' + W.esc(o.start || "") + "</b><br>" + W.esc(capTxt(r.first)) + '</div><div style="text-align:right"><b>' + W.esc(o.now || "") + "</b><br>" + W.esc(capTxt(r.last)) + "</div></div>";
+      } else h += W.photoPair(r, o);
+      if (list.length > 2 && o.fetch) h += '<div class="grid2 phpick"><label class="sm mut">' + W.esc(o.pickA || "") + '<select class="pa">' + opt(r.first.date) + '</select></label><label class="sm mut">' + W.esc(o.pickB || "") + '<select class="pb">' + opt(r.last.date) + "</select></label></div>";
+      el.innerHTML = h;
+      el.querySelectorAll(".phmode button").forEach(function (b) { b.onclick = function () { mode = b.dataset.m; render(); }; });
+      const wr = el.querySelector(".wr");
+      if (wr) {
+        const set = function () { const v = wr.value; el.querySelector(".wtop").style.clipPath = "inset(0 " + (100 - v) + "% 0 0)"; el.querySelector(".wline").style.left = v + "%"; };
+        wr.oninput = set; set();
+        // drag anywhere on the photo (touch or mouse); the hidden range keeps keyboard access
+        const wp = el.querySelector(".wipe");
+        const mv = function (e) { const b = wp.getBoundingClientRect(); wr.value = Math.max(0, Math.min(100, Math.round((e.clientX - b.left) / b.width * 100))); set(); };
+        wp.onpointerdown = function (e) { e.preventDefault(); wp.setPointerCapture(e.pointerId); mv(e); wp.onpointermove = mv; };
+        wp.onpointerup = wp.onpointercancel = function () { wp.onpointermove = null; };
+      }
+      const pa = el.querySelector(".pa"), pb = el.querySelector(".pb");
+      if (pa) pa.onchange = pb.onchange = function () {
+        if (pa.value === pb.value) return;
+        const a = pa.value < pb.value ? pa.value : pb.value, b = pa.value < pb.value ? pb.value : pa.value;
+        el.style.opacity = ".6";
+        o.fetch(a, b).then(function (x) { el.style.opacity = ""; if (x && x.ok) { r = x; render(); } }).catch(function () { el.style.opacity = ""; });
+      };
+    };
+    render();
+  };
+  // progress photos side by side: first check-in photo vs the latest one
+  W.photoPair = function (r, o) {
+    o = o || {};
+    if (!r || !r.first) return '<div class="empty">' + W.esc(o.none || "") + "</div>";
+    const cap = function (p, title) {
+      const bits = [W.fmt(p.date, o.lang)];
+      if (W.num(p.weight) != null) bits.push(p.weight + " kg");
+      if (W.num(p.waist) != null) bits.push((o.lang === "en" ? "waist " : "pinggang ") + p.waist + " cm");
+      return '<figure><img src="' + W.esc(p.img) + '" alt="' + W.esc(title) + '" loading="lazy"><figcaption><b>' + W.esc(title) + "</b><br>" + W.esc(bits.join(" · ")) + "</figcaption></figure>";
+    };
+    if (!r.last || r.last.date === r.first.date) return '<div class="pair one">' + cap(r.first, o.start || "") + '</div><p class="sm mut" style="margin:8px 0 0">' + W.esc(o.one || "") + "</p>";
+    return '<div class="pair">' + cap(r.first, o.start || "") + cap(r.last, o.now || "") + "</div>";
+  };
   W.NSV = ["clothes", "energy", "sleep", "compliment", "craving", "strength", "mood"];
   // "kalau konsisten" forecast from the client's own pace (last 3-4 weekly check-ins)
   W.forecast = function (weekly, field, o) {
@@ -167,6 +404,8 @@
     const proj = o.proj && o.proj.w8 ? [o.proj.from, o.proj.w4, o.proj.w8] : null;
     let ys = pts.map(function (p) { return p.y; });
     if (o.goal != null) ys = ys.concat([o.goal]);
+    const dots = (o.dots || []).filter(function (p) { return p.y != null; });
+    if (dots.length) ys = ys.concat(dots.map(function (p) { return p.y; }));
     if (proj) ys = ys.concat(proj.map(function (p) { return p.y; }));
     let lo = Math.min.apply(null, ys), hi = Math.max.apply(null, ys);
     const pad = Math.max((hi - lo) * 0.15, o.minPad || 1);
@@ -183,9 +422,10 @@
       s += '<line x1="' + pl + '" x2="' + (w - pr) + '" y1="' + y + '" y2="' + y + '" class="grid"/><text x="' + (pl - 6) + '" y="' + (y + 4) + '" class="ax" text-anchor="end">' + v.toFixed(o.dp == null ? 1 : o.dp) + "</text>";
     }
     if (o.goal != null) s += '<line x1="' + pl + '" x2="' + (w - pr) + '" y1="' + Y(o.goal) + '" y2="' + Y(o.goal) + '" class="goal"/><text x="' + pl + 4 + '" y="' + (Y(o.goal) - 5) + '" class="ax">' + W.esc(o.goalLabel || "goal") + " " + o.goal + "</text>";
+    dots.forEach(function (p) { s += '<circle cx="' + X(W.parse(p.x).getTime()).toFixed(1) + '" cy="' + Y(p.y).toFixed(1) + '" r="2.4" fill="#6a6a6a"><title>' + W.esc(W.fmt(p.x, o.lang)) + ": " + p.y + (o.unit || "") + "</title></circle>"; });
     const path = pts.map(function (p, i) { return (i ? "L" : "M") + X(xs[i]).toFixed(1) + " " + Y(p.y).toFixed(1); }).join(" ");
     s += '<path d="' + path + '" fill="none" stroke="' + col + '" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
-    pts.forEach(function (p, i) { s += '<circle cx="' + X(xs[i]) + '" cy="' + Y(p.y) + '" r="4" fill="' + (i === pts.length - 1 ? col : "#161616") + '" stroke="' + col + '" stroke-width="2"><title>' + W.esc(W.fmt(p.x, o.lang)) + ": " + p.y + (o.unit || "") + "</title></circle>"; });
+    pts.forEach(function (p, i) { if (o.thin && i !== pts.length - 1) return; s += '<circle cx="' + X(xs[i]) + '" cy="' + Y(p.y) + '" r="4" fill="' + (i === pts.length - 1 ? col : "#161616") + '" stroke="' + col + '" stroke-width="2"><title>' + W.esc(W.fmt(p.x, o.lang)) + ": " + p.y + (o.unit || "") + "</title></circle>"; });
     if (proj) {
       const px = proj.map(function (p) { return X(W.parse(p.x).getTime()).toFixed(1) + " " + Y(p.y).toFixed(1); });
       s += '<path d="M' + px.join(" L") + '" fill="none" stroke="' + col + '" stroke-width="2" stroke-dasharray="4 5" opacity=".55"/>';
@@ -232,7 +472,7 @@
   };
 
   // ---------- demo backend (localStorage) ----------
-  const DK = "wdtci-demo-db7";
+  const DK = "wdtci-demo-db9";
   function db() {
     let d; try { d = JSON.parse(localStorage.getItem(DK)); } catch (e) {}
     if (!d) { d = seed(); localStorage.setItem(DK, JSON.stringify(d)); }
@@ -246,10 +486,10 @@
     for (let i = 0; i <= 24; i++) {
       if (i % 9 === 5) continue;
       const m = meals[i % 3];
-      d.Daily.push({ key: "DEMO2026", date: W.addDays(start, i), shakes: i % 7 === 3 ? 1 : 2, breakfast: m[0], lunch: m[1], dinner: m[2], snacks: m[3], water: 1.8 + (i % 4) * 0.3, steps: 5200 + (i * 173) % 4800, workout: i % 2 ? "yes" : "no", workoutNote: i % 2 ? "WDT app 30 min" : "", sleep: 6 + (i % 3) * 0.5, energy: 3 + (i % 3), hunger: 2 + (i % 2), notes: "" });
+      d.Daily.push({ key: "DEMO2026", date: W.addDays(start, i), shakes: i % 7 === 3 ? 1 : 2, breakfast: m[0], lunch: m[1], dinner: m[2], snacks: m[3], water: 1.8 + (i % 4) * 0.3, steps: 5200 + (i * 173) % 4800, weight: i % 3 === 2 ? "" : Math.round((69.8 - i * 0.08 + Math.sin(i * 1.7) * 0.35) * 10) / 10, workout: i % 2 ? "yes" : "no", workoutNote: i % 2 ? "WDT app 30 min" : "", sleep: 6 + (i % 3) * 0.5, energy: 3 + (i % 3), hunger: 2 + (i % 2), notes: "" });
     }
     [[0, 69.8, 88], [7, 69.0, 86.5], [14, 68.4, 85.5], [21, 67.9, 84]].forEach(function (x) {
-      d.Weekly.push({ key: "DEMO2026", date: W.addDays(start, x[0]), weight: x[1], height: 158, age: 31, waist: x[2], hip: 102 - x[0] / 7, chest: 92, arm: 30, thigh: 58 - x[0] / 14, bodyfat: "", muscle: "", visceral: "", photo: "demo", wins: "Konsisten shake", struggles: "Hujung minggu makan luar", rating: 4, coachNote: x[0] && x[0] < 21 ? "Bagus. Teruskan jalan kaki lepas makan." : "", nsv: x[0] ? "clothes,energy" : "",
+      d.Weekly.push({ key: "DEMO2026", date: W.addDays(start, x[0]), weight: x[1], height: 158, age: 31, waist: x[2], hip: 102 - x[0] / 7, chest: Math.round((92 - x[0] / 14) * 10) / 10, arm: Math.round((30 - x[0] / 21) * 10) / 10, thigh: 58 - x[0] / 14, bodyfat: "", muscle: "", visceral: "", photo: "demo", wins: "Konsisten shake", struggles: "Hujung minggu makan luar", rating: 4, coachNote: x[0] && x[0] < 21 ? "Bagus. Teruskan jalan kaki lepas makan." : "", nsv: x[0] ? "clothes,energy" : "",
         aiDraft: x[0] === 21 ? "Aina, pinggang you turun lagi 1.5 cm minggu ni, jadi 84 cm. Dari mula, dah ~4 cm. Berat pun turun ~0.5 kg. Shake you konsisten hampir setiap hari, tu yang bawa hasil ni. Minggu depan, fokus hujung minggu: bila makan luar, pilih nasi separuh dengan lauk bakar. Teruskan macam ni." : "" });
     });
     d.Meals = [];
@@ -262,7 +502,7 @@
       d.Weekly.push({ key: "FARA7788", date: W.addDays(s2, x[0]), weight: x[1], waist: x[2], height: 155, age: 42, photo: i < 4 ? "demo" : "", rating: i === 4 ? 2 : 3, wins: "", struggles: i === 4 ? "Kerja syif malam, penat" : "", nsv: "",
         aiDraft: i === 4 ? "Farah, saya nampak minggu ni berat naik ~0.3 kg dan tidur you ~5 jam je. Syif malam memang penat, jadi kita pilih satu benda dulu. Minggu depan, cuba tidur 6 jam pada hari cuti, dan bawa shake masa kerja malam. Check-in sekurang-kurangnya 3 kali, supaya saya boleh tolong lebih tepat." : "" });
     });
-    for (let i = 20; i <= 29; i += 2) d.Daily.push({ key: "FARA7788", date: W.addDays(s2, i), shakes: 1, water: 1.5, steps: 4000, workout: "no", sleep: 5, energy: 2, hunger: 4 });
+    for (let i = 20; i <= 29; i += 2) d.Daily.push({ key: "FARA7788", date: W.addDays(s2, i), weight: Math.round((72.2 + (i - 20) * 0.05 + Math.cos(i) * 0.3) * 10) / 10, shakes: 1, water: 1.5, steps: 4000, workout: "no", sleep: 5, energy: 2, hunger: 4 });
     return d;
   }
   function upsert(t, key, data) {
@@ -284,9 +524,34 @@
       ? first + ", thanks for checking in. Your weight this week is " + w.weight + " kg and your waist " + w.waist + " cm. Next week, focus on 3 daily check-ins and your shake every morning. Keep going."
       : first + ", terima kasih check-in. Berat you minggu ni " + w.weight + " kg, pinggang " + w.waist + " cm. Minggu depan, fokus 3 check-in harian dan shake setiap pagi. Teruskan.";
   }
+  // demo only: a stand-in "photo" drawn from that week's measurements
+  function demoPhoto(st, label) {
+    const cv = document.createElement("canvas"); cv.width = 360; cv.height = 480;
+    const g = cv.getContext("2d"), gr = g.createLinearGradient(0, 0, 0, 480);
+    gr.addColorStop(0, "#3a332c"); gr.addColorStop(1, "#211d19"); g.fillStyle = gr; g.fillRect(0, 0, 360, 480);
+    if (st) {
+      const sh = W.bodyShape(st.m, st.sex, { H: 160, s: 430 / 160, c: 180, top: 26 });
+      g.fillStyle = "#b98f72"; sh.arms.forEach(function (a) { g.fill(new Path2D(a)); });
+      g.fill(new Path2D(sh.body)); g.beginPath(); g.ellipse(sh.head.cx, sh.head.cy, sh.head.rx, sh.head.ry, 0, 0, 7); g.fill();
+      g.fillStyle = "#2f4f77"; g.save(); g.beginPath(); g.rect(0, sh.lv.chest - 34, 360, 120); g.clip(); g.fill(new Path2D(sh.body)); g.restore();
+      g.fillStyle = "#2b3346"; g.save(); g.beginPath(); g.rect(0, sh.lv.hip - 22, 360, 150); g.clip(); g.fill(new Path2D(sh.body)); g.restore();
+    }
+    g.fillStyle = "#fffc"; g.font = "bold 15px sans-serif"; g.textAlign = "center"; g.fillText(label, 180, 470);
+    return cv.toDataURL("image/jpeg", 0.8);
+  }
+  function demoPhotos(c, d, r) {
+    const ws = d.Weekly.filter(function (x) { return x.key === c.key && x.photo; }).sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+    if (ws.length < 1) return { ok: true, first: null, last: null, list: [] };
+    const at = function (dt) { return ws.filter(function (x) { return x.date === dt; })[0]; };
+    const a = (r && r.a && at(r.a)) || ws[0], b = (r && r.b && at(r.b)) || ws[ws.length - 1];
+    const sts = W.bodyStates(d.Weekly.filter(function (x) { return x.key === c.key; }), c);
+    const pick = function (x) { return { date: x.date, weight: x.weight, waist: x.waist, img: demoPhoto(sts.filter(function (q) { return q.date === x.date; })[0], "demo " + x.date) }; };
+    return { ok: true, list: ws.map(function (x) { return { date: x.date, weight: x.weight, waist: x.waist }; }), first: pick(a), last: a === b ? null : pick(b) };
+  }
   function demo(r) {
     const d = db();
     const c = d.Clients.filter(function (x) { return x.key === String(r.key || "").toUpperCase().trim(); })[0];
+    if (r.action === "photos" && !r.pin) return c ? demoPhotos(c, d, r) : { ok: false, error: "nokey" };
     if (r.action === "readSteps") return c ? { ok: true, steps: 8432 } : { ok: false, error: "nokey" };   // demo: pretend we read the screenshot
     if (["me", "daily", "weekly"].indexOf(r.action) >= 0) {
       if (!c) return { ok: false, error: "nokey" };
@@ -316,6 +581,7 @@
       return { ok: true, key: k };
     }
     if (r.action === "editClient") { if (!mine(c)) return { ok: false, error: "nokey" }; const data = Object.assign({}, r.data); if (!admin) delete data.coach; Object.assign(c, data, { key: c.key }); save(d); return { ok: true }; }
+    if (r.action === "photos") return mine(c) ? demoPhotos(c, d, r) : { ok: false, error: "nokey" };
     if (r.action === "meal") {
       if (!mine(c)) return { ok: false, error: "nokey" };
       d.Meals = d.Meals || [];
