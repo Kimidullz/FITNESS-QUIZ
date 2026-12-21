@@ -52,7 +52,7 @@ Secrets (Worker > Settings > Variables and Secrets, type **Secret**):
 | `LOG_KEY` | Any random word, used to open the log page |
 
 1. Cloudflare: create a KV namespace `ig-bot` and put its ID in `wrangler.toml`.
-2. Cloudflare: Workers & Pages > Create > Import a repository > this repo, root directory `ig-bot`. It deploys on every push.
+2. Cloudflare: Workers & Pages > Create > Import a repository > this repo, root directory `ig-bot`. It deploys on every push. Until this PR is merged, set Settings > Builds > Production branch to `claude/project-thread-nouxx4` (main has no `ig-bot` folder yet).
 3. Meta app (developers.facebook.com, type Business, use case "Manage messaging and content on Instagram"):
    - Add @coachkimii_ under Generate access tokens and accept the tester invite in the IG app (Settings > Apps and websites > Tester invites).
    - Webhook callback `https://<worker>.workers.dev/webhook`, verify token = `WEBHOOK_VERIFY_TOKEN`, subscribe to `comments` and `messages`.
