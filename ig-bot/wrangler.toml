@@ -4,16 +4,17 @@ compatibility_date = "2026-12-01"
 compatibility_flags = ["nodejs_compat"]
 
 # Free KV storage for leads and the log. Create it once in the Cloudflare dashboard
-# (Storage & Databases > KV > Create "ig-bot") and paste its ID here.
+# (Storage & Databases > KV > "ig-bot").
 [[kv_namespaces]]
 binding = "BOT_KV"
-id = "PASTE_KV_ID_HERE"
+id = "488bd245124d4528bd165cf8fa36052c"
 
 [vars]
 # Unified login (apps made after Oct 2026) = graph.facebook.com; Instagram Login = graph.instagram.com
 GRAPH_HOST = "graph.facebook.com"
 GRAPH_VERSION = "v25.0"
 IG_USERNAME = "coachkimii_"
+IG_USER_ID = "17841404616908291"
 CLAUDE_MODEL = "claude-opus-5-5"
 CLAUDE_EFFORT = "low"
 PUBLIC_REPLY = "Done!"
@@ -26,4 +27,4 @@ REPLY_MODE = "draft"
 crons = ["0 19 * * 0"]
 
 # Secrets (set in Cloudflare dashboard > Worker > Settings > Variables and Secrets, type "Secret"):
-# ANTHROPIC_API_KEY, IG_ACCESS_TOKEN, IG_USER_ID, APP_SECRET, INSTAGRAM_APP_SECRET, WEBHOOK_VERIFY_TOKEN, LOG_KEY
+# ANTHROPIC_API_KEY, IG_ACCESS_TOKEN, APP_SECRET, INSTAGRAM_APP_SECRET, WEBHOOK_VERIFY_TOKEN, LOG_KEY
