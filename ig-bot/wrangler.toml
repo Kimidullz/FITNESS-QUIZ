@@ -20,7 +20,7 @@ CLAUDE_EFFORT = "low"
 PUBLIC_REPLY = "Done!"
 # live = send, draft = only write in the log, off = do nothing
 DM1_MODE = "live"
-REPLY_MODE = "draft"
+REPLY_MODE = "live"
 
 # Refresh the Instagram token every Monday 3 AM Malaysia time (Sunday 19:00 UTC).
 [triggers]
