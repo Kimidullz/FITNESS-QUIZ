@@ -1,23 +1,22 @@
-"""WDT Check-in: 3D body models for BodyProgressViewer.
+"""WDT Check-in: dressed 3D models for BodyProgressViewer.
 
 Run:  blender --background --python generate_avatars.py
-      blender --background --python generate_avatars.py -- --out some/folder
+      blender --background --python generate_avatars.py -- --out some/folder --no-draco
 
 Writes avatar_female.glb and avatar_male.glb next to this file (Draco compressed).
 
-Each file holds:
-  Body            charcoal mannequin, A-pose, metres, feet on the floor
-  Ring_<zone>     yellow tape ring for dada, lengan, pinggang, pinggul, peha
-Every mesh has the same shape keys, in this order:
-  Basis (starting size), morph_dada, morph_lengan, morph_pinggang, morph_pinggul, morph_peha
+The woman wears a tudung over the chest, a loose long-sleeve top, long pants and shoes.
+The man wears a loose T-shirt, long pants and shoes. The clothes hang from the body the way
+cloth does, so they get looser or tighter with it but never show its details.
 
-1.0 on a shape key takes exactly FULL_LOSS_CM off that zone's tape measurement. The script
-measures the mesh the way a tape does (convex outline of the slice) and solves for it, so
-"-4.6 cm" in the app is -4.6 cm on the model. Keep FULL_LOSS_CM equal to
-maxLossCalibrationCm in BodyProgressViewer.tsx.
+Meshes: Skin, Top, Pants, Shoes, Tudung (woman) or Hair (man), Face, Ring_pinggang, Ring_lengan.
+All have the same shape keys, in this order:
+  Basis (heavy start), morph_dada, morph_lengan, morph_pinggang, morph_pinggul, morph_peha
+All five at 1.0 give the slim body. The tape numbers of both ends (the body under the clothes)
+are printed at the end; keep MODEL_CM in BodyProgressViewer.tsx the same.
 
-The base meshes at the bottom of this file come from MakeHuman (CC0 1.0, no copyright, free
-for commercial use), fitted to the starting measurements. No other file is needed.
+The bodies at the bottom of this file come from MakeHuman (CC0 1.0, no copyright, free for
+commercial use), fitted to real tape measurements. No other file is needed.
 """
 import base64
 import json
@@ -31,10 +30,12 @@ import bmesh
 import numpy as np
 
 ZONES = ["dada", "lengan", "pinggang", "pinggul", "peha"]
-FULL_LOSS_CM = {"dada": 12.0, "lengan": 6.0, "pinggang": 18.0, "pinggul": 15.0, "peha": 10.0}
-CHARCOAL, YELLOW = "#1E1E22", "#FFD600"
-RING_OFFSET, RING_RADIUS = 0.006, 0.0032  # metres
-RING_POINTS, RING_SIDES = 56, 6
+COLOURS = {
+    "female": {"Skin": "#D9A27E", "Top": "#C8202B", "Pants": "#4B4D58", "Shoes": "#F2F2F2", "Tudung": "#E9DCC6", "Face": "#4A2A20"},
+    "male": {"Skin": "#C98F69", "Top": "#C8202B", "Pants": "#4B4D58", "Shoes": "#F2F2F2", "Hair": "#201A18", "Face": "#4A2A20"},
+}
+YELLOW = "#FFD600"
+ANGLES = 48
 
 
 # ---------- small helpers ----------
@@ -49,18 +50,14 @@ def smoothstep(a, b, x):
     return t * t * (3 - 2 * t)
 
 
-def bump(x, knots):
-    """Smooth curve through (position, value) knots, flat at every knot."""
-    xs, ys = zip(*sorted(knots))
-    out = np.full(np.shape(x), float(ys[0]))
-    for x0, x1, y0, y1 in zip(xs, xs[1:], ys, ys[1:]):
-        out = np.where(x >= x0, y0 + (y1 - y0) * smoothstep(x0, x1, x), out)
-    return out
+def unpack(text, dtype):
+    return np.frombuffer(zlib.decompress(base64.b85decode("".join(text.split()))), dtype)
 
 
 def hull(points):
     """2D convex hull, counter-clockwise (what a tape measure touches)."""
     pts = sorted(set(map(tuple, np.round(points, 6))))
+
     def half(seq):
         h = []
         for p in seq:
@@ -71,422 +68,966 @@ def hull(points):
     return np.array(half(pts) + half(reversed(pts)))
 
 
-def unpack(text, dtype):
-    return np.frombuffer(zlib.decompress(base64.b85decode("".join(text.split()))), dtype)
+def hull_radius(points, count=ANGLES):
+    """Distance from the origin to the convex outline of 2D points, at even angles."""
+    h = hull(points)
+    s = np.roll(h, -1, 0) - h
+    a = np.arange(count) * 2 * math.pi / count
+    r = np.c_[np.cos(a), np.sin(a)]
+    den = r[:, None, 0] * s[None, :, 1] - r[:, None, 1] * s[None, :, 0]
+    den = np.where(abs(den) < 1e-12, 1e-12, den)
+    dist = (h[:, 0] * s[:, 1] - h[:, 1] * s[:, 0])[None] / den
+    k = (h[None, :, 0] * r[:, None, 1] - h[None, :, 1] * r[:, None, 0]) / den
+    ok = (dist > 0) & (k > -1e-6) & (k < 1 + 1e-6)
+    return np.where(ok, dist, 0).max(1)
 
 
-# ---------- body ----------
-class Avatar:
-    def __init__(self, sex, data):
-        self.sex, self.lm = sex, {k: np.array(v) for k, v in data["lm"].items()}
-        verts = np.cumsum(unpack(data["v"], "<i2").reshape(3, -1).astype(np.int32), axis=1).T / 10000.0
-        faces = (np.cumsum(unpack(data["f"], "<i2").astype(np.int32)) & 0xFFFF).reshape(-1, 4)
-        arm = unpack(data["arm"], "u1") / 255.0
-        self.obj = self._mesh(verts, faces, arm)
-        self.basis = self._coords(self.obj)
-        self._weights()
+def look_up(table, heights, z, angle):
+    """Bilinear read of a [height, angle] table. Heights go down."""
+    n = table.shape[1]
+    i = np.interp(z, heights[::-1], np.arange(len(heights))[::-1])
+    j = (angle / (2 * math.pi) * n) % n
+    i0, j0 = np.minimum(i.astype(int), len(heights) - 2), j.astype(int) % n
+    fi, fj = i - i0, j - np.floor(j)
+    top = table[i0, j0] * (1 - fj) + table[i0, (j0 + 1) % n] * fj
+    low = table[i0 + 1, j0] * (1 - fj) + table[i0 + 1, (j0 + 1) % n] * fj
+    return top * (1 - fi) + low * fi
 
-    def _mesh(self, verts, faces, arm):
-        me = bpy.data.meshes.new("Body")
-        me.from_pydata(verts.tolist(), [], faces.tolist())
-        bm = bmesh.new()
-        bm.from_mesh(me)
-        layer = bm.verts.layers.float.new("arm")
-        bm.verts.ensure_lookup_table()
-        for v, a in zip(bm.verts, arm):
-            v[layer] = a
-        self._mannequin(bm)
-        bm.to_mesh(me)
-        bm.free()
-        obj = bpy.data.objects.new("Body", me)
-        bpy.context.scene.collection.objects.link(obj)
-        mod = obj.modifiers.new("Subdivision", "SUBSURF")
-        mod.levels = mod.render_levels = 1
-        me2 = bpy.data.meshes.new_from_object(obj.evaluated_get(bpy.context.evaluated_depsgraph_get()))
-        obj.modifiers.clear()
-        obj.data = me2
-        me2.name = "Body"
-        me2.shade_smooth()
-        return obj
 
-    def _mannequin(self, bm):
-        """Stylise: no eyes, mouth, nails or skin detail. A calm shop-mannequin surface."""
-        # drop loose inner parts (mouth bag, eye sockets that are separate islands)
-        seen, islands = set(), []
-        for v in bm.verts:
-            if v in seen:
-                continue
-            stack, isle = [v], []
-            seen.add(v)
-            while stack:
-                a = stack.pop()
-                isle.append(a)
-                for e in a.link_edges:
-                    b = e.other_vert(a)
-                    if b not in seen:
-                        seen.add(b)
-                        stack.append(b)
-            islands.append(isle)
-        islands.sort(key=len, reverse=True)
-        bmesh.ops.delete(bm, geom=[v for isle in islands[1:] for v in isle], context="VERTS")
-        bmesh.ops.holes_fill(bm, edges=[e for e in bm.edges if e.is_boundary], sides=0)
-        bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-        layer = bm.verts.layers.float["arm"]
-        bm.verts.ensure_lookup_table()
-        co = np.array([v.co for v in bm.verts])
-        nb = [[e.other_vert(v).index for e in v.link_edges] for v in bm.verts]
-        neck, hips, chest = self.lm["ne"], self.lm["hp"], float(self.lm["chest"])
-        z = co[:, 2]
-        front = smoothstep(0.0, -0.05, co[:, 1] - neck[1])
-        torso = 1 - np.array([v[layer] for v in bm.verts])
-        crotch = np.exp(-((co[:, 0] / 0.06) ** 2 + ((z - hips[2] + 0.08) / 0.09) ** 2)) * torso
-        near_chest = (abs(z - chest) < 0.10) & (torso > 0.9)
-        tip = co[near_chest & (co[:, 0] > 0.03)]
-        tip = tip[tip[:, 1].argmin()]  # most forward point of the chest
-        gap = np.linalg.norm(np.c_[abs(co[:, 0]) - tip[0], co[:, 1] - tip[1], z - tip[2]], axis=1)
-        bust = np.exp(-(gap / 0.035) ** 2) * torso
-        flat, shrink_free = (0.5,), (0.62, -0.60)  # plain smoothing, and Taubin that keeps the volume
-        for weight, rounds, passes in ((bust, 14, flat), (crotch, 6, shrink_free), (np.full(len(co), 0.25), 2, shrink_free)):
+def soften(table, rounds):
+    """Even out a [height, angle] table without moving its first row."""
+    t = table.copy()
+    for _ in range(rounds):
+        t = t * 0.5 + (np.roll(t, 1, 1) + np.roll(t, -1, 1)) * 0.25
+        t[1:-1] = t[1:-1] * 0.5 + (t[:-2] + t[2:]) * 0.25
+    return t
+
+
+def drape(table, heights, slope):
+    """Cloth hangs: going down, it comes back in no faster than `slope`."""
+    t = table.copy()
+    for i in range(1, len(t)):
+        t[i] = np.maximum(t[i], t[i - 1] - slope * (heights[i - 1] - heights[i]))
+    return t
+
+
+class Patch:
+    """A piece of clothing or skin: one list of faces, and point positions for start and slim."""
+
+    def __init__(self, faces, start, slim, arm):
+        self.faces, self.pos, self.arm = [list(f) for f in faces], [np.array(start), np.array(slim)], np.array(arm, float)
+
+    @classmethod
+    def cut(cls, faces, pos, arm, keep):
+        faces = faces[keep[faces].all(1)]
+        used = np.unique(faces)
+        index = np.full(len(arm), -1)
+        index[used] = np.arange(len(used))
+        p = cls(index[faces], pos[0][used], pos[1][used], arm[used])
+        p.source = used
+        return p
+
+    def edge_loops(self):
+        """Open borders, each as an ordered list of points."""
+        follow = {}
+        seen = {}
+        for f in self.faces:
+            for a, b in zip(f, f[1:] + f[:1]):
+                seen[(a, b)] = True
+        for a, b in seen:
+            if (b, a) not in seen:
+                follow[a] = b
+        loops = []
+        while follow:
+            a, b = follow.popitem()
+            loop = [a]
+            while b != a and b in follow:
+                loop.append(b)
+                b = follow.pop(b)
+            loops.append(loop)
+        return loops
+
+    def grow(self, loop, rings):
+        """Add rows of faces from a border. rings: list of (start, slim) positions, one per row."""
+        prev = loop
+        for a, b in rings:
+            n = len(self.arm)
+            self.pos = [np.r_[self.pos[0], a], np.r_[self.pos[1], b]]
+            self.arm = np.r_[self.arm, self.arm[loop]]
+            new = list(range(n, n + len(loop)))
+            for i in range(len(loop)):
+                j = (i + 1) % len(loop)
+                self.faces.append([prev[j], prev[i], new[i], new[j]])
+            prev = new
+        return prev
+
+    def neighbours(self):
+        n = [set() for _ in self.arm]
+        for f in self.faces:
+            for a, b in zip(f, f[1:] + f[:1]):
+                n[a].add(b)
+                n[b].add(a)
+        return [list(x) for x in n]
+
+    def smooth(self, rounds, weight=None, passes=(0.5,)):
+        nb = self.neighbours()
+        w = np.ones(len(self.arm)) if weight is None else weight
+        for k in (0, 1):
+            co = self.pos[k]
             for _ in range(rounds):
                 for lam in passes:
                     avg = np.array([co[n].mean(0) if n else c for n, c in zip(nb, co)])
-                    co = co + (avg - co) * weight[:, None] * lam
-        co = self._plain_head(co, neck)
-        for v, c in zip(bm.verts, co):
-            v.co = c
+                    co = co + (avg - co) * w[:, None] * lam
+            self.pos[k] = co
 
-    @staticmethod
-    def _plain_head(co, neck):
+    def border_free(self):
+        w = np.ones(len(self.arm))
+        for loop in self.edge_loops():
+            w[loop] = 0
+        return w
+
+    def normals(self, k):
+        p, n = self.pos[k], np.zeros_like(self.pos[k])
+        for f in self.faces:
+            q = p[f]
+            v = np.cross(q[2] - q[0], q[-1] - q[1])
+            n[f] += v
+        return n / np.maximum(np.linalg.norm(n, axis=1), 1e-9)[:, None]
+
+
+# ---------- one person, in two sizes ----------
+class Avatar:
+    def __init__(self, sex, data):
+        self.sex, self.female = sex, sex == "female"
+        self.lm = [{k: np.array(v) for k, v in data[s]["lm"].items()} for s in ("start", "slim")]
+        steps = [unpack(data[s]["v"], "<i2").reshape(3, -1).T.astype(np.int32) for s in ("start", "slim")]
+        start = np.cumsum(steps[0], axis=0)
+        cage = [start / 10000.0, (start + steps[1]) / 10000.0]
+        faces = (np.cumsum(unpack(data["f"], "<i2").astype(np.int32)) & 0xFFFF).reshape(-1, 4)
+        arm = unpack(data["arm"], "u1") / 255.0
+        self._mannequin(faces, cage, arm)
+        self.body = [self._fine(self.cage, k) for k in (0, 1)]
+        self.start_cm, self.slim_cm = ({z: self.girth(z, k) for z in ZONES} for k in (0, 1))
+
+    # ----- a calm body: no eyes, mouth, nails or skin detail -----
+    def _mannequin(self, faces, cage, arm):
+        p = Patch(faces, *cage, arm)
+        nb = p.neighbours()
+        seen = np.zeros(len(arm), int)
+        sizes = [0]
+        for v in range(len(arm)):  # number the separate islands, keep the largest
+            if seen[v]:
+                continue
+            sizes.append(0)
+            stack = [v]
+            seen[v] = len(sizes) - 1
+            while stack:
+                a = stack.pop()
+                sizes[-1] += 1
+                for b in nb[a]:
+                    if not seen[b]:
+                        seen[b] = seen[v]
+                        stack.append(b)
+        p = Patch.cut(faces, cage, arm, seen == int(np.argmax(sizes)))
+        p.smooth(2, np.full(len(p.arm), 0.25), (0.62, -0.60))
+        p.pos = [self._plain_head(p.pos[k], self.lm[k]["ne"]) for k in (0, 1)]
+        self.cage = p
+
+    def _plain_head(self, co, neck):
         """Replace the face with one smooth surface: distance from the head's middle as a soft curve."""
         head = co[:, 2] > neck[2] + 0.02
-        top = co[head, 2].max()
-        middle = np.array([0, co[co[:, 2] > neck[2] + 0.10, 1].mean(), top - 0.115])
+        middle = self.head_middle(co, neck)
         d = co - middle
         r = np.linalg.norm(d, axis=1)
         x, y, z = (d / r[:, None]).T
-        terms = [x ** i * y ** j * z ** k for i in (0, 2, 4, 6) for j in range(7) for k in range(7) if i + j + k <= 6]
+        terms = [x ** i * y ** j * z ** k for i in (0, 2, 4) for j in range(5) for k in range(5) if i + j + k <= 4]
         basis = np.stack(terms, 1)
         fit = head & (z > -0.80)
         curve = basis @ np.linalg.lstsq(basis[fit], r[fit], rcond=None)[0]
-        w = smoothstep(-0.88, -0.62, z) * smoothstep(neck[2] + 0.01, neck[2] + 0.05, co[:, 2])
+        w = smoothstep(-0.88, -0.62, z) * smoothstep(neck[2] + 0.01, neck[2] + 0.05, co[:, 2]) * smoothstep(0.075, -0.01, d[:, 1])
         return co + (d / r[:, None]) * ((curve - r) * w)[:, None]
 
     @staticmethod
-    def _coords(obj):
-        a = np.empty(len(obj.data.vertices) * 3, "f4")
-        obj.data.vertices.foreach_get("co", a)
-        return a.reshape(-1, 3).astype(float)
+    def head_middle(co, neck):
+        return np.array([0, co[co[:, 2] > neck[2] + 0.10, 1].mean(), co[:, 2].max() - 0.115])
 
-    def _weights(self):
-        me = self.obj.data
-        arm = np.empty(len(me.vertices), "f4")
-        me.attributes["arm"].data.foreach_get("value", arm)
-        self.arm = smoothstep(0.05, 0.95, arm.astype(float))
-        me.attributes.remove(me.attributes["arm"])
-        ed = np.empty(len(me.edges) * 2, "i4")
-        me.edges.foreach_get("vertices", ed)
-        self.edges = ed.reshape(-1, 2)
-        lm = self.lm
-        self.crotch = float(lm["hp"][2]) - 0.085
-        self.thigh_z = float(lm["hp"][2] + (lm["kn"][2] - lm["hp"][2]) * 0.38)
-        # middle of the trunk front to back, per height, and its half depth
-        z = self.basis[:, 2]
-        self.zs = np.linspace(0, z.max(), 90)
-        lo, hi = [], []
-        for h in self.zs:
-            y = self.basis[(abs(z - h) < 0.03) & (self.arm < 0.3), 1]
-            lo.append(y.min() if len(y) else 0.0)
-            hi.append(y.max() if len(y) else 0.0)
-        k = np.ones(7) / 7
-        smooth = lambda a: np.convolve(np.pad(a, 3, mode="edge"), k, "valid")
-        self.y_front, self.y_back = smooth(np.array(lo)), smooth(np.array(hi))
+    def _fine(self, patch, k):
+        """Points and edges of the smooth (subdivided) surface."""
+        co, _, edges = subdivide(patch, k)
+        return {"v": co, "e": edges, "arm": subdivide_value(patch)}
 
-    # ---------- the five size changes ----------
-    def field(self, zone, p, arm):
-        """Movement of points p for one zone, before scaling. Zero on every other zone's tape line."""
-        lm, z = self.lm, p[:, 2]
-        out = np.zeros_like(p)
-        side = np.where(p[:, 0] >= 0, 1.0, -1.0)
-        yf, yb = np.interp(z, self.zs, self.y_front), np.interp(z, self.zs, self.y_back)
-        sh, chest, waist, hip = lm["sh"][2], float(lm["chest"]), float(lm["waist"]), float(lm["hip"])
-        if zone in ("dada", "pinggang", "pinggul"):
-            knots, share_front, share_back = {
-                "dada": ([(waist, 0), (chest, 1), (lm["ne"][2] + 0.01, 0)], 1.15, 0.75),
-                # the belly goes flat from the front, the sides follow, the back hardly moves
-                "pinggang": ([(hip, 0), (waist, 1), (chest, 0)], 1.75, 0.35),
-                "pinggul": ([(self.thigh_z, 0), (hip, 1), (waist, 0)], 0.80, 1.30),
-            }[zone]
-            w = bump(z, knots) * (1 - arm)
-            spine = yb + (yf - yb) * 0.42
-            d = p[:, 1] - spine
-            towards_back = smoothstep(-0.05, 0.05, d)
-            depth = share_front + (share_back - share_front) * towards_back
-            # below the crotch each leg shrinks around its own middle
-            leg = side * lm["hp"][0] * smoothstep(hip, self.crotch - 0.04, z)
-            seam = smoothstep(0.0, 0.03, abs(p[:, 0]))
-            out[:, 0] = -(p[:, 0] - leg) * w * np.where(leg == 0, 1, seam)
-            out[:, 1] = -d * w * depth
-            if zone == "dada":  # shoulders come in with the chest, the whole arm moves as one piece
-                out[:, 0] -= side * arm * lm["sh"][0] * 0.62
-        elif zone == "peha":
-            knee, calf = lm["kn"][2], lm["kn"][2] * 0.62
-            w = bump(z, [(calf, 0), (knee, 0.38), (self.thigh_z, 1), (hip, 0)]) * (1 - arm)
-            t = (z - lm["hp"][2]) / (lm["kn"][2] - lm["hp"][2])
-            mid = lm["hp"][0] + (lm["kn"][0] - lm["hp"][0]) * t
-            out[:, 0] = -(p[:, 0] - side * mid) * w * smoothstep(0.0, 0.03, abs(p[:, 0]))
-            out[:, 1] = -(p[:, 1] - (yb + (yf - yb) * 0.5)) * w
-        else:  # lengan
-            for s in (1.0, -1.0):
-                a, e = lm["sh"] * [s, 1, 1], lm["el"] * [s, 1, 1]
-                axis = (e - a) / np.linalg.norm(e - a)
-                along = (p - a) @ axis
-                u = along / np.linalg.norm(e - a)
-                w = bump(u, [(-0.25, 0), (0.52, 1), (1.0, 0.45), (1.75, 0)]) * arm * (side == s)
-                out -= (p - a - along[:, None] * axis) * w[:, None]
-        return out
+    # ----- measuring -----
+    def section(self, k, p, n, u, v, mask, src=None):
+        b = src or self.body[k]
+        e = b["e"][mask[b["e"]].all(1)]
+        d = (b["v"] - p) @ n
+        a, c = d[e[:, 0]], d[e[:, 1]]
+        cut = a * c < 0
+        t = (a[cut] / (a[cut] - c[cut]))[:, None]
+        q = b["v"][e[cut, 0]] * (1 - t) + b["v"][e[cut, 1]] * t - p
+        return np.c_[q @ u, q @ v]
 
-    # ---------- tape measure ----------
-    def tape(self, zone):
-        """Plane and mask of a zone's tape line: point, normal, two in-plane axes, vertex mask."""
-        lm, x, up = self.lm, np.array([1.0, 0, 0]), np.array([0, 0, 1.0])
-        y = np.array([0, 1.0, 0])
-        if zone == "lengan":  # drawn on the body's left arm, square to the arm
-            a, e = lm["sh"], lm["el"]
-            n = (e - a) / np.linalg.norm(e - a)
+    def tape(self, zone, k, src=None):
+        """Plane and mask of a zone's tape line."""
+        b = src or self.body[k]
+        lm, x, y, up = self.lm[k], np.array([1.0, 0, 0]), np.array([0, 1.0, 0]), np.array([0, 0, 1.0])
+        if zone == "lengan":
+            n = lm["el"] - lm["sh"]
+            p = lm["sh"] + n * (0.55 if src is None or not self.female else 0.92)
+            n = n / np.linalg.norm(n)
             u = np.cross(y, n)
             u /= np.linalg.norm(u)
-            return a + (e - a) * 0.52, n, u, np.cross(n, u), (self.arm > 0.35) & (self.basis[:, 0] > 0)
+            return p, n, u, np.cross(n, u), (b["arm"] > 0.6) & (b["v"][:, 0] > 0)
         if zone == "peha":
-            return np.array([lm["hp"][0], 0, self.thigh_z]), up, x, y, (self.arm < 0.5) & (self.basis[:, 0] > 0.0)
-        h = {"dada": lm["chest"], "pinggang": lm["waist"], "pinggul": lm["hip"]}[zone]
-        return np.array([0, 0, float(h)]), up, x, y, self.arm < 0.5
+            z = lm["hp"][2] + (lm["kn"][2] - lm["hp"][2]) * 0.38
+            return np.array([lm["hp"][0], 0, z]), up, x, y, (b["arm"] < 0.5) & (b["v"][:, 0] > 0)
+        h = float(lm[{"dada": "chest", "pinggang": "waist", "pinggul": "hip"}[zone]])
+        return np.array([0, 0, h]), up, x, y, b["arm"] < 0.5
 
-    def outline(self, zone, verts):
-        p, n, u, v, mask = self.tape(zone)
-        if zone == "lengan":  # ride along with the shoulder
-            near = mask & (abs((self.basis - p) @ n) < 0.02)
-            p = p + (verts[near] - self.basis[near]).mean(0) * [1, 1, 0]
-        e = self.edges[mask[self.edges].all(1)]
-        d = (verts - p) @ n
-        a, b = d[e[:, 0]], d[e[:, 1]]
-        cut = a * b < 0
-        t = (a[cut] / (a[cut] - b[cut]))[:, None]
-        q = verts[e[cut, 0]] * (1 - t) + verts[e[cut, 1]] * t - p
-        return hull(np.c_[q @ u, q @ v]), p
-
-    def girth(self, zone, verts):
-        h, _ = self.outline(zone, verts)
+    def girth(self, zone, k):
+        h = hull(self.section(k, *self.tape(zone, k)))
         return float(np.linalg.norm(h - np.roll(h, 1, 0), axis=1).sum() * 100)
 
-    def solve(self):
-        """Scale every zone so shape key 1.0 = FULL_LOSS_CM on the tape."""
-        self.move, self.start = {}, {z: self.girth(z, self.basis) for z in ZONES}
-        for zone in ZONES:
-            f = self.field(zone, self.basis, self.arm)
-            lo, hi = 0.0, 0.6
-            for _ in range(40):
-                mid = (lo + hi) / 2
-                if self.start[zone] - self.girth(zone, self.basis + f * mid) < FULL_LOSS_CM[zone]:
-                    lo = mid
-                else:
-                    hi = mid
-            self.move[zone] = f * lo
+    # ----- clothes -----
+    def around(self, k, heights, legs=False, arms=0.5):
+        """Convex outline of the trunk (or the left leg) at each height, and its middle line."""
+        b, x, y, up = self.body[k], np.array([1.0, 0, 0]), np.array([0, 1.0, 0]), np.array([0, 0, 1.0])
+        lm = self.lm[k]
+        mask = b["arm"] < arms
+        if legs:
+            mask = mask & (b["v"][:, 0] > -0.004)
+            zs, xs = [lm["an"][2], lm["kn"][2], lm["hp"][2]], [lm["an"][0], lm["kn"][0], lm["hp"][0]]
+            ys = [lm["an"][1] + 0.02, lm["kn"][1] + 0.015, lm["hp"][1]]
+            mid = np.c_[np.interp(heights, zs, xs), np.interp(heights, zs, ys), heights]
+        else:
+            ys = []
+            for z in heights:
+                s = self.section(k, np.array([0, 0, z]), up, x, y, mask)
+                ys.append((s[:, 1].max() + s[:, 1].min()) / 2)
+            ys = np.convolve(np.pad(ys, 4, mode="edge"), np.ones(9) / 9, "valid")
+            mid = np.c_[np.zeros(len(heights)), ys, heights]
+        return np.array([hull_radius(self.section(k, c, up, x, y, mask)) for c in mid]), mid
 
-    # ---------- rings ----------
-    def ring_points(self, zone, verts):
-        """The tape line as evenly turned points, a few mm off the body."""
-        h, p = self.outline(zone, verts)
-        _, _, u, v, _ = self.tape(zone)
-        c = (h.max(0) + h.min(0)) / 2
-        nxt, pts = np.roll(h, -1, 0), []
-        for i in range(RING_POINTS):
-            a = 2 * math.pi * i / RING_POINTS
-            r = np.array([math.cos(a), math.sin(a)])
-            s = nxt - h
-            den = r[0] * s[:, 1] - r[1] * s[:, 0]
-            den = np.where(abs(den) < 1e-12, 1e-12, den)
-            q = h - c
-            dist = (q[:, 0] * s[:, 1] - q[:, 1] * s[:, 0]) / den
-            k = (q[:, 0] * r[1] - q[:, 1] * r[0]) / den
-            ok = (dist > 0) & (k >= -1e-6) & (k <= 1 + 1e-6)
-            pts.append(c + r * (dist[ok].max() + RING_OFFSET))
-        pts = np.array(pts)
-        for _ in range(2):
-            pts = pts * 0.5 + (np.roll(pts, 1, 0) + np.roll(pts, -1, 0)) * 0.25
-        return p + pts[:, :1] * u + pts[:, 1:] * v
+    def make_top(self):
+        """Shirt: the upper body let out, then hanging free from the chest down to the hem."""
+        lm = self.lm[0]
+        cage, co = self.cage, self.cage.pos[0]
+        crotch = lm["hp"][2] - 0.085
+        cut_z, hem = crotch + 0.07, crotch - (0.24 if self.female else 0.05)
+        along = self.arm_position(co, 0)
+        sleeve = 1.93 if self.female else 0.80
+        neck = lm["ne"][2] + (0.02 if self.female else 0.005)
+        trunk = (cage.arm < 0.5) & (co[:, 2] > cut_z) & (co[:, 2] < neck + 0.25 * co[:, 1])
+        keep = trunk | ((cage.arm >= 0.5) & (along < sleeve))
+        top = Patch.cut(np.array(cage.faces), cage.pos, cage.arm, keep)
+        loops = top.edge_loops()
+        for k in (0, 1):
+            lm, p = self.lm[k], top.pos[k]
+            a = top.arm
+            pit = lm["sh"][2] - 0.10
+            heights = np.linspace(pit + 0.05, hem, 42)
+            table, mid = self.around(k, heights)
+            # taut from chest to seat, so the shirt hangs straight and does not hug the waist
+            table = table * (0.25 if self.female else 0.55) + self.taut(table, heights) * (0.75 if self.female else 0.45)
+            table = drape(table + 0.018, heights, 0.04 if self.female else 0.12)
+            flare = smoothstep(lm["waist"], hem, heights)[:, None] * (0.022 if self.female else 0.020)
+            table = soften(table + flare, 6)
+            self.hang = getattr(self, "hang", {})
+            self.hang[k] = (table, heights, mid)
+            ease = 0.012 + 0.012 * smoothstep(0.2, 1.4, self.arm_position(p, k)) * (a > 0.5)
+            let_out = p + top.normals(k) * ease[:, None]
+            c = np.c_[np.zeros(len(p)), np.interp(p[:, 2], heights[::-1], mid[::-1, 1])]
+            d = p[:, :2] - c
+            ang = np.arctan2(d[:, 1], d[:, 0]) % (2 * math.pi)
+            r = look_up(table, heights, p[:, 2], ang)
+            hanging = np.c_[c + r[:, None] * np.c_[np.cos(ang), np.sin(ang)], p[:, 2]]
+            w = (smoothstep(pit + 0.05, pit - 0.05, p[:, 2]) * smoothstep(0.55, 0.05, a))[:, None]
+            top.pos[k] = let_out * (1 - w) + hanging * w
+        top.smooth(5 if self.female else 4, 0.25 + 0.75 * top.border_free())
+        for loop in loops:
+            z = top.pos[0][loop, 2].mean()
+            if top.arm[loop].mean() > 0.5:  # cuff
+                self.trim_cuff(top, loop, sleeve)
+            elif z < self.lm[0]["waist"]:  # hem
+                rows = []
+                for h in np.linspace(cut_z, hem, 7)[1:].tolist() + ["in"]:
+                    rows.append([self.hem_row(top, loop, k, cut_z, hem, h) for k in (0, 1)])
+                for k in (0, 1):
+                    top.pos[k][loop] = self.hem_row(top, loop, k, cut_z, hem, cut_z)
+                top.grow(loop, rows)
+            else:  # collar
+                for k in (0, 1):
+                    q = top.pos[k][loop]
+                    for _ in range(25):
+                        q = q * 0.4 + (np.roll(q, 1, 0) + np.roll(q, -1, 0)) * 0.3
+                    top.pos[k][loop] = top.pos[k][loop].mean(0) + (q - q.mean(0)) * 1.06
+                rows = [[top.pos[k][loop] + [0, 0, 0.004] for k in (0, 1)], [self.shrink(top.pos[k][loop], 0.93) + [0, 0, 0.003] for k in (0, 1)]]
+                top.grow(loop, rows)
+        self.top = top
 
-    def ring_mesh(self, zone, verts):
-        _, n, *_ = self.tape(zone)
-        line = self.ring_points(zone, verts)
-        tangent = np.roll(line, -1, 0) - np.roll(line, 1, 0)
-        out = np.cross(tangent, n)
-        out /= np.linalg.norm(out, axis=1)[:, None]
-        a = np.arange(RING_SIDES) * 2 * math.pi / RING_SIDES
-        tube = line[:, None] + RING_RADIUS * (np.cos(a)[None, :, None] * out[:, None] + np.sin(a)[None, :, None] * n)
-        return tube.reshape(-1, 3)
+    @staticmethod
+    def shrink(p, f):
+        c = p.mean(0)
+        return c + (p - c) * f
 
-    def build(self, body_mat, ring_mat):
-        self.solve()
-        add_keys(self.obj, self.basis, {z: self.basis + self.move[z] for z in ZONES})
-        self.obj.data.materials.clear()
-        self.obj.data.materials.append(body_mat)
-        idx = np.arange(RING_POINTS * RING_SIDES).reshape(RING_POINTS, RING_SIDES)
-        quads = np.stack([idx, np.roll(idx, -1, 0), np.roll(np.roll(idx, -1, 0), -1, 1), np.roll(idx, -1, 1)], -1).reshape(-1, 4)
-        self.rings = {}
-        for zone in ZONES:
-            base = self.ring_mesh(zone, self.basis)
-            me = bpy.data.meshes.new(f"Ring_{zone}")
-            me.from_pydata(base.tolist(), [], quads.tolist())
-            me.shade_smooth()
-            me.materials.append(ring_mat)
-            obj = bpy.data.objects.new(f"Ring_{zone}", me)
-            bpy.context.scene.collection.objects.link(obj)
-            add_keys(obj, base, {z: self.ring_mesh(zone, self.basis + self.move[z]) for z in ZONES})
-            self.rings[zone] = obj
+    def hem_row(self, top, loop, k, cut_z, hem, h):
+        table, heights, mid = self.hang[k]
+        inside = h == "in"
+        z = hem if inside else h
+        p = top.pos[0][loop]  # same angles in both sizes, so the cloth does not twist
+        a0 = np.arctan2(p[:, 1] - np.interp(cut_z, self.hang[0][1][::-1], self.hang[0][2][::-1, 1]), p[:, 0]) % (2 * math.pi)
+        r = look_up(table, heights, np.full(len(loop), z), a0) - (0.02 if inside else 0)
+        y = np.interp(z, heights[::-1], mid[::-1, 1])
+        return np.c_[r * np.cos(a0), y + r * np.sin(a0), np.full(len(loop), z + (0.008 if inside else 0))]
+
+    def arm_position(self, p, k):
+        """0 at the shoulder, 1 at the elbow, 2 at the wrist. Large negative away from the arms."""
+        lm = self.lm[k]
+        s = np.where(p[:, 0] >= 0, 1.0, -1.0)[:, None] * [1, 0, 0] + [0, 1, 1]
+        q = p * np.where(s == 0, 1, s)
+        up, low = lm["el"] - lm["sh"], lm["wr"] - lm["el"]
+        a = (q - lm["sh"]) @ up / (up @ up)
+        b = (q - lm["el"]) @ low / (low @ low)
+        t = np.where(a < 1, np.minimum(a, 1), 1 + np.maximum(b, 0))
+        return np.where(abs(p[:, 0]) > 0.6 * lm["sh"][0], t, -9)
+
+    def trim_cuff(self, patch, loop, at):
+        rows = [[], [], []]
+        for k in (0, 1):
+            lm, p = self.lm[k], patch.pos[k]
+            side = np.sign(p[loop, 0].mean())
+            m = np.array([side, 1, 1])
+            a, b = (lm["el"], lm["wr"]) if at > 1 else (lm["sh"], lm["el"])
+            a, b = a * m, b * m
+            axis = (b - a) / np.linalg.norm(b - a)
+            c = a + (b - a) * (at - (1 if at > 1 else 0))
+            q = p[loop] - c
+            flat = q - np.outer(q @ axis, axis)
+            wide = flat / np.linalg.norm(flat, axis=1)[:, None]
+            mean = np.linalg.norm(flat, axis=1).mean()
+            r = (np.linalg.norm(flat, axis=1)[:, None] * 0.4 + mean * 0.6) + (0.002 if at > 1 else 0.007)
+            patch.pos[k][loop] = c + wide * r
+            rows[0].append(c + wide * r + axis * 0.012)
+            rows[1].append(c + wide * (r - 0.006) + axis * 0.013)
+            rows[2].append(c + wide * (r - 0.016) - axis * 0.02)
+        patch.grow(loop, rows)
+
+    def make_pants(self):
+        lm = self.lm[0]
+        cage, co = self.cage, self.cage.pos[0]
+        crotch, cuff = lm["hp"][2] - 0.085, 0.045
+        keep = (cage.arm < 0.4) & (co[:, 2] < crotch + (0.0 if self.female else 0.05)) & (co[:, 2] > cuff + 0.02)
+        pants = Patch.cut(np.array(cage.faces), cage.pos, cage.arm * 0, keep)
+        loops = pants.edge_loops()
+        hang = {}
+        for k in (0, 1):
+            p = pants.pos[k]
+            heights = np.linspace(crotch - 0.01, cuff, 46)
+            table, mid = self.around(k, heights, legs=True)
+            ease = 0.002 + 0.014 * smoothstep(crotch - 0.05, crotch - 0.20, heights)[:, None]  # slim where the shirt covers it
+            table = soften(drape(table + ease, heights, 0.085), 6)
+            hang[k] = (table, heights, mid)
+            let_out = p + pants.normals(k) * -0.010
+            side = np.where(p[:, 0] >= 0, 1.0, -1.0)
+            c = np.c_[np.interp(p[:, 2], heights[::-1], mid[::-1, 0]), np.interp(p[:, 2], heights[::-1], mid[::-1, 1])]
+            d = np.c_[p[:, 0] * side, p[:, 1]] - c
+            ang = np.arctan2(d[:, 1], d[:, 0]) % (2 * math.pi)
+            r = look_up(table, heights, p[:, 2], ang)
+            x = np.maximum(c[:, 0] + r * np.cos(ang), 0.004)
+            hanging = np.c_[x * side, c[:, 1] + r * np.sin(ang), p[:, 2]]
+            w = smoothstep(crotch - 0.01, crotch - 0.09, p[:, 2])[:, None]
+            pants.pos[k] = let_out * (1 - w) + hanging * w
+        pants.smooth(3, pants.border_free())
+        for loop in loops:
+            if pants.pos[0][loop, 2].mean() > 0.4:
+                continue
+            side = np.sign(pants.pos[0][loop, 0].mean())
+            rows = [[], [], []]
+            c0 = hang[0][2][-1]
+            ang = np.arctan2(pants.pos[0][loop, 1] - c0[1], pants.pos[0][loop, 0] * side - c0[0]) % (2 * math.pi)
+            for k in (0, 1):
+                table, heights, mid = hang[k]
+                for row, (z, inwards) in enumerate(((cuff + 0.008, 0), (cuff, 0), (cuff + 0.006, 0.014))):
+                    r = look_up(table, heights, np.full(len(loop), cuff), ang) - inwards
+                    rows[row].append(np.c_[np.maximum(mid[-1, 0] + r * np.cos(ang), 0.004) * side, mid[-1, 1] + r * np.sin(ang), np.full(len(loop), z)])
+            pants.grow(loop, rows)
+        self.pants = pants
+
+    def make_shoes(self):
+        cage, co = self.cage, self.cage.pos[0]
+        shoes = Patch.cut(np.array(cage.faces), cage.pos, cage.arm * 0, (co[:, 2] < 0.125) & (cage.arm < 0.4))
+        for k in (0, 1):
+            shoes.pos[k] = shoes.pos[k] + shoes.normals(k) * 0.006
+        shoes.smooth(12)
+        for k in (0, 1):
+            p = shoes.pos[k] + shoes.normals(k) * 0.011
+            for side in (1, -1):  # trainers are longer and wider than the foot
+                on = np.sign(p[:, 0]) == side
+                heel = np.array([p[on, 0].mean(), p[on, 1].max(), 0])
+                p[on] = heel + (p[on] - heel) * [1.30, 1.10, 1.30]
+            p[:, 2] = np.maximum(p[:, 2], 0.0)
+            shoes.pos[k] = p
+        self.shoes = shoes
+
+    def make_skin(self):
+        cage, co = self.cage, self.cage.pos[0]
+        along = self.arm_position(co, 0)
+        shown, cuff = (1.20, 1.93) if self.female else (0.40, 0.80)  # from inside the sleeve
+        skin = Patch.cut(np.array(cage.faces), cage.pos, cage.arm, (cage.arm > 0.5) & (along > shown) & (along < 2.06))
+        for k in (0, 1):  # thinner inside the sleeve, so it never shows through
+            inside = smoothstep(cuff + 0.02, cuff - 0.25, self.arm_position(skin.pos[k], k))
+            skin.pos[k] = skin.pos[k] - skin.normals(k) * 0.012 * inside[:, None]
+        for side in (1, -1):
+            loops = [q for q in skin.edge_loops() if np.sign(skin.pos[0][q, 0].mean()) == side]
+            self.add_hand(skin, max(loops, key=lambda q: -skin.pos[0][q, 2].mean()), side)
+        self.skin = skin
+
+    def add_hand(self, skin, loop, side):
+        """A plain hand, fingers together, hanging from the wrist, and a thumb."""
+        steps = ((0.012, 0.024, 0.020), (0.035, 0.032, 0.018), (0.062, 0.038, 0.017), (0.092, 0.038, 0.015), (0.122, 0.033, 0.013),
+                 (0.146, 0.026, 0.011), (0.161, 0.016, 0.008), (0.167, 0.005, 0.003))
+        rows, thumbs = [[] for _ in steps], []
+        m, size = np.array([side, 1, 1]), 0.92 if self.female else 1.06
+        for k in (0, 1):
+            el, wr = self.lm[k]["el"] * m, self.lm[k]["wr"] * m
+            fore = (wr - el) / np.linalg.norm(wr - el)
+            down = fore * 0.55 + np.array([0, 0, -0.45])
+            down /= np.linalg.norm(down)
+            wide = np.array([0, 1.0, 0]) - down * down[1]
+            wide /= np.linalg.norm(wide)
+            flat = np.cross(down, wide)
+            p = skin.pos[k][loop]
+            c = p.mean(0)
+            if k == 0:
+                d = p - c
+                turn = np.arctan2(d @ flat, d @ wide)
+            for row, (at, w, t) in zip(rows, steps):
+                row.append(c + down * at * size + np.outer(np.cos(turn), wide) * w * size + np.outer(np.sin(turn), flat) * t * 1.35 * size)
+            along = down * 0.86 - wide * 0.50  # the thumb points forward
+            u = np.cross(along, flat)
+            root = c + (down * 0.036 - wide * 0.020) * size
+            ring = np.arange(8) * 2 * math.pi / 8
+            thumbs.append(np.concatenate([root + along * at * size + (np.outer(np.cos(ring), u) + np.outer(np.sin(ring), flat)) * r * size
+                                          for at, r in ((0, 0.013), (0.022, 0.0135), (0.044, 0.012), (0.058, 0.009), (0.064, 0.002))]))
+        last = skin.grow(loop, rows)
+        base = len(skin.arm)
+        skin.pos = [np.r_[skin.pos[k], thumbs[k]] for k in (0, 1)]
+        skin.arm = np.r_[skin.arm, np.ones(40)]
+        faces = self.grid_faces(5, 8) + base
+        skin.faces += (faces if side > 0 else faces[:, ::-1]).tolist()
+
+    # ----- head, and the tudung or hair around it -----
+    def soft_radius(self, k, dirs, off=0.0):
+        """Distance from the middle of the head to its surface, evened out over about 5 degrees."""
+        d = self.body[k]["v"][self.body[k]["v"][:, 2] > self.lm[k]["ne"][2] + 0.02] - self.middles[k]
+        dist = np.linalg.norm(d, axis=1)
+        w = np.exp(((d / dist[:, None]) @ dirs.T - 1) * 200)
+        return (w * dist[:, None]).sum(0) / w.sum(0) + off
+
+    def dome(self, k, ang, tilts, offs):
+        """Rows of points around the head. tilts: 90 degrees is the crown, 0 is level."""
+        rows = []
+        for tilt, off in zip(tilts, offs):
+            e = math.radians(tilt)
+            dirs = np.c_[np.cos(e) * np.cos(ang), np.cos(e) * np.sin(ang), np.full(len(ang), math.sin(e))]
+            r = self.soft_radius(k, dirs, off)
+            rows.append(self.middles[k] + dirs * (r.mean() if tilt == 90 else r[:, None]))
+        return rows
+
+    @staticmethod
+    def grid_faces(rows, turn):
+        idx = np.arange(rows * turn).reshape(rows, turn)
+        return np.stack([idx[:-1], idx[1:], np.roll(idx[1:], -1, 1), np.roll(idx[:-1], -1, 1)], -1).reshape(-1, 4)
+
+    def lay_on_head(self, k, p, lift):
+        d = p - self.middles[k]
+        d /= np.linalg.norm(d, axis=1)[:, None]
+        return self.middles[k] + d * self.soft_radius(k, d, lift)[:, None]
+
+    def make_head(self):
+        turn = 40
+        ang = np.arange(turn) * 2 * math.pi / turn
+        x, y, up = np.array([1.0, 0, 0]), np.array([0, 1.0, 0]), np.array([0, 0, 1.0])
+        self.middles = [self.head_middle(self.cage.pos[k], self.lm[k]["ne"]) for k in (0, 1)]
+        grids = []
+        for k in (0, 1):
+            tilts = [90, 78, 66, 54, 42, 30, 18, 6, -6, -18, -29, -39, -47]
+            rows = self.dome(k, ang, tilts, [0] * len(tilts))
+            ne, b = self.lm[k]["ne"], self.body[k]
+            jaw = rows[-1][:, 2].min()
+            wide = (0.047 if self.female else 0.055) * (1.08 if k == 0 else 1)
+            for h, r in ((jaw - 0.006, wide), (ne[2] + 0.02, wide), (ne[2] - 0.02, wide * 1.04), (ne[2] - 0.06, wide * 1.05)):
+                c = np.array([0, ne[1] - 0.014 + 0.05 * (ne[2] + 0.02 - h), h])
+                rows.append(c + r * np.c_[np.cos(ang), np.sin(ang), ang * 0])
+            grids.append(np.concatenate(rows))
+        n = len(grids[0])
+        head = weld_pole(Patch(self.grid_faces(n // turn, turn), *grids, np.zeros(n)), turn)
+        head.smooth(2, head.border_free())
+        self.head = head
+        if self.female:
+            return
+        n, m = 12, 6  # ears: small flattened balls
+        t, e = np.meshgrid(np.arange(n) * 2 * math.pi / n, np.linspace(math.pi / 2, -math.pi / 2, m + 1))
+        ball = np.stack([np.cos(e) * np.cos(t), np.cos(e) * np.sin(t), np.sin(e)], -1).reshape(-1, 3)
+        for side in (1, -1):
+            faces, base = self.grid_faces(m + 1, n), len(head.arm)
+            for k in (0, 1):
+                d = np.array([[side * 0.97, 0.12, -0.16]])
+                c = self.middles[k] + d[0] / np.linalg.norm(d) * self.soft_radius(k, d / np.linalg.norm(d), 0.004)[0]
+                head.pos[k] = np.r_[head.pos[k], c + ball * [0.011, 0.020, 0.032]]
+            head.faces += (faces + base).tolist()
+            head.arm = np.r_[head.arm, np.zeros(len(ball))]
+
+    def make_head_cover(self):
+        turn, rows_up = 60, 12
+        rows_down = 20 if self.female else 8
+        ang = np.arange(turn) * 2 * math.pi / turn
+        back = 0.5 + 0.5 * np.sin(ang)  # 1 at the back, 0 at the front
+        middles, grids = self.middles, []
+        for k in (0, 1):
+            lm, b, m = self.lm[k], self.body[k], self.middles[k]
+            off = 0.011 if self.female else 0.010
+            tilts = [90 * (1 - i / rows_up) for i in range(rows_up + 1)]
+            pts = self.dome(k, ang, tilts, [off] * len(tilts))
+            if self.female:
+                hem = lm["chest"] - 0.075 + 0.055 * abs(np.cos(ang)) ** 2 + 0.01 * back
+                heights = np.linspace(m[2], (lm["chest"] - 0.08), 34)
+                x, y, up = np.array([1.0, 0, 0]), np.array([0, 1.0, 0]), np.array([0, 0, 1.0])
+                mid_y = np.interp(heights, [lm["ne"][2] - 0.05, m[2]], [self.hang[k][2][0, 1], m[1]])
+                upper = (b["arm"] < 0.5) | (self.arm_position(b["v"], k) < 1.0)
+                body = np.array([hull_radius(self.section(k, np.array([0, yy, h]), up, x, y, upper), turn) for h, yy in zip(heights, mid_y)])
+                body[0] = np.linalg.norm(pts[-1][:, :2] - m[:2], axis=1) - off
+                tent = self.taut(body, heights)
+                table = soften(drape(body * 0.45 + tent * 0.55 + 0.026 * smoothstep(m[2], lm["ne"][2] - 0.06, heights)[:, None] + off, heights, 0.10), 3)
+                for i in range(1, rows_down + 1):
+                    h = m[2] + (hem - m[2]) * i / rows_down
+                    r = look_up(table, heights, h, ang)
+                    pts.append(np.c_[r * np.cos(ang), np.interp(h, heights[::-1], mid_y[::-1]) + r * np.sin(ang), h])
+                last = pts[-1]
+                pts.append(np.c_[last[:, 0] * 0.95, last[:, 1] * 0.95, last[:, 2] + 0.006])
+            else:
+                tilts = [-48 * i / rows_down for i in range(1, rows_down + 1)]
+                pts += self.dome(k, ang, tilts, [off * (1 - 0.8 * i / rows_down) for i in range(1, rows_down + 1)])
+            grids.append(np.array(pts))
+        g0 = grids[0]
+        rows = len(g0)
+        rel = g0 - middles[0]
+        if self.female:  # an egg: hairline to under the chin
+            up = rel[..., 2] > -0.02
+            level = (rel[..., 0] / 0.068) ** 2 + ((rel[..., 2] + 0.02) / np.where(up, 0.076, 0.092)) ** 2 - 1
+        else:  # open face with short sides
+            side = abs(rel[..., 0])
+            level = np.maximum((-0.060 + rel[..., 2] - 0.012 * (side / 0.07) ** 2) / 0.05, (rel[..., 1] - 0.005 + 0.55 * np.clip(rel[..., 2] - 0.01, 0, 1)) / 0.05)
+        level = np.where(rel[..., 1] < 0.03, level, 1.0)
+        # pull the nearest grid points onto the opening's edge, then drop the faces inside it
+        flat = [g.reshape(-1, 3).copy() for g in grids]
+        lev = level.ravel()
+        idx = np.arange(rows * turn).reshape(rows, turn)
+        best = {}
+        pairs = [(idx[i, j], idx[i, (j + 1) % turn]) for i in range(rows) for j in range(turn)] + [(idx[i, j], idx[i + 1, j]) for i in range(rows - 1) for j in range(turn)]
+        for a, b in pairs:
+            if lev[a] * lev[b] < 0:
+                t = lev[a] / (lev[a] - lev[b])
+                near, far, s = (a, b, t) if t < 0.5 else (b, a, 1 - t)
+                if near not in best or s < best[near][1]:
+                    best[near] = (far, s)
+        snapped = [f.copy() for f in flat]
+        for near, (far, s) in best.items():
+            for k in (0, 1):
+                snapped[k][near] = flat[k][near] * (1 - s) + flat[k][far] * s
+            lev[near] = 0
+        faces = []
+        for i in range(rows - 1):
+            for j in range(turn):
+                f = [idx[i, j], idx[i + 1, j], idx[i + 1, (j + 1) % turn], idx[i, (j + 1) % turn]]
+                if min(lev[f]) >= -1e-9 and max(lev[f]) > 1e-9:
+                    faces.append(f)
+        faces = np.array(faces)
+        used = np.zeros(rows * turn, bool)
+        used[faces] = True
+        cover = Patch.cut(faces, snapped, np.zeros(rows * turn), used)
+        cover = weld_pole(cover, turn)
+        cover.smooth(3, cover.border_free())
+        for loop in cover.edge_loops():
+            p = cover.pos[0][loop]
+            if self.female and p[:, 2].mean() < self.lm[0]["ne"][2]:
+                continue
+            # even out the edge, then roll it in towards the skin
+            for k in (0, 1):
+                q = cover.pos[k][loop]
+                for _ in range(6):
+                    q = q * 0.4 + (np.roll(q, 1, 0) + np.roll(q, -1, 0)) * 0.3
+                cover.pos[k][loop] = self.lay_on_head(k, q, 0.009)
+            cover.smooth(5, cover.border_free() * (cover.pos[0][:, 2] > self.lm[0]["ne"][2] - 0.02))
+            rows_in = [[self.lay_on_head(k, cover.pos[k][loop], lift) for k in (0, 1)] for lift in (0.004, -0.006)]
+            cover.grow(loop, rows_in)
+        self.cover = cover
+
+    @staticmethod
+    def taut(body, heights):
+        """Cloth pulled straight over hollows: the upper hull of each profile, top to hem."""
+        out = body.copy()
+        for j in range(body.shape[1]):
+            pts = []
+            for z, r in zip(-heights, body[:, j]):
+                while len(pts) > 1 and (pts[-1][1] - pts[-2][1]) * (z - pts[-2][0]) <= (r - pts[-2][1]) * (pts[-1][0] - pts[-2][0]):
+                    pts.pop()
+                pts.append((z, r))
+            zs, rs = zip(*pts)
+            out[:, j] = np.interp(-heights, zs, rs)
+        return out
+
+    def make_face(self):
+        """Two eyes and a small smile, laid on the head."""
+        verts, faces = [[], []], []
+        def blob(cx, cz, rx, rz, n=14):
+            base = len(verts[0])
+            ring = [(cx, cz)] + [(cx + rx * f * math.cos(t), cz + rz * f * math.sin(t)) for f in (0.6, 1.0) for t in np.arange(n) * 2 * math.pi / n]
+            for k in (0, 1):
+                verts[k] += [self.on_face(k, x, z, 0.0022 if i < n + 1 else -0.001) for i, (x, z) in enumerate(ring)]
+            for i in range(n):
+                j = (i + 1) % n
+                faces.append([base, base + 1 + i, base + 1 + j])
+                faces.append([base + 1 + i, base + 1 + n + i, base + 1 + n + j, base + 1 + j])
+        def stroke(points, w):
+            base = len(verts[0])
+            for k in (0, 1):
+                for i, (x, z) in enumerate(points):
+                    t = i / (len(points) - 1)
+                    h = w * math.sqrt(max(1 - (2 * t - 1) ** 4, 0.05))
+                    for s, lift in ((-1, -0.001), (0, 0.002), (1, -0.001)):
+                        verts[k].append(self.on_face(k, x, z + s * h, lift))
+            for i in range(len(points) - 1):
+                for s in (0, 1):
+                    a = base + i * 3 + s
+                    faces.append([a, a + 3, a + 4, a + 1])
+        for s in (1, -1):
+            blob(s * 0.031, -0.004, 0.0056, 0.0080)
+            stroke([(s * (0.021 + 0.021 * t), 0.024 + 0.005 * math.sin(math.pi * (0.2 + 0.6 * t))) for t in np.linspace(0, 1, 7)][::s], 0.0016)
+        stroke([(0.019 * t, -0.048 + 0.0075 * t * t) for t in np.linspace(-1, 1, 11)], 0.0021)
+        self.face = Patch(faces, verts[0], verts[1], np.zeros(len(verts[0])))
+
+    def on_face(self, k, x, z, lift):
+        """A point on the front of the head, at x and z from its middle."""
+        y = -0.08
+        for _ in range(8):
+            d = np.array([[x, y, z]])
+            size = np.linalg.norm(d)
+            r = self.soft_radius(k, d / size)[0] + lift
+            y = -math.sqrt(max(r * r - x * x - z * z, 1e-6))
+        return self.middles[k] + [x, y, z]
+
+    # ----- which zone moves which part -----
+    def split(self, patch_start, patch_slim, arm):
+        """Share the way from heavy to slim between the five zones. The five shares add up exactly."""
+        lm, p, move = self.lm[0], patch_start, patch_slim - patch_start
+        z, a = p[:, 2], smoothstep(0.05, 0.95, arm)[:, None]
+        side = np.where(p[:, 0] >= 0, 1.0, -1.0)[:, None]
+        shoulder = (self.lm[1]["sh"] - self.lm[0]["sh"]) * np.c_[side, np.ones((len(p), 2))]
+        thigh = lm["hp"][2] + (lm["kn"][2] - lm["hp"][2]) * 0.38
+        chest, waist, hip = (float(lm[n]) for n in ("chest", "waist", "hip"))
+        up = smoothstep(waist, chest, z)
+        mid = np.where(z > waist, 1 - up, smoothstep(hip, waist, z))
+        low = np.where(z > hip, np.where(z > waist, 0, 1 - smoothstep(hip, waist, z)), smoothstep(thigh, hip, z))
+        leg = np.where(z > hip, 0, 1 - smoothstep(thigh, hip, z))
+        trunk = lambda w: move * w[:, None] * (1 - a)
+        return {"dada": trunk(up) + shoulder * a, "lengan": (move - shoulder) * a, "pinggang": trunk(mid), "pinggul": trunk(low), "peha": trunk(leg)}
+
+    # ----- tape rings over the clothes -----
+    def make_ring(self, zone):
+        lines = []
+        for k in (0, 1):
+            co, _, edges = subdivide(self.top, k)
+            src = {"v": co, "e": edges, "arm": subdivide_value(self.top)}
+            p, n, u, v, mask = self.tape(zone, k, src)
+            s = self.section(k, p, n, u, v, mask, src)
+            c = (s.max(0) + s.min(0)) / 2
+            r = hull_radius(s - c, 56) + 0.004
+            a = np.arange(56) * 2 * math.pi / 56
+            line = c + r[:, None] * np.c_[np.cos(a), np.sin(a)]
+            line = p + line[:, :1] * u + line[:, 1:] * v
+            t = np.roll(line, -1, 0) - np.roll(line, 1, 0)
+            out = np.cross(t, n)
+            out /= np.linalg.norm(out, axis=1)[:, None]
+            # a flat measuring tape, 14 mm wide
+            lines.append(np.stack([line - n * 0.007 - out * 0.003, line - n * 0.007 + out * 0.001, line + n * 0.007 + out * 0.001, line + n * 0.007 - out * 0.003], 1).reshape(-1, 3))
+        i = np.arange(56 * 4).reshape(56, 4)
+        j = np.roll(i, -1, 0)
+        faces = np.stack([i, j, np.roll(j, -1, 1), np.roll(i, -1, 1)], -1)[:, :3].reshape(-1, 4)
+        return Patch(faces, lines[0], lines[1], np.full(224, 1.0 if zone == "lengan" else 0.0))
+
+    # ----- put it together -----
+    def build(self, face=False):
+        self.make_top()
+        self.make_pants()
+        self.make_shoes()
+        self.make_skin()
+        self.make_head()
+        self.make_head_cover()
+        parts = {"Skin": self.skin, "Head": self.head, "Top": self.top, "Pants": self.pants, "Shoes": self.shoes, "Tudung" if self.female else "Hair": self.cover}
+        self.make_face()
+        parts["Face"] = self.face
+        self.objects = {}
+        for name, patch in parts.items():
+            fine = name not in ("Face", "Tudung", "Hair")
+            self.objects[name] = self.add_object(name, patch, fine, material(name, COLOURS[self.sex]["Skin" if name == "Head" else name]))
+        tape = material("Tape", YELLOW, glow=True)
+        for zone in ("pinggang", "lengan"):
+            self.objects[f"Ring_{zone}"] = self.add_object(f"Ring_{zone}", self.make_ring(zone), False, tape)
+
+    def add_object(self, name, patch, fine, mat):
+        if fine:
+            (a, faces, _), (b, _, _) = subdivide(patch, 0), subdivide(patch, 1)
+            arm = subdivide_value(patch)
+        else:
+            a, b, faces, arm = patch.pos[0], patch.pos[1], patch.faces, patch.arm
+        me = bpy.data.meshes.new(name)
+        me.from_pydata(np.asarray(a).tolist(), [], [list(map(int, f)) for f in faces])
+        me.shade_smooth()
+        me.materials.append(mat)
+        obj = bpy.data.objects.new(name, me)
+        bpy.context.scene.collection.objects.link(obj)
+        obj.shape_key_add(name="Basis", from_mix=False)
+        for zone, move in self.split(np.asarray(a), np.asarray(b), arm).items():
+            key = obj.shape_key_add(name=f"morph_{zone}", from_mix=False)
+            key.slider_min, key.slider_max, key.value = -0.5, 1.0, 0.0
+            key.data.foreach_set("co", (np.asarray(a) + np.where(abs(move) < 1e-6, 0, move)).astype("f4").ravel())
+        return obj
 
     def report(self):
-        tris = lambda o: sum(len(f.vertices) - 2 for f in o.data.polygons)
-        everything = self.basis + sum(self.move.values())
-        print(f"[{self.sex}] body {tris(self.obj)} tris, rings {sum(tris(o) for o in self.rings.values())} tris")
+        tris = {n: sum(len(f.vertices) - 2 for f in o.data.polygons) for n, o in self.objects.items()}
+        print(f"[{self.sex}] {sum(tris.values())} triangles: {tris}")
         for z in ZONES:
-            print(f"  {z:9s} start {self.start[z]:6.1f} cm   key 1.0 {self.girth(z, self.basis + self.move[z]) - self.start[z]:+6.2f} cm"
-                  f"   all keys 1.0 {self.girth(z, everything) - self.start[z]:+6.2f} cm")
+            print(f"  {z:9s} {self.start_cm[z]:6.1f} -> {self.slim_cm[z]:6.1f} cm   key 1.0 = {self.start_cm[z] - self.slim_cm[z]:.1f} cm")
 
 
-def add_keys(obj, base, shapes):
-    obj.shape_key_add(name="Basis", from_mix=False)
-    for zone, co in shapes.items():
-        key = obj.shape_key_add(name=f"morph_{zone}", from_mix=False)
-        key.slider_min, key.slider_max, key.value = -0.5, 1.0, 0.0
-        moved = np.where(abs(co - base) < 1e-6, base, co)
-        key.data.foreach_set("co", moved.astype("f4").ravel())
+# ---------- Blender side ----------
+def subdivide(patch, k):
+    """One round of Catmull-Clark: points, faces, edges."""
+    me = bpy.data.meshes.new("tmp")
+    me.from_pydata(patch.pos[k].tolist(), [], [list(map(int, f)) for f in patch.faces])
+    return _subdivided(me)
 
 
-# ---------- materials and export ----------
-def materials():
-    body = bpy.data.materials.new("Body_Charcoal")
-    ring = bpy.data.materials.new("Ring_Yellow")
-    for m in (body, ring):
-        m.use_backface_culling = True
-        if not m.node_tree:  # Blender 4.x
-            m.use_nodes = True
-    shader = lambda m: next(n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
-    b, r = shader(body), shader(ring)
-    b.inputs["Base Color"].default_value = linear(CHARCOAL)
-    b.inputs["Roughness"].default_value = 0.65
-    b.inputs["Metallic"].default_value = 0.15
-    r.inputs["Base Color"].default_value = linear("#000000")
-    r.inputs["Roughness"].default_value = 1.0
-    r.inputs["Emission Color"].default_value = linear(YELLOW)
-    r.inputs["Emission Strength"].default_value = 1.0
-    return body, ring
+def _subdivided(me):
+    obj = bpy.data.objects.new("tmp", me)
+    bpy.context.scene.collection.objects.link(obj)
+    mod = obj.modifiers.new("Subdivision", "SUBSURF")
+    mod.levels = mod.render_levels = 1
+    fine = bpy.data.meshes.new_from_object(obj.evaluated_get(bpy.context.evaluated_depsgraph_get()))
+    co = np.empty(len(fine.vertices) * 3, "f4")
+    fine.vertices.foreach_get("co", co)
+    ed = np.empty(len(fine.edges) * 2, "i4")
+    fine.edges.foreach_get("vertices", ed)
+    faces = [list(f.vertices) for f in fine.polygons]
+    bpy.data.objects.remove(obj)
+    bpy.data.meshes.remove(fine)
+    bpy.data.meshes.remove(me)
+    return co.reshape(-1, 3).astype(float), faces, ed.reshape(-1, 2)
 
 
-def export(path):
+def subdivide_value(patch):
+    """Carry the arm weight through the same subdivision, as the height of a flat copy."""
+    me = bpy.data.meshes.new("tmp")
+    p = np.c_[patch.pos[0][:, :2] * 0, patch.arm]
+    me.from_pydata(p.tolist(), [], [list(map(int, f)) for f in patch.faces])
+    return _subdivided(me)[0][:, 2]
+
+
+def weld_pole(patch, turn):
+    """The first row of the head cover is one point, repeated: join it."""
+    top = patch.pos[0][:, 2].max()
+    pole = np.where(abs(patch.pos[0][:, 2] - top) < 1e-7)[0]
+    if len(pole) < 2:
+        return patch
+    first, new, index = pole[0], [], np.arange(len(patch.arm))
+    index[pole] = first
+    for f in patch.faces:
+        g = [int(index[v]) for v in f]
+        g = [v for i, v in enumerate(g) if v != g[i - 1]]
+        if len(set(g)) > 2:
+            new.append(g)
+    used = np.unique([v for f in new for v in f])
+    back = np.full(len(patch.arm), -1)
+    back[used] = np.arange(len(used))
+    return Patch([[int(back[v]) for v in f] for f in new], patch.pos[0][used], patch.pos[1][used], patch.arm[used])
+
+
+def material(name, colour, glow=False):
+    m = bpy.data.materials.new(name)
+    m.use_backface_culling = False
+    if not m.node_tree:  # Blender 4.x
+        m.use_nodes = True
+    s = next(n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+    s.inputs["Base Color"].default_value = linear(colour)
+    s.inputs["Roughness"].default_value = 0.85
+    s.inputs["Metallic"].default_value = 0.0
+    if glow:
+        s.inputs["Emission Color"].default_value = linear(colour)
+        s.inputs["Emission Strength"].default_value = 0.6
+    return m
+
+
+def export(path, draco):
     bpy.ops.export_scene.gltf(
         filepath=path, export_format="GLB", export_yup=True, export_apply=False,
         export_animations=False, export_skins=False, export_cameras=False, export_lights=False,
         export_texcoords=False, export_normals=True,
         export_morph=True, export_morph_normal=False, export_morph_tangent=False,
         export_try_sparse_sk=True,
-        export_draco_mesh_compression_enable=True, export_draco_mesh_compression_level=6,
+        export_draco_mesh_compression_enable=draco, export_draco_mesh_compression_level=6,
         export_draco_position_quantization=14, export_draco_normal_quantization=10,
     )
 
 
-def check(path):
+def check(path, draco):
     """Read the file back and stop with an error if Draco or a shape key went missing."""
     with open(path, "rb") as f:
         head = f.read(20)
         gltf = json.loads(f.read(int.from_bytes(head[12:16], "little")))
     names = [f"morph_{z}" for z in ZONES]
-    if "KHR_draco_mesh_compression" not in gltf.get("extensionsUsed", []):
+    if draco and "KHR_draco_mesh_compression" not in gltf.get("extensionsUsed", []):
         raise SystemExit(f"{path}: Draco is missing from this Blender build, use the version from blender.org")
     for mesh in gltf["meshes"]:
         if mesh.get("extras", {}).get("targetNames") != names or any(len(p.get("targets", [])) != 5 for p in mesh["primitives"]):
             raise SystemExit(f"{path}: shape keys missing on {mesh['name']}")
-    print(f"  checked: {len(gltf['meshes'])} meshes, 5 shape keys each, Draco on")
+    print(f"  checked: {len(gltf['meshes'])} meshes, 5 shape keys each, Draco {'on' if draco else 'off'}")
 
 
 def main():
     args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     here = os.path.dirname(os.path.abspath(__file__)) if "__file__" in globals() else os.getcwd()
     out = os.path.abspath(args[args.index("--out") + 1]) if "--out" in args else here
+    draco = "--no-draco" not in args
     os.makedirs(out, exist_ok=True)
     for sex in ("female", "male"):
         bpy.ops.wm.read_factory_settings(use_empty=True)
         avatar = Avatar(sex, BASE[sex])
-        avatar.build(*materials())
+        avatar.build()
         avatar.report()
         path = os.path.join(out, f"avatar_{sex}.glb")
-        export(path)
+        export(path, draco)
         print(f"  saved {path} ({os.path.getsize(path) / 1024:.0f} KB)")
-        check(path)
+        check(path, draco)
 
 
-# ---------- base meshes: MakeHuman 1.6k-point bodies, CC0 1.0 ----------
+# ---------- base bodies: MakeHuman 1.6k-point bodies, CC0 1.0 ----------
 # v = points (0.1 mm steps), f = quads, arm = how much each point belongs to an arm,
 # lm = joints and tape heights in metres (x to the body's left, y to the back, z up)
 BASE = {
     "female": {
-        "lm": {
-            "sh": [0.1608, -0.0208, 1.2474],
-            "el": [0.2426, -0.0251, 1.0311],
-            "hp": [0.0955, -0.0156, 0.8151],
-            "kn": [0.1057, -0.0482, 0.455],
-            "ne": [0.0, 0.0024, 1.3357],
-            "chest": 1.148,
-            "waist": 0.9448,
-            "hip": 0.8064,
-        },
-        "v": """
-c-rk*2Xs|cy8ib$_ofj-LP%)RLI>#(N{E8gP(;c|Xo7$UQUxL^Ep*h-9F(GrU<4x4q<09tO6V;>LXZ+jXlb{c{k`vITx*<p&sno(&CFZxEpyjd_nv#s+56xB|NY<h?VI`L0DV?%wd_V$V-JqvWm%+c
-vPZ}305w;wlV@0rL`2JBoKmIbBF`SXf^1Xa<<c-j2_X505)scgfXYAq{O2Qis4AgSOkAiW*HBE_^BbU?<RA-2a0LV80`B7)9%8F_OJB*x02G&oQcA{23%SKBO5E57e@RnzIe?vbiZxgzH_%m5u?55A
-5bW{<nedevRyG2~!sk++GyjBCRFGYa%>^e;qM7W)tMVgSNWARBKy;H1YAw#{KgblZNn5Edy`(7OF_|;?%VRW_OjMEEs3(_j8!w;{B@daOG}Mw;7|ALWknJ4l5Vk?oRlaZJN_}K2X2=LBEen|qKaS}{
-E&Uh;jiYEO%dJ|{RK)Ppdt|bFudgDBIsH_gqBgS^AUkEXRMc^piXrNRyu!J?bUJ6v#WN&xv>ZIbR}#XEoW*KPk$w8A@)A?hk;D~_;oO}hiIF~Jb~oWF*Z&>P;YW#P-tJ?pyvgtGGmbc^pvLQ1G%y}8
-6PCVfHfJs?=omSHST#~^Nj2vETjK!wTaVOsON=+%XA#DEmSLv3-x{qK>C#>$bQjsH(p_cbYkNf;*NtSJEXL2wPdlY`Fed3cR+4RzbTs>-l<F#roMJ2LE@QjoI<8{O2i7P0L)F*%!Wm%Ok1_5gvfRkB
-R;hC6rmpG)wOxCw=eoQaX=qeMEP6>DX@kZnZu}re^-Q#5##$qoRp_Zo=|`;9+j1RS@v$ov?bT{2pw{D(go#2QOqVxgfutZo3d#fTyZ9b&@!1?J84abTj3pl15CNH}OYF81FL_n$QeReM1JZGZ_!qT@
-7(Bw)&p3s8Y6E^^)h{4at-^I?dM|dUGpHeziP$%Ym-ccQU1TE$$y&T8Zv6zIL_|3$EWWZF!R(9*Qk(U($qx8P14bFbS&Q)b=XiiyxWU(TVjzm>S&ty%Z7b??+%V$4lq4gBd9KE}3h*fq-I46D!t9?w
-2_XI_5lK&x2aDLxLvxN9LR{v;CihWP`Q-PjMnU#kaduBr*}`Kxj~+x?HAZofD>=(gNj#48ILTuP*IS5e;J|YpvGM|i8GR08b+G3g>=-vL;tn#<h;igHZ>f09vvfvMgsWCuNd`_ZVjJVhgq!2kU=%sX
-W^X;^QI|Q-CDNV5ZWcOQ{p1cuE$N6wke+U@ZurYmIji4tO*H!(m-JItH~e6Q$$j}!cCkw@NQA6&SG6zJyVXKnjM)oU6G%;SWW6NoL8>BqGnjQXr4jG`#EOvfn2p{>afx6g!Hli00lcqova@O^U+INn
-N?UD=b2wq`lFF)&S1!I`U%f>%+{0-Z!#-`vDnv^)<2yZ7MoKgJ0!!s8&RcU>?Pk(jGUY3bBq9y9L`LzO09j+j$_8n|`{wY@uUXMc#MM1b)+Ia6&Dp@->BT!USfSGhurF0}rG@&FR(d&(nWL?bjCs-;
-vve!?o6Gb>wO5AdC7ivhY**3NRMz~A^%<(mc2`3jH%&{J^|Lre&f9~&<kUQ@REy=YHI?ynlnb(%)k`Nj+FM&yD{NB>iQF=hW%QP5u7P-o)wm+7WULfm6+cBk)PwxZp9?YWWvY&DZ@8>=R!eC@^bApM
-v{ZfAy`yzkqGmAjo<Mvx(09n6gQbY=iEENLZGRrYg89o>ThQT`Pa0*UxZH#%54psQ#(6v;dw)-^zmCfCfLZk+rf$Pe{8{;`yi$%mP)5p<B`lQUx>oSHWkmc5q~Q~GXc)T-?19%L3#GJ+deDab@}~4e
-MOnxBI*_p=xt<_)QZB|Do;8~?0ymk}x*Rzftr?k}9T!gaZy|~JBeS}f?DCp?%|73vyGb4O1NFm=9jxn0Jd{4vmO#!|M2@jvt}@0mtWG(ykim{C%3PI_b2!LYda@g%I8vmvBWkPg{S8(okM$Uj&)HYQ
-@_S_^yyToJA}_2aoVy><c^IN|R7*@jcU47dGru3OACss(&(Q`wa6^riNnB-f-4F*kd!Q=HZY(4fIGP_>=N&4FjXCQflku9WqMc-oP;yha%;DTWQkM)V${fEgRhWU^QcF6KMcc4CaahCeiZhO}NY*n{
-temonF%zbG$-ST1Oje(fU1RkEgyAwX|CZHUmKh;B$`HNLtV8w+l>zdxySXt}HBh0>d*tgDI@Fd5hZ>%DO&Y1=cprnMBr~*48!AJls?tVn*AQ%WuaGpo4nyqXerTq;s@odr&)mg~acZ_+VGOlDcQuze
-=DX-;`5Qg;ZCR_UsAwIf@^m3}Q!lU#xgxQ$lAW<tPRV`i4``x3mTk=00rE*UR_Qbq!fJg(&(dCI+RDgQ-2>TFyJ~a-pnsTvjqL2Q(u3SlEbk@hF5i-c{EQ0J&+~{QE_V_Gh3P?*>?Wfn!iCf5A)U!W
-_1FzU4StQdjo|7U$Qj*P>ay-NBwhEEO3ZZ&X{+ne8C@f4Hxe;h$-wKWEKBKHzJyH$QHk#`mP~eNzkIexrUS?!^4hY;Pmz@$an{FtK7d^jCKdUrL}$01_~}Bobda?@&2euL`)PCukC^AnoGY78DI)w3
-RVb4^^pxu}Wh${0NCh$T9o>G8`H0B$CF2*DhdM9c?HN>r0_?U(I>in=qIj$(!Y?z5m${NU{8XDqBOc*A-sO6qksG|pirx}SHS%bJA7k}q-+8lVZ1OTSGnfkG;9Q~Xz#=>gWh9TeYH%gN^oiMgDnLA1
-6u?<Lj;jE>E0D)e%(*YI?nU(a%LZdPN^{hoy<+8wn&7--WnmENsCe6C_X?}J3b3t}?#3+?$9r@J<)j9+KFUmW4py!7F!g}hJE^DB2aG`%R8ULx4R&V+>uTXR?;d9yK~4EkzO(M*2qVd0Y(H5_=Be`R
-tqVFAE9HSUjGgp<4UN{grsEyH^eaV)n^&cT)W;ll>K;}h0hg`bY7!RU0EWsSGC@sa46A(r-=Q$xp^IrRTEC0={N_2{G-A;iM|s~E-Z_vJtxjB(P~>2;<Y?c{?46ao)8jbm%X8--JsNv;e+AV~8oTEj
-v#j^AOFmM&CCfcPP17x~NWIJ1*C9$L7?W7-dPWRYs<6EwPD!}?m>Ev2d2vmR>84xC3UaHD^wNV-#F)gGHlqeQvVx&R$QGl6-YxC)FrqgV{?>PxX#1L1dLj-UpZ<X?mxHX2@eAi?IH&1(L}xL%OZVYR
-?1o4=VrVUETu`Ra)o!DzM-n?DY}bi^H+2oUETa&Px{M^kdtPo?zl%BhyiezeTr|#DZk=VPvN@-lt(^%z2i-~5I_??fvC~iK6#cq<tmexC9j)e|BKlJ$yo^m~fKl{@(d2uRxGPVdd_<&`Ar7Ci+Ns2s
-7bD$aX0W?`;PF^5s2wwi^*|!zCVpW5+$HYzyZy<nC8<k69Eps^wVWbSOA+%K?1~(!Oo051{`7NK*ah#gP8aDbY{YR<?p}J4eRJ^!ULs;k^X?GpP9Tx(!_Ph(<2t#epsbaZbPe(JqU+@cy3n)ageJ_-
-U8?+PJy{x1SLTyV9!MRGN1_ZOCjG^wMq!7fScN!KXJfh5fwR9*hp>Wsh4V6xs<jO7a!q0Ckada}+eIH%O?5z&<tJ~eXthbf6{tF?cs0}Qt7@vUDqH#^MY>w=NEzIr5^iUuUPFwUi#Rob{jiU?_=Eb0
-5hlqe(wsY|hN`xd=6!8dniZiVjp5AJdsY`SLNcu>x-&YuOH!fctLEgjgWe;!OB*NCBt^ffe6Zfws%J4XU7c0!{wj~?{v5T`Y<7i%et(eb9KG{kSs}yN!&{6Wt$1D9K7k%~5Z3BvdC}yuQ4(XsS?T5+
-_bK}+IqYabFBNY-cV$~gxrezT3F3#Dsts<dH8{atz<%x=(zu6kSrg?m?k=<CA}iEK(iyc=pTlB#BAc)uPt`(ctz+<}R98b$9#`CLS>twO{RQ$8G1AfOhhpT5!E#<kqb+Q%!R+(zh@!9A5u3?l73B&s
-x(|KiAdmg{n2djy9FxoWy@&;i+;f(@^xOITd<)}we;Qx+>GBVgX@90ax}s|mw<gb<)8l&lSSxaTGorAO3?s+;lP!zW3kGp55yW#P`l8CjY6tRIC?lv$rfo;3aGPklLHCnJWNsy|*ySE^SCv;@CR#na
-;%fX{g;6=+*@OBr8~#+3+WZv6@rtsOXA?ga>C;N_Rg{kB9-s5)_#xzZCp`NVgK<@)URL9ZBiM8GiQk6YSA#tAjEITkQ+0T)2KA~UdnjDI`TmGXk;iUv^RC-G4`6;nIr1?^T$5-1bW24T-DNc3Juesq
-6_X0(%Q3T=&4R@AeXh&_&u;@Ryw6n_JhJnZ#bjK!*{x4`-GQN4B*DaLZyBea7zys$UJmyXV}|jFj=H0@)QD8MDC62IcXWBW>Ou5Oqw$t{<T{81{TbRBiB>nSG_v#vW~Bw!d5wO*og`b0rMs>zgU#wh
-eyA?XIQkO-XSkv#^j9_P!B$PWfmAilJwdu-ph_ik7owxRKp*frSztKbVhj4l$udfB!2&YLFqNnW(yfn`@+y)$34h&3HgSK{TK2Ll`&&&tdqWw=y~_ujJ4Qa@?z1mds1E&Z1a+gW9MW@Gsp;%uO|1Em
->&mdAfzrkN9+4bB*Jz9N`l{@7Z=tI+4el!SaWvNcu&XP2qnfX~7}QSfMLybTtwII+MXRke<MluPK9o+6aF4Yp!s`9e2vZ*zyYU&`!E$|=oUt46Qr=v~_1P?_bRDkS=@-Oms{9Ev%}g@gI80+755r>I
-*V(!rb!`Mbl}^&ym}hiV`yBtAf@BeKGxbQlk>1tfYVAh6y^S*!m36orwSQ>L)tz;gtAITz*T-CMzwhWOvz52}mX6qs&D4>RSc7D>47aWSgqCEmcmHpwi4zBY(UY#$e^N~<W6rPCBt~ZZhMF{0q53as
-@+Tbsx9G_&GWB2UNl$s}uk>UCJ^HWpWC+pq_w-~8cYD9<$^T_NdCYG*QBRsG2TK2qp7c_gzw1f9p2WNA7>#Y6oRRjkj(=2Bnwr!92Tdt#{#s95c<6qeI?~R{z?#|_j?GwMv#U1l2xB%@>3#a1^x#f>
-qxwQ7>ESY&bIzy6_(+Vl(E%J$4;+;cZSQP#EO5|pJn5d(vgp;vjvyad>#k@fsImH-ZlqRu)w&;J49cEWVl|?<<G(^Rn8wJ;va7FBtzID?pCD##u+uy^%0Y&a4u57aj+MNIvho1ksb#0Qd%lS!sKkA9
-ten@m)Ue~ajZsw(P{1F_=ADtk46a8z)FS#Dvg0PQKT0xNhp8DG<S6=buh@}YahKz7HbzULI}s=O<jdw5_DCGF*+RDP*<IXSasSMopModMav`}(&AGvRCFcK<)t-Cs9r)DBWY=Wzj#P4tP<J$5Q6I^5
-=I(uBXQ~R8Ddf<mRv+rjaQTv0AAn89+w!)4N}fr^Gl@|iogCnZ=hXz}dM`P4lLT?(FQuBXlfCDs`YJyvX-E4#_^3$v1_t&~kyayDFC^;jVJSSn(oM3yKxe5(#f!sCqZ`$0l#0?RYM|wd*%+fz^m~|Q
-G{ZJs7cTC`$LT=4VODZ~YJ^!oqJkc3-{ahXZbZf`tj{U0`&(md4(o<B9)ZSwvFmVis06Et;^k;%v^NH+jI2XN8psLq?!LSdGF;6<Pi?8Xc_-CLwL;b7D~;K!X`c)~y^*|N%1GlurokMgp-I6T&(Hej
-JP-FDu6jIgRA@PQdX+wt{*6pG6Sbe?mOOEPDCgWYrL4QP>~q$ZbFTY%9J1GR=C!s8TZ!%+&K|ChL*6$#IzF*dtOR$AbC~N;kxu3$M>9Ria=H6Bo4T$P9cI;WE8W#<?=I>}<@pKs4R?sXZB216<n@qJ
-CAe$%)UATvPtI>dE>FQ_;;{>(tWW;yOYFsw{pR9F;_m=`#%Z-23D`g!oWN;3AgAuh_g6{8!wvG=4ZN;bll@+n)slqS;=$lg#OpN-<55s|Ah-3G(b7tqi_%S`n?%b5o^=o}9VQc{JFhp9H>nL*IL9|w
-kA)od9Xhnp)Q(!ztLfCIZA8yuI=E}(fe7xx;^iHpcK}CAu%gI&z2#G~XdlV5QZSrMHG?xoN|3(5QTkFx2k_NQpC&KYl)>~-y_kb}9KRu1zYkUCi9W=R>_*P>Wk&#QJ^#;R7c^zQqOB2}t)q-22BYLP
-y$0WsB|eu3deHVfTgnk8NI0+c(rdAbE1EzhY${Q7SxdOi`ch9C(0RT}MQ=_QTb}G_>2-+XS#A2gQq-n>%vdvdRcc8vT}DB6-Z%^~GOc0mAzr=7v2Q!4VLsa1qv>-hV2*Jzr-3=a;j4F9_1q7g(_F6?
-PruubtXh>^y_CMH9GT;cu1@tVsj6bT1kyEr$%<biN7rEg-l9(VvhI0Q)?-x40`x%PR4*^C*<cJNvv-q@HJB=Vv(!%d$wUm4HPrfZ{4P!&a-0AO!WrtM=f9P0)z8*`i6%bE%VMs-mMp>yU0SyBT21Ej
-5<+D&`(P1W@hr?^T|3EAImi)b$Py%BW{HB*l2P0uL)N2%iF!8AT5S%budht!b4)cwniVF+;K7`)`Wi{rN^0VMeLx~ToG+tYr!8M&j80BDU$>vs*WcKk+y{968&!~NQCyR+?3N>}wCC5;Am%rZu0nCn
-vNFvmA<O9vU(kz5b^+Bv1*w*J&j_Y|TqEMfbJmlnW~LLJS%_85&G5S^MT+}=n6tzE&nd_rufATRW!;kw&Q>8|s)`z8vp*kVd~W{%Um0cfnS0yxARH-{;`P;IGy8~tN&oKjQQp6)Bj@QAT|{;+Hj-~s
-e^X16iHv`hmIRsK;$N>OK;*w%P4ZCq7d@$G|9fgO*;@E-R1=$S_#0{>Pq+E}MNO(nfxKh?D|+&QbLijIlVYxv-}U7Gsh-R=PW+9Y^e&$KyPo9h$?^tut?OR9a+l<K1^lC$a@#nJ|E?*C>eqTQ!t5u#
-wH;lJx$<8jv6nj
+        "start": {
+            "lm": {
+                "sh": [0.172, -0.0207, 1.2468],
+                "el": [0.2714, -0.0251, 1.0382],
+                "hp": [0.1021, -0.014, 0.8148],
+                "kn": [0.1058, -0.0484, 0.4551],
+                "ne": [0.0, 0.0031, 1.3357],
+                "wr": [0.3172, -0.143, 0.8551],
+                "an": [0.1029, -0.0264, 0.0656],
+                "chest": 1.1475,
+                "waist": 0.9444,
+                "hip": 0.8062,
+            },
+            "v": """
+c-rk*2Xs_NmVNbqcPmRIkrBaQf<RyaB1aQU&X{O2HkdSEq6Y)UW=ZydNn>LhV@w!w#+V#T&N&DWL1YAyQ0P!~_qLcl<Jn!$nKS3i?D5%=j?~@1>Q}vR-@UJXU$Q?kZq-3YTMw*HaT0GycjJ;NW|S$b
+wy8Ukh#A<99<mD|R%2O&ff(#P=jegf9s^610Fw2mM8to^|Nhk{|4$J~K#b&*{NhElTtt3pCz+g4Leh|e-8hF~asu~o0S~ZV0;H$BL?6zoDuraM)RUXI4h@672$6J^iTjub;0y*zE_sb>@5W$>N3a}0
+240s=Iu$v^hh<Vq0(tEwO37L%Uh!Z*J=+4m2leF`-?gGoHPr?jHXUS=*wR$WNO#GP#h8dBgv%4umZ!A&2CB+A#3Pw@w2%jQL++rWG?1V0Ekfm_Y{O2hMNxGEdvJ(W<&xQ$A^rGzmUes4R)WMf&!MbC
+XfLyM1*s!qIm}L(AnVK(T#+mITr|o{xID)J`9aE>@fd}#)lsR-y$|Wf@)+sdKVE_*9Z#@OB02vQmSd9aHaArmKY1CyOQ<fJ(OOQ?<NJ)#Va8R_&Uj3dZp>^7$2xId6200Zmio*LMQ!Uch9K31I2vFZ
++M2nt5}Vc6l2aLzP3qg9;jXWp^}2r7TI$`4lFUa#9Jg2KUgkecbig|Ojuf<FyipSG3P5vHPu9r*9Ac!;N~&pq?q;!W;_N7YbaX*6)lufUy^c6<fb+KJxEkhg`?{JXDq4T%Uh6oDN8T0k#5$l)sQ?U9
+>&-be%j8ve%p1zGbI4886CH`BSd_t3>$&tbgV2E4h=Y?E*{)XW2PiI`<UBUP;XR747`*~&E*?us2|_6%qPxtM!`LA?WkpatGd2oc@Z3B`B`F|ZBZ_#d!;DoSMjOd)beGq8<vh;f1#UC4r6d(@=HMRx
+?qUTo_n4TykCmMBgtN|Jpt_0zM0yg+%0rZvM|?fOj2tJ9#^5P28ZHsy6pQ!~A~Hg9vsQdW6;P044pxt$4~9ri;jS<697m<JxS6>;#QHT95<f1JiMkX7$W9cNd$2j*jZD-P7jb5oZ(A~mjWFUj9cdg%
+V>W!OOCh>^%>E(n<lob#B?f_Vi|bzES{E3DVq7^q3x_#*e@^<4OYS0)`{W?<j&kQ@B04n-)&3PgEAP?X!t%<F8;nX4s&R!Rjy&efB#aRccX4qyAFn-O9GqM$m40U;8*O>X)%;dwFvk8l?yM0v9_uQ!
+r@j=-coW~~Q?BJ!u*AtWv(PifG0WOy>U*2vps%t-s?Bmhj^aM&_VP`4PBSOe6cdUoXrv}dx|uCo<)j&-N-^HK$SAf{qt8Qi4OaDJd|(xjip*&co}sa&q^F4ov!;Ti0}=aFcehSqv)(7M>PWyd+~Ukt
+IF36QM_XK|N#xX*IMsrfsV0TVY+=mTA+wM(4M&n?0kgOt>!giTmOLEaYThKrO(B+BGqU|y`zee?X#~lKjQ07LYsdp#=}8jrKZS+PG&Mv<sZY!%{RP@PEdA7)FV)b)R759xyg8ySNi8$OOp*a|OJ&#Z
+gRG=Gl8N?sW8ico_=M3vLiTJXn=pv=lYyVrWI3y+$w+A_cVq)G@rZei(OXm_Y*lm6T%u%z-9*ZGyC5gCa#uFU7_#XTe2UH}hgbX#{1?M}QQr5l3NWjzi#nhFP%6rgSfV@_r>3h5riqDSRg9FzvKVhl
+n%<6HGGFF6V!VrGz4O%ynn-%}vziR~>c<dqHJPgo+%1FLZ<v*5S?uj(g+`O#)(}-9*Etr>c*Ss}1S|P9{#NCR1&E;U=+`%#d4v`FAB;&cs*WG^b*VkUCXkx+K6R>s%x87pKoPDohxM0E&JAL<t+2x6
+8647uNXq23V$78v^$udWHhpX++sP_Bs6cUizk&W8G_9nXT7?Nj@K$oh5@NE4Oq3j~sz}+-TDpkWs7f(XoJ?RdBl+YstL`Kfq>=PyB~(NcDob0rWhxP=)oIsL43&{s$k+0;+(k9ZfL7TBx;mpZ)H;KG
+5aUw~FbQpl@lvd!;f&{5;wrn;LN{DszNbq!2{cu(m%F!Cxv3)&Qk?t{OeN{ZnzSWWI?DvqSH(;!KRL-`W#kaCupY7WIX~l6O$zc|BicS1KQPPT99zM8Ip|eA7&Ai6mi@Z4d?8^f&AU^Y$XYcBZ%Z@N
+7f+3?USPLxgcP#Z=xf%Ox|^epTxCXfNM&CqYmus}!rg7G?{QC`bKF5)D=|G&Hmf~og9TEZ(JqfLwNsX;9@aL`O1$S?MnzbOK`y8Fn8WQU?5u2Nc?0aFs=K*p^>nrMR*^i8PKeaCtXSigS*Ep$F~ihD
+6QxcY<4a;~e@CTDz;U@MV{~?^?OZZyJ~<<4%t>R@-pWUgUx9McLVS)Y(x1^wG=n4(*N`Dsh>9f`M5b#<RCY=)&YVq`Ws;q-J%L2@CCA@oX3CS7qN%|3WeM-Q%hk$DHu6LnVkwN>P6T5bL7nMD+~t<C
+L}W+KiR7#pnQuz6_j<rOxPZKJnHq3`T6GAOiKMAyvUFxRnYwR?AR&(?lW!GYZRYA8$NZdc(FcoY4(G1fB)e3>WhzHSGR+NkOLyT%W(08;PS$E5x2Z##^8;Azd&$ZfS>2o_H^ox@B8i$1j)X89eytL&
+=V1P;b0`0v{w~cT!xiPaWw=&Z#^5GbPRT;zGv5D<K0Kw`JmEe`#9kHd96?NnW#QVtf})iLY42^kvg0*IB?nbIg_dUH`!If*3Kw_ra5o39MKTUvt`$bV1LXy63C&W%VE$dnniG&U5+J#)qqJu??gj3W
+K31%|vrfk`G*SJXpLj>;7HXGcv(&ba<B4gGTI>VzbM8EQqGz<KWX7qN>?nUS6A-M1qA4n>sqEYyvnuz{(!=z5w)HdXdc4fki8#reX0XrLPMQ5q6&GgBWMCB$o6B0FW2L!O2d7Nc%$!n`GdoZjqNoVR
+;E{tw&Tbqtn~0gi>^lM(_W-G``f;Ykkq8W6)N4x{tfLA&;&@ZFi##`uSYFS_E@btGGZvT0nV&M+<wDw#36|269K1hP`guak7np8-uUc3`WVP2=x%5CBmc{C%tnf`%RZSTjP$Sg@EI?87+?prkC2J+Q
+D5o<97liGbqaZWyBFENc58XoMvW9}B20PaB)@Ys-HX;hGh>JYT?OCh2`AM3Z!R$)!;4|MgTyiX9Tv}l&88woMw_FYrPu8C~f1oEr&y)nd%d2*>H#<yb%1^(}XZ7#>nfFEPWm}Uk%Q+Lsuh3msiKXy6
+6vQs68PF^JOh}vbj)9djMUGlmwAZ9Lb4ydtCw8HXYN6G9$$Aai$sg1>Ic^e6OBqYXnq@kxnRp$&+1<FTji`*FScy(#J)5{I&S*ZR;uU6%CbQCS!_UFMcKa!QL?G)g6RENWpE7gV*fHK<ci?9Id$GqC
+LcA6rYI1O;1lk|TPSA^2>*Qg6vNKQjsfO{a$p{(9JYC?O4sx%*+v_Sbxpr%6XBz7}op(Ell@Ovjjqy$<o8*vCSuIPcRNvz?)=&*L^7S@qkdG7bgF0zGk~sE-v#9eA<qdpD_J3DS=}_^iVfayQ=?KXy
+ZLCGQId^}q4q>q@W2`@C&-^tyV!BjN`}A?v-cPLLGO8Jx>R{=m-d3BG@n%=8)Dktt7o=iT5tSyrks$4KKPikmv}7CguRcbq&oEQ{o*n0IcI6$^SXy{Srb#_4Llsp)qB!p@bywFgwXDI6aBtnit}XGp
+uc?7}&qP!;9qmW#ezOIS#BwuIzGU9sSK1u2R+@K+^jhv)&Pe6PE;N)5YANe$D{`p8p6iUmALNF7A{R_;J3@bKwm82eTHB+anVH#vu^%N9tZ}-bqq^@y*Cwgxe%~Hx!X3lB=k*lx0Hsu<x^H%?$_TcW
+vYLNjAAS=Ld8*r{2a&0kNw~Tuy`-<yRSr3Aw&7cGsTK5by!9u!tXs2BXr{WdTIc)vkc*r1Tr!Kj*Abkx-@-Mso~PG%8I0Q4?&*auu$l;qCZld(_G^;qD^rP@$<NeU>K`lH%N{a2F%ZJa2x84Vqb+X!
+`p<$f<h+;sO(6&0<dt;d@HD%J0M^Vwo{TP%hy5!);><_n{5|AeA(ld@Ai><DoWI)0qEW2NsYIKTsLf9VR;LO+B)|DNE|uMESLR1^pGQRSee&IHa{L{>UeD_N{Yv4X7k=*bau=KXhY_FI=yNJ}^b)N(
+SqbNf{Sst{TpTON)0=~s_N!H4YDO_R#wc9k_${6@zZZWjo|9i=SX(7n^Tp^#0s2#h{1MF)v5O4j?{594zykCoJG}_ty?0o(A^Z$R;wJf`93$cHvBPBxRZgfpsZ_R5`klzRZdRt7s_{NGMe`Jr2LGG@
+@!#u@yNACESl_X@im&u3tD+;wn<sFBudtnL#WT-|K8HPk-R=y}X`W5;%P8r?o^==&s6F28SZt<%{Hg!wx`QV89V1YawqL<j(}L&vn$pn3%1pbQw9>Z8!=1a4363%6ne3kWIMaLu%scW@wf9XV<Nr?G
+#(EPWKget%Y6$)LoZVt=sz-OZYBsSaI0H)svq$bK{iLx9V$V9=bdq^8jAxa-WT|z!F4?9VJH75aFI+QSq#fg3hrRh5j71e`#_Ne@G&A)%>&P%3!HiNABauz&*vk=)b!xC(9OF%pD&o7udaP`@*sJ~w
+mq{@t)drKO`kUDn&#d|kt6_!jJm$Kl={AzA2f+WN2*gha@sooH$iy70m>Om6plbBPBCfKPr<WyC-2R3fZ)>q0n>ce;7gcd0Y95x_Nm$HN`(*UOdzgzCCe6gMryfG4>WWJCJgbk2cK>4v(t=tv#n`?z
+Jo)(Ot;-5<?Q{o7DHA7$o!V+(N|?LeP^TwtsAHY0y}P|kRRQvAI^wi8{aHt@t8Z~j|0}fQ8P6}j4K?xb&R2TUUjHlAq`GPU3pE)b3;(PpN3B(Vr6$`{GxHZUnT~s&YySj2@jpNM+j_E;UjI^0IwSkv
+)RQ6XTK}ylzhynS!Or=?ujt8Kwg2CGlBFj@z4@)yjubbX1KoeGrqs44|1X+S%KoLE*z(BNN*Y?t^fPRzaM%4KzITMED!w>tHddM4<`JuI9oDNq%6Oh=CUDPL#B>VAn#ZcON>JC_CD6m!R<{V*XStuh
+o!&6drKg_kfwIO|!d{_1FlS6PwanG^L1U{^+Wh=0@HWrkmx<JmX<1QX_6k|JHmmXoYwjBA5#wIIduBZ*whEEI!<pxz@{sqX@vQhR_2Da4#zah%b0$NE;)rQ%l`(x3Fo)IMmNn*7>v&cz&rHPOB7RS7
+7ht>&APH-!M?Hv~7W{mVo@};;%U<7pYF7>^Ykz=RGLzAKljpW7Jc-8Af>8F@lXz!#R#+l6=Q?q`k6chhniCD%F-<4I|D8?}YhY{^BN)_HV>oY_8K!DsvdSrwWU<uH-KjG}WFERpA8fRGNiXw)oDh#>
+8L4d6cW?I(JXQXQvECy`u~CBc1I(4`)^_T3h<b;Jd`((9?;}vvqMBRSO+{Lc3^SLgyU&=!ljlCtbIF+%sdzIm#cEIW8m5|<1l3mu@$5N5C71#D#Hx#}<_-9)Mi^}((8ey|n_(5z8&Sv%ckb}4Ln92t
+Osq>UX?pA74!2I!qYz>3k#JMeeoykyyD)bntBKWLy?D7TS9NlV8*4L5NoO?xpBuMol(|{$Q_ECIs@i=ijcv}s><0ES#<#KBihF)9>sx~Hp?y<3hYnADCnQy!NGTLC46`KGym-7&rrC#$&b%n_jgoV|
+auV&UFF$(9%USOOBt-7CQ!`uYLi&JjtEY>%Pvi)@t@{hwxY9SmGsL?+*IV`s_nT&dhVN}pZSU<o{dKg@Y1-?KzEJN?@1;Dad{=zA%`H9EH`7zoyReY|Dbh3C$8)`h7S@mtsRqZ$Tn(ua<s_fHO;(=I
+eqbv5k`p|0oyIZs4ZDTa*hxGdMS%JVJE%FA@J!Z|-8SGH?wJ+j)$&Bs9kNv-QJa81WX!hQ=`~YJx{+JnlRDh3vZ+YkXeT4cK=q}biIS1hhNH2>R|2l%5SC*zzF{>FSApcjbhIP_r{M+ne92KaYbJ@v
+@IM>tEMujkyd}ys;99NtsSp2`r4o0h$_|&_ti0alGWv6e55@l^ez`fv{-})fphC1Gc1KcAUS|a~BEIu+b@onFurR5_v1*J{F>+ct&RL{8k>l!0PpL<{r;#=1WUX0_cYb0vQ{mfk?=tjnA-jn=wCP>W
+t3dWxjcJT*jFjc*T2r0;97kKD80TW_W5)7RX|h6IiNRqE6;?32zX&<3A{og~k=MGZKlZ)v>dF=CdOpP>G;_8yEm0PKu+F5%*`wXTW|ywzi}!r&ZJF=Uy`GX`N>gvYVqaC1%yH60Q<DoQVp6iPYg_=Q
+T*X}}ONF{g^$KEqGf;^vQGs55i#Y0_lNx5xZ(C|{g&)~@1G}Pjkr57(t(GCT_`e6LN_AW>g=IYR5Ki?@flpeRZ~fgFS!|Y!r<V(`(F79(4*KOJ2mVAXiS(z&{s|+cFRF9aS2CYb*g@XX`NE_D$8M4#
+E3x;>mV8zJY=12e%>hREBkQ24&;CSH8F#Zs9E4=Og_<zKT#&k$#1#g4_vt*=P;))uOl&WyV!m;DvYsw_$ZG!Qmj36XJLMqzhjjRR|9JSnWmep?h)lNf%XjQIQn4RTUglFBRk(T+1Ff9Q(`DK-4%^vL
+MzgQ{j$ObcRnLC?-t%1fgGQ(C_5EWCa=_KYHC$FcZ|A8WSxl8uBOEGau=Ry=6&6}W%*p#(OgEg)d)xKp)3lf8LZd=EO0)$2s*apR)2wgQGO&(1edk}IB{}Tx@!L=nH@lKodQ!>xf2Ss4rqr*fiF&at
+@GojoMha(c_$TN|jGX&#da}jS^{@2g1JB@J)sqgo!@u?9|COF}%Xj^sq$eUfe^Yw0sPY>+-nBDhUPfT}->WINtb_QUnzC2@Qcs53J*BI0p`G=){3q6Hmp=
 """,
+        },
+        "slim": {
+            "lm": {
+                "sh": [0.1548, -0.0209, 1.248],
+                "el": [0.2329, -0.0251, 1.0303],
+                "hp": [0.0923, -0.0167, 0.8152],
+                "kn": [0.1057, -0.0481, 0.455],
+                "ne": [-0.0, 0.0019, 1.3358],
+                "wr": [0.2617, -0.128, 0.8469],
+                "an": [0.1046, -0.0294, 0.0656],
+                "chest": 1.1485,
+                "waist": 0.9451,
+                "hip": 0.8066,
+            },
+            "v": """
+c-rlm2Xt1&w#WC(7m`3ARDp!10@Cy;pn!r3NU_jFq9`Iou3bQisDK0k8=&G9+eJjN(WHtGupkObSBeOt^w330fWSAi-|w6R3`unPuFJcYclphlbEfRsWoFNR&z$cKJx}BH6CJ6Y{Q<w-kMkKmMmy^}
+I#3(w4)1&+Eu+QB(|slXg+EKT=skYEmtXyvY~>Xya#D}$QPM$8*TcG(v`5o)r|#CDY1yR*^pGCY4D}?J^^B5EWIcWOJPBpGu7tyO{h0b^@H<4?PF<mk;j~kigj|mD+@?R0w$ru^?my{%QhHWaG+M7)
+q1p%EV|wc6$x+5fk>tqHEN;h<c$8AmavZto)DAKB5akT`??I0Y{SIlnbd|2rujordYKDHK^Yv?8k6uUN5&RB>ww)kl&dzbD4xrO6-Kalc$5vgfYtei^6kqBhT?mJOF3?%^mswTS)9okVodJh$p!T61
+B95G{o6+VNtMx5yC(vmFy^h(~N$+yx{y=#Hy6wP%Njg=h>)E>4SJiKQ6F=RR_50lQ(F4(HzLuNeSGWq=PFv|iT29`@s@-a3yW8Z~`lx$AAJ+!a)Ts3_{!`c4&+vVHvNqMjzP8TL@BPKP)NOH}ySZ+g
+-{L0wweBZB$A1jvZhwa_uW3?KQ*^N0E3ar-naC_p(sO09mcfP+lA#@aDwGY8|1z_au1oy|KEJlqt~wj*qWX;X_Oo>X)}GM(5-(NE2s2Y!$T`wSE|zm;ua1=~BuPpm;R4>TxwqUzH{H#1Pr8xrX*Zla
+)D59FjQ4Q&lzY=X?;htp)IC94DruG*<3>;(Mt>&#P$-5mDi}G~J?3h-vt4<2j%(m*x@J6ExhAf?YwbF@8(jr=zPpUp8(at16`Ja<u50Yt(BFkI6<sZNxx3C?Pwx$kXzuF6<6Kt;E|<EiT?=;++{?PN
+TtOG-#QA7O^jK6}dNh&IHQkkrJrq3|jksd2imT(Uawnrlqj4_TUFfcW+llCrXpAckk9z1}86S-rcom?ngsbMNBEObvght8Kiy`SeQcXtJM}9+kt|c9Ze<3KUBcY*-fonoIx)w5GTr^tHm87qBSUW+j
+G&Tp66_8Q|s(O^0GooB5?{cIy!^X41F_$5uDf3q<tTn)bX6_@moK+g>`f8jUk-~mmG%Y&Q&2&Tcb|hWo-t&8WE0Zp-%2o0|(n}h!(qFNoO3Ps_D%Du&LSk9-!s7ASW9-*Mpu|4XZuaciQbEp!>Nx(C
+PvRt5%F0jl6_%n>QUd&mmm``i``8=hr3iGbS&5eD)!wxwUxO|8x^8&JK-RIByWidEZgXRyNTD>ujdHWy5^R{|y1Ra?`OWSYa$DDf6~D>#ba%OS?sj;zbsh1dr|`(3aEgZL=TBqMCt6ga{#HN5Ps7to
+_#WEFcLJeHX&ZLM9DlJt;d=T-ezJeUC;HWXu50M$`3o6)m_7bJdp=0}^$3;)NV|jDLj9gSe}FmI&F<d_K5YQSenFKW*U@X}JruScX53aNcEaPRo<gDQ7~e@Y$Z=^by=9y!YRa0<CeB1<oZKQq<WnhQ
+BIdB{kp1M=W}|6f_A>V`nuaEK<S3M_d=fMrnho<}+1VlmNQET<%Ckr%S+^u9#rh;rD=LZf#)Z_D6v=wVkYcl*Hhkv8FA}6CT*~4-v2rCm6KPA5T2dEoNm57h!>Itza`@G`&?QkSD#fHYDIqIo&O;R`
+4_yg3=ck^TEI9@aG02LLW3u?gBQwx3Xo*L10<}cOCQ^<=LP<1<ld8xojaQ#9_2^4RZk#lchH??I>M){ED5Gd-T`Vc{7Y|iYv??u?q#~A-XAjgs_u?VNrE;0nhexK)=8Sl4POoV!yyM_-A+$EMLy#fp
+c{bYQXXUEX7K={j(HmhtlIX3C+=`UXL$@+mkRsPhYuPMy&397Wd}LbN?WTmC8Yvc8XI9u&rk33-lVyfHDckgBtSW`>W$ihphKaGy$|Fcy7)gzI6E%(OIMd1uH)%3Y3Yq27N-CRWa*3^AFSpHXIa9&5
+Gc{~6)7)GIWhwKj*(%ApQYOhD9j$lDcD)haDe|MXlO0-s{TwIbO)8Z0(cmuTCqXVTtIaW)DP!eY?27?QMw)Ah80TZ>F{06W-^aJqS-MF_=yIa-S<;ngvy*)>nwYawZ@0JF8*OXb)IMZ;+Xro5@&G%K
+T7TYsZ9jXP?QS38J-|LpTPmrA?PmK>?oWRv{QxNXGb$K4$UbV<+Rb*W-DJP8EA3pKGwet9Jv-gLVJF%xc8y&`>lFL89ShC3cCr1$PNV;I#{6Jc*w5_;b}GG77%|5#gvXC|2VB0i|7&O2ui?Jk?zKm3
+1}<bHagqEHi6lf0F?yx_jIoK4d=Y1Vvg_><`?1XzDG<r9Y4#ht0B*67f|01*509_V!CM=Ni732|(zeg8v)>_qh5Zzb(y0H0qz&*{$>@d1pHI(hQat<*L-8#V=G!P-)5Fm#kP)>pkt22weapjIEVW(O
+98hjS%6h22qCAHY+d_GtBW*4=?hVH*M8-VkZ+BSx0t@EaCbl-K)Y}f{L{U%=nre~cNK4z&4wSJ-`r5X~CuaBry@S)`D$W#Nu+sI20=u-39ME-~%npOhyNCxCug%YnO#~@QkV>&@H-pccp^C?!PI4Yg
+<2+c5zJnps1{ic)3rZU2nZmM_I213_S&5nG^`3p7{2{iCwqx*&A*|yw_Mi3@`=;#*#Ux4tZ4Y~`t%D6M?DO_1*8E-j4*7jMiWQ$=pR+I9$@VpPyl=<jMg8!|0dR^55zwASp~iARV$56S2Ga&l-)Bb2
+2=fMby<4WSE1H{SCe}V@E;H@S!{(5=z%;Y-O;htthyVdLw<RZsskjuxx&)A-47K`FnVla*&Qf4NB~a=-u<RFX3Gx#8klsZ2lm?l~fg2?lW3%B<ee;7cHqLZ0<<X&!8Dkch-DaLiF}Io*%oelM95j2)
+VzbWNFKy&qx!TN@Wnjz%*%U^vhIWTHGB3QD6wQ*F8Lvv^tEs*6yr-CK_?Ht6O|~ABt=D9GXYVyRD6>;%=a?OD&&1-qc%Ip7a_M&}-sIFTH^!S>mi*EaAI1`q;Pw#Ys`!W3yl3T1&N*w6r_|s2Wl|hL
++CI=U4zzww=GbQ=<@0r9msgG)^xJ$D?xKlWQg`|v{Z#*rucOtql-bCwXBGFGw!R8?j|zUdAK=f2U!ttkdpIN2mgT;%bdfT8#Mjjexid~CGK`gx@`AjM|2-o`w1M{LrZ7mJ(fLx*tT9*G7tBXe$qbec
+I14l(I@Kk%1^%2Ui)Ej@CHE7Z<GFWnYxVVY8WAE*U*Wd5Ra^Rsz5}sgh2E)SK!bkVKk5=4lh_%F#MLQ&mw$=#)*7P80`TQQBH&B%9=q=ynaFbrX{x*_6XZ1+FJt5lPEl|198a1+niy*Ts=O?(@E%Y7
+CCdMT;%!<3x_9CBsPvZyrLR0C1F`fm86`uZdx9}f(=tSc(~>!Eprq3Nq>O-Wl=LG#!ssFLIBk#f9!%|FZcz_Ocln3(;C+YO#<{L7@%>u4POb@48%j5E3cQyS;3Jf;Cbfa83-PrD^&6z4+zE$X;h2`x
+JHe+rbK8v6gcDd}X~Y?<HM~-Y@SWslqVJWY2J|(ATN6fIjm(zP9@)*LDJ|DYJGoW5hFls$bshcfvuantB}F<w7u1>~@fNrS92?Pc4O+FK+?a9;_}$33fJ1Y5w5FaCp0%zH`%<uMA}cb98NMl|h;1SH
+B9nEN4AdU}Wo{r}>kdB%uN$lVI9;pm#VZbQPVU1gdq3y+SXrYn(oY}O;W|to(^2{?d7{3J-!3PX?AJGS9G>E}2<N8&7b}9OaqPtxi8#mMwnPJ*EG1D+^(FD6{L&eH?`8%E%K%caB4b$nacFrHJ13QO
+>MT8(ofP>eJ<szT%}Ni(r(S1W`>+-rv3WF}(VbQ9C*5dCVJ<ts^=Z7OFVs0vs~Y=YJTYu7`)HC@*6GkE$poDe-YL4_o7ZuIs>r_DgJqp$r)-sBHpPzC>gfFQ8CYw66$5hP?FHszEKDY%9N`8Nd@nhn
+hWSZ6gQ~MBz;l=WyAkApOvy1DBByk?T^nU_SKZ`$vyzrlhsc)_tLAsbku$CN^JB?hDVj(&%l}i+q(T@?DrH5J#;2pnv>ef7n$I3hCi@!yp?H$<2jj_Sf5(&m;&{^g?|70GPmEND%g@qOe}7ELyanWp
+DQCu$?8vuRgPZ>m@F4h}5+(Aavl0h*9s*PLoKAbSs+=$Pfp1%w%Ou7}RYG~e7x+jnd==@)UGS0|(a_|I1-WrOH?rrA-8th;ZmxO73CVLN&2J)bPHwrA<kCy>&@?X@k*qIhnJbcrx8@xye=Ab_TBOQ-
+n~@xLB!u4&jRgNaY}4TTvDe^x-6nR|QM_U`xBpVyrjsQ2$0&lfQFdE=sC5I0Wv9=eTtF7$6LmoP>)8ocNKX@dgMA2$C_tRprBijKzRK=hO>B8VzSJe=9`@*T-L9j-@mTidF+3~@ybrVqqUT24rKdc(
+vYZRPR71`Q4dk{0aq6N`ER=EKH_7_pH$@|d!ulRYCW=G<Rd~E=0Xd1^2meKF!B-VD89~gM1#;8}(`ri%u<mlHhxQk;3#(#pa`^SqX(3AGXs;!O!gJY0av79Or3h$KiCR6VN`g66@$)(QiGDytTc9(;
+{2BHw;vMAqx|A9Cnmx9fv_QWAzn1DUV%;}7CrtD7Q`#5t4r(9jY({+u+6_b3f9caYNK^GeQg`j4_v!uQM>%&tt|RqjeO=$tp7eAFM^p6)=J_G*tAq6!=6t+P08e{|J<sZkAZ7=>ncP8d2~&GweOG-z
+@7DhCYfpQ7y-{z2rW?<@^>$?4#rXT_=|=57I1khzdTSPkyR?@+qMe|<O}juh0FAq9XY#$YKgL{lgtjvy?|@rRXu9Y>;MNC?`cvuxT`%k!fQ5H5>OORNkdXsf>BIQn&v;!O`B{I^P5PByDwpE15mr0E
+c_RVF2OfEtnLHW(r<wO2QO&vYRaMVKPu1Kgaf&AB>yN%qk=|up=i;|da2H>M2d~2FDfrWq%=nAgHB{H4PrB~Y_4+<*x>Pr^2G21U0f+DPb5?6PtNRM?Af}BaCai<Yhpc^0RCxgpU(IT+(x+v*bk}<F
+DpDq}H_J&XoZe=A7i(qqMN#>lw!K<h(!&2TJZJc2YVyQHlLu~``K!i`+zAq#LZ#rFT3q;#LU!~%h3)@t1j*!IKo06J|9iO8ItTxbR|-o(6p7D;vyvzBnmi-I|38+<?~WyZjcD?F<H?^JP1gKsG*QhS
+O^V2(KP8@+KNL^W*@q|pjwk=6@gzQvc;f!Fcp`tXcw$1dUZxTG<1r<BJju@K{{VJSjmr
+""",
+        },
         "f": """
 c-pmE34B)7l|T2s@B8v4AsY!xM0N<EY)Vm~qSH>*D%Pb+E0(%XU23%=?usp<R-jrP*Vek%rHb2#*6Q>(RuLT)1cD$tK?n)iL$)vP-qZg%?<JxwBAqGx@|}0@yUV#}Kj*$AnfQOm0a-vxt(>jD%sGG^
 fZ6EpV9!|;XgiCT+whwtqE2m7{N9iUlvS8zwPw8aSf`B>RD?Zt;$5^#5k@rP*H9f7PzwtV4o^EU(qfg6OR1Vu7+H#u0o7y2QtFN8q+%<-otTxxSivEQRXZ`><2eC*LhK&^I(9LB(K(_y^cAoT>y>oV
@@ -551,64 +1092,119 @@ Xf|PH9L*=gBcBk;DA1gOlurQAh-<+
 """,
     },
     "male": {
-        "lm": {
-            "sh": [0.2092, -0.0112, 1.3542],
-            "el": [0.2891, -0.0083, 1.1191],
-            "hp": [0.1165, 0.0211, 0.9079],
-            "kn": [0.1198, -0.0201, 0.4874],
-            "ne": [0.0, -0.0038, 1.4642],
-            "chest": 1.2515,
-            "waist": 1.0418,
-            "hip": 0.899,
-        },
-        "v": """
-c-rk*2Xs``*52pdnKTH5PG~{EPz0ofE;WFF6zL)$5I}-R2Qf&Ck0Me8i4+MPq(kUZ1*Axqp3nmZ2!Vu>keRvneE&B**Yf$+@6+|#T5m1G8es0dbIv|{e`W8<7Np=be59xtat(*z;{UHBpA?dsl3OMq
-LL5?BvP*M;c4H;)E|NPqiyN4TJt!rwij6E%OEQseYt)u@e7?R6L1Ed7V$xP7qpmzdajtM5f#ya8%40aBKQ1E;Z%7gDRiB?w62SfT^Vy?lE_=}eZ^{~3hK0JL)KO~?1q*RFkHyH8_hcF)d(Ig5BCnjs
-t8xtGrKIGN8gc}y5G<#WUoPWYRFR?LLKW`NP&!Gnt|WCO9Er$4Cr0o&9-<YaSF!-6_!))eyj_z~Pd83tKN9T%MlB3SH&sOf7)>djEt;pg1P8*f#TY5$q`R(;Wjs$Cl})lrpcKJX1V}k)ifhQhob;B_
-2v=D&AdI*ybG!}>WCzOf*%IPG3keaYyd(J~61$~^xUmSUrLy?T9%NMowbtF#0eQ_{EMG{liuA0IIsDub#{xS-9;ya*Pnl~MkZCxH)-p^F(uGxL$&Fi*1<#$c^ef0jFC$V$S(Ee<>{UVL30DzusToGH
-N^!-@SedVjIN~J5tz;^5xE#H>&T-j|2)HCw=Bf?Gc=v3*%hOJ!*voLuXNKohM=MWzXIJfUuQ59-ZGUB)R{qZH)*SS7bif5`n)2ATEYllQ4ZTXm>rJvx57RX;LS07^*5S64mshY8DUyU_=D(i|mwc+4
-q%v<CF%|DJo6*iSNWeo~MfZ_M`ZL%@8lo`?X?i_Yv#NPBJm@1QBt(rhN;6Yu@Rh`4H!GiC;*ebyqmabl9(Nfn5%P-EAtqCGHEAgwr5W*BOZw}6(p27+H{?q_f^~UYddh7(fLOZ4I1V60z9X{Mp}j0Y
-Gg*ids-Ps}Hj$HxCx{|eQxMNc+<1nDtl(xM^C2`I;0S_Py;r0nt5}iv*iJr0$X%Sm+j5pTJVC^rK}orao{YH=QS2sr0%QvwafKA_kqLj<MOIWMJ~UAuL`>g=ul&U8zQoOKoq{{WY$>i)ND_$g?_M&d
-9benXtVFy(F1f`s+(i-Iuf|t-a&I{^uf!BEOa3wtdB|d$>xS@ZB}vCqz6&BB^N<m#M6ZwdQ3DDyb57nBK9xg?kxhQoiJX#`k@)chcTs@I_o6!+_mr0r`bZG}v^Hlkn$sxb-`99mcQ-1z9$=^rmcd3R
-$8oE;ox}Lr9HXA-66yi*TO8N)GAz^U5bc=ks;Ii_C{;k!mJ#{`EL9~D&c9FDIb;#fJCzzTA0?!gc@EF<jTEu3Ac3qiRG2ifA0xytBvMA|Ti7p|`i1Ic`-(Oc?&z&ATCvuJB~H4@Yf_k)@--%6o<w1q
-JxUG07#v5ed`Nyq7!z6JBlrp@^jzsBqhyb6iqZH1m1Ml}F+y=q8lyYPNh?$(f4fLabq?*Rb2qZIm2<@6HfCRlfdQ@vqCndn)oi1Kgj&ap;W~=DHCMwV!3s2k>`S_(5l^k#fzo=kQP)_7OKJzTBHanr
-S;*#e+39KGxQ`}OU*MGVMs?YTM$(-z+~l>qdIZ`S6EGArQHmV));OE^tL;)*k0p*Tqpr0HWt|7raQ&9_6F<hEK&{;`r_>{T#5GiI`q-?V@RNVtb2s&99oLqZKM$z2HZ}6EKjrj!HN;9&!|XDS7Oeat
-d`acHMYNV6qkQ@Q;{3#2W-kS!B$gPyOxA4U%7*fh&b;4)I$D8fijr`-Ld`UZu){=F7FO<is)R-TolbndB{#4hBgx1>GU5qO6>dL6PO&hXo)jd9$jIV!4U21MaKHL|vWE1ft~Qh{vJ)N9ReGw`IH)_w
-M7m5XqNF=dzl51eK~_fDki0HOHdbfN;>kfppSZ^w-$!X_A}2A83^~ai_OhaR)oC2S9&#i=RxyI%<Vqa8jOxYgWZHL7&N#xDhuBr<fJKZX`>=d2OZ7=)FqSJk*%+Rwj9ApJ7WQO}!)#<Vj!9RZXrG-X
-Pl@JdNTfn#P)~MH=~J1Nukk6dm#(~3Nx=o?xgBfYR4(w@Yj9FIZo`9ba36D|5w;KwJ)|S`<^{qfo}5^!>*Au(9fNRB&vCqqNPg;&9gFj<+xtcmhEl2GFjak_?&=lP<)TDeR`&pPll)#_&%p%qWA&ai
-)M-|jPa=HvU^_3JCKcO!OJY3ws6<aIRIzXQ0>hZaF0w#2p(?Q%E568qzPgP)*4bY*cC6F6jjmF{HP~_06X#g#UZ$MR4%SL-82#)@`i1+687T`rYox3>R67k5T~!->RCUs!>TNVoQ`J$KqKiubYIz}C
-#7%jVPFH|Bl!xv;0T1*K)T|7u>@Zoue2#IGYm!HuRP&KjjTF-kk}>kJ1gW;HaAQgKcTz*ba9fYJFEdjWr5{zf5%1lnLO(%ws^<q1%w0Z3EO~H{sLY{$z-Btob|UsLW~;Br*cI%UK2%d!myK9R<;ftL
-iZYJ6avSxCt#+~&@5y$m{Wbj)Jtc(b$-!P|BJrA=Jxdd+WgwN?gO<c*9%^eo_CaZ^-c9=2DZUn~X5>^XwZ1YPvI4Of#(Gtx_P$DID#<vra*cGZ*Mc2T9`Z4Sm3x84WX37t!yxX{P?MhILP1`45jP<!
-H&qb0!nN)qlsK;^+sK7=d^IP#iqIh*p(xK#h<*|(Kk#*q?CXMaWSX~Qy3Yt_%0u$l<hr+c^)!7f8{egolMl&?97M01Zg!V$l|y-W*Q+k6>>GXAD{4HZ|3BmXl609QBHxSdr`%J-8=;%sVH!4B0~k#u
-xs)*!i|x}s`DB{9hZ*)NPgV1}k!tt0X3{tENfo&+B~(}Gs@lmI&q$v$da;_Qll1qPqGF_*j+Z_ByRwmr9z5$X_M?5+>mIhs)4Se5qESjh$vCY~V7HNzoq)z1OjbpuKKzuwUSPOjP#z1bxBTK*=R0VH
-rNrPJ;>l%4$@`cnLyZY~mPAWciJ%%@K&&0b`qre@hN-^rA~c+u{;5=>BaXEvNrD7pmn>$-5husV-R0P<%gb7-T(Rft>DQfDheYP&3}*Sn5&?#>TKBiv7n#-V&(%ckwoOk(sQJuFGs>vVc1bE-Q@N}@
-wGY^xqzt|47P7e0=^Yx)96LSdsJe=KA7lTy8=Z*;H<Hy9*<g=iH$70UkhR{bK1Br^IHsE6lp0U;mX-r%Yq{Y50b6lEXX3hKGWJmFY<(iErq47~aXkTk_6ZF`e*NPi0!7ZN-6}};)MXs^-T5WZm@lxy
-@jg4u&C*G?QgO(IZe&(}qXRX&1*YS3IjS2F)%%Iu0Akc6sw<IC*T{<iuIexS9S^{KXfNKv)Lbl)Z`t>hm5a=_hbVKQfE7p_7nS1VSvE$I#OwLlEj=fD9uTAXh{L?(;w46sOpgkb(bVW4xrafd79k%8
-%LpQ|F?o{-FRKH|)huLKATyPVIe49w_P*OH8|WcRs0ACC$4%@a64(`7CsNL;FZC$8bZzz=1F8Ipx*xQRkomTcG&MToj7+g}vwzrXlwvm@?X5G8P|@<Luki}!9$QCBH#NnMW{)(Q`m;u*>nm1WHD8r5
-MtE|ovC5+yRz1~BwN<56TLh{H*8B2I2dY?NbUoN>tB-JAwMQ1U9&0%Tgz;*sTwrIk2=A)*8PN<xtClj<o@ZY)1~Gs6Y^S5IJhIB^6ZS&2&wj`nE~2vfaN<d0c9zOuzbvxF%8*v-h!tj5usb^X^9f&B
-ld(q{(77F)`lh3h@ur+HbCW&e?Xu=^iLi<}%E>pb7@c1>a*FHDp8Xqhh-atTpa=NeqH2Ast83pEGgzIi(#X7M^>c(;p}ymk`-Q`-fB?r)&oez<{-O)W5*5y<_OUB1sItg-diG?xVl=kPdcBCd=T!OB
-YQ{1^ax1sQ>7MNHcN0@0#f)w8gngzd%jK@#iR$)L2$I<kek*<CbyRh9Vf{`}<#x+Fy$${@Cpw`&_3l+x^?OddkEs7M<RFHSNl~&3TVxQGR1=3MsA)I((rN`}ag}%~;~F~u0e<o@-%p`8C6I&Zn4=#N
-L80{g((D~dQ}e=z&<4a<9XYOxu{$cocV&pd0%%O+*JSTfiRuxj+Y!y->~Bi3lRC{E&v4E;;zb@>s@K`$pQS>Da>gvde3WH}RGi9Qly$p6HW%cM<=9u$!iVfKDszVl{KPGN7z25yE?qEG-X?Co<kdI0
-dp%b5J`rA;eM?17)J-@`bmV$Hc%n#|L98_7C%)s1w2d>!W=_@1(S>LHNOI^<a<3p?x!9)#zr0qE>lGwJ+hZRYSB&TI&Kr&CqJzZyeS=9)di-*l@gwKi)k;J5gg$hz0J=aH&d2BQ2H*QLQ$C!`9`js^
->|=M&$u(8J(6h1J^iCqB9C22v(`}70<5ikor~-75kyp;>C9068uS&I}r31PC5nTE;V}NHmYICNVW;C#i_;qI`i_1}JVGa~y$1z6+*pc$kt}IFBWU;L&_H>;DC$n(_6F4=GksUq>)_3+tlHcgyStsuy
-R27p|I#3QsE?rvk(w!S~rOpz=D~a|-9H-v+8Xf2stEu-x)oMLW0_<2hB5wIos10ak)n|2A5|445(WlyD$(FUm&KHdOI6H|E#BxcUz#g*(lGqo5S<1s4T|+jh;y8$_x{Z2lhU1RCPJL<(L3uUBsLPmJ
-s&aM@{Ya8@b#-0)8y>u)dl-w6%U+BY&OWYK3?_4*8hH?dQho*GgN*ys$kUv-9=x1Cy&4!q-|#iNsJG1xRO-BFtoO3_j6*h+Vf2^Y)=*=CzGpAdlUSvL$PItPaBSkVQI&H^ReZ>`!pV&J`YLt50q3p-
-zN6U1-BHDGM0aq7t0BfZ^Fd}hHS&hvN%6QMt+H4sv*<5XSmiYD>}ojV_x+=>F%zTgf7L-sTEFif_oxW}tb=%2`QP)8R80TbK@M2?<lpZh2Y$mrR@+XV)MWSLb&q8-=%stS;KcmL+#`|w<8<p62Pq)a
-{zD$}8N2Iof9D|$sg-~0At$tjzx9wLPWON7A-$!-uRLTf@Bir`|63kX>^B@_ko@T%zvUmM`+XxsT03jGuKE3#?sX31XWz*G4_sr9c>#U!_s(&NtB=N7M*@EFjwSFqM^_cA_vzZy(>{3j<&5-+QC>gO
-KymXmQ;h7c7;>Wmt2>nVnpmqERWpI^5zR=Z$xTkF9ys{#cDhbkPJb@ycsvo&%)CoSC@B*V#Gbw=BkxLHonZfX0bh{|Bk_f7)Ol5J%+Sk?`}Sl7P$8rq6)i-4gBr-giLj1TCyz#R_Yj_V7arjRXaBcQ
-i;;T$!$O!DB`vJ2L@!m}?2d3*M0B^3m7L2qAebvY(``6WK4u&q>V?Uv*n@>+O##Wt=NfQE59WMYifZ)`*Rhzs;{8^4sG81Mv7g?d3S)=LPb6%Tcuvpf<P(`lJ~fA*IYcTFr^&d4tZEtSeh8H_A4)f*
-$tSokdx)$LtsYWH-B4SpH1*UjHCzvon@&H~OAaGW?~oyK3`eP+Vf4fORE@#%%=(CI4nY_`$5CU7TB+x$+&a)GZ7<SQFvF;#otS1u<C>kQi#l3hgMCLgb(EH6?#kwORsss??apBLW*o&j{h8IvsFaz9
-wRc)a@R8lf5vy8TSM8nnUinEOonXEqQ7RSw?tR8Z#mU4u>v7K<lk{KIL2ItGCPxSQXT>61&R8IR#`ih~d5nGOgN-6aO%<aSs{nNcZPZNXSskS7QIT$n!_1m;4o|2aJF|zS<;phq$%braje(D|<m`<y
->P>2ae{v)77%tt<m5c1%gf><pHhNmiBv($U%P21fe_=}I_f{2atd*Ww(pno_+uW6T$?9+Qwm!&gY`qp7YW8w{W+!@Hcs6EsvKkhwsn2@y+b+*`&qUW0Yh}SM_C0HnRnI!=xt!U>3Jht&**t`bIMV)x
-7^oxTh}X07oO-FKr@5&?Pw@^~O9U1Z&EL`sGSm#rMJ%?^3s2Ft){|Rn**gT$zfZ&a?XR!i0`GU7o2VVJe8tE~OqKJPBtK%NJ^1A}V^icUX)IB89T^~zMCIGkh1wCuo?;;HHT3?51m54SO(Gx0k(Yaw
-#vCf=b^RFaxZ5J`u!61>&wuO7MjVjIRG<m+fuvhyr90Qz#Z|{iD?0(>WTC8)+0>&5`zk(>NwS|$ek{A}Bkb`i^OHXzntpSG9Oy}9o=%R0(QofjDaNy>8&6hDmRr1M(*=M%)<7A_IG0La`fs!ygCAwM
-oRY58zsXdm-7<>m*-kpj0cLeCciJYMxcdq{iwqq@UbUA-l5Dr3HumS;I`ouoIu-{RcW3J4>oQV*g_9D&)x+5lzGYsgF4sj5vo~hy`POmgBQn<48pysS%28Lp0fkmZ3QD`)H43|TS(U6ap5m@P*0w?y
-Z%4{<`tLmXm~L&8!*jIvw}FLJQzVLmr;Y?z%WmqN9xnZ;0L|%gEAW(D_x=vE9nU+1s!&1>F%O4Om@d7PDw2Y=A(PNSzQ#OiSQd7n?A)mh59q>sbYYc2l%Gaz6=Oe^UgUpnnaixVm9E&V{kcX8USmhP
-lzYr$=et8vF@)OUKyP-Y$9aFEOl5B}udp967|7~eqJtem`LyF!GCREleL$~5tZ_oStQh%DFGU7o)I*(WN3r9-s5j7Q#>o?0bVum@>MuI|dZSv$)Fe7e+suJkhdc>SFB(w5?>W!q&zyMZM<(4lfjS%@
-wp^5h?1gt>FYa;%xkEnq$t1I^lt*9LN_;<l)<y{xs<xhD?qt7sk$i57&k#vXU6k&FH?xo9b3W!lJpfPj2E9M2Ki#AynOMyqT0by6{agbBd>uE_KFIZ<U024klUs(B0cTK+XfXePf1E^n>GLl;NV5KY
-|Cna3!awUEW&f-Gk&fm+J4lev8T|V_<m7KSNRteI<Ai5~-S}7TQCP?SLH9U?NvWUu{^B4ZvLJoff5<~}NuA&Ekbap>e&rz>GT-@?hfHvN{-=lhk9$al{r@{iE#puB_$~jiYSgfXNQ_^?^97lS*}Tr-
-BY*XcTmQf{g4JFl4u9_)ioQ_{{mnA+i+8Mr*EzOkU&b7r#&hgb<4{?rIge+$?{5qKL56!00@|l1xhC3oIU^@?DviMZ0e1R#F#
+        "start": {
+            "lm": {
+                "sh": [0.2208, -0.0115, 1.3536],
+                "el": [0.3038, -0.0083, 1.1197],
+                "hp": [0.1208, 0.0238, 0.9078],
+                "kn": [0.1199, -0.0207, 0.4875],
+                "ne": [0.0, -0.0032, 1.4641],
+                "wr": [0.353, -0.1692, 0.9111],
+                "an": [0.1318, -0.0032, 0.0697],
+                "chest": 1.2511,
+                "waist": 1.0415,
+                "hip": 0.8988,
+            },
+            "v": """
+c-rk*2Xs|cy8ib$=O!V91PC>hgkGc?5_<1dq=QP87F3WbO{x$<Kn8~<%|Z*E&^rRsJ48AXiXjj}Amt|aoc+Bo%&g~g)~K^)=FNKREy*JHo_o*P?f=>j>k)_V;VmV^l55xnH?qie1WAZAkUTO9?~6;y
+OHOGgwsvDBd}Nu#;vDW^5)PrX6ca;yrK)7$f|FZJnITV6P!8ZUl2Ke5%2X7VCwNOlzC&+wB?2S?F6o9#NI)YgE;snwC0>$6>dH<ulY@9$_M<F1$Ua$&mAbXGQtL1V4mRQ{mLf^|$ZW|g&$-6!$S3Ey
+hQp{LuW_~Y`1A@ClH({LG1!i9`AE`Hnlm(!x8<;|&e!HR3>$-_Hx>XWATQu0Un2=EjDiyD)ROs#GEQO-Vx1C34UEKFDojkYlwznZleqdAr0AMBWlWT*Qce5gsNBUDDnR@sn-s=P`0})x;}&vAP3bG+
+&{!$`oS&w`pR2afM7E)#cuQIN2}LEhG?t1ID9f>1%1Ih4u|^7uk6cDJmF_^lt1d_(XSIAG#Z^hq3K=Rb<eAmX87n1>AM9xo<W!bUh(%}dI7Re))j$%ok9wjDdN<UzevJFZ2|4DeqBr82nr_~4r^01!
+F_aPGJ}qZtm|kEdNP7BZ9A<S^pc|%1cD07J)e<Xf)KjBG#(e#;XSh1!EJuRZGS3g@98Xu*6umd&k=a|Fbv78s)Fam}&qugwb-;3ap}OMaQPcD#Ra75Tr}Q4#tjp@h+GRxXwD%xEs>m%p8hzC%Rv`r+
+%E#ibinDf#)trW2l8F1R`FM$QI-Bk-_w*FhGLta^<8fOr!Yb^*2Ppy4MV5-C#;Zbd3_oJ9+{O*;CerpJM56Gn48>14fp>`Eygca|M92%)uDZM~K~hLEbYs4&N$h$PaRnq?8p-?GhZT8>G~6Wv?!sgZ
+D#<yNlG8XSIV6cZNkA&n(M<v*nO7INqYTdHFDLPUXjjDAMWV?fTSBCW<P)u9$fp{-`yr}w^wRPOuk&wqd4`&DAGzcuNAx28?{U5)uJJMF_u`rSi1Olw<{4#`$3#;ea>ydn{G=n#CW-I;IF7-Q{p10H
+IaYDLW|7P_q;rh)SI^p<-Ji(w;S8OKs|<dc!Y7nm;w&$?dLi~iLb(nPe@yPvpXf_KP5~L0jo;4TJ*gbW;S-rvQXIu1TTPA`NUr;HRUXdZL-bmFr#PNBuX-5g@g@1%#doezUY|7XrDc`Z^ia8O#90;W
+EB0_BtJPIO4^{Eh0vAr|Pw=^3jUTN%>9y6HI#QKTb)}!~i)a;$+SsCYIJsmIs>yU#az08*SMvhTVxySO54cAb`KfRz=OiH1FywuS(09qrMD1&|bbKVpbn9z6Dy=EkR#;j~Te5TtRV-PSVJt^IuD_NY
+IL;GGB|8gBW!0Cv4V2y3r+4sldrAd-g`@nwzBE+dVJ0Tam&9T*na%tCcm@x-_qjZy9)2B&oYjb?3YuJ1p7d&ZJ5D<vsf$K0x#&^mXkFL&MD<V~%38aVdC%UZ#~G*O8|qbF{h1M99K>T~sELx{!mHDS
+R;rI@iS-jIQKx|i(gC%pm91rvypHSq?7A}(GmY`+M@<eyM`EA=E7?Ttkk|DD*?<`A^<2bo*B#Yf_o9XfijpsN<*?jR5A{O#Eb(|dtTVsBU*?>GJZb~>zWPjvv><Vaj=%g#cf1WhyR1>xSz&b`%D=!W
+&Ulk&Q(Bt6!a*rM@goi(9-qoQ;_5P<QN00|@{zZQ>)vGQ>rzxEP_eJ!Hc^?1lRUdh#uMUfBzf@w4J3@`dJFq8j((F{R&p(MB;8IzAWwRgRA6=Xkr^fV+e0L$QP-QxF4m_L+R%4mWIY<8pS-1_u}ycB
+X{<&&x<nrdAS#EFY1z5TmJ)}`Tti(sLwAYi-g~mz)#WD2N=rF~NS^LB&aemHqOLm5*PZk!Oa6>yGLT$&Nc?A@I~8Gv^8kg7qll1BPF4C$VdJLrJ>77nJ`IQ3cAKs=fgCR@S=BKKcP3&S@lw@zA+=CM
+#yUy-E}3|ar4y&}#CFmf6LE|jnksuWRCa#qE13#m$sV+li{y9=^2;4OVVy2gn|eu8T%iWkkS=rtHx(p9lv<)I(FMBVJ>1eate%)n)Shxafu+Xa5jh$~J&c0OxT^-~{RmWUom)L{?^l+}OXsPEn${WB
+PD<<1c2RF%@z`%Ta0cmkT=fY<70gltJ%M;+hh(WBby0_>w@Sv~x$eU18Yqk|I+t_P6`>|upXn;Ze_(oVtBn1jwK`+GYU~QKm+4TWy;D;MWi+!Q<u%WG>17Vk<&1beMpe*vRDB($nxd_WQF)ce>BJLn
+!unl6aW!4O)Zwf|R@P!1Ug%q_9$3#Y^wJzsC?kS?{JMInmLXV;m!r0y%#<loO!X%Mo6DbklduMTVCyORKD9VR=90@Lr75x2km}n>mSDEzmulqY0iJmbow+WxF^L*+4v%mjUTQDj9V2?viMoe4g?*T(
++^k40s$&tdpa?lrUM^7auOm$ABayn5kEr#f2Cbro`|+wGcjU$SUeF&367L}1DiTpP8S^8ZC=P}yOHO^yy9>}~@)N5;bfqBXpPcl*LR8>v95I6&2<ChNl9@8H@Om<x=`wZM;2EVLFVPfF7TM%lGS=~I
+0{A|e<7keYOs%@dv2O7-4Vi23<`~|up0zmp3nI_W8KQ_QFMgVpPXHA-i$7N{^b3)*T!)K44)^(j=nJIBDRS;5kvWq0_;MVRPh?gJ9K|MM9gdkmw!h%2T$~{@d)j;lj+f4>ub6K7lCf)28lb8Z?3044
+YBowa`8=1*a^`1Fif0XG>pau~k5pA-Wr*r3A)a`zBYKniNZ-_lu~>a6t@S-QB5&vx##8i{6Bx}ZMlg4-wkz=*+QBi(NH7_ctWV*J5h!OJjd_@_ijbK(RI0Pxa1-G^s<i6lvzx4orM7P-L&sCY{LouI
+;i%PBceG%>u(;2QOatfjm)vOrno1+pf+xEIm!yZ(;`ax!U)PZl@-g}{%iYFM-k;3<7vR1J^L)N~xt^%$N{@QL^SOw4uM?`Jgc*^#A~RS;3-)w%*chw7(sR(+jIx8xW@@Sv&aBf?9;@L_l2c#uYON>2
+D?`y=HI`d_Jn=kF#l0V)Mn<ELl;U+MV}y)wrpRLIaDuF3)gQ8UFKyri*L+S*LVISX##Tl7EaN<uQ$^iWCsB9Elf$UXp8?*(5adn-{@XhY`Q;xEcf~wlB&ZlCT(7X=GV+SQu~^_V!~j{KqNTHLtG3X!
+-XXf)GdiIYT2rHD%5mL*xIIWM&dQT8C0HsG!MDf?st|GVp7oed++enjMVMNMujti*%+Ob{gl=$`bqcbx5yc@?qS9nVri*#VgTp-S%FI+xn5okFH#5=q=g2X{@;EZ;BIhu;mqJVkLuDk#YC<=4lTE2a
+cs8yk7kL^-)E*`Su8>oH5-pqP7%O<X8)XZzahk4Nm9@Q(3u>MoD@~{{TUlLOVs!+w^+;LlxTJ;A4d-PBQ%yeEW|Ve%%VbGYn{kBwNFKEm#hApO=)p2j&2T1DUnZy%Sf^6-HM_1_tcn{WJ-O5b<x!Sh
+Pqk3(Raw=JUBhF$zr57h`25${fFjtXM&YvRh^+MUb=a@M_-UeCl{CGay-k0vXbvW;HZsgv<ir?5r~v^^A?qXg-uBafa!#wgb`b8!x6TlHSaoBd#OrI4Giz(f@TAK^RnCq!_t^2)Q~7|3HZi3q)5c~d
+-Hy!bkw$%S%upjhIy-wzTkd#HSXE`FyOYi>H)OQ*V7D1!C1#vgbM$pDZ&gM<(53aR)Gvs`{St0IwWnG+?GL@Ds-0<1j0$LEP4N7nN0G_Y5LJtb_X7D;PWj3t)^;9U@lza<fqIsFj&RjLt&`ex+;S=>
+J@9?{#sS%<v&bOhxLnq2nK{?UO*&pyXFLw-5~>dS&B0O$i>x+8-6@=BPc%#K#clU<-JP9@50xyA86zL-eS`Y3pIyc-=8GNpSR&~N&&lD3#MX0acNcY;z43i^6VLcWW_R+8J=JZ5l7VqVu#ZgCFNx!z
+S6!^8s%Q2QS)~k7T2g9I$&1i?Dlw@RWuID$eM%W-^ioVO&`sH0R3sNdxT7<;#vFH=+3Ome=nNgA2$6Y+YrI0F#}K!-h|d$ms>M%QN_NgzoIcY7U3hOv>Si&fjauxK`tiCF--obsTF1mygjXR<V4u?a
+{CJi4s>cXpW$UmXYRb{tkR7+#cNe1aSEE1GU<cWl9Bjs9+DoSCQq=proHqye<;~B!Gf#(cmZI#Uk5gGP-(~0TL0oT7aw-qKqkt^uo@&ukGCP*M(w~~-lFV+y;c3+;x5GJBrUQAAXGz?j`O2q+mAD|M
+srMJ?@k?ZqE5_sPy~e(6`Wbt*qxL&33~!mMpQ-4KnQE1@MB2zi8ICmF-e~I?iw61$Rv6`-!9Lxn1Hs&lNH+TS$9gfb`=0#ZFpF9<<(@s<nWP^uHH32SGi5GEN%1;huV+7A)_BdcRl1=PyV<2Wn;e&T
+CsZ0Ui;SgCbYSY3EuXNzImFSss&l%JjAc69r`}~kzvC=mZaPd(Xc>ZIb}M@45GK~yGF&<^OR;NW#d>qqd-?hylgtpkleK#j@k+hQ47qvAx2RxYRx~c^9;$;?6<<4-)Ejnha$&tu93K6VO1JyyIEmAt
+>W=m^;?Y|VGsa<)JrOm%Dx@!EH%^=wq3DdzEVpngC5|XM%c{o_u@8}%XacCc-saotO>-laIuDwVL94J8{wmdYPx{)!j3xRf=WV@^io2VR+R7+vtwjivVhAdtFOiZ+1uTi1(uMjy21~rhGIL}%eAt22
+ORuj+80$?>>LPvKEaO{9U3BNSi()Igy<{e`%4ADk@ii>@eg9};%*9yeUv-dD_V4>gW>^2uI!Ge^lm77xbN}ifhwZ%b@Ar_yzv3WQJ$EFRjz-O2xQ9pP|AX%F6B?)r_RkK|K$`zAdB_*!*Yv;fkUG@&
+|LGxzwCfiha+@CUTORV6-uH)x{GalWs{HP^JtSEDeFvE!fB46*`NxU$Rz@+2a5-+BB_TP}IgG#hM!w&0jeX`7^uyme#|HYwU_7*9@UwR;MW%B+R!j8(U5kkCkGI%A-Nz`St#g&<o!hK#Ry1b02eJEV
+#{P6X_dKm;Rr2vVJD<ti<1D$$jy;1N$sO!q-OF*$nf>T>)Rq?JLpnk!_HqG4NC@@)9d@Os@Byzf|E+Np=E^3WNA<-V{jCw_L@FSX9e7<bGFYufHSX#vab1lZ`j}V>=E!^4|D7VYTM>;dU-^fPFmsHw
+wzpwF&w88LgJ@qaf%1l|L_^t#{2cM6ep3eU$s9bhG`iLkKDCT&2_g&HQv22;zvIwz;^;uPvHVqEXUK3hTh1Xu?@|S+*7;<fY?f>GV7Ww;Ovl^O5<ccosjQzO)2IB@H>~>+gu0)|J4hnJ;;2QZB*N}1
+LF%rG<}T{1-D-p$CU;y})Vp-GEkw*v>cDY5i5&E2AA6p8;iWy2hzdp+X5zRpL#@(_R4!tptg~EK!5pKCc43w|3AdelI>c&?P0oGY+$tmAWQ3ZB>>DVgx4TMaY^VOL)g$czMn!ivoy)N7y>#zt);Fr5
+eZx6`9V$=?>kDQm_nC}b8BxX!wNjmQefF$hj>&qGI%0n%p(=;|a~6w^bu#r+v5d2NDe@T`QbroJjpFK0YJqymPCG)yxc2K*rvXz(j5INyKiNig+lI)1YR`Ylb~<Uezn?k$S%I8AQCC&gqme(pfoMbP
+uIYKjws)YteGeNwZ6q?CwYR^=#r%uSmuZ*m^7eQ;#a+f;nZLfd!+qcGXZN-TxtrMK^A|VYP5<1v>q+)(a(A)Y7YNt8JVhMS-s+i}KEqyHpu6+XUS>D4zw^Yn-?D23cP4gnP}N#G>&TosGMXGZDvAo=
+CsnBC@3Z0q(2knEj1}00%Xpz?;0tD!twhynl%ead#v10AqG}QG9>u$+(xaZE9+Pn_BKda;xju}qL*yQ|FgFa7A@VW3puTK&!le&?=1Viqc+#mT<7EK9t0~>&DM#Oox%iTORx}PMFZq<(p^$>^bg8d7
+!z!}tIue<W_F|okk(Dw+x=UN944)n)Yh@0#XQ~rRzR#8gGL`(@>f9&C#>*OJnt_r}pXF#3cy9uRlfy@e>^G>>Bj{uU^fu1Yn~LV<+Mi=I`P81Q>YDk_3{DT8OJC|~H(p<GmgAsA$S(5bL;22$LKOG6
+L7I|<wzCCmdGFVJ-&`ILBfE&|W?V@P3DGV1R4=ZhD(9O?f8QXTI7T(*zi;&l-r1EuHOa)SMl2nzDc&T5=j&DWPFE5c>u(Rl0*tik={hjbn)(=?-qFaHanugAk9&%w_qBHxynJsU$Lb)9Sl2K*(i1Gu
+<(LTzs^*9lla(0=Q0scAOL~MvAeD|=l<M%3nX;jDmX1uCbEpc%<w)lFFk|lI$v2`(Gz^JE6DGfr)G&*Aw+Ou@i|prmi{cvnP0`C^#ZRA=P~0WLKBt>?pwc|lZYB?t*h<7VJpE|a@KfGDm%qb^vw2+W
+CXA9OD#x3Je55v4`;Zz^nfmc4G0jf1X325=2@@cU8QR}DBs+B^D|JO}(3T#DGE9eSsFU;Pcvmwb^lmj>r`&E-^Q4-NHmaR_h~KcJu#_^s!9K}cg%6WV=Km&{tojY=urD)jjC{vu_h28hk(-Ig;_9ZG
+<)s2UfNfZh#FrhEhk2l;o?#v^(#VMIXikhqpuWsW@kW<`i4sl!IjjdGNpI4}9u2}mv@1|uSIYwJJXW6Y^d-L8t@F>v1itUoqZ%g23PkyyXHpo%<na6caTXn=@4xIIPxSBm$1HOV{#gfk?LX=tDQNXq
+2g&Yr4*z}+IrA$HQY$r=anLiyss0Q12xdq5kGaPYOii5Z{j-A<mB^IQ|1l3qb(j8yhYWN#`-O*Wba(y3L;jz6NQ(3K9i*!9hkyK<f7sQl*~8?|J~xvWx*z&yI)|71#W#NZ4c7=#`;E=`Tjwz78$~hH
+EGs{I$2w#>$B}?<sR!qHdI!}+gzD$6lkTf=H}jvA5uO{q15z%fPjem+rwLL|dg8wTg6dy&
 """,
+        },
+        "slim": {
+            "lm": {
+                "sh": [0.1959, -0.0108, 1.3552],
+                "el": [0.2555, -0.0083, 1.1138],
+                "hp": [0.1117, 0.0167, 0.9081],
+                "kn": [0.1198, -0.0189, 0.4874],
+                "ne": [-0.0, -0.0044, 1.4642],
+                "wr": [0.2833, -0.158, 0.9038],
+                "an": [0.1318, -0.0094, 0.0697],
+                "chest": 1.2523,
+                "waist": 1.0422,
+                "hip": 0.8991,
+            },
+            "v": """
+c-rln33OLQvWKg02f~ub8bZhrmdNUpu!L0>L2*MwMR8#Ox4|Q#xU-9h2#P4Hj0@<f%u^5*8DJDe6hsjO5d{&05M&LTtO@kJ^}c&aB!mRtJ34R9oMZZQ-`mwy)z#hA_3OU>l#tR=LCQ-!&$3cQlBKfz
+Ns=TXq9jQfIZH}OtcX}CCdDNtDoc>!r6j2|wOGoM(m)dBDl{~f>m*KkNLBQlBWZG_TrV|vUW<-W$dx2lk!n(tz7psyK`PQq*~pGkSYk+LLoW`s1oaqtw&KyRg%%&l7o#kWWpT*GBcEquEHb5$$+Ibj
+R5p?+hJAIUIySYIX6Qc`o8qOtTrL+&2k9#1kh1h#J?f=2NvMSyLk*?qqa2o|$a#$BLMWl`a~M;)ToCa|F8`@-;q$~So-3W?8f3zG6nYRewv$WI(?nV@x)`Y?b>a7z#iU5CCKe`RV`Df|kQyb^#G2>D
+>1=tB_TBQNEHh7-R4>zHni_Vyo$meUwX?gtdbXn+lk3bR(_MOKDoV4=SaXkT_RhBhvDoQE@32?dyUx4D%#f;fI5NgowwKz)-agaD+bZiMkoAo7Y}44R_quy=wzhrO^z$zB{_c%2P0ewylSwlh&3H51
+T%y;?eCeuP^k-eG*I?<bvR9kRZcV1AI#SLgdTqtYbh%qDk*1PpcAG2ZBY9YEpocngk&Hnmm64`KE4n?XuZx2eeNo>+-wsXHirQ4K(WiBtZql7v&sMUY&GJ6+c6$fCL*9PxsF&ky_p-cg-WF)vz3;rO
+-cFwT7-f#<dx5t!YRQ845R|=<jH6}0cf>p9sVDXdd%gX$z1E&@FShBnm91wR+3L0qeWlo*whQ!hTgz6Z-UF_SZEJguO|?n(7Teu+wjFF^TOa;fP@7WgjIQ2jIS*<b=C!lE$^OOOWAC+t>|i_0K1w-~
+dQUVpM`je1{<aUALruf&<92|(4Vzk18$s(pd#CMcFTjQYb|~_L>|M5>y%nC$aCNX3!q?E=Z2O|~7PMSTpPg(Q+a7D0VMBeiJcRyU@ShKD5IXxIeWmS4Z9rs8Si1;|2f%wby1SsYB|7^tGo9$WB{R~O
+dN*pVk!pmt(BjMKzZI7C#Ky4JjvkxXS>E&Ba&L#%6;I93SAuTd59TeefwxI2={)(t%*Hd<>QtQ@%nil`dxBazMc3$N{V1p=$F#2ax`DctN|LF^w2W-lTEvWo?A&x>$$9LW@AOCf;Y&?{7RQd-sXu8W
+{OhP5)htb57saxtva~t0AN9CakyM+;3Z>a9lr?##**IIy9>z;*SoN%pwPjf0`m|TD2l1ZO-n;nG=U%Ke@Fm)c<Z8AQt6tNVuxC-mG3%-9oLKn3$D6XfSS$%6WXarEw^J6HG3GMwdy_4ni|5rdolHIN
+EN_YV!VL57GEKeLJ>PWl+IU^O@$ASU-mRYT(oNZ4Vo5T2PV`op*pSGx9OJDJMW~8I(j@6d94kRgs!EjUAZ>_9=S$n%_+z3n-K=2Fgc$TEY)dAdR3*NoKq)W#y{VoQ_<LQR)iIh^D}GAbJ>>7@CNZea
+*28e^(Y<<*xBa?Jx3Xh@((SB3NZC$IIG{%~C(`A!3dht%Wj5)chHG`0S`Ot={hHnVHab@78+u4z)h%fHR#)pg`Z{a9T4$mu8@_CKHtR<E%A&U{-Ayn1(Xfa1z4WB~{Xokx=-E)5`lNt<eP{<G4aX^u
+VcQ`j52E3Ol{rWpMk3E5N7^4r9LKu#_}fpqM881$8Z0`fAL&2zJzc1?bRSYa{cei-I2_H3l5-*rN9bW6mS*awjO7C;p>C0H8Pf{=Fqb#{(_dyiKjp+suF<*rW+dm6kCAul$2uQfU+U+K&#`B|!-jx)
++|F|&Hg3hrmGqv8T?6$N^@H9->M_LBhqQUnKgjT_1u4OgF3ENGYxp0#O8z>xK#S`eLEm7yzA71k1PQ_Y!8onvFLI->HpH-!a+hD)-{HUEzZrDHj%{ujlInK2`L2y$E?Dd*Yd!U}4rBcxSQ*sur~8N8
+_wI^dyg$#s(SI;l9u)KE2CIXbLBC*F@K2ekm+CB;4N}&ZH?ei9mY3yPQMS_GdfgZ7^gq!U?XDA;@8!BPs2IGX?e$UpZ+cj-@9TreWH8o@XibyMT4`f4<u<t*eU&8xv|KK4%6(D~gin-pZkG#Og5TD!
+=*RnUep$byAL}Ri34Rs7DzqfOuAl5D@+`+VV}0v;eygY@0p2($<s+FGTFUyR{Nldx#edhm?p|{<-6Hp%Tj7?vb#9g0<kr(yrhCQBhQ7jWa9gOq3fFsXiTl=Nxb1G5o9^bgg>I!=3;zbF%c;#l*Yjxk
+6zY2Bb&h-4z2L^VXWZj%q#N!YrW{QD6*MhFW+0R&+_Pv7H4Srv+-UcrdzW5Tx}mg=a+BRG_aQcnb|a8~+)Z@j-Bftyz_rkQ0N+>cB{vD3)6g=LKIgi{?jx-E0vpz%<w^Aa4gN*Y9!KYRq~CE1sEv+n
+32X0T@o0D_pnEo2KSSquW@avZf5wbVqCSJ#5~Nn4EwuO_^uH9#Uctt&_Axzv>AL#8{ic3pf0m|7Pcy?mJGk2a+OMv=<T5=w=z@3NDxHX@_m~Q1gWN&%t0wKuW-SgjSYrRV?2}#KLvi_8tH}mp##ijz
+6-1Ix*)erFUsVT3GNBz}&n6NZSK(XXsWt)J*iH=C0FEq!R)d(nO*7nTR%f-_M!AvaYIn%(bEWZ+AD!`im*akBb=T6q$Hn70Y5o=XPzyhYFtX3>bXnxh?g%Ts(Pg^>l!ut{40cTp{I&6<5`GSrgz@oc
+Zmdhx4#9)LJim5OLR)CyuLCdF`3L;gL9<}EKQUPDU+>#suD{ry?e}9pKITs)*sTcmvn#ho5u`Ka4kE%%BG4gX<YA)0Hbyst=#@<*+Cp4esEdh0i}aIx(MO}Gv?54nw&oJ|Lh3Q%NhT5-Dfenw|5iUx
+IqmdY@Nb;f)|W$VK^~XMO;Y69+5EzFl5X<JovGLS8YCaT$w$j?i4>qn0Vz2}zTnf~8{r)#CPM!31RrKOtxq|{j)Lzd7vW0~0YeQw-WPD@sm!~oiEa*s&v2fulgLr@?3|7=`Tqi9Xo#N+bTmHLOIFJR
+vdX;Utun1*w%BShExZ|~k{#;V;9NgZ8|$6H4$TO%bxKekugmf0OCK|q+tq6_Q!=^jTq2uvoOZz1o)40P+jN0H$xr1LGl8hwko|hMBxqlD;1szXKc5<O)jM=P_naxxTZTv%Ij$`@B_?Yux5-|dNXE+B
+vR|f|gXR-yX_m=kc)M`=xtbeiQ_eu=aEI6}^-UG?5@$cd*=D0YryX^K-iUY40~_DhHNlI)q2OrnvQFk)@d`8CLpqxN(ukW#cw<}>1VOSU!2K#XKacji<r$FU9eSHWdNwL2lg7zJ`hQ9Wlb@2Ya7}<R
+iPpZ-Uq(V12W_%ECQoovdz!Y<xm=SO-)+)U{tV||<X-8+JolA>(hpttLb-$TA>JRBN2uM71^0kl52CdfQa$7rIPQenmuGKcU@z$|H!=&Cb06)=tY66KuZ1)xw~TTt(s{gfV76|Mn|W_Vtr=VwLkZhj
+($*R2?zy$*=;+J}Hp@*-NlmzkrZZ2iC_8e(Yz(Cd^@gMdoXHyzZ<|4F6KQWANwi>9E`!=4SH4+v`##augr3^x*3#i<i`GzQsI38%mXSoLy#+ekMQvekO^|5CTWCvK^xlR!?!mlH5a+e?%6N6;YBOE0
+mrgn(xLNNG(zI{zLNH7x2eY)D{+FzdPGY-=hy6L##p7oI@h?W=G(~G@nl{mN&K4c<#+x{;P1Eo78||gnarWA;Nt~KnV@p%;C6W8;Rh&S6!n0n|+W1>4ali*_s^d!?8QoRP;_cBYUCmv8xD3SyMlzQB
+Sl8>BnRsk(%Su1S>ULud$}zfOGJ@5;L9Sp8E@U6{p`{;dd^u~?mep;Jr}km3Ix*&gvFbQCpl-C!4Ymhg>m|gE)?ngmAYucVpjWcqH)7Lm_)IrE`F^P_FH1Eu&RnZ`(c*l{(URj23<^d}bH-?!Kcak0
+1n4aT<U>4SDd>6toGHO<)dO)C$hHDjAJ-uu%!k+-8^yXQ-WKc2KEIY<67ILyIoF}DQ6UkuX#6n03xfP_@Z+~2$p0^X6gvY(|6UkU7=ncOaS}Zq{y(Ef8W)=U2vYJ74EX~?eglRy{8bDo3PJwBkD~D-
+mep*9hS9RrKRpVcDXN@~93gI8F7Ii6>^OlOr^c%=&Xtn$OjrxQW!<SWWetcC;>E;V#3&eRO@Sy}5J}8wHwRN7-WH6TrqHLHB3l?=VfU0%G0U8WIR)dtDdgQ0GVa2En+TJQvKPIV0fFKQ*j)6jPKvl?
+NfFkYLPj61{nxDX5?#qYip7o^65fDoNkx3OK@_tu!=t;g5AJ8*UdoO=3*Ws^>cU$E|4+eJYBGYp?2vDC2ObkIU5QWap;kuj0;p%R$GgaMSs3Dl{!=S3&fQvCQgk@+xxWt5da_p+$a-BP`}JLYLFa29
+Zv749XKdN8n>B@~UWVIm_?^I48zE{qg0o~NJ9?XjzY`V1qDtiQk_q;PnC`(BKKF2sKY{2gbUj+*WEULa*TTcmo%{%PACKx!=s=KWiq6q=c2gRo45M&EW~DBpO=W*4M`wg1?1_YklEx@gXg`OD(uz@+
+re2eoYev5nBnghjvRs#Ov;RmxCoki!zf|Ajxq$ou^ZpId=R53LPq{|d=?31u<@p`$UvM&8qMvE_4di28glzbgU=h)7noh#b=^)@UIv%^nlE+bo`B|L+{RMqZXX<Py&p;caPb2XHSQ@tcO=p0d^UyF6
+>I9vNrdc|ali*-hV~7rj(qMf+AK^JVDhKLAqz6d%>wT2>MwC$I5q(S_C5_al&^444Y8lMxK2FOBS{@-kiJhaMg!xJMo`Yu)I{K4_z%?XSD%3LyiHCI<=~3RtMDmZ2Mn)q&9(~!)((p@qN%=`@GSd}_
+oe8XqM&FvVL4;zQ91c)s;FCw9@6S%<SI%I0Npt`5TEaI|=;=3auZ>{rlbQLqS)s+u=5ws$=b+Ro#_$&NJC-s3otgYAt9t-1Hgc4mkjV;XAoEwoIEr=3p#GMAMayff&oju)Lfa;=ZY7>j@Z9{fT#2u}
+h}8R1&d>{J@jSiOXNUIIizJJkQ%(+mjJxO|jN=E%fu5X$V$rwchRmK65s^(1-*HY_5+hDaMZch034aL)w0N`|L!Q>`o`Oh}rF*o@FB-z%mKTG!!tU{+I2cD6S4a#yGk*LY2=eRr@mmn&--jRn8Vo5M
+K|=iaE$CtJ$NUHq|1ZOkAi{)GF(l?!FvJwV5Qn$_fg%6d7*Z61{DB{5!jEE+uJC_>3i~2t&hYiWAacY+@$1B|$S1KQ4>=0z9{o#P`an&D7;(Af{{XJK6i5
+""",
+        },
         "f": """
 c-pmE2Yi;*xqr@i^L<&6umgk<Mu^A|R1mCUu~u9-(K>po)(KkcpjvNRZ`*rsYZYsYn>uUjq-v*1)mEqiqGc;1gc)Lxk%WvdU*2<``+uJECQ`2`^xppXk>@-6JbRosMQv;-MX~;6cI-JtmNFcn?Kp>w
 jzxfB%up-Fq`w9I`G9TAoZc_og*Ew<iyhF!O4&_Tdq7L3qu)>ydeTXc)pO-ULwRTyB=er63fjPL@#)skiO$eGz^(2|j2N1OeJ|yJPZp;>Mi=Nl4t;;Kr?@trXQw#Ft(g6WP0>lNiF+mcvfe73+oU^u
