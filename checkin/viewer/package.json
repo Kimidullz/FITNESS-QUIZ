@@ -3,7 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "avatars": "blender --background --python generate_avatars.py",
+    "base-models": "blender --background --python make_base_models.py -- --clothes",
+    "avatars": "blender --background --python process_avatars.py",
     "check": "tsc --noEmit",
     "build": "node build.mjs"
   },

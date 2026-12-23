@@ -1,7 +1,7 @@
 /**
  * 3D "Mula vs Sekarang" body for the check-in card.
  *
- * The models come from generate_avatars.py. A shape key at 1.0 takes exactly
+ * The models come from process_avatars.py. A shape key at 1.0 takes exactly
  * DEFAULT_MAX_LOSS cm off that zone, so the figure is true to the tape: nothing is exaggerated.
  */
 import { Component, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
@@ -22,7 +22,7 @@ export interface BodyProgressViewerProps {
   baselineCm: MaybeBodyCm;
   /** The check-in picked on the slider (Sekarang) */
   currentCm: MaybeBodyCm;
-  /** cm lost when a shape key is at 1.0. Must match FULL_LOSS_CM in generate_avatars.py. */
+  /** cm lost when a shape key is at 1.0. Must match FULL_LOSS_CM in process_avatars.py. */
   maxLossCalibrationCm?: BodyCm;
   /** Zones whose cm are estimates: the shape follows them, but no ring or label is shown. */
   estimated?: Zone[];
@@ -43,7 +43,7 @@ export interface BodyProgressViewerProps {
 export const DEFAULT_MAX_LOSS: BodyCm = { dada: 12, lengan: 6, pinggang: 18, pinggul: 15, peha: 10 };
 
 const YELLOW = "#FFD600";
-const GHOST_OPACITY = 0.18;
+const GHOST_OPACITY = 0.16;
 /** The legs fade out into the card, whatever its colour. */
 const FADE = "linear-gradient(#000 calc(100% - 56px), transparent)";
 const TURN_LIMIT = THREE.MathUtils.degToRad(5);
