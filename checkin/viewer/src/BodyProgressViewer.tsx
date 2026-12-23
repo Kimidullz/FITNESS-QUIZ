@@ -220,7 +220,7 @@ function Pins({ gender, assetBase, deltas, lang }: {
   const camera = useThree((s) => s.camera);
   const invalidate = useThree((s) => s.invalidate);
   const narrow = useThree((s) => s.size.width < 480);
-  const viewport = useThree((s) => s.viewport);
+  const aspect = useThree((s) => s.size.width / s.size.height);
   const heights = useMemo(() => Object.fromEntries(ZONES.map((z) => {
     const g = rings[z].geometry;
     if (!g.boundingBox) g.computeBoundingBox();
@@ -230,7 +230,9 @@ function Pins({ gender, assetBase, deltas, lang }: {
   // labels keep to the left and right edge of the card while the body turns between them
   useFrame(() => {
     right.setFromMatrixColumn(camera.matrixWorld, 0);
-    const edge = viewport.width / 2 - 0.03;
+    const cam = camera as THREE.PerspectiveCamera;
+    const half = Math.hypot(cam.position.x, cam.position.z) * Math.tan(THREE.MathUtils.degToRad(cam.fov / 2)) * aspect;
+    const edge = Math.min(half - 0.025, 0.86); // stay near the body on a wide card
     for (const z of ZONES) {
       const g = groups.current[z];
       if (!g) continue;
