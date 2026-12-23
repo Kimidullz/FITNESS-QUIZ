@@ -98,7 +98,7 @@ class Avatar:
             me = bpy.data.meshes.new("part")
             one.to_mesh(me)
             one.free()
-            if len(me.vertices) < SMOOTH_BELOW and "shoe" not in o.name:
+            if len(me.vertices) < SMOOTH_BELOW and not any(k in o.name for k in ("shoe", "HeadAndHands")):
                 tmp = bpy.data.objects.new("part", me)
                 bpy.context.scene.collection.objects.link(tmp)
                 mod = tmp.modifiers.new("Subdivision", "SUBSURF")

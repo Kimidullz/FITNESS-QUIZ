@@ -233,6 +233,11 @@ def build(sex, clothes_dir, out):
         tidy(o, puff)
         level_hem(o, look["hem"])
     head_and_hands(body, clothes)
+    for o in [body, *[c for c in clothes if "shoes" in c.name]]:  # small parts need fewer points on a phone
+        mod = o.modifiers.new("Decimate", "DECIMATE")
+        mod.ratio = 0.42
+        o.data = bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get()))
+        o.modifiers.clear()
     body.name = "HeadAndHands"
     floor = min(coords(o)[:, 2].min() for o in clothes)
     for o, name in zip([body, *clothes], ["HeadAndHands", *look["clothes"]]):
