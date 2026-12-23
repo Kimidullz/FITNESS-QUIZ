@@ -4,28 +4,27 @@ window.WDTGroups = function (ctx) {
   const T = {
     ms: {
       h: "Group coaching", allH: "Semua group bersama", allP: "Ahli pun nampak yang ni, dengan nama pendek. Ada juga dalam Google Sheet, tab Semua Group.", avg: "Purata setiap group", thG: "Group", top: "Paling banyak turun", noAll: "Ranking keluar bila ahli dah isi 2 check-in.", p: "Satu link untuk satu group WhatsApp. Ahli isi sendiri, ranking kira sendiri ikut % setiap bulan.", none: "Belum ada group. Buat satu kat bawah.", members: "{n} ahli", closed: "tutup", newH: "Buat group baru",
-      name: "Nama group", namePh: "Contoh: Hybrid Coaching E", start: "Kira mula dari", startP: "Nombor lama ahli dari tarikh ni ke atas masuk ranking.", every: "Check-in setiap", days: "{n} hari", show: "Ahli lain nampak", showkg: "Berat dan %", showpct: "% je", make: "Buat group, dapatkan link", save: "Simpan", saved: "Dah simpan", err: "Tak dapat simpan. Cuba lagi.", old: "Sheet script belum update. Paste script baru dulu.",
+      name: "Nama group", namePh: "Contoh: Hybrid Coaching E", start: "Kira mula dari bulan", startP: "Nombor lama ahli dari bulan ni ke atas masuk ranking.", every: "Check-in setiap", days: "{n} hari", show: "Ahli lain nampak", showkg: "Berat dan %", showpct: "% je", make: "Buat group, dapatkan link", save: "Simpan", saved: "Dah simpan", err: "Tak dapat simpan. Cuba lagi.", old: "Sheet script belum update. Paste script baru dulu.",
       back: "‹ Semua group", backC: "‹ Semua klien", link: "Link untuk group WhatsApp", invite: "Mesej jemputan", remind: "Mesej peringatan", copy: "Salin", copied: "Dah salin", wa: "WhatsApp", settings: "Tukar setting group", close: "Tutup group ni", open: "Buka semula",
-      round: "Check-in {a} daripada {b}, {c} hingga {d}", starts: "Mula {d}", over: "Bulan ni dah habis", filled: "{a} daripada {b} dah isi", missH: "Belum isi check-in ni ({n})", allIn: "Semua dah isi.", now: "Bulan ni", prev: "Bulan lepas",
+      round: "Day {d}", starts: "Mula {d}", over: "Bulan ni dah habis", filled: "{a} daripada {b} dah isi", missH: "Belum isi Day {d} ({n})", allIn: "Semua dah isi.", now: "Bulan ni", prev: "Bulan lepas",
       tblH: "Semua ahli (coach je nampak)", thName: "Ahli", thW: "Berat", thS: "5 ukuran", thR: "Isi", thF: "", fast: "Turun laju, semak nombor atau tanya dia", low: "Berat dah rendah, tak masuk ranking", gain: "Program naik berat, tak masuk ranking", remove: "Keluarkan", sure: "Betul?", noM: "Belum ada ahli. Hantar link dalam group WhatsApp.",
       share: "Gambar ranking untuk group", kw: "Berat", ks: "Ukuran", send: "Kongsi", dl: "Simpan gambar", noRank: "Ranking keluar bila ahli dah isi 2 check-in.",
-      mInvite: "Hai semua, ni link {g}.\n\n1. Tekan: {l}\n2. Isi nama dan berat sendiri. Seminit je. Ukuran badan tak wajib.\n3. Setiap {n} hari, tekan link yang sama dan isi nombor baru.\n\nRanking ikut % turun, kira sampai hujung bulan. Ahli semua group nampak nama pendek{s}. Ada nombor lama? Boleh tambah dalam link tu juga.",
-      mS: ", berat dan %", mP: " dan % je", mRemind: "Hai semua, masa untuk check-in {a} daripada {b}. Isi sebelum {d}:\n{l}\n\nTimbang waktu pagi, sebelum makan. Seminit je.", mOne: "Hai {n}, check-in {g} you belum masuk lagi. Tekan link ni, seminit je:\n{l}"
+      mInvite: "Hai semua, ni link {g}.\n\n1. Tekan: {l}\n2. Isi nama dan berat sendiri. Seminit je. Ukuran badan tak wajib.\n3. Pada {n}, tekan link yang sama dan isi nombor baru.\n\nRanking ikut % turun, kira sampai hujung bulan. Ahli semua group nampak nama pendek{s}. Ada nombor lama? Boleh tambah dalam link tu juga.",
+      mS: ", berat dan %", mP: " dan % je", mRemind: "Hai semua, masa untuk check-in Day {a}. Isi sebelum {d}:\n{l}\n\nTimbang waktu pagi, sebelum makan. Seminit je.", mEnd: "bulan ni habis", mOne: "Hai {n}, check-in Day {d} {g} you belum masuk lagi. Tekan link ni, seminit je:\n{l}"
     },
     en: {
       h: "Group coaching", allH: "All groups together", allP: "Members see this too, with short names. It's also in the Google Sheet, tab Semua Group.", avg: "Average per group", thG: "Group", top: "Lost the most", noAll: "The ranking shows up once members have done 2 check-ins.", p: "One link for one WhatsApp group. Members fill it in themselves, and the ranking works out the % each month.", none: "No groups yet. Make one below.", members: "{n} members", closed: "closed", newH: "Make a new group",
-      name: "Group name", namePh: "Example: Hybrid Coaching E", start: "Count from", startP: "Members' older numbers from this date on count in the ranking.", every: "Check in every", days: "{n} days", show: "Other members see", showkg: "Weight and %", showpct: "% only", make: "Make the group, get the link", save: "Save", saved: "Saved", err: "Couldn't save. Try again.", old: "The Sheet script isn't updated yet. Paste the new script first.",
+      name: "Group name", namePh: "Example: Hybrid Coaching E", start: "Count from month", startP: "Members' older numbers from this month on count in the ranking.", every: "Check in every", days: "{n} days", show: "Other members see", showkg: "Weight and %", showpct: "% only", make: "Make the group, get the link", save: "Save", saved: "Saved", err: "Couldn't save. Try again.", old: "The Sheet script isn't updated yet. Paste the new script first.",
       back: "‹ All groups", backC: "‹ All clients", link: "Link for the WhatsApp group", invite: "Invite message", remind: "Reminder message", copy: "Copy", copied: "Copied", wa: "WhatsApp", settings: "Change group settings", close: "Close this group", open: "Open it again",
-      round: "Check-in {a} of {b}, {c} to {d}", starts: "Starts {d}", over: "This month is finished", filled: "{a} of {b} done", missH: "Not filled in yet ({n})", allIn: "Everyone has filled it in.", now: "This month", prev: "Last month",
+      round: "Day {d}", starts: "Starts {d}", over: "This month is finished", filled: "{a} of {b} done", missH: "Day {d} not filled in yet ({n})", allIn: "Everyone has filled it in.", now: "This month", prev: "Last month",
       tblH: "All members (coaches only)", thName: "Member", thW: "Weight", thS: "5 sizes", thR: "Done", thF: "", fast: "Dropping fast, check the number or ask them", low: "Weight is already low, not ranked", gain: "Weight gain program, not ranked", remove: "Remove", sure: "Sure?", noM: "No members yet. Send the link in the WhatsApp group.",
       share: "Ranking picture for the group", kw: "Weight", ks: "Size", send: "Share", dl: "Save image", noRank: "The ranking shows up once members have done 2 check-ins.",
-      mInvite: "Hi everyone, here's the link for {g}.\n\n1. Tap: {l}\n2. Fill in your own name and weight. It takes a minute. Body measurements are optional.\n3. Every {n} days, tap the same link and add your new numbers.\n\nThe ranking goes by % lost, counted until the end of the month. Members of all groups see your short name{s}. Got older numbers? You can add them in the same link.",
-      mS: ", weight and %", mP: " and % only", mRemind: "Hi everyone, time for check-in {a} of {b}. Fill it in before {d}:\n{l}\n\nWeigh in the morning, before you eat. It takes a minute.", mOne: "Hi {n}, your {g} check-in isn't in yet. Tap this link, it takes a minute:\n{l}"
+      mInvite: "Hi everyone, here's the link for {g}.\n\n1. Tap: {l}\n2. Fill in your own name and weight. It takes a minute. Body measurements are optional.\n3. On {n}, tap the same link and add your new numbers.\n\nThe ranking goes by % lost, counted until the end of the month. Members of all groups see your short name{s}. Got older numbers? You can add them in the same link.",
+      mS: ", weight and %", mP: " and % only", mRemind: "Hi everyone, time for the Day {a} check-in. Fill it in before {d}:\n{l}\n\nWeigh in the morning, before you eat. It takes a minute.", mEnd: "the month ends", mOne: "Hi {n}, your {g} Day {d} check-in isn't in yet. Tap this link, it takes a minute:\n{l}"
     }
   };
   const L = function () { return ctx.lang(); };
   const t = function (k, v, l) { let s = T[l || L()][k]; if (v) Object.keys(v).forEach(function (x) { s = s.split("{" + x + "}").join(v[x]); }); return s; };
-  const fmt = function (d, l) { return W.fmt(d, l || L()); };
   const sg = function (v, u) { return (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(1) + (u || ""); };
   let allB = {}, allM = "now", allK = "w", cur = null, full = {}, month = "now", msgL = null, msgK = "invite", imgK = "w", f = {};
   function base(p) { return location.origin + location.pathname.replace(/coach\/[^/]*$/, "") + p + W.demoQ; }
@@ -34,11 +33,17 @@ window.WDTGroups = function (ctx) {
   function seg(id, opts, on) { return '<div class="gseg" id="' + id + '">' + opts.map(function (o) { return '<button type="button" data-v="' + esc(o[0]) + '" class="' + (String(o[0]) === String(on) ? "on" : "") + '">' + esc(o[1]) + "</button>"; }).join("") + "</div>"; }
   function onSeg(id, fn) { $(id).onclick = function (e) { const b = e.target.closest("button"); if (!b) return; this.querySelectorAll("button").forEach(function (x) { x.classList.toggle("on", x === b); }); fn(b.dataset.v); }; }
 
+  function months(on) {   // 5 months back to 2 ahead, always from Day 1
+    const l = []; for (let i = -5; i <= 2; i++) { const d = W.parse(W.iso().slice(0, 7) + "-01"); d.setMonth(d.getMonth() + i); l.push(W.iso(d)); }
+    if (l.indexOf(on) < 0) l.push(on);
+    return l.sort().map(function (d) { return '<option value="' + esc(d) + '"' + (d === on ? " selected" : "") + ">" + esc(W.month(d, L()) + " " + d.slice(0, 4)) + (d.slice(8) === "01" ? "" : " · Day " + (+d.slice(8))) + "</option>"; }).join("");
+  }
+  function dayList(n, l) { const a = B.season({ start: "2027-01-01", every: n }, "2027-01-01").rounds.map(function (r) { return r.day; }), z = a.pop(); return "Day " + a.join(", ") + (l === "en" ? " and " : " dan ") + z; }
   function fields(g) {
     f = { every: String(g ? g.every : 5), show: g ? g.show : "kg" };
     const ev = ["3", "5", "7", "10"]; if (ev.indexOf(f.every) < 0) ev.push(f.every);
     return '<label class="f" for="gName">' + t("name") + '</label><input id="gName" maxlength="40" required placeholder="' + esc(t("namePh")) + '" value="' + esc(g ? g.name : "") + '">' +
-      '<label class="f" for="gStart">' + t("start") + '</label><input id="gStart" type="date" value="' + esc(g ? String(g.start).slice(0, 10) : W.iso().slice(0, 7) + "-01") + '"><div class="ftxt">' + t("startP") + "</div>" +
+      '<label class="f" for="gStart">' + t("start") + '</label><select id="gStart">' + months(g ? String(g.start).slice(0, 10) : W.iso().slice(0, 7) + "-01") + '</select><div class="ftxt">' + t("startP") + "</div>" +
       '<label class="f">' + t("every") + "</label>" + seg("gEvery", ev.map(function (n) { return [n, t("days", { n: n })]; }), f.every) +
       '<label class="f">' + t("show") + "</label>" + seg("gShow", [["kg", t("showkg")], ["pct", t("showpct")]], f.show);
   }
@@ -102,8 +107,8 @@ window.WDTGroups = function (ctx) {
     return W.api(body).then(function (r) { if (r && r.ok && cur === c) { full[want] = r.full; if (month === want) render(); } }).catch(function () {});
   }
   function msg() {
-    const v = { g: cur.name, l: link(msgL), n: cur.every, s: t(cur.show === "pct" ? "mP" : "mS", null, msgL) };
-    if (msgK === "remind" && full.now && full.now.season.cur >= 0) { const s = full.now.season, r = s.rounds[s.cur]; v.a = s.cur + 1; v.b = s.rounds.length; v.d = fmt(W.addDays(r.to, 1), msgL); return t("mRemind", v, msgL); }
+    const v = { g: cur.name, l: link(msgL), n: dayList(cur.every, msgL), s: t(cur.show === "pct" ? "mP" : "mS", null, msgL) };
+    if (msgK === "remind" && full.now && full.now.season.cur >= 0) { const s = full.now.season, r = s.rounds[s.cur]; nx = s.rounds[s.cur + 1]; v.a = r.day; v.d = nx ? "Day " + nx.day : t("mEnd", null, msgL); return t("mRemind", v, msgL); }
     return t("mInvite", v, msgL);
   }
   function paintMsg() { $("gMsg").textContent = msg(); $("gWa").href = "https://wa.me/?text=" + encodeURIComponent(msg()); }
@@ -112,14 +117,14 @@ window.WDTGroups = function (ctx) {
     if (focus) return;   // don't redraw while the coach is typing in the settings
     const rd = s && s.cur >= 0 ? s.rounds[s.cur] : null;
     let h = '<button class="pill back" type="button" id="gBack">' + t("back") + '</button><div class="card"><div class="wkrow" style="align-items:center"><h2>' + esc(cur.name) + "</h2>" + (off ? '<span class="tag r">' + t("closed") + "</span>" : "") + "</div>";
-    h += '<p class="sm mut" style="margin:6px 0 0">' + (s && month === "now" ? (s.cur < 0 ? t("starts", { d: fmt(s.start) }) : t("round", { a: s.cur + 1, b: s.rounds.length, c: fmt(rd.from), d: fmt(rd.to) }) + " · " + t("filled", { a: b.filled, b: b.members.length })) : "") + "</p>";
+    h += '<p class="sm mut" style="margin:6px 0 0">' + (s && month === "now" ? (s.cur < 0 ? t("starts", { d: W.dayFmt(s.start, cur.every, L()) }) : t("round", { d: rd.day }) + " · " + t("filled", { a: b.filled, b: b.members.length })) : "") + "</p>";
     h += '<h3 style="margin-top:16px">' + t("link") + '</h3><div class="linkbox">' + esc(link(msgL)) + '</div><div style="margin-top:10px;display:grid;gap:6px">' + seg("gMsgK", [["invite", t("invite")], ["remind", t("remind")]], msgK) + seg("gMsgL", [["ms", "BM"], ["en", "English"]], msgL) + '</div><div class="prep" id="gMsg"></div><div class="grid2"><button class="btn y" type="button" id="gCopy">' + t("copy") + '</button><a class="btn" style="text-align:center;text-decoration:none" id="gWa" target="_blank" rel="noopener">' + t("wa") + "</a></div>" +
       '<details id="gSet" style="margin-top:16px"><summary style="cursor:pointer;font-weight:700">' + t("settings") + '</summary><form id="gEdit" autocomplete="off">' + fields(cur) + '<div class="grid2"><button class="btn ghost" type="button" id="gClose">' + t(off ? "open" : "close") + '</button><button class="btn" type="submit">' + t("save") + '</button></div><div class="saved" id="gOut"></div></form></details></div>';
     const tog = '<div class="mini" style="max-width:240px">' + seg("gMonth", [["now", t("now")], ["prev", t("prev")]], month) + "</div>";
     if (!b) h += '<div class="card">' + tog + '<div class="empty">…</div></div>';
     else {
       const miss = month === "now" && s.cur >= 0 && !off ? b.members.filter(function (m) { return !m.done[s.cur]; }) : null;
-      if (miss && b.members.length) h += '<div class="card"><h3>' + (miss.length ? t("missH", { n: miss.length }) : t("allIn")) + "</h3>" + miss.map(function (m) { return '<div class="row-act"><div><b>' + esc(m.name) + "</b></div>" + ctx.waBtn(m, t("mOne", { n: m.short, g: cur.name, l: base("?k=" + m.key) })) + "</div>"; }).join("") + "</div>";
+      if (miss && b.members.length) h += '<div class="card"><h3>' + (miss.length ? t("missH", { n: miss.length, d: rd.day }) : t("allIn")) + "</h3>" + miss.map(function (m) { return '<div class="row-act"><div><b>' + esc(m.name) + "</b></div>" + ctx.waBtn(m, t("mOne", { n: m.short, g: cur.name, d: rd.day, l: base("?k=" + m.key) })) + "</div>"; }).join("") + "</div>";
       const pos = {}; b.boards.w.forEach(function (x) { pos[x.key] = x.pos; });
       const rows = b.members.slice().sort(function (x, y) { return (pos[x.key] || 999) - (pos[y.key] || 999) || (y.w ? y.w.pct : -99) - (x.w ? x.w.pct : -99); }).map(function (m) {
         const cell = function (v, u) { return v ? "<b>" + sg(-v.pct, "%") + '</b><div class="mut">' + v.from + " → " + v.to + "</div>" + sg(v.diff, u) : "–"; };

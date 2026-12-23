@@ -15,8 +15,11 @@
   W.monday = function (s) { const d = W.parse(s); const wd = (d.getDay() + 6) % 7; d.setDate(d.getDate() - wd); return W.iso(d); };
   W.fmt = function (s, lang) {
     if (!s) return "";
+    if (W.dayEvery) return W.dayFmt(s, W.dayEvery, lang);   // coaching group members see "Day 20 (Dis)", never dates
     return W.parse(s).toLocaleDateString(lang === "en" ? "en-GB" : "ms-MY", { day: "numeric", month: "short" });
   };
+  W.month = function (s, lang, len) { return W.parse(String(s).slice(0, 7) + "-01").toLocaleDateString(lang === "en" ? "en-GB" : "ms-MY", { month: len || "long" }); };
+  W.dayFmt = function (s, every, lang) { return "Day " + window.WDTBoard.dayOf(s, every) + " (" + W.month(s, lang, "short") + ")"; };
   W.num = function (v) { const n = parseFloat(v); return isNaN(n) ? null : n; };
   W.esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
 
@@ -476,7 +479,7 @@
   };
 
   // ---------- demo backend (localStorage) ----------
-  const DK = "wdtci-demo-db11";
+  const DK = "wdtci-demo-db12";
   function db() {
     let d; try { d = JSON.parse(localStorage.getItem(DK)); } catch (e) {}
     if (d && d.seeded && W.daysBetween(d.seeded, W.iso()) > 3) d = null;   // sample dates follow today, so refresh old ones

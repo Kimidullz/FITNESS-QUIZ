@@ -298,12 +298,12 @@ function refreshBoards_() {
   const ss = SpreadsheetApp.getActive(), prev = Utilities.formatDate(new Date(new Date(day.slice(0, 7) + "-01T00:00:00Z").getTime() - 864e5), "GMT", "yyyy-MM"), now = fulls_();
   if (!now.length) return;
   const old = fulls_(prev), wide = 12, blank = function (l) { while (l.length < wide) l.push(""); return l; };
-  const HEAD = ["No", "Nama", "Turun berat %", "Berat mula (kg)", "Berat sekarang (kg)", "Beza (kg)", "Turun ukuran %", "Beza 5 ukuran (cm)", "Check-in", "Check-in terakhir", "WhatsApp", "Group"];
+  const HEAD = ["No", "Nama", "Turun berat %", "Berat mula (kg)", "Berat sekarang (kg)", "Beza (kg)", "Turun ukuran %", "Beza 5 ukuran (cm)", "Check-in", "Isi terakhir", "WhatsApp", "Group"];
   const block = function (title, members, boards) {
     const pos = {}; boards.w.forEach(function (x) { pos[x.key] = x.pos; });
     const l = members.slice().sort(function (a, b) { return (pos[a.key] || 9999) - (pos[b.key] || 9999) || (b.w ? b.w.pct : -999) - (a.w ? a.w.pct : -999); });
     return [blank([title]), HEAD.slice()].concat(l.map(function (m) {
-      return [pos[m.key] || "", clean_(m.name), m.w ? m.w.pct / 100 : "", m.w ? m.w.from : m.last ? m.last.weight : "", m.w ? m.w.to : "", m.w ? m.w.diff : "", m.s ? m.s.pct / 100 : "", m.s ? m.s.diff : "", m.count + " / " + m.done.length, m.last ? "'" + m.last.date : "", m.phone ? "'" + m.phone : "", clean_(m.group || "")];
+      return [pos[m.key] || "", clean_(m.name), m.w ? m.w.pct / 100 : "", m.w ? m.w.from : m.last ? m.last.weight : "", m.w ? m.w.to : "", m.w ? m.w.diff : "", m.s ? m.s.pct / 100 : "", m.s ? m.s.diff : "", m.count + " / " + m.done.length, m.last ? "Day " + WDTBoard.dayOf(m.last.date, m.every) : "", m.phone ? "'" + m.phone : "", clean_(m.group || "")];
     }), [blank([""])]);
   };
   const draw = function (name, rows, index) {
@@ -322,7 +322,7 @@ function refreshBoards_() {
 
 // >>> board.js (exactly the same code as checkin/board.js)
 /* WDT group challenge: rounds + ranking. Used by the app AND pasted as-is inside apps-script.gs (keep both the same).
-   A challenge runs month by month. Members check in every few days; the last 2 days of the month are the final check-in.
+   A challenge runs month by month. Members check in on Day 1, 5, 10, 15, 20, 25 and 30 (Kimi, 23 Dec: days, not dates), then it starts again at Day 1.
    Ranking = % lost from the member's first check-in of the month to their latest one, so big and small bodies compete fairly. */
 var WDTBoard = (function () {
   var PARTS = ["waist", "hip", "chest", "arm", "thigh"];
@@ -334,6 +334,8 @@ var WDTBoard = (function () {
   function num(v) { if (v === "" || v === null || v === undefined) return null; var n = parseFloat(v); return isNaN(n) ? null : n; }
   function r1(v) { return Math.round(v * 10) / 10; }
 
+  // which check-in day a date belongs to: every 5 -> 1, 5, 10, 15, 20, 25, 30
+  function dayOf(date, every) { var d = +String(date).slice(8, 10), e = num(every) || 5; return d < e ? 1 : Math.floor(d / e) * e; }
   // the check-in rounds of one month. month = "2027-01" (default: the month of `today`)
   function season(group, today, month) {
     var gs = String(group.start || today).slice(0, 10), every = Math.max(2, Math.min(15, num(group.every) || 5));
@@ -342,14 +344,11 @@ var WDTBoard = (function () {
     var end = iso(Date.UTC(y, mo, 0)), start = gs > first ? gs : first;
     var out = { month: m, start: start, end: end, rounds: [], cur: -1, prev: gs < first };
     if (start > end) return out;
-    var fin = add(end, -1), s = start;
-    while (s < fin) {
-      var to = add(s, every - 1);
-      if (gap(to, fin) - 1 < 2) to = add(fin, -1);   // a leftover day or two joins the round before the final
-      out.rounds.push({ from: s, to: to });
-      s = add(to, 1);
+    // Day 1, Day 5, Day 10 ... Day 30, the same every month. A check-in is open until the next one starts.
+    for (var days = +end.slice(8), d = 1; d <= days; d = d < every ? every : d + every) {
+      var nx = d < every ? every : d + every, from = first.slice(0, 8) + p2(d), to = nx > days ? end : first.slice(0, 8) + p2(nx - 1);
+      if (to >= start) out.rounds.push({ from: from > start ? from : start, to: to, day: d });
     }
-    out.rounds.push({ from: s > fin ? s : fin, to: end });
     out.rounds.forEach(function (r, i) { if (today >= r.from) out.cur = i; });
     out.over = today > end;
     return out;
@@ -368,7 +367,7 @@ var WDTBoard = (function () {
       var sz = ws.filter(function (w) { return PARTS.every(function (k) { return num(w[k]) > 0; }); });
       var done = se.rounds.map(function () { return false; });
       wt.forEach(function (w) { var r = inRound(w.date); if (r >= 0) done[r] = true; });
-      var m = { key: c.key, name: c.name, coach: c.coach, phone: c.phone, no: i + 1, done: done, count: done.filter(Boolean).length, w: null, s: null, why: "", fast: false };
+      var m = { key: c.key, name: c.name, coach: c.coach, phone: c.phone, every: num(g.every) || 5, no: i + 1, done: done, count: done.filter(Boolean).length, w: null, s: null, why: "", fast: false };
       var span = function (l) { return l.length > 1 && inRound(l[0].date) !== inRound(l[l.length - 1].date); };
       if (span(wt)) {
         var a = num(wt[0].weight), b = num(wt[wt.length - 1].weight), days = gap(wt[0].date, wt[wt.length - 1].date);
@@ -453,7 +452,7 @@ var WDTBoard = (function () {
     var me = by[meKey];
     return { groups: a.groups.map(function (g) { return { name: g.name, avgW: g.avgW, avgS: g.avgS }; }), me: me ? { why: me.why, w: me.w, s: me.s } : null, boards: { w: board("w"), s: board("s") } };
   }
-  return { PARTS: PARTS, season: season, compute: compute, view: view, all: all, allView: allView };
+  return { PARTS: PARTS, dayOf: dayOf, season: season, compute: compute, view: view, all: all, allView: allView };
 })();
 // <<< board.js
 
