@@ -289,13 +289,18 @@ function Stage({ gender }: { gender: "male" | "female" }) {
   }, [camera, size.width, size.height, low, high, middle, invalidate]);
   // sideways drags turn the body, up and down still scrolls the page
   useEffect(() => { gl.domElement.style.touchAction = "pan-y"; });
+  // the lights go round with the view, so the side and the back look as clear as the front
+  const lights = useRef<THREE.Group>(null);
+  useFrame(() => { lights.current!.rotation.y = Math.atan2(camera.position.x, camera.position.z); });
   return (
     <>
-      <hemisphereLight args={["#e6edff", "#17171b", 1.25]} />
-      <directionalLight color="#dbe7ff" intensity={6.6} position={[-2.4, 3.2, 2.8]} />
-      <directionalLight color="#ffffff" intensity={2} position={[3, 1.2, 2.6]} />
-      <directionalLight color={YELLOW} intensity={2.4} position={[2.6, 2.2, -3]} />
-      <directionalLight color={YELLOW} intensity={1.4} position={[-3, 1.4, -2.6]} />
+      <group ref={lights}>
+        <hemisphereLight args={["#e6edff", "#17171b", 1.25]} />
+        <directionalLight color="#dbe7ff" intensity={6.6} position={[-2.4, 3.2, 2.8]} />
+        <directionalLight color="#ffffff" intensity={2} position={[3, 1.2, 2.6]} />
+        <directionalLight color={YELLOW} intensity={2.4} position={[2.6, 2.2, -3]} />
+        <directionalLight color={YELLOW} intensity={1.4} position={[-3, 1.4, -2.6]} />
+      </group>
       <OrbitControls makeDefault target={[0, middle, 0]} enableZoom={false} enablePan={false} rotateSpeed={0.8}
         minPolarAngle={Math.PI / 2 - TURN_LIMIT} maxPolarAngle={Math.PI / 2 + TURN_LIMIT} />
     </>
