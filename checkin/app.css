@@ -104,3 +104,6 @@ table.t{width:100%;border-collapse:collapse;font-size:13px}table.t th,table.t td
 .tagme{font:700 11px Manrope,sans-serif;background:var(--yel);color:#000;border-radius:99px;padding:1px 7px;vertical-align:1px}
 .gapdots{text-align:center;color:var(--mut);letter-spacing:4px;padding:2px 0 6px}
 .card.lite{display:none}
+.szs{margin-top:16px;border:1px solid var(--line);border-radius:12px;padding:13px 14px}
+.szs summary{cursor:pointer;font-weight:700}
+.szs summary .mut{font-weight:400}

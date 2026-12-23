@@ -476,7 +476,7 @@
   };
 
   // ---------- demo backend (localStorage) ----------
-  const DK = "wdtci-demo-db10";
+  const DK = "wdtci-demo-db11";
   function db() {
     let d; try { d = JSON.parse(localStorage.getItem(DK)); } catch (e) {}
     if (d && d.seeded && W.daysBetween(d.seeded, W.iso()) > 3) d = null;   // sample dates follow today, so refresh old ones
@@ -514,7 +514,7 @@
   function seedGroup(d) {
     const B = window.WDTBoard; if (!B) return;
     const today = W.iso(), pm = W.parse(today.slice(0, 7) + "-01"); pm.setMonth(pm.getMonth() - 1);
-    d.Groups = [["CONTOH1", "Hybrid Coaching A"], ["CONTOH2", "Hybrid Coaching B"], ["CONTOH3", "Hybrid Coaching C"], ["CONTOH4", "GenZ Coaching"]].map(function (x) { return { code: x[0], name: x[1], coach: "Kimi", start: W.iso(pm), every: 5, show: "kg", active: "yes", created: W.iso(pm) }; });
+    d.Groups = [["CONTOH1", "Hybrid Coaching A"], ["CONTOH2", "Hybrid Coaching B"], ["CONTOH3", "Hybrid Coaching D"], ["CONTOH4", "GenZ Coaching"]].map(function (x) { return { code: x[0], name: x[1], coach: "Kimi", start: W.iso(pm), every: 5, show: "kg", active: "yes", created: W.iso(pm) }; });
     d.Coaches.push({ name: "Semua coach", pin: "8888", role: "coach", active: "yes" });
     // name, sex, height, start weight, [waist, hip, chest, arm, thigh], % weight a month, % size a month, rounds skipped
     const P = [["Linda Wong", "f", 160, 71.4, [89, 103, 95, 31, 59], 2.6, 2.2, []], ["Siti Aminah Yusof", "f", 156, 78.2, [96, 108, 101, 33, 62], 3.4, 2.4, []], ["Mohd Faizal Rahman", "m", 172, 94.6, [104, 107, 110, 36, 61], 3.9, 3.1, []],

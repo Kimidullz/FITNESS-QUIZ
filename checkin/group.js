@@ -4,9 +4,9 @@
   const T = {
     ms: {
       waist: "Pinggang", hip: "Pinggul", chest: "Dada", arm: "Lengan", thigh: "Peha", yes: "Dah isi",
-      jP: "Timbang dan ukur setiap {n} hari. Ranking ikut peratus, jadi badan besar atau kecil sama adil.", jStart: "Mula {d}. Isi nama dulu, berat you isi masa tu.",
+      jP: "Timbang setiap {n} hari. Ranking ikut peratus, jadi badan besar atau kecil sama adil.", jStart: "Mula {d}. Isi nama dulu, berat you isi masa tu.",
       name: "Nama", nameP: "Dalam ranking, nama pendek je yang keluar.", phone: "Nombor WhatsApp", phoneP: "Coach je nampak.", sex: "Jantina", f: "Perempuan", m: "Lelaki", height: "Tinggi (cm)",
-      weight: "Berat hari ni (kg)", size: "Ukuran badan (cm)", sizeP: "Pinggang: ukur paras pusat. Pinggul: bahagian paling besar. Isi semua 5 untuk masuk ranking ukuran.", tip: "Timbang waktu pagi, sebelum makan. Guna penimbang dan pita yang sama setiap kali.",
+      weight: "Berat hari ni (kg)", size: "Tambah ukuran badan", opt: "tak wajib", sizeP: "Dalam cm. Pinggang: ukur paras pusat. Pinggul: bahagian paling besar. Tak ada ukuran pun boleh hantar. Isi semua 5 kalau nak masuk ranking ukuran.", tip: "Timbang waktu pagi, sebelum makan. Guna penimbang yang sama setiap kali.",
       agreekg: "Saya 18 tahun ke atas. Saya setuju ahli semua group coaching WDT nampak nama pendek, berat, jumlah ukuran dan % saya.", agreepct: "Saya 18 tahun ke atas. Saya setuju ahli semua group coaching WDT nampak nama pendek dan % saya.", preg: "Mengandung atau baru bersalin? Tanya coach dulu sebelum join.",
       join: "Hantar", joinWait: "Tengah hantar…", have: "Dah ada app ni? Masuk guna kod you", code: "Kod 8 huruf", go: "Masuk", as: "Sambung sebagai {n}", asNo: "Bukan {n}? Isi form kat bawah.",
       eName: "Isi nama you.", ePhone: "Semak nombor telefon you.", eSex: "Pilih jantina.", eHeight: "Semak tinggi you, dalam cm.", eWeight: "Semak berat you, dalam kg.", eSize: "Semak ukuran {p}, dalam cm.", eAgree: "Tekan kotak setuju dulu.",
@@ -21,9 +21,9 @@
     },
     en: {
       waist: "Waist", hip: "Hips", chest: "Chest", arm: "Arm", thigh: "Thigh", yes: "Done",
-      jP: "Weigh and measure every {n} days. The ranking uses percentages, so it's fair for every body size.", jStart: "Starts {d}. Add your name now, and your weight on that day.",
+      jP: "Weigh in every {n} days. The ranking uses percentages, so it's fair for every body size.", jStart: "Starts {d}. Add your name now, and your weight on that day.",
       name: "Name", nameP: "Only your short name shows in the ranking.", phone: "WhatsApp number", phoneP: "Only your coach sees this.", sex: "Sex", f: "Female", m: "Male", height: "Height (cm)",
-      weight: "Weight today (kg)", size: "Body measurements (cm)", sizeP: "Waist: at your belly button. Hips: the widest part. Fill in all 5 to join the measurement ranking.", tip: "Weigh in the morning, before you eat. Use the same scale and tape every time.",
+      weight: "Weight today (kg)", size: "Add body measurements", opt: "optional", sizeP: "In cm. Waist: at your belly button. Hips: the widest part. You can send without these. Fill in all 5 if you want to join the size ranking.", tip: "Weigh in the morning, before you eat. Use the same scale every time.",
       agreekg: "I'm 18 or older. I agree that members of all WDT coaching groups can see my short name, weight, total measurements and %.", agreepct: "I'm 18 or older. I agree that members of all WDT coaching groups can see my short name and %.", preg: "Pregnant or just had a baby? Ask your coach before you join.",
       join: "Send", joinWait: "Sending…", have: "Already have this app? Use your code", code: "8-letter code", go: "Enter", as: "Continue as {n}", asNo: "Not {n}? Fill in the form below.",
       eName: "Fill in your name.", ePhone: "Check your phone number.", eSex: "Choose your sex.", eHeight: "Check your height, in cm.", eWeight: "Check your weight, in kg.", eSize: "Check your {p} measurement, in cm.", eAgree: "Tick the box to agree first.",
@@ -44,18 +44,20 @@
   const val = function (id) { return W.num(String($(id).value).replace(",", ".")); };
   const minus = function (v, dp) { return (v < 0 ? "−" : v > 0 ? "+" : "") + Math.abs(v).toFixed(dp == null ? 1 : dp); };
 
-  function numFields(p, old) {   // weight + 5 measurements, shared by the join form and the check-in
+  function numFields(p, old) {   // weight + 5 optional measurements (folded), shared by the join form, the check-in and old numbers
     return '<label class="f" for="' + p + 'weight">' + t(old ? "oldW" : "weight") + '</label><input id="' + p + 'weight" inputmode="decimal" autocomplete="off">' +
-      '<h3 style="margin-top:18px">' + t("size") + '</h3><p class="sm mut" style="margin:-4px 0 0">' + t("sizeP") + '</p><div class="grid2">' +
-      B.PARTS.map(function (k) { return '<div><label class="f" for="' + p + k + '">' + t(k) + '</label><input id="' + p + k + '" inputmode="decimal" autocomplete="off"></div>'; }).join("") + "</div>" + (old ? "" : '<p class="sm mut" style="margin:12px 0 0">' + t("tip") + "</p>");
+      (old ? "" : '<p class="sm mut" style="margin:8px 0 0">' + t("tip") + "</p>") +
+      '<details class="szs" id="' + p + 'sizes"><summary>' + t("size") + ' <span class="mut">(' + t("opt") + ')</span></summary><p class="sm mut" style="margin:8px 0 0">' + t("sizeP") + '</p><div class="grid2">' +
+      B.PARTS.map(function (k) { return '<div><label class="f" for="' + p + k + '">' + t(k) + '</label><input id="' + p + k + '" inputmode="decimal" autocomplete="off"></div>'; }).join("") + "</div></details>";
   }
+  function openSizes(p) { if (B.PARTS.some(function (k) { return $(p + k).value.trim() !== ""; })) $(p + "sizes").open = true; }   // never hide numbers that are filled in
   function readNums(p) {   // -> { d } or { err, id }
     const d = { weight: val(p + "weight") };
     if (d.weight == null || d.weight < 25 || d.weight > 300) return { err: t("eWeight"), id: p + "weight" };
     for (let i = 0; i < B.PARTS.length; i++) {
       const k = B.PARTS[i], v = val(p + k);
       if (v == null && $(p + k).value.trim() === "") { d[k] = ""; continue; }
-      if (v == null || v < 10 || v > 250) return { err: t("eSize", { p: t(k).toLowerCase() }), id: p + k };
+      if (v == null || v < 10 || v > 250) { $(p + "sizes").open = true; return { err: t("eSize", { p: t(k).toLowerCase() }), id: p + k }; }
       d[k] = v;
     }
     return { d: d };
@@ -89,6 +91,7 @@
       '<button class="btn" type="submit" id="jBtn">' + t("join") + '</button><div class="saved bad" id="jErr"></div></form>' +
       (mineC ? "" : '<details class="card"><summary style="cursor:pointer;font-weight:700">' + t("have") + '</summary><label class="f" for="jCode">' + t("code") + '</label><input id="jCode" maxlength="12" autocapitalize="characters" autocomplete="off" style="text-transform:uppercase;letter-spacing:3px;font-weight:800"><button class="btn ghost" type="button" id="jCodeBtn">' + t("go") + '</button><div class="saved bad" id="jCodeErr"></div></details>');
     Object.keys(keep).forEach(function (id) { const e = $(id); if (e) { if (e.type === "checkbox") e.checked = keep[id]; else e.value = keep[id]; } });
+    if (open) openSizes("j_");
     const paint = function () { $("jSex").querySelectorAll("button").forEach(function (b) { b.classList.toggle("on", b.dataset.v === sexV); }); }; paint();
     $("jSex").onclick = function (e) { const b = e.target.closest("button"); if (b) { sexV = b.dataset.v; paint(); } };
     const byKey = function (k, btn, err) {
@@ -165,6 +168,7 @@
     const ws = ctx.data().weekly.filter(function (w) { return !mine || w.date !== mine.date; }).sort(function (a, b) { return a.date < b.date ? -1 : 1; });
     const last = {}; ["weight"].concat(B.PARTS).forEach(function (k) { ws.forEach(function (w) { if (W.num(w[k]) != null) last[k] = W.num(w[k]); }); });
     ["weight"].concat(B.PARTS).forEach(function (k) { if (mine && mine[k] != null) { $("r_" + k).value = mine[k]; $("r_" + k).dataset.v0 = String(mine[k]); } if (last[k]) $("r_" + k).placeholder = last[k]; });
+    if (B.PARTS.some(function (k) { return last[k]; })) $("r_sizes").open = true; else openSizes("r_");   // people who measure see the boxes straight away
     $("rForm").onsubmit = function (e) {
       e.preventDefault();
       const out = $("rOut"), r = readNums("r_"); out.className = "saved bad";
@@ -187,6 +191,7 @@
       const w = ws().filter(function (x) { return x.date === $("oDate").value; })[0];
       $("oHas").textContent = w ? t("oldHas") : ""; $("oOut").textContent = "";
       ["weight"].concat(B.PARTS).forEach(function (k) { $("o_" + k).value = w && w[k] != null ? w[k] : ""; });
+      openSizes("o_");
     };
     $("oForm").onsubmit = function (e) {
       e.preventDefault();
