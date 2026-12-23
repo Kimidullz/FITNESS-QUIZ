@@ -1,0 +1,129 @@
+{
+ "handle": "@transformwithkimi",
+ "slides": [
+  {
+   "type": "cover",
+   "shout": "SERIUS?",
+   "headline": [
+    "Roti tisu =",
+    "sepinggan",
+    "nasi?"
+   ],
+   "box": [
+    "~500 kcal.",
+    "Satu keping."
+   ],
+   "teaser": "Tengok pinggan tu →",
+   "save": "SAVE THIS.",
+   "pic": "https://cdn.jsdelivr.net/gh/Kimidullz/FITNESS-QUIZ@ig-media/carousels/K64/photos/pinggan.jpg"
+  },
+  {
+   "type": "chart",
+   "headline": [
+    "Sepinggan vs",
+    "sekeping"
+   ],
+   "note": "Anggaran kcal.",
+   "bars": [
+    [
+     "SUP SAYUR",
+     90,
+     "~90",
+     "good",
+     "https://cdn.jsdelivr.net/gh/Kimidullz/FITNESS-QUIZ@ig-media/carousels/K64/photos/sup.jpg"
+    ],
+    [
+     "IKAN BAKAR",
+     200,
+     "~200",
+     "good",
+     "https://cdn.jsdelivr.net/gh/Kimidullz/FITNESS-QUIZ@ig-media/carousels/K64/photos/ikan.jpg"
+    ],
+    [
+     "NASI 1 CAWAN",
+     200,
+     "~200",
+     "good",
+     "https://cdn.jsdelivr.net/gh/Kimidullz/FITNESS-QUIZ@ig-media/carousels/K64/photos/nasi.jpg"
+    ],
+    [
+     "ROTI TISU",
+     500,
+     "~500",
+     "bad"
+    ]
+   ],
+   "foot": "Jumlah hijau: ~490 kcal."
+  },
+  {
+   "type": "vs",
+   "headline": [
+    "Kalori sama.",
+    "Kenyang lain."
+   ],
+   "left": [
+    "Nasi, ikan,",
+    "sup sayur",
+    "~490 kcal",
+    "Ada protein,",
+    "ada serat."
+   ],
+   "right": [
+    "Roti tisu",
+    "1 keping",
+    "~500 kcal",
+    "Tepung, gula,",
+    "minyak."
+   ],
+   "takeaway": [
+    "Pilih yang ada",
+    "protein dan sayur."
+   ]
+  },
+  {
+   "type": "vs",
+   "headline": [
+    "Minum pun",
+    "boleh jadi lunch."
+   ],
+   "left": [
+    "Sepinggan",
+    "nasi + ikan",
+    "~490 kcal"
+   ],
+   "right": [
+    "Bubble tea",
+    "brown sugar",
+    "~450 kcal"
+   ],
+   "takeaway": [
+    "Satu cawan besar,",
+    "hampir satu lunch."
+   ],
+   "left_pic": "https://cdn.jsdelivr.net/gh/Kimidullz/FITNESS-QUIZ@ig-media/carousels/K64/photos/pinggan.jpg",
+   "right_pic": "https://cdn.jsdelivr.net/gh/Kimidullz/FITNESS-QUIZ@ig-media/carousels/K64/photos/bubbletea.jpg"
+  },
+  {
+   "type": "point",
+   "chip": "RULE SENANG",
+   "headline": [
+    "Setiap",
+    "pinggan"
+   ],
+   "big": "1+1+1",
+   "unit": "",
+   "sub": "1 protein, 1 sayur, nasi 1 cawan."
+  },
+  {
+   "type": "end",
+   "headline": [
+    "Pilih yang",
+    "buat you",
+    "**kenyang**."
+   ],
+   "tag": "Tag kawan yang lunch makan roti je.",
+   "cta": "Nak plan makan ikut kedai? Quiz 2 minit, link in bio.",
+   "disclaimer": "Kalori anggaran. Hasil setiap orang berbeza."
+  }
+ ]
+}
