@@ -120,6 +120,8 @@ def head_and_hands(body, clothes):
     bmesh.ops.delete(bm, geom=[v for isle in islands(bm)[1:] for v in isle], context="VERTS")
     bmesh.ops.holes_fill(bm, edges=[e for e in bm.edges if e.is_boundary], sides=0)
     bmesh.ops.triangulate(bm, faces=[f for f in bm.faces if len(f.verts) > 4])
+    mouth = [v for v in bm.verts if abs(v.co.x) < 0.045 and v.co.y < middle.y and -0.115 < v.co.z - middle.z < -0.035]
+    bmesh.ops.remove_doubles(bm, verts=mouth, dist=0.005)
     bm.verts.ensure_lookup_table()
     bm.verts.index_update()
     co = np.array([v.co for v in bm.verts])
