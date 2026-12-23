@@ -14,7 +14,7 @@ Preview: `/checkin/viewer/` (add `?s=m` for the man, `?lang=en` for English). Ex
 
 True to the tape: a shape key at 1.0 takes exactly 12 / 6 / 18 / 15 / 10 cm off chest / arm / waist / hips / thigh. The numbers live in `FULL_LOSS_CM` (Python) and `DEFAULT_MAX_LOSS` (TypeScript); change both together. A zone with no measurement hides its ring and label; one listed in `estimated` still shapes the body.
 
-Used by `W.bodyCard` in `../lib.js` (client Progress page and coach client page). It loads when the card comes on screen, about 0.6 MB the first time, then from the phone's cache. If the phone can't show 3D, is on data saver or the files don't load, the drawn body stays.
+Used by `W.bodyCard` in `../lib.js` (client Progress page and coach client page). It loads when the card comes on screen, about 0.8 MB the first time, then from the phone's cache. If the phone can't show 3D, is on data saver or the files don't load, the drawn body stays.
 
 Any other clothed A-pose model works too: save it over `assets/base_male.glb` or `assets/base_female.glb` (metres, feet on the floor, facing the front) and run `process_avatars.py` again. The script finds the armpits, arms and legs by itself.
 
