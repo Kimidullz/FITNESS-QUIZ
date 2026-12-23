@@ -18,7 +18,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="app.css">
 <script src="config.js"></script>
+<script src="board.js"></script>
 <script src="lib.js"></script>
+<script src="group.js"></script>
 </head>
 <body>
 <div id="demoBar" class="demo hide"></div>
@@ -41,6 +43,9 @@
     <div class="saved bad" id="codeErr"></div>
   </div>
 </main>
+
+<!-- JOIN A GROUP (?g=GROUPCODE) -->
+<main id="join" class="wrap hide"></main>
 
 <!-- APP -->
 <main id="app" class="wrap hide">
@@ -147,6 +152,9 @@
     </form>
   </section>
 
+  <!-- GROUP RANKING -->
+  <section id="tRank" class="hide"><div id="rankBox"></div><div id="rankInstall"></div></section>
+
   <!-- PROGRESS -->
   <section id="tProg" class="hide">
     <div class="tiles" id="pTiles"></div>
@@ -166,6 +174,7 @@
 <nav class="tabs hide" id="tabs">
   <button type="button" data-tab="tDaily" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18M8 15l2.5 2.5L16 13"/></svg><span data-t="tabDaily"></span></button>
   <button type="button" data-tab="tWeekly"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 7l2 12h12l2-12M9 11v4M15 11v4M12 11v4"/><path d="M8 7a4 4 0 0 1 8 0"/></svg><span data-t="tabWeekly"></span></button>
+  <button type="button" data-tab="tRank" class="hide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M9 21V6h6v15M3 21v-9h6M15 21v-6h6v6M2 21h20"/></svg><span data-t="tabRank"></span></button>
   <button type="button" data-tab="tProg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 20h18"/><path d="M4 16l5-5 4 3 7-8"/><path d="M15 6h5v5"/></svg><span data-t="tabProg"></span></button>
 </nav>
 
@@ -175,7 +184,7 @@
   const T = {
     ms: {
       loginH: "Masukkan kod you", loginP: "Coach you bagi kod 8 huruf. Masuk sekali je, lepas tu telefon ingat.", code: "Kod", enter: "Masuk", badCode: "Kod tak jumpa. Semak balik, atau tanya coach.", netErr: "Takde internet. Cuba lagi sekejap.",
-      tabDaily: "Harian", tabWeekly: "Mingguan", tabProg: "Progress",
+      tabDaily: "Harian", tabWeekly: "Mingguan", tabRank: "Ranking", tCheck: "check-in", tabProg: "Progress",
       today: "Hari ni", yesterday: "Semalam", logged: "Dah isi", notLogged: "Belum isi",
       dQuick: "Isi 3 hari seminggu. 20 saat je. Mealform hantar dalam group macam biasa.", more: "Makan, tenaga, nota (tak wajib)",
       dShake: "Berapa shake hari ni?", dFoodP: "Tulis ringkas. Contoh: nasi separuh, ayam bakar, sayur.", breakfast: "Sarapan", lunch: "Makan tengah hari", dinner: "Makan malam", snacks: "Snek atau air manis",
@@ -201,7 +210,7 @@
     },
     en: {
       loginH: "Enter your code", loginP: "Your coach gives you an 8-letter code. You only enter it once. Your phone remembers it.", code: "Code", enter: "Enter", badCode: "Code not found. Check it, or ask your coach.", netErr: "No internet. Try again in a minute.",
-      tabDaily: "Daily", tabWeekly: "Weekly", tabProg: "Progress",
+      tabDaily: "Daily", tabWeekly: "Weekly", tabRank: "Ranking", tCheck: "check-ins", tabProg: "Progress",
       today: "Today", yesterday: "Yesterday", logged: "Done", notLogged: "Not filled in yet",
       dQuick: "Fill this in 3 days a week. It takes 20 seconds. Keep sending your mealform in the group.", more: "Meals, energy, note (optional)",
       dShake: "How many shakes today?", dFoodP: "Keep it short. Example: half rice, grilled chicken, veg.", breakfast: "Breakfast", lunch: "Lunch", dinner: "Dinner", snacks: "Snacks or sweet drinks",
@@ -230,10 +239,13 @@
   let lang = qs.get("lang") === "en" ? "en" : (qs.get("lang") === "ms" ? "ms" : (localStorage.getItem("wdtci-lang") || "ms"));
   const t = function (k, v) { let s = (T[lang][k] != null ? T[lang][k] : k); if (v) Object.keys(v).forEach(function (x) { s = s.replace("{" + x + "}", v[x]); }); return s; };
   const $ = function (id) { return document.getElementById(id); };
-  let key = (qs.get("k") || localStorage.getItem("wdtci-key") || "").toUpperCase().trim();
+  let key = (qs.get("k") || localStorage.getItem(W.K.key) || "").toUpperCase().trim();
   let data = null;      // {client, daily, weekly}
   let day = W.iso();
   let photoData = null;
+  const G = window.WDTGroup, gcode = (qs.get("g") || "").toUpperCase().trim();
+  const appUrl = function (k) { return "?k=" + k + W.demoQ + (lang === "en" ? "&lang=en" : ""); };
+  const pack = function (r) { return { client: r.client, daily: r.daily, weekly: r.weekly, smart: !!r.smart || W.DEMO, board: r.board === undefined ? null : r.board }; };
 
   // ---------- i18n ----------
   function applyLang() {
@@ -244,6 +256,7 @@
     if (W.DEMO) { $("demoBar").textContent = t("demo"); $("demoBar").classList.remove("hide"); }
     buildSegs();
     if (data) { renderAll(); showInstall(); }
+    if (!$("join").classList.contains("hide")) G.renderJoin();
   }
   $("langBtn").onclick = function () { lang = lang === "en" ? "ms" : "en"; localStorage.setItem("wdtci-lang", lang); applyLang(); setManifest(); };
 
@@ -271,22 +284,42 @@
   // ---------- tabs ----------
   $("tabs").onclick = function (e) {
     const b = e.target.closest("button"); if (!b) return;
-    $("tabs").querySelectorAll("button").forEach(function (x) { x.classList.toggle("on", x === b); });
-    ["tDaily", "tWeekly", "tProg"].forEach(function (id) { $(id).classList.toggle("hide", id !== b.dataset.tab); });
-    if (b.dataset.tab === "tProg") renderProgress();
-    window.scrollTo(0, 0);
+    openTab(b.dataset.tab); window.scrollTo(0, 0);
+    if (b.dataset.tab === "tRank") G.refresh();
   };
+  function openTab(id) {
+    $("tabs").querySelectorAll("button").forEach(function (x) { x.classList.toggle("on", x.dataset.tab === id); $(x.dataset.tab).classList.toggle("hide", x.dataset.tab !== id); });
+    if (id === "tProg") renderProgress();
+  }
+  // joined by the group link only (no program start date yet): just Ranking + Progress
+  function isLite() { return !!data.client.group && !data.client.start && !data.daily.length; }
+  let tabSet = false;
+  function groupTabs() {
+    const lite = isLite(), has = !!data.client.group && (lite || !!data.board);
+    const show = { tDaily: !lite, tWeekly: !lite, tRank: has, tProg: true };
+    $("tabs").querySelectorAll("button").forEach(function (x) { x.classList.toggle("hide", !show[x.dataset.tab]); });
+    ["pWkAvg", "cShake", "cWater", "cSteps", "pWeeks"].forEach(function (id) { $(id).closest(".card").classList.toggle("lite", lite); });
+    if (lite && !$("rankInstall").firstChild) { $("rankInstall").appendChild($("installCard")); $("rankInstall").appendChild($("howLink").parentNode); }
+    const on = $("tabs").querySelector("button.on");
+    if (has && !tabSet && (lite || gcode)) openTab("tRank"); else if (on && !show[on.dataset.tab]) openTab(lite ? "tRank" : "tDaily");
+    if (has) tabSet = true;
+    G.render();
+  }
 
   // ---------- load ----------
   function cacheKey() { return "wdtci-cache-" + key; }
   function start() {
     applyLang();
+    if (gcode && !qs.get("k")) { $("login").classList.add("hide"); $("join").classList.remove("hide"); return G.join(gcode); }
     if (!key) return showLogin();
+    load();
+  }
+  function load() {
     try { data = JSON.parse(localStorage.getItem(cacheKey())); } catch (e) {}
     if (data) showApp();
     W.flush().then(function () { return W.api({ action: "me", key: key }); }).then(function (r) {
-      if (r && r.ok) { data = { client: r.client, daily: r.daily, weekly: r.weekly, smart: !!r.smart || W.DEMO }; mergeQueue(); saveCache(); localStorage.setItem("wdtci-key", key); showApp(); }
-      else if (r && r.error === "nokey") { localStorage.removeItem("wdtci-key"); localStorage.removeItem(cacheKey()); key = ""; data = null; showLogin(t("badCode")); }
+      if (r && r.ok) { data = pack(r); mergeQueue(); saveCache(); localStorage.setItem(W.K.key, key); showApp(); }
+      else if (r && r.error === "nokey") { localStorage.removeItem(W.K.key); localStorage.removeItem(cacheKey()); key = ""; data = null; showLogin(t("badCode")); }
     }).catch(function () { if (!data) showLogin(t("netErr")); updateSync(); });
   }
   function mergeQueue() {   // show unsent entries on top of server data
@@ -310,7 +343,7 @@
     $("codeBtn").disabled = true;
     W.api({ action: "me", key: c }).then(function (r) {
       $("codeBtn").disabled = false;
-      if (r && r.ok) { key = c; data = { client: r.client, daily: r.daily, weekly: r.weekly, smart: !!r.smart || W.DEMO }; localStorage.setItem("wdtci-key", key); saveCache(); history.replaceState(null, "", "?k=" + key + (lang === "en" ? "&lang=en" : "")); showApp(); }
+      if (r && r.ok) { key = c; data = pack(r); localStorage.setItem(W.K.key, key); saveCache(); history.replaceState(null, "", appUrl(key)); showApp(); }
       else $("codeErr").textContent = t("badCode");
     }).catch(function () { $("codeBtn").disabled = false; $("codeErr").textContent = t("netErr"); });
   };
@@ -321,8 +354,8 @@
   function renderAll() {
     const c = data.client;
     $("hName").textContent = c.name || "WDT Check-in";
-    $("hSub").textContent = (c.coach ? "Coach " + c.coach : "") + (W.DEMO ? " · demo" : "");
-    renderDay(); renderGuarantee(); renderWkAvg(); renderWeeklyForm(); updateSync();
+    $("hSub").textContent = (c.coach ? "Coach " + c.coach : data.board ? data.board.group.name : "") + (W.DEMO ? " · demo" : "");
+    renderDay(); renderGuarantee(); renderWkAvg(); renderWeeklyForm(); updateSync(); groupTabs();
     if (!$("tProg").classList.contains("hide")) renderProgress();
   }
   function updateSync() {
@@ -390,7 +423,7 @@
     if (i >= 0) list[i] = row; else list.push(row);
     saveCache(); W.enqueue(body); updateSync();
     out.textContent = "…";
-    W.flush().then(function (left) {
+    return W.flush().then(function (left) {
       out.textContent = left ? t("savedQ") : t("savedOk");
       if (!left && body.photo) { row.photo = row.photo === "pending" ? "sent" : row.photo; saveCache(); }
       updateSync(); renderGuarantee(); renderWkAvg(); if (body.action === "daily") $("dSub").textContent = W.fmt(day, lang) + " · " + t("logged");
@@ -481,7 +514,7 @@
     const sign = function (v) { return v == null ? "–" : (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v); };
     const gain = /naik|gain|tambah/i.test(data.client.goal || "");
     const cls = function (v) { return v == null || v === 0 ? "" : ((gain ? v > 0 : v < 0) ? "good" : "bad"); };
-    $("pTiles").innerHTML = '<div class="tile"><b class="' + cls(dW) + '">' + sign(dW) + "</b><small>" + t("tWeight") + '</small></div><div class="tile"><b class="' + cls(dWa) + '">' + sign(dWa) + "</b><small>" + t("tWaist") + '</small></div><div class="tile"><b>' + W.streak(data.daily) + "</b><small>" + t("tStreak") + "</small></div>";
+    $("pTiles").innerHTML = '<div class="tile"><b class="' + cls(dW) + '">' + sign(dW) + "</b><small>" + t("tWeight") + '</small></div><div class="tile"><b class="' + cls(dWa) + '">' + sign(dWa) + "</b><small>" + t("tWaist") + '</small></div><div class="tile"><b>' + (isLite() ? ws.length : W.streak(data.daily)) + "</b><small>" + t(isLite() ? "tCheck" : "tStreak") + "</small></div>";
     const pts = function (k) { return ws.map(function (x) { return { x: x.date, y: W.num(x[k]) }; }); };
     const fw = W.forecast(ws, "weight", { gain: gain, goal: W.num(data.client.goalWeight), cap: gain ? 0.5 : 1 });
     const fwa = gain ? { why: "gain" } : W.forecast(ws, "waist", { cap: 1 });
@@ -544,10 +577,10 @@
   function setManifest() {
     if (!key) return;
     const base = location.origin + location.pathname.replace(/[^/]*$/, "");
-    const m = { name: "WDT Check-in", short_name: "WDT Check-in", start_url: base + "?k=" + key + (lang === "en" ? "&lang=en" : ""), scope: base, display: "standalone", background_color: "#0b0b0b", theme_color: "#0b0b0b",
+    const m = { name: "WDT Check-in", short_name: "WDT Check-in", start_url: base + appUrl(key), scope: base, display: "standalone", background_color: "#0b0b0b", theme_color: "#0b0b0b",
       icons: [{ src: base + "icon-192.png", sizes: "192x192", type: "image/png" }, { src: base + "icon-512.png", sizes: "512x512", type: "image/png", purpose: "any maskable" }] };
     $("mf").href = "data:application/manifest+json," + encodeURIComponent(JSON.stringify(m));
-    if (location.search.indexOf("k=") < 0) history.replaceState(null, "", "?k=" + key + (lang === "en" ? "&lang=en" : ""));
+    if (location.search.indexOf("k=") < 0) history.replaceState(null, "", appUrl(key));
   }
   let deferred = null;
   window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); deferred = e; showInstall(); });
@@ -586,6 +619,8 @@
   $("howLink").onclick = function (e) { e.preventDefault(); localStorage.removeItem("wdtci-noinstall"); showInstall(true); $("installCard").scrollIntoView({ behavior: "smooth" }); };
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function () {});
 
+  G.init({ lang: function () { return lang; }, key: function () { return key; }, data: function () { return data; }, save: saveCache, send: send,
+    open: function (k, isNew) { key = k; localStorage.setItem(W.K.key, k); if (isNew) G.joined(); $("join").classList.add("hide"); $("join").innerHTML = ""; history.replaceState(null, "", appUrl(k)); load(); } });
   start();
 })();
 </script>

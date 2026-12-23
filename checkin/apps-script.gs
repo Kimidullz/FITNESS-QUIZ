@@ -10,7 +10,10 @@
  * 5. Deploy > New deployment > type "Web app". Execute as: Me. Who has access: Anyone. Deploy.
  * 6. Copy the Web app URL (ends with /exec) and send it to Claude (or paste it in checkin/config.js).
  *
- * Client data stays in this Sheet (tabs Clients, Daily, Weekly) and photos in a private Drive folder.
+ * GROUP CHALLENGE: one link for a whole WhatsApp group. Members fill in their own name, weight and measurements
+ * (they land in the tabs Clients and Weekly) and see a leaderboard ranked by % lost this month. Coaches make groups on the coach page.
+ *
+ * Client data stays in this Sheet (tabs Clients, Daily, Weekly, Groups) and photos in a private Drive folder.
  * Clients only see their own data (each has a secret code). Coaches only see their own clients (own PIN).
  * Later changes: Deploy > Manage deployments > pencil > Version: New version > Deploy (link stays the same).
  *
@@ -32,10 +35,11 @@ const COACH_STYLE = "Warm, short, practical. Like a coach texting on WhatsApp.";
 
 const TABS = {
   Coaches: ["name", "pin", "role", "active", "created"],
-  Clients: ["key", "name", "coach", "start", "sex", "age", "height", "goal", "goalWeight", "kcal", "protein", "water", "steps", "active", "created", "note", "phone", "end"],
+  Clients: ["key", "name", "coach", "start", "sex", "age", "height", "goal", "goalWeight", "kcal", "protein", "water", "steps", "active", "created", "note", "phone", "end", "group"],
   Daily: ["ts", "key", "date", "shakes", "breakfast", "lunch", "dinner", "snacks", "water", "steps", "workout", "workoutNote", "sleep", "energy", "hunger", "notes", "weight"],
-  Weekly: ["ts", "key", "date", "weight", "height", "age", "waist", "hip", "chest", "arm", "thigh", "bodyfat", "muscle", "visceral", "photo", "wins", "struggles", "rating", "coachNote", "nsv", "lang", "aiDraft"],
-  Meals: ["ts", "key", "date", "text", "kcal", "protein", "items", "tip", "by"]
+  Weekly: ["ts", "key", "date", "weight", "height", "age", "waist", "hip", "chest", "arm", "thigh", "bodyfat", "muscle", "visceral", "photo", "wins", "struggles", "rating", "coachNote", "nsv", "lang", "aiDraft", "name", "group"],
+  Meals: ["ts", "key", "date", "text", "kcal", "protein", "items", "tip", "by"],
+  Groups: ["code", "name", "coach", "start", "every", "show", "active", "created"]
 };
 
 function setup() {
@@ -53,6 +57,7 @@ function setup() {
   if (!hasTimer) ScriptApp.newTrigger("draftReplies").timeBased().everyMinutes(5).create();
 }
 
+const READS = ["me", "board", "groupInfo", "list", "groupBoard", "allBoard"];
 function doGet() { return out_({ ok: true, app: "wdt-checkin" }); }
 
 function doPost(e) {
@@ -67,10 +72,15 @@ function doPost(e) {
   if (req.action === "readSteps") {   // slow AI call: no lock needed, nothing is written
     try { return out_(readSteps_(req)); } catch (err) { return out_({ ok: false, error: "read" }); }
   }
+  if (READS.indexOf(req.action) >= 0) {   // only reading: no queue, so a whole group can open the app at the same time
+    try { return out_(route_(req)); } catch (err) { return out_({ ok: false, error: String(err && err.message || err) }); }
+  }
   const lock = LockService.getScriptLock();
-  lock.waitLock(20000);
+  lock.waitLock(30000);
   try {
-    return out_(route_(req));
+    const res = out_(route_(req));
+    if (req.action !== "daily") PropertiesService.getScriptProperties().setProperty("boardsDay", "");   // leaderboard tabs get redrawn by the 5-minute timer
+    return res;
   } catch (err) {
     return out_({ ok: false, error: String(err && err.message || err) });
   } finally {
@@ -80,12 +90,22 @@ function doPost(e) {
 
 function route_(r) {
   const a = r.action;
+  // ---- group link (needs the group code) ----
+  if (a === "groupInfo") {
+    const g = findGroup_(r.g);
+    if (!g) return { ok: false, error: "nogroup" };
+    return { ok: true, group: { code: g.code, name: g.name, every: g.every, show: g.show }, season: WDTBoard.season(g, today_()) };
+  }
+  if (a === "join") return join_(r);
   // ---- client actions (need the client's secret key) ----
-  if (["me", "daily", "weekly"].indexOf(a) >= 0) {
+  if (["me", "daily", "weekly", "board"].indexOf(a) >= 0) {
     const c = findClient_(r.key);
     if (!c || String(c.active) === "no") return { ok: false, error: "nokey" };
-    if (a === "me") return { ok: true, client: publicClient_(c), daily: rows_("Daily", c.key), weekly: rows_("Weekly", c.key).map(function (w) { delete w.aiDraft; return w; }), smart: !!apiKey_() };
+    if (a === "me") return { ok: true, client: publicClient_(c), daily: rows_("Daily", c.key), weekly: rows_("Weekly", c.key).map(function (w) { delete w.aiDraft; return w; }), smart: !!apiKey_(), board: boardFor_(c) };
+    if (a === "board" && r.all) return c.group && findGroup_(c.group) ? { ok: true, all: WDTBoard.allView(WDTBoard.all(fulls_(month_(r.month))), c.key) } : { ok: false, error: "nogroup" };
+    if (a === "board") return { ok: true, board: boardFor_(c, r.month) };
     if (a === "daily") { upsert_("Daily", c.key, r.data); return { ok: true }; }
+    if (a === "weekly" && r.round) { saveRound_(c, r.data, r.lang); return { ok: true }; }
     if (a === "weekly") {
       const d = Object.assign({}, r.data);
       delete d.coachNote;
@@ -93,6 +113,7 @@ function route_(r) {
       d.lang = r.lang === "en" ? "en" : "bm";
       if (r.photo) d.photo = savePhoto_(c, d.date, r.photo);
       else delete d.photo;
+      d.name = c.name;
       upsert_("Weekly", c.key, d);
       return { ok: true, photo: d.photo || "" };
     }
@@ -101,13 +122,14 @@ function route_(r) {
   const me = coachFor_(r.pin);
   if (!me) return { ok: false, error: "pin" };
   const admin = me.role === "admin";
-  const mine = function (c) { return c && (admin || String(c.coach) === me.name); };
+  // group members who joined by the group link belong to no single coach: every coach PIN sees them. Personal clients stay with their coach.
+  const mine = function (c) { return c && (admin || String(c.coach) === me.name || (!!c.group && !c.coach)); };
   if (a === "list") {
     const clients = table_("Clients").filter(mine);
     const keys = {}; clients.forEach(function (c) { keys[c.key] = 1; });
     const pick = function (row) { return keys[row.key]; };
     const coaches = table_("Coaches").map(function (c) { return admin ? c : { name: c.name, role: c.role, active: c.active }; });
-    return { ok: true, me: me, coaches: coaches, clients: clients, daily: table_("Daily").filter(pick), weekly: table_("Weekly").filter(pick), meals: table_("Meals").filter(pick), smart: !!apiKey_() };
+    return { ok: true, me: me, coaches: coaches, clients: clients, groups: groups_(), daily: table_("Daily").filter(pick), weekly: table_("Weekly").filter(pick), meals: table_("Meals").filter(pick), smart: !!apiKey_() };
   }
   if (a === "addClient") {
     const d = r.data || {};
@@ -117,10 +139,10 @@ function route_(r) {
     return { ok: true, key: key };
   }
   if (a === "editClient") {
-    const c = findClient_(r.key);
-    if (!mine(c)) return { ok: false, error: "nokey" };
+    const c = findClient_(r.key), d = r.data || {};
+    const onlyGroup = c && c.group && Object.keys(d).join() === "group";   // any coach may take someone out of a group
+    if (!mine(c) && !onlyGroup) return { ok: false, error: "nokey" };
     const sh = sheet_("Clients"), head = TABS.Clients;
-    const d = r.data || {};
     if (!admin) delete d.coach;
     Object.keys(d).forEach(function (k) {
       const col = head.indexOf(k);
@@ -131,6 +153,25 @@ function route_(r) {
   if (a === "note") {
     if (!mine(findClient_(r.key))) return { ok: false, error: "nokey" };
     upsert_("Weekly", String(r.key).toUpperCase(), { date: r.date, coachNote: r.note });
+    return { ok: true };
+  }
+  // ---- group challenge ----
+  if (a === "addGroup") {
+    const d = groupData_(r.data);
+    if (!d.name) return { ok: false, error: "name" };
+    const used = {}; groups_().forEach(function (g) { used[g.code] = 1; });
+    let code; do { code = randCode_(7); } while (used[code]);
+    appendObj_("Groups", Object.assign({ start: today_(), every: 5, show: "kg" }, d, { coach: me.name, code: code, active: "yes", created: new Date() }));
+    return { ok: true, code: code };
+  }
+  if (a === "allBoard") return { ok: true, all: WDTBoard.all(fulls_(month_(r.month))) };
+  if (a === "editGroup" || a === "groupBoard") {
+    const g = groups_().filter(function (x) { return x.code === String(r.g || "").toUpperCase(); })[0];
+    if (!g) return { ok: false, error: "nogroup" };
+    if (a === "groupBoard") return { ok: true, full: WDTBoard.compute({ group: g, today: today_(), month: month_(r.month), clients: table_("Clients"), weekly: table_("Weekly") }) };
+    const d = groupData_(r.data), sh = sheet_("Groups");
+    if (d.name && d.name !== g.name) { const tab = SpreadsheetApp.getActive().getSheetByName(tabName_(g.name)), clash = SpreadsheetApp.getActive().getSheetByName(tabName_(d.name)); if (tab && !clash) tab.setName(tabName_(d.name)); }
+    Object.keys(d).forEach(function (k) { if (d[k] !== "") sh.getRange(g._row, TABS.Groups.indexOf(k) + 1).setValue(k === "start" ? "'" + d[k] : clean_(d[k])); });
     return { ok: true };
   }
   // ---- team (admin only) ----
@@ -178,6 +219,244 @@ function newPin_() {
   return p;
 }
 
+// ================= GROUP CHALLENGE =================
+function today_() { return Utilities.formatDate(new Date(), "Asia/Kuala_Lumpur", "yyyy-MM-dd"); }
+function month_(m) { return /^\d{4}-(0[1-9]|1[0-2])$/.test(String(m || "")) ? String(m) : undefined; }
+function groups_() { return SpreadsheetApp.getActive().getSheetByName("Groups") ? table_("Groups") : []; }
+function findGroup_(code) {
+  const k = String(code || "").toUpperCase().trim();
+  return k.length < 6 ? null : groups_().filter(function (g) { return g.code === k && String(g.active) !== "no"; })[0] || null;
+}
+function groupData_(raw) {
+  const r = raw || {}, d = {};
+  if (r.name != null) d.name = String(r.name).trim().slice(0, 40);
+  if (/^\d{4}-\d{2}-\d{2}$/.test(String(r.start || ""))) d.start = r.start;
+  if (r.every != null) d.every = Math.max(2, Math.min(15, Math.round(Number(r.every)) || 5));
+  if (r.show != null) d.show = r.show === "pct" ? "pct" : "kg";
+  if (r.active != null) d.active = r.active === "no" ? "no" : "yes";
+  return d;
+}
+// the leaderboard one member may see (null = not in a group)
+function boardFor_(c, month) {
+  const g = c.group ? findGroup_(c.group) : null;
+  if (!g) return null;
+  const v = WDTBoard.view(WDTBoard.compute({ group: g, today: today_(), month: month_(month), clients: table_("Clients"), weekly: table_("Weekly") }), c.key);
+  v.many = groups_().filter(function (x) { return String(x.active) !== "no"; }).length > 1;   // more than one group: show the "all groups" ranking too
+  return v;
+}
+// a challenge check-in goes into the Weekly tab, so the graphs and body shape use it too
+function saveRound_(c, raw, lang) {
+  const key = c.key, g = groups_().filter(function (x) { return x.code === c.group; })[0];
+  const d = { date: String((raw || {}).date || "") }, ok = function (v, lo, hi) { const n = parseFloat(v); return n >= lo && n <= hi ? n : ""; };
+  if (d.date > today_()) throw new Error("bad date");
+  d.weight = ok(raw.weight, 25, 300);
+  if (d.weight === "") throw new Error("weight");
+  WDTBoard.PARTS.forEach(function (k) { d[k] = ok(raw[k], 10, 250); });
+  if (!rows_("Weekly", key).some(function (w) { return w.date === d.date; })) { d.aiDraft = "-"; d.lang = lang === "en" ? "en" : "bm"; }   // "-" = no reply draft needed
+  d.name = c.name; d.group = g ? g.name : "";   // so the Weekly tab is easy to read
+  upsert_("Weekly", key, d);
+}
+// someone fills in the group form: new person = new row in Clients; someone who already has the app keeps their own code
+function join_(r) {
+  const g = findGroup_(r.g);
+  if (!g) return { ok: false, error: "nogroup" };
+  if (r.week && !(parseFloat(r.week.weight) >= 25 && parseFloat(r.week.weight) <= 300)) return { ok: false, error: "weight" };
+  let key;
+  if (r.key) {
+    const c = findClient_(r.key);
+    if (!c || String(c.active) === "no") return { ok: false, error: "nokey" };
+    key = c.key;
+    if (c.group !== g.code) sheet_("Clients").getRange(c._row, TABS.Clients.indexOf("group") + 1).setValue(g.code);
+  } else {
+    const cache = CacheService.getScriptCache(), n = Number(cache.get("joins") || 0);
+    if (n >= 80) return { ok: false, error: "busy" };   // stops someone from flooding the Sheet
+    const d = r.data || {}, name = String(d.name || "").trim().slice(0, 60), phone = phone_(d.phone), all = table_("Clients");
+    if (name.length < 2) return { ok: false, error: "name" };
+    if (phone.length < 9) return { ok: false, error: "phone" };
+    if (all.some(function (c) { return c.phone && phone_(c.phone) === phone; })) return { ok: false, error: "dup" };   // never hand out a code by phone number
+    if (all.filter(function (c) { return c.group === g.code; }).length >= 150) return { ok: false, error: "full" };
+    cache.put("joins", String(n + 1), 600);
+    key = newKey_();
+    const h = parseFloat(d.height);
+    appendObj_("Clients", { key: key, name: name, coach: "", sex: d.sex === "m" ? "m" : "f", height: h > 100 && h < 230 ? h : "", phone: phone, group: g.code, active: "yes", created: new Date() });
+  }
+  if (r.week) saveRound_(findClient_(key), r.week, r.lang);
+  return { ok: true, key: key };
+}
+
+// ---------- leaderboard tabs in this Sheet: one per group + "Semua Group" (everyone together). Drawn by the timer, don't type in them ----------
+const ALL_TAB = "Semua Group";
+function tabName_(name) { return TABS[name] || name === ALL_TAB ? name + " (group)" : name; }
+function fulls_(month) {
+  const clients = table_("Clients"), weekly = table_("Weekly");
+  return groups_().filter(function (g) { return String(g.active) !== "no"; }).map(function (g) { return WDTBoard.compute({ group: g, today: today_(), month: month, clients: clients, weekly: weekly }); });
+}
+function refreshBoards_() {
+  const props = PropertiesService.getScriptProperties(), day = today_();
+  if (props.getProperty("boardsDay") === day) return;   // nothing new since last time
+  props.setProperty("boardsDay", day);
+  const ss = SpreadsheetApp.getActive(), prev = Utilities.formatDate(new Date(new Date(day.slice(0, 7) + "-01T00:00:00Z").getTime() - 864e5), "GMT", "yyyy-MM"), now = fulls_();
+  if (!now.length) return;
+  const old = fulls_(prev), wide = 12, blank = function (l) { while (l.length < wide) l.push(""); return l; };
+  const HEAD = ["No", "Nama", "Turun berat %", "Berat mula (kg)", "Berat sekarang (kg)", "Beza (kg)", "Turun ukuran %", "Beza 5 ukuran (cm)", "Check-in", "Check-in terakhir", "WhatsApp", "Group"];
+  const block = function (title, members, boards) {
+    const pos = {}; boards.w.forEach(function (x) { pos[x.key] = x.pos; });
+    const l = members.slice().sort(function (a, b) { return (pos[a.key] || 9999) - (pos[b.key] || 9999) || (b.w ? b.w.pct : -999) - (a.w ? a.w.pct : -999); });
+    return [blank([title]), HEAD.slice()].concat(l.map(function (m) {
+      return [pos[m.key] || "", clean_(m.name), m.w ? m.w.pct / 100 : "", m.w ? m.w.from : m.last ? m.last.weight : "", m.w ? m.w.to : "", m.w ? m.w.diff : "", m.s ? m.s.pct / 100 : "", m.s ? m.s.diff : "", m.count + " / " + m.done.length, m.last ? "'" + m.last.date : "", m.phone ? "'" + m.phone : "", clean_(m.group || "")];
+    }), [blank([""])]);
+  };
+  const draw = function (name, rows, index) {
+    const sh = ss.getSheetByName(name) || ss.insertSheet(name, index);
+    sh.clear();
+    sh.getRange(1, 1, rows.length, wide).setValues(rows);
+    sh.getRange(1, 3, rows.length, 1).setNumberFormat("0.0%"); sh.getRange(1, 7, rows.length, 1).setNumberFormat("0.0%");
+    rows.forEach(function (r, i) { if (r[0] === "No" || (r[0] && r[1] === "")) sh.getRange(i + 1, 1, 1, wide).setFontWeight("bold"); });
+  };
+  const note = "Keluar sendiri, update dalam 5 minit. Jangan taip kat sini.";
+  const A = WDTBoard.all(now), B = WDTBoard.all(old);
+  const sum = [blank(["Purata setiap group, bulan " + day.slice(0, 7)]), blank(["", "Group", "Turun berat %", "Turun ukuran %", "Ahli"])].concat(A.groups.map(function (g, i) { return blank([i + 1, clean_(g.name), g.avgW == null ? "" : g.avgW / 100, g.avgS == null ? "" : String(g.avgS) + "%", g.total]); }), [blank([""])]);
+  draw(ALL_TAB, [blank([note])].concat(sum, block("Semua group, bulan " + day.slice(0, 7), A.members, A.boards), block("Bulan lepas, " + prev, B.members, B.boards)), 0);
+  now.forEach(function (f, i) { draw(tabName_(f.group.name), [blank([note])].concat(block(f.group.name + ", bulan " + day.slice(0, 7), f.members, f.boards), block("Bulan lepas, " + prev, old[i].members, old[i].boards)), i + 1); });
+}
+
+// >>> board.js (exactly the same code as checkin/board.js)
+/* WDT group challenge: rounds + ranking. Used by the app AND pasted as-is inside apps-script.gs (keep both the same).
+   A challenge runs month by month. Members check in every few days; the last 2 days of the month are the final check-in.
+   Ranking = % lost from the member's first check-in of the month to their latest one, so big and small bodies compete fairly. */
+var WDTBoard = (function () {
+  var PARTS = ["waist", "hip", "chest", "arm", "thigh"];
+  function p2(n) { return (n < 10 ? "0" : "") + n; }
+  function utc(s) { var p = String(s).slice(0, 10).split("-"); return Date.UTC(+p[0], +p[1] - 1, +p[2]); }
+  function iso(ms) { var d = new Date(ms); return d.getUTCFullYear() + "-" + p2(d.getUTCMonth() + 1) + "-" + p2(d.getUTCDate()); }
+  function add(s, n) { return iso(utc(s) + n * 864e5); }
+  function gap(a, b) { return Math.round((utc(b) - utc(a)) / 864e5); }
+  function num(v) { if (v === "" || v === null || v === undefined) return null; var n = parseFloat(v); return isNaN(n) ? null : n; }
+  function r1(v) { return Math.round(v * 10) / 10; }
+
+  // the check-in rounds of one month. month = "2027-01" (default: the month of `today`)
+  function season(group, today, month) {
+    var gs = String(group.start || today).slice(0, 10), every = Math.max(2, Math.min(15, num(group.every) || 5));
+    var m = month || (gs > today ? gs : today).slice(0, 7);
+    var first = m + "-01", y = +m.slice(0, 4), mo = +m.slice(5, 7);
+    var end = iso(Date.UTC(y, mo, 0)), start = gs > first ? gs : first;
+    var out = { month: m, start: start, end: end, rounds: [], cur: -1, prev: gs < first };
+    if (start > end) return out;
+    var fin = add(end, -1), s = start;
+    while (s < fin) {
+      var to = add(s, every - 1);
+      if (gap(to, fin) - 1 < 2) to = add(fin, -1);   // a leftover day or two joins the round before the final
+      out.rounds.push({ from: s, to: to });
+      s = add(to, 1);
+    }
+    out.rounds.push({ from: s > fin ? s : fin, to: end });
+    out.rounds.forEach(function (r, i) { if (today >= r.from) out.cur = i; });
+    out.over = today > end;
+    return out;
+  }
+
+  // every member with their numbers. For coaches and the server only: this has real names and kg.
+  function compute(o) {
+    var g = o.group, se = season(g, o.today, o.month);
+    var members = o.clients.filter(function (c) { return String(c.group || "") === String(g.code) && String(c.active) !== "no"; });
+    var rows = {};
+    o.weekly.forEach(function (w) { if (w.date >= se.start && w.date <= se.end) (rows[w.key] = rows[w.key] || []).push(w); });
+    var inRound = function (d) { for (var i = se.rounds.length - 1; i >= 0; i--) if (d >= se.rounds[i].from) return i; return -1; };
+    var list = members.map(function (c, i) {
+      var ws = (rows[c.key] || []).slice().sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+      var wt = ws.filter(function (w) { return num(w.weight) > 0; });
+      var sz = ws.filter(function (w) { return PARTS.every(function (k) { return num(w[k]) > 0; }); });
+      var done = se.rounds.map(function () { return false; });
+      wt.forEach(function (w) { var r = inRound(w.date); if (r >= 0) done[r] = true; });
+      var m = { key: c.key, name: c.name, coach: c.coach, phone: c.phone, no: i + 1, done: done, count: done.filter(Boolean).length, w: null, s: null, why: "", fast: false };
+      var span = function (l) { return l.length > 1 && inRound(l[0].date) !== inRound(l[l.length - 1].date); };
+      if (span(wt)) {
+        var a = num(wt[0].weight), b = num(wt[wt.length - 1].weight), days = gap(wt[0].date, wt[wt.length - 1].date);
+        m.w = { from: a, to: b, diff: r1(b - a), pct: (a - b) / a * 100 };
+        m.fast = m.w.pct / (days / 7) > 2 && m.w.pct > 1.5;   // more than ~2% a week: the coach should look at it
+      }
+      if (span(sz)) {
+        var sum = function (w) { return PARTS.reduce(function (t, k) { return t + num(w[k]); }, 0); };
+        var x = sum(sz[0]), z = sum(sz[sz.length - 1]);
+        m.s = { from: r1(x), to: r1(z), diff: r1(z - x), pct: (x - z) / x * 100 };
+      }
+      m.last = wt.length ? { date: wt[wt.length - 1].date, weight: num(wt[wt.length - 1].weight) } : null;
+      // no weight-loss race for someone who should gain, or who is already light for their height
+      var hs = ws.map(function (w) { return num(w.height); }).filter(function (v) { return v; });
+      var h = num(c.height) || hs.pop();
+      if (/naik|gain|tambah/i.test(c.goal || "")) m.why = "gain";
+      else if (h > 100 && m.last && m.last.weight / Math.pow(h / 100, 2) < 18.5) m.why = "low";
+      return m;
+    });
+    shorten(list);
+    return { group: g, season: se, members: list, boards: { w: rank(list, "w"), s: rank(list, "s") }, filled: se.cur >= 0 ? list.filter(function (m) { return m.done[se.cur]; }).length : 0 };
+  }
+  // people going down, best first. Same % = same place.
+  function rank(list, k) {
+    var l = list.filter(function (m) { return !m.why && m[k] && r1(m[k].pct) > 0; }).sort(function (a, b) { return b[k].pct - a[k].pct || b.count - a.count || a.no - b.no; });
+    var pos = 0, prev = null;
+    return l.map(function (m, i) { var v = r1(m[k].pct); if (v !== prev) { pos = i + 1; prev = v; } return { key: m.key, pos: pos, pct: v }; });
+  }
+  // short real names for the board: first name, or two words for names like "Siti Aminah" / "Nur Iman". Same name twice = add an initial.
+  var PRE = /^(nur|nurul|noor|nor|siti|muhammad|muhamad|mohamad|mohammad|mohd|muhd|ahmad|abdul|wan|nik|tengku|kak|abang|puan|encik|sharifah|syed)$/i;
+  function shorten(list) {
+    var words = function (m) { return String(m.name || "").replace(/\(.*?\)/g, " ").trim().split(/\s+/); };
+    var used = {};
+    list.forEach(function (m) { var w = words(m), n = PRE.test(w[0]) && w[1] ? 2 : 1; m.short = w.slice(0, n).join(" ").slice(0, 18); m._r = w.slice(n).filter(function (x) { return !/^(bin|binti|bt|b\.?|a\/l|a\/p)$/i.test(x); })[0]; var k = m.short.toLowerCase(); used[k] = (used[k] || 0) + 1; });
+    list.forEach(function (m) { if (used[m.short.toLowerCase()] > 1 && m._r) m.short += " " + m._r.charAt(0).toUpperCase() + "."; delete m._r; });
+  }
+
+  // every group together, for coaches only: who lost the most overall, and the average per group
+  function all(fulls) {
+    var ms = [], groups = fulls.map(function (f) {
+      f.members.forEach(function (m) { m.group = f.group.name; m.pctOnly = f.group.show === "pct"; m.no = ms.length + 1; ms.push(m); });
+      var l = f.members.filter(function (m) { return !m.why && m.w; }), z = f.members.filter(function (m) { return !m.why && m.s; });
+      var avg = function (a, k) { return a.length ? r1(a.reduce(function (t, m) { return t + m[k].pct; }, 0) / a.length) : null; };
+      return { code: f.group.code, name: f.group.name, total: f.members.length, filled: f.filled, avgW: avg(l, "w"), avgS: avg(z, "s") };
+    });
+    groups.sort(function (a, c) { return (c.avgW === null ? -99 : c.avgW) - (a.avgW === null ? -99 : a.avgW); });
+    return { groups: groups, members: ms, boards: { w: rank(ms, "w"), s: rank(ms, "s") } };
+  }
+
+  // what a member may see (Kimi, 23 Dec): short real name, weight and %. Never anyone's key, phone, height or single tape measurements.
+  // group.show = "pct" hides everyone's weight and cm, only % is left.
+  function view(full, meKey) {
+    var g = full.group, by = {};
+    full.members.forEach(function (m) { by[m.key] = m; });
+    var me = by[meKey];
+    var board = function (k) {
+      var l = full.boards[k], mine = null, rows = [];
+      l.forEach(function (r, i) {
+        var m = by[r.key], x = { pos: r.pos, name: m.short, pct: r.pct, count: m.count, me: r.key === meKey };
+        if (g.show !== "pct" || x.me) { x.diff = m[k].diff; if (k === "w") { x.from = m.w.from; x.to = m.w.to; } }
+        if (x.me) mine = x;
+        if (i < 10) rows.push(x);
+      });
+      return { rows: rows, mine: mine, ranked: l.length };
+    };
+    return { group: { code: g.code, name: g.name, show: g.show === "pct" ? "pct" : "kg", every: num(g.every) || 5 }, season: full.season, total: full.members.length, filled: full.filled,
+      me: me ? { done: me.done, why: me.why, w: me.w, s: me.s } : null, boards: { w: board("w"), s: board("s") } };
+  }
+  // the same combined ranking as members see it (Kimi, 23 Dec: customers may see it too)
+  function allView(a, meKey) {
+    var by = {}; a.members.forEach(function (m) { by[m.key] = m; });
+    var board = function (k) {
+      var mine = null, rows = [];
+      a.boards[k].forEach(function (r, i) {
+        var m = by[r.key], x = { pos: r.pos, name: m.short, group: m.group, pct: r.pct, me: r.key === meKey };
+        if (!m.pctOnly || x.me) { x.diff = m[k].diff; if (k === "w") { x.from = m.w.from; x.to = m.w.to; } }
+        if (x.me) mine = x;
+        if (i < 20) rows.push(x);
+      });
+      return { rows: rows, mine: mine, ranked: a.boards[k].length };
+    };
+    var me = by[meKey];
+    return { groups: a.groups.map(function (g) { return { name: g.name, avgW: g.avgW, avgS: g.avgS }; }), me: me ? { why: me.why, w: me.w, s: me.s } : null, boards: { w: board("w"), s: board("s") } };
+  }
+  return { PARTS: PARTS, season: season, compute: compute, view: view, all: all, allView: allView };
+})();
+// <<< board.js
+
 // ---------- helpers ----------
 function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
 function sheet_(name) {
@@ -217,7 +496,7 @@ function findClient_(key) {
 }
 function publicClient_(c) {
   const o = {};
-  ["key", "name", "coach", "start", "sex", "age", "height", "goal", "goalWeight", "kcal", "protein", "water", "steps"].forEach(function (k) { o[k] = c[k]; });
+  ["key", "name", "coach", "start", "sex", "age", "height", "goal", "goalWeight", "kcal", "protein", "water", "steps", "group"].forEach(function (k) { o[k] = c[k]; });
   return o;
 }
 function appendObj_(name, obj) {
@@ -237,12 +516,16 @@ function upsert_(name, key, data) {
     if (h in obj && h !== "key") sh.getRange(found._row, j + 1).setValue(h === "date" ? "'" + obj.date : clean_(obj[h]));
   });
 }
-function newKey_() {
+function randCode_(n) {
   const abc = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+  let k = ""; for (let i = 0; i < n; i++) k += abc.charAt(Math.floor(Math.random() * abc.length));
+  return k;
+}
+function newKey_() {
   const used = {};
   table_("Clients").forEach(function (c) { used[c.key] = 1; });
   let k;
-  do { k = ""; for (let i = 0; i < 8; i++) k += abc.charAt(Math.floor(Math.random() * abc.length)); } while (used[k]);
+  do { k = randCode_(8); } while (used[k]);
   return k;
 }
 function photoFolder_() {
@@ -317,9 +600,10 @@ function readSteps_(r) {
   return { ok: true, steps: Math.round(out.steps) };
 }
 
-// Runs every 5 minutes (timer made by setup). Writes a reply draft for each new weekly check-in.
+// Runs every 5 minutes (timer made by setup). First redraws the group leaderboard tabs if something changed. Then writes a reply draft for each new weekly check-in.
 // The coach reads it on the coach page, edits if needed and taps Send. Clients never see a draft.
 function draftReplies() {
+  try { refreshBoards_(); } catch (e) { console.log("Leaderboard tabs: " + e); }
   if (!apiKey_()) return;
   const since = Utilities.formatDate(new Date(Date.now() - 10 * 864e5), "Asia/Kuala_Lumpur", "yyyy-MM-dd");
   const todo = table_("Weekly").filter(function (w) { return w.date >= since && !w.aiDraft && !w.coachNote; }).slice(0, 8);
