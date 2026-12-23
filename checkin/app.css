@@ -77,6 +77,8 @@ table.t{width:100%;border-collapse:collapse;font-size:13px}table.t th,table.t td
 .pair figcaption{font-size:12px;color:var(--mut);margin-top:6px;line-height:1.35}.pair figcaption b{color:var(--tx)}
 .key{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin-top:6px}.key i{display:inline-block;width:14px;height:3px;border-radius:2px;background:var(--yel);vertical-align:middle;margin-right:5px}.key i.d{width:6px;height:6px;border-radius:50%;background:#6a6a6a}
 .bodywrap{display:flex;justify-content:center}.bodysvg{width:100%;max-width:340px}
+.bodywrap{position:relative}.body3d{position:absolute;inset:0;visibility:hidden;pointer-events:none}.k3d{display:none}
+.is3d .body3d{position:static;visibility:visible;pointer-events:auto;width:100%}.is3d .bodysvg,.is3d .k2d{display:none}.is3d .k3d{display:inline}
 .bodyfig{width:100%;height:auto;display:block}.bodyfig .bl{fill:#9a9a9a;font:600 11px Manrope,sans-serif}.bodyfig .bv{fill:#f4f4f4;font:800 13px Manrope,sans-serif}
 .bodyctl{display:flex;align-items:center;gap:10px;margin-top:6px}.bodyctl .pill{width:40px;height:40px;padding:0;display:flex;align-items:center;justify-content:center;flex:none}
 .brange{flex:1;accent-color:var(--yel);padding:0;border:0;background:none;height:40px}

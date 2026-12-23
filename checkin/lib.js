@@ -280,20 +280,53 @@
     }
     return svg + "</svg>";
   };
+  // ---------- 3D body: replaces the drawing once it has loaded. The drawing stays if the phone can't show 3D ----------
+  const VIEWER = new URL("viewer/", document.currentScript.src).href;
+  const ZONE3D = { dada: "chest", lengan: "arm", pinggang: "waist", pinggul: "hip", peha: "thigh" };
+  let viewerJs = null;
+  function loadViewer() {
+    if (!viewerJs) viewerJs = new Promise(function (ok, no) {
+      const c = navigator.connection, gl = document.createElement("canvas").getContext("webgl2");
+      if (!gl || (c && c.saveData)) return no();
+      const x = gl.getExtension("WEBGL_lose_context"); if (x) x.loseContext();
+      const s = document.createElement("script"); s.src = VIEWER + "body-viewer.js"; s.onload = ok;
+      s.onerror = function () { viewerJs = null; s.remove(); no(); };
+      document.head.appendChild(s);
+    });
+    return viewerJs;
+  }
+  // calls done(view) when the body is on screen, or done(null) to keep the drawing
+  function body3d(box, start, first, o, done) {
+    const cm = function (m) { const r = {}; Object.keys(ZONE3D).forEach(function (z) { r[z] = m[ZONE3D[z]]; }); return r; };
+    const props = function (cur) { return { currentCm: cm(cur.m), estimated: Object.keys(ZONE3D).filter(function (z) { return cur.est[ZONE3D[z]] || start.est[ZONE3D[z]]; }) }; };
+    loadViewer().then(function () {
+      if (!box.isConnected) return;
+      let over = false;
+      const view = window.WDTBody.mount(box, Object.assign(props(first), { gender: start.sex === "m" ? "male" : "female", baselineCm: cm(start.m), lang: o.lang === "en" ? "en" : "ms", assetBase: VIEWER, height: 400, showLabels: o.labels3d !== false,
+        style: { background: "transparent" },
+        onState: function (ok) { if (over) return; over = true; if (ok) done({ update: function (cur) { view.update(props(cur)); }, unmount: view.unmount }); else { setTimeout(view.unmount); done(null); } } }));
+      box._view = view;
+    }).catch(function () { done(null); });
+  }
   // interactive card: slider through every weekly check-in, play button, start outline + "lost" band
   W.bodyCard = function (el, states, o) {
     o = o || {};
+    const old = el.querySelector(".body3d");
+    if (old && old._view) old._view.unmount();
+    el.classList.remove("is3d");
     if (!states.length) { el.innerHTML = '<div class="empty">' + W.esc(o.none || "") + "</div>"; return; }
     const n = states.length, start = states[0];
-    el.innerHTML = '<div class="bodywrap"><div class="bodysvg"></div></div>' +
+    el.innerHTML = '<div class="bodywrap"><div class="bodysvg"></div><div class="body3d"></div></div>' +
       (n > 1 ? '<div class="bodyctl"><button type="button" class="pill bplay" aria-label="' + W.esc(o.play || "Play") + '"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M7 5v14l12-7z" fill="currentColor"/></svg></button><input type="range" class="brange" min="0" max="' + ((n - 1) * 100) + '" value="' + ((n - 1) * 100) + '" aria-label="' + W.esc(o.week || "") + '"></div>' : "") +
       '<div class="bodycap sm"></div>' +
-      '<div class="key">' + (n > 1 ? '<span><i class="dash"></i>' + W.esc(o.startL || "") + " " + W.esc(W.fmt(start.date, o.lang)) + '</span><span><i class="band"></i>' + W.esc(o.lostL || "") + "</span>" : "") + "</div>" +
-      '<p class="sm mut" style="margin:6px 0 0">' + W.esc(n > 1 ? o.note || "" : o.one || "") + "</p>";
+      '<div class="key">' + (n > 1 ? '<span class="k2d"><i class="dash"></i>' + W.esc(o.startL || "") + " " + W.esc(W.fmt(start.date, o.lang)) + '</span><span' + (o.gain ? ' class="k2d"' : '') + '><i class="band"></i>' + W.esc(o.lostL || "") + "</span>" : "") + "</div>" +
+      '<p class="sm mut" style="margin:6px 0 0">' + W.esc(n > 1 ? o.note || "" : o.one || "") + '<span class="k3d"> ' + (o.lang === "en" ? "Drag sideways to turn it." : "Seret ke tepi untuk pusing.") + "</span></p>";
+    let view = null, at = n - 1;
     const box = el.querySelector(".bodysvg"), cap = el.querySelector(".bodycap"), rng = el.querySelector(".brange"), play = el.querySelector(".bplay");
     const draw = function (p) {
       const cur = W.bodyAt(states, p);
-      box.innerHTML = W.bodySvg(cur, n > 1 ? start : null, o);
+      at = p;
+      if (view) view.update(cur); else box.innerHTML = W.bodySvg(cur, n > 1 ? start : null, o);
       const wk = Math.round(p);
       cap.innerHTML = "<b>" + W.esc((o.weekL || "").replace("{n}", wk + 1)) + "</b> · " + W.esc(W.fmt(states[wk].date, o.lang)) + (states[wk].weight != null ? " · " + states[wk].weight + " kg" : "") + " · " + W.esc(o.waistL || "") + " " + states[wk].m.waist + " cm";
     };
@@ -309,14 +342,21 @@
       raf = requestAnimationFrame(step);
     };
     draw(n - 1);
+    const still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const open3d = function () {
+      body3d(el.querySelector(".body3d"), start, W.bodyAt(states, at), Object.assign({}, o, { labels3d: n > 1 }), function (v) {
+        if (v) { view = v; el.classList.add("is3d"); draw(at); }
+        if (n > 1 && !still) setTimeout(anim, 250);
+      });
+    };
+    // loaded only when the card is on screen, so nobody downloads 3D they don't look at
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); open3d(); } }, { threshold: 0.3 });
+      io.observe(el);
+    }
     if (n > 1) {
       rng.oninput = function () { cancelAnimationFrame(raf); draw(rng.value / 100); };
       play.onclick = anim;
-      const still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (!still && "IntersectionObserver" in window) {
-        const io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); setTimeout(anim, 250); } }, { threshold: 0.5 });
-        io.observe(el);
-      }
     }
   };
   // photo compare: drag to wipe between two check-in photos, or side by side; pick any two weeks
