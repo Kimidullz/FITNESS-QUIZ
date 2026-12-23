@@ -35,7 +35,7 @@ const COACH_STYLE = "Warm, short, practical. Like a coach texting on WhatsApp.";
 
 const TABS = {
   Coaches: ["name", "pin", "role", "active", "created"],
-  Clients: ["key", "name", "coach", "start", "sex", "age", "height", "goal", "goalWeight", "kcal", "protein", "water", "steps", "active", "created", "note", "phone", "end", "group"],
+  Clients: ["key", "name", "coach", "start", "sex", "age", "height", "goal", "goalWeight", "kcal", "protein", "water", "steps", "active", "created", "note", "phone", "end", "group", "under"],
   Daily: ["ts", "key", "date", "shakes", "breakfast", "lunch", "dinner", "snacks", "water", "steps", "workout", "workoutNote", "sleep", "energy", "hunger", "notes", "weight"],
   Weekly: ["ts", "key", "date", "weight", "height", "age", "waist", "hip", "chest", "arm", "thigh", "bodyfat", "muscle", "visceral", "photo", "wins", "struggles", "rating", "coachNote", "nsv", "lang", "aiDraft", "name", "group"],
   Meals: ["ts", "key", "date", "text", "kcal", "protein", "items", "tip", "by"],
@@ -94,7 +94,7 @@ function route_(r) {
   if (a === "groupInfo") {
     const g = findGroup_(r.g);
     if (!g) return { ok: false, error: "nogroup" };
-    return { ok: true, group: { code: g.code, name: g.name, every: g.every, show: g.show }, season: WDTBoard.season(g, today_()) };
+    return { ok: true, group: { code: g.code, name: g.name, every: g.every, show: g.show }, coaches: coachNames_(), season: WDTBoard.season(g, today_()) };
   }
   if (a === "join") return join_(r);
   // ---- client actions (need the client's secret key) ----
@@ -257,6 +257,10 @@ function saveRound_(c, raw, lang) {
   upsert_("Weekly", key, d);
 }
 // someone fills in the group form: new person = new row in Clients; someone who already has the app keeps their own code
+// names for "Coach you siapa?" on the join form: Kimi + the active team, without the shared login ("Semua coach")
+function coachNames_() {
+  return [ADMIN_NAME].concat(table_("Coaches").filter(function (c) { return c.name && String(c.active) !== "no" && !/^(semua|all)\b/i.test(c.name); }).map(function (c) { return String(c.name); }));
+}
 function join_(r) {
   const g = findGroup_(r.g);
   if (!g) return { ok: false, error: "nogroup" };
@@ -278,7 +282,7 @@ function join_(r) {
     cache.put("joins", String(n + 1), 600);
     key = newKey_();
     const h = parseFloat(d.height);
-    appendObj_("Clients", { key: key, name: name, coach: "", sex: d.sex === "m" ? "m" : "f", height: h > 100 && h < 230 ? h : "", phone: phone, group: g.code, active: "yes", created: new Date() });
+    appendObj_("Clients", { key: key, name: name, coach: "", sex: d.sex === "m" ? "m" : "f", height: h > 100 && h < 230 ? h : "", phone: phone, group: g.code, under: String(d.under || "").trim().slice(0, 40), active: "yes", created: new Date() });
   }
   if (r.week) saveRound_(findClient_(key), r.week, r.lang);
   return { ok: true, key: key };
@@ -297,13 +301,13 @@ function refreshBoards_() {
   props.setProperty("boardsDay", day);
   const ss = SpreadsheetApp.getActive(), prev = Utilities.formatDate(new Date(new Date(day.slice(0, 7) + "-01T00:00:00Z").getTime() - 864e5), "GMT", "yyyy-MM"), now = fulls_();
   if (!now.length) return;
-  const old = fulls_(prev), wide = 12, blank = function (l) { while (l.length < wide) l.push(""); return l; };
-  const HEAD = ["No", "Nama", "Turun berat %", "Berat mula (kg)", "Berat sekarang (kg)", "Beza (kg)", "Turun ukuran %", "Beza 5 ukuran (cm)", "Check-in", "Isi terakhir", "WhatsApp", "Group"];
+  const old = fulls_(prev), wide = 13, blank = function (l) { while (l.length < wide) l.push(""); return l; };
+  const HEAD = ["No", "Nama", "Turun berat %", "Berat mula (kg)", "Berat sekarang (kg)", "Beza (kg)", "Turun ukuran %", "Beza 5 ukuran (cm)", "Check-in", "Isi terakhir", "WhatsApp", "Group", "Coach"];
   const block = function (title, members, boards) {
     const pos = {}; boards.w.forEach(function (x) { pos[x.key] = x.pos; });
     const l = members.slice().sort(function (a, b) { return (pos[a.key] || 9999) - (pos[b.key] || 9999) || (b.w ? b.w.pct : -999) - (a.w ? a.w.pct : -999); });
     return [blank([title]), HEAD.slice()].concat(l.map(function (m) {
-      return [pos[m.key] || "", clean_(m.name), m.w ? m.w.pct / 100 : "", m.w ? m.w.from : m.last ? m.last.weight : "", m.w ? m.w.to : "", m.w ? m.w.diff : "", m.s ? m.s.pct / 100 : "", m.s ? m.s.diff : "", m.count + " / " + m.done.length, m.last ? "Day " + WDTBoard.dayOf(m.last.date, m.every) : "", m.phone ? "'" + m.phone : "", clean_(m.group || "")];
+      return [pos[m.key] || "", clean_(m.name), m.w ? m.w.pct / 100 : "", m.w ? m.w.from : m.last ? m.last.weight : "", m.w ? m.w.to : "", m.w ? m.w.diff : "", m.s ? m.s.pct / 100 : "", m.s ? m.s.diff : "", m.count + " / " + m.done.length, m.last ? "Day " + WDTBoard.dayOf(m.last.date, m.every) : "", m.phone ? "'" + m.phone : "", clean_(m.group || ""), clean_(m.under || "")];
     }), [blank([""])]);
   };
   const draw = function (name, rows, index) {
@@ -367,7 +371,7 @@ var WDTBoard = (function () {
       var sz = ws.filter(function (w) { return PARTS.every(function (k) { return num(w[k]) > 0; }); });
       var done = se.rounds.map(function () { return false; });
       wt.forEach(function (w) { var r = inRound(w.date); if (r >= 0) done[r] = true; });
-      var m = { key: c.key, name: c.name, coach: c.coach, phone: c.phone, every: num(g.every) || 5, no: i + 1, done: done, count: done.filter(Boolean).length, w: null, s: null, why: "", fast: false };
+      var m = { key: c.key, name: c.name, coach: c.coach, under: c.under || c.coach || "", phone: c.phone, every: num(g.every) || 5, no: i + 1, done: done, count: done.filter(Boolean).length, w: null, s: null, why: "", fast: false };
       var span = function (l) { return l.length > 1 && inRound(l[0].date) !== inRound(l[l.length - 1].date); };
       if (span(wt)) {
         var a = num(wt[0].weight), b = num(wt[wt.length - 1].weight), days = gap(wt[0].date, wt[wt.length - 1].date);

@@ -44,7 +44,7 @@ var WDTBoard = (function () {
       var sz = ws.filter(function (w) { return PARTS.every(function (k) { return num(w[k]) > 0; }); });
       var done = se.rounds.map(function () { return false; });
       wt.forEach(function (w) { var r = inRound(w.date); if (r >= 0) done[r] = true; });
-      var m = { key: c.key, name: c.name, coach: c.coach, phone: c.phone, every: num(g.every) || 5, no: i + 1, done: done, count: done.filter(Boolean).length, w: null, s: null, why: "", fast: false };
+      var m = { key: c.key, name: c.name, coach: c.coach, under: c.under || c.coach || "", phone: c.phone, every: num(g.every) || 5, no: i + 1, done: done, count: done.filter(Boolean).length, w: null, s: null, why: "", fast: false };
       var span = function (l) { return l.length > 1 && inRound(l[0].date) !== inRound(l[l.length - 1].date); };
       if (span(wt)) {
         var a = num(wt[0].weight), b = num(wt[wt.length - 1].weight), days = gap(wt[0].date, wt[wt.length - 1].date);
