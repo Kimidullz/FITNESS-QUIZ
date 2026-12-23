@@ -49,6 +49,7 @@
 
 <!-- APP -->
 <main id="app" class="wrap hide">
+  <div class="note hide" id="wipeNote" style="margin-top:12px"><span data-t="wiping"></span> <a href="privasi.html" id="wipeLink" data-t="wipeSee"></a></div>
 
   <!-- HOME -->
   <section id="tHome"><div id="homeBox"></div><div id="homeInstall"></div></section>
@@ -105,7 +106,7 @@
       <div class="saved" id="dSaved"></div>
     </form>
     <div class="card hide" id="wkAvg"></div>
-    <p class="center sm"><a href="#" id="howLink" class="hide" data-t="howInstall"></a></p>
+    <p class="center sm"><a href="#" id="howLink" class="hide" data-t="howInstall"></a><br><a href="privasi.html" id="privLink" data-t="privacy" style="display:inline-block;margin-top:10px"></a></p>
   </section>
 
   <!-- WEEKLY -->
@@ -211,7 +212,7 @@
       iH: "Letak app ni kat skrin telefon", iP: "Lepas ni tekan ikon WDT je. Tak payah cari link lagi.", iBtn: "Pasang app", iAnd: "Telefon Android", iIos: "iPhone",
       a1: "Tekan 3 titik kat atas, sebelah kanan.", a2: "Kalau ada \"Buka dalam Chrome\", tekan. Lepas tu tekan 3 titik sekali lagi.", a3: "Tekan \"Install app\" atau \"Tambah ke skrin utama\" (nama lain sikit ikut telefon), lepas tu \"Install\". Siap.",
       i1: "Kalau link buka dalam WhatsApp, tekan ikon kompas atau \"Buka dalam Safari\".", i2: "Tekan ••• kat bawah, lepas tu Share. iPhone lama: terus tekan butang Share (kotak dengan anak panah ke atas).", i3: "Scroll ke bawah sikit, tekan \"Add to Home Screen\", lepas tu \"Add\". Siap.",
-      iEasy: "Susah? Takpe. Tekan je link dalam WhatsApp setiap kali nak isi. Atau minta coach tolong masa call.", later: "Nanti", howInstall: "Cara letak app kat skrin telefon",
+      iEasy: "Susah? Takpe. Tekan je link dalam WhatsApp setiap kali nak isi. Atau minta coach tolong masa call.", later: "Nanti", privacy: "Privasi dan data saya", wiping: "You dah minta data dipadam. Nama you dah keluar dari ranking.", wipeSee: "Tengok atau batalkan", howInstall: "Cara letak app kat skrin telefon",
       fc: "Kalau konsisten, ~{v} pada {d}. Ni anggaran ikut pace you sekarang. Hasil setiap orang berbeza.", fcFlat: "Minggu ni belum turun. Ikut nota coach, kita tengok sama-sama masa call.", fcGainFlat: "Minggu ni belum naik. Ikut nota coach, kita tengok masa call.",
       demo: "DEMO: nombor simpan dalam telefon ni je. Kod contoh DEMO2026."
     },
@@ -239,7 +240,7 @@
       iH: "Put this app on your home screen", iP: "Then you just tap the WDT icon. No more looking for the link.", iBtn: "Install app", iAnd: "Android phone", iIos: "iPhone",
       a1: "Tap the 3 dots at the top right.", a2: "If you see \"Open in Chrome\", tap it. Then tap the 3 dots again.", a3: "Tap \"Install app\" or \"Add to Home screen\" (the name differs a bit by phone), then \"Install\". Done.",
       i1: "If the link opened inside WhatsApp, tap the compass icon or \"Open in Safari\".", i2: "Tap ••• at the bottom, then Share. Older iPhone: tap the Share button straight away (a box with an arrow pointing up).", i3: "Scroll down a little, tap \"Add to Home Screen\", then \"Add\". Done.",
-      iEasy: "Too hard? That's fine. Just tap the link in WhatsApp each time. Or ask your coach to help on your call.", later: "Later", howInstall: "How to put the app on your home screen",
+      iEasy: "Too hard? That's fine. Just tap the link in WhatsApp each time. Or ask your coach to help on your call.", later: "Later", privacy: "Privacy and my data", wiping: "You asked us to delete your data. Your name is out of the ranking.", wipeSee: "See or cancel", howInstall: "How to put the app on your home screen",
       fc: "If you stay consistent, ~{v} by {d}. This is an estimate based on your pace so far. Results differ for everyone.", fcFlat: "No drop this week. Follow your coach's note, and we'll look at it together on the call.", fcGainFlat: "No gain this week. Follow your coach's note, and we'll look at it on the call.",
       demo: "DEMO: numbers stay on this phone only. Sample code DEMO2026."
     }
@@ -366,6 +367,8 @@
     const c = data.client;
     $("hName").textContent = c.name || "WDT Check-in";
     $("hSub").textContent = (c.coach ? "Coach " + c.coach : data.board ? data.board.group.name : "") + (W.DEMO ? " · demo" : "");
+    $("privLink").href = $("wipeLink").href = "privasi.html?lang=" + lang + W.demoQ;
+    $("wipeNote").classList.toggle("hide", !c.wipe);
     renderDay(); renderGuarantee(); renderWkAvg(); renderWeeklyForm(); updateSync(); groupTabs();
     if (!$("tHome").classList.contains("hide")) renderHome();
     if (!$("tProg").classList.contains("hide")) renderProgress();

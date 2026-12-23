@@ -21,6 +21,14 @@ Private app for WDT coaching clients. Not linked from the site, `noindex`.
 - Ranking code lives in `board.js`. `apps-script.gs` holds an exact copy between the `>>> board.js` marks: change both together. After updating the script, run `setup` once (adds the Groups tab and new columns) and deploy a new version.
 - Try it: `/checkin/?demo=1&k=SURIA184` (client who lost 18.4 kg), `/checkin/?demo=1&k=LINDA234` (group member), `/checkin/?demo=1&g=CONTOH1` (join form), `/checkin/coach/?demo=1` (PIN 1234 or 8888). Demo data never touches the real app or Sheet.
 
+## Backup, warning emails, privacy (24 Dec 2026)
+- **Backup**: the timer `dailyBackup` (about 3 am) copies every data tab to a new file in the Drive folder "WDT Check-in Backup (private)", opens the copy again and compares it with the Sheet, and keeps the last 14 days. Photos are not copied, they stay in their own Drive folder. Run it by hand: Apps Script > pick `dailyBackup` > Run.
+- **Get data back**: open the newest backup > right-click the tab > Copy to > Existing spreadsheet > "WDT Check-in". In the live Sheet, rename the broken tab (for example "Clients old"), then rename the copy to the exact old name ("Clients"). An old backup also brings back people who were deleted after it was made: delete them again.
+- **Warning emails** go to the owner of the Sheet (another address: Script Property `ALERT_EMAIL`), at most one per problem every 6 hours: the backup failed or is 3 days old, 2 errors within an hour while people use the app, or 2 bad website checks in a row (the 5-minute timer checks the website and the script once an hour from outside). If Google stops the timers themselves, only Google's own failure email comes.
+- **Privacy page** `privasi.html` (BM + EN), linked under the tick box on the join form and at the bottom of Home. If what we store or who sees it changes, change this page too.
+- **Delete my data**: the member asks on the privacy page (two taps, can be cancelled) > column `wipe` in Clients gets the date, they leave every ranking, the owner gets an email. An admin PIN sees "Minta padam data" on the coach page and deletes for real with "Padam semua data": rows in Clients, Daily, Weekly and Meals, and the photos (Drive bin, 30 days).
+- `MailApp` needs one more Google permission: after pasting the script run `setup` and allow it BEFORE deploying a new version.
+
 ## Smart help (Claude API, optional)
 
 Clients never see the words Claude or AI. Everything runs inside the Sheet script.

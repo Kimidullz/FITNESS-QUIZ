@@ -13,6 +13,9 @@
  * GROUP CHALLENGE: one link for a whole WhatsApp group. Members fill in their own name, weight and measurements
  * (they land in the tabs Clients and Weekly) and see a leaderboard ranked by % lost this month. Coaches make groups on the coach page.
  *
+ * BACKUP, WARNINGS, DELETE: every night all tabs are copied to a new file in the Drive folder "WDT Check-in Backup (private)" (last 14 days kept).
+ * If the app or the backup fails, the owner of this Sheet gets an email. A member can ask to have their data deleted; an admin deletes it on the coach page.
+ *
  * Client data stays in this Sheet (tabs Clients, Daily, Weekly, Groups) and photos in a private Drive folder.
  * Clients only see their own data (each has a secret code). Coaches only see their own clients (own PIN).
  * Later changes: Deploy > Manage deployments > pencil > Version: New version > Deploy (link stays the same).
@@ -35,7 +38,7 @@ const COACH_STYLE = "Warm, short, practical. Like a coach texting on WhatsApp.";
 
 const TABS = {
   Coaches: ["name", "pin", "role", "active", "created"],
-  Clients: ["key", "name", "coach", "start", "sex", "age", "height", "goal", "goalWeight", "kcal", "protein", "water", "steps", "active", "created", "note", "phone", "end", "group", "under"],
+  Clients: ["key", "name", "coach", "start", "sex", "age", "height", "goal", "goalWeight", "kcal", "protein", "water", "steps", "active", "created", "note", "phone", "end", "group", "under", "wipe"],
   Daily: ["ts", "key", "date", "shakes", "breakfast", "lunch", "dinner", "snacks", "water", "steps", "workout", "workoutNote", "sleep", "energy", "hunger", "notes", "weight"],
   Weekly: ["ts", "key", "date", "weight", "height", "age", "waist", "hip", "chest", "arm", "thigh", "bodyfat", "muscle", "visceral", "photo", "wins", "struggles", "rating", "coachNote", "nsv", "lang", "aiDraft", "name", "group"],
   Meals: ["ts", "key", "date", "text", "kcal", "protein", "items", "tip", "by"],
@@ -53,8 +56,10 @@ function setup() {
   const s1 = ss.getSheetByName("Sheet1");
   if (s1 && s1.getLastRow() === 0 && ss.getSheets().length > 1) ss.deleteSheet(s1);
   photoFolder_();
-  const hasTimer = ScriptApp.getProjectTriggers().some(function (t) { return t.getHandlerFunction() === "draftReplies"; });
-  if (!hasTimer) ScriptApp.newTrigger("draftReplies").timeBased().everyMinutes(5).create();
+  backupFolder_();
+  const timers = ScriptApp.getProjectTriggers().map(function (t) { return t.getHandlerFunction(); });
+  if (timers.indexOf("draftReplies") < 0) ScriptApp.newTrigger("draftReplies").timeBased().everyMinutes(5).create();
+  if (timers.indexOf("dailyBackup") < 0) ScriptApp.newTrigger("dailyBackup").timeBased().everyDays(1).atHour(3).inTimezone("Asia/Kuala_Lumpur").create();
 }
 
 const READS = ["me", "board", "groupInfo", "list", "groupBoard", "allBoard"];
@@ -64,24 +69,25 @@ function doPost(e) {
   let req;
   try { req = JSON.parse(e.postData.contents); } catch (err) { return out_({ ok: false, error: "bad request" }); }
   if (req.action === "photos") {   // reading 2 photos from Drive can take a few seconds: no lock needed, nothing is written
-    try { return out_(photos_(req)); } catch (err) { return out_({ ok: false, error: "photo" }); }
+    try { return out_(photos_(req)); } catch (err) { failed_("photos", err); return out_({ ok: false, error: "photo" }); }
   }
   if (req.action === "meal") {   // coach pastes a mealform: slow AI call first, then a short lock to save
-    try { return out_(meal_(req)); } catch (err) { return out_({ ok: false, error: String(err && err.message || err) }); }
+    try { return out_(meal_(req)); } catch (err) { failed_("meal", err); return out_({ ok: false, error: String(err && err.message || err) }); }
   }
   if (req.action === "readSteps") {   // slow AI call: no lock needed, nothing is written
-    try { return out_(readSteps_(req)); } catch (err) { return out_({ ok: false, error: "read" }); }
+    try { return out_(readSteps_(req)); } catch (err) { failed_("readSteps", err); return out_({ ok: false, error: "read" }); }
   }
   if (READS.indexOf(req.action) >= 0) {   // only reading: no queue, so a whole group can open the app at the same time
-    try { return out_(route_(req)); } catch (err) { return out_({ ok: false, error: String(err && err.message || err) }); }
+    try { return out_(route_(req)); } catch (err) { failed_(req.action, err); return out_({ ok: false, error: String(err && err.message || err) }); }
   }
   const lock = LockService.getScriptLock();
-  lock.waitLock(30000);
+  if (!lock.tryLock(30000)) { failed_(req.action, "too many people saving at the same time"); return out_({ ok: false, error: "busy" }); }   // the phone keeps the entry and tries again
   try {
     const res = out_(route_(req));
     if (req.action !== "daily") PropertiesService.getScriptProperties().setProperty("boardsDay", "");   // leaderboard tabs get redrawn by the 5-minute timer
     return res;
   } catch (err) {
+    failed_(req.action, err);
     return out_({ ok: false, error: String(err && err.message || err) });
   } finally {
     lock.releaseLock();
@@ -98,12 +104,13 @@ function route_(r) {
   }
   if (a === "join") return join_(r);
   // ---- client actions (need the client's secret key) ----
-  if (["me", "daily", "weekly", "board"].indexOf(a) >= 0) {
+  if (["me", "daily", "weekly", "board", "wipeAsk"].indexOf(a) >= 0) {
     const c = findClient_(r.key);
     if (!c || String(c.active) === "no") return { ok: false, error: "nokey" };
     if (a === "me") return { ok: true, client: publicClient_(c), daily: rows_("Daily", c.key), weekly: rows_("Weekly", c.key).map(function (w) { delete w.aiDraft; return w; }), smart: !!apiKey_(), board: boardFor_(c) };
     if (a === "board" && r.all) return c.group && findGroup_(c.group) ? { ok: true, all: WDTBoard.allView(WDTBoard.all(fulls_(month_(r.month))), c.key) } : { ok: false, error: "nogroup" };
     if (a === "board") return { ok: true, board: boardFor_(c, r.month) };
+    if (a === "wipeAsk") return wipeAsk_(c, !!r.on);
     if (a === "daily") { upsert_("Daily", c.key, r.data); return { ok: true }; }
     if (a === "weekly" && r.round) { saveRound_(c, r.data, r.lang); return { ok: true }; }
     if (a === "weekly") {
@@ -146,7 +153,7 @@ function route_(r) {
     if (!admin) delete d.coach;
     Object.keys(d).forEach(function (k) {
       const col = head.indexOf(k);
-      if (col >= 0 && k !== "key" && k !== "created") sh.getRange(c._row, col + 1).setValue((k === "start" || k === "end") && d[k] ? "'" + String(d[k]).slice(0, 10) : k === "phone" ? (d[k] ? "'" + phone_(d[k]) : "") : clean_(d[k]));
+      if (col >= 0 && ["key", "created", "wipe"].indexOf(k) < 0) sh.getRange(c._row, col + 1).setValue((k === "start" || k === "end") && d[k] ? "'" + String(d[k]).slice(0, 10) : k === "phone" ? (d[k] ? "'" + phone_(d[k]) : "") : clean_(d[k]));
     });
     return { ok: true };
   }
@@ -176,6 +183,10 @@ function route_(r) {
   }
   // ---- team (admin only) ----
   if (!admin) return { ok: false, error: "admin" };
+  if (a === "wipe") {
+    const c = findClient_(r.key);
+    return c ? wipe_(c) : { ok: false, error: "nokey" };
+  }
   if (a === "addCoach") {
     const name = String((r.data || {}).name || "").trim().slice(0, 40);
     if (!name) return { ok: false, error: "name" };
@@ -361,7 +372,7 @@ var WDTBoard = (function () {
   // every member with their numbers. For coaches and the server only: this has real names and kg.
   function compute(o) {
     var g = o.group, se = season(g, o.today, o.month);
-    var members = o.clients.filter(function (c) { return String(c.group || "") === String(g.code) && String(c.active) !== "no"; });
+    var members = o.clients.filter(function (c) { return String(c.group || "") === String(g.code) && String(c.active) !== "no" && !c.wipe; });   // wipe = asked us to delete their data: out of the ranking at once
     var rows = {};
     o.weekly.forEach(function (w) { if (w.date >= se.start && w.date <= se.end) (rows[w.key] = rows[w.key] || []).push(w); });
     var inRound = function (d) { for (var i = se.rounds.length - 1; i >= 0; i--) if (d >= se.rounds[i].from) return i; return -1; };
@@ -499,7 +510,7 @@ function findClient_(key) {
 }
 function publicClient_(c) {
   const o = {};
-  ["key", "name", "coach", "start", "sex", "age", "height", "goal", "goalWeight", "kcal", "protein", "water", "steps", "group"].forEach(function (k) { o[k] = c[k]; });
+  ["key", "name", "coach", "start", "sex", "age", "height", "goal", "goalWeight", "kcal", "protein", "water", "steps", "group", "wipe"].forEach(function (k) { o[k] = c[k]; });
   return o;
 }
 function appendObj_(name, obj) {
@@ -531,20 +542,132 @@ function newKey_() {
   do { k = randCode_(8); } while (used[k]);
   return k;
 }
-function photoFolder_() {
+function folder_(prop, name) {
   const props = PropertiesService.getScriptProperties();
-  const id = props.getProperty("photoFolder");
+  const id = props.getProperty(prop);
   if (id) { try { return DriveApp.getFolderById(id); } catch (e) {} }
-  const f = DriveApp.createFolder("WDT Check-in Photos (private)");
-  props.setProperty("photoFolder", f.getId());
+  const f = DriveApp.createFolder(name);
+  props.setProperty(prop, f.getId());
   return f;
 }
+function photoFolder_() { return folder_("photoFolder", "WDT Check-in Photos (private)"); }
+function backupFolder_() { return folder_("backupFolder", "WDT Check-in Backup (private)"); }
 function savePhoto_(c, date, dataUrl) {
   const m = /^data:image\/(jpeg|png|webp);base64,(.+)$/.exec(String(dataUrl));
   if (!m || m[2].length > 4000000) return "";
   const blob = Utilities.newBlob(Utilities.base64Decode(m[2]), "image/" + m[1], c.name + " " + date + "." + (m[1] === "jpeg" ? "jpg" : m[1]));
   const file = photoFolder_().createFile(blob);
   return file.getUrl();
+}
+
+// ================= BACKUP =================
+const BACKUP_NAME = "WDT Check-in backup ", BACKUP_DAYS = 14;
+// Runs every night at about 3 am (timer made by setup). You can also pick "dailyBackup" at the top and click Run.
+function dailyBackup() {
+  try { backup_(); } catch (e) { alert_("backup", "The nightly backup of the Google Sheet failed.", e); throw e; }
+}
+// A new file with a copy of every data tab. We open the copy again and compare it with the Sheet, so a broken backup is noticed the same night.
+function backup_() {
+  const ss = SpreadsheetApp.getActive(), names = Object.keys(TABS).filter(function (n) { return ss.getSheetByName(n); });
+  const copy = SpreadsheetApp.create(BACKUP_NAME + today_()), id = copy.getId(), was = {}, first = copy.getSheets()[0];
+  DriveApp.getFileById(id).moveTo(backupFolder_());
+  copy.setSpreadsheetTimeZone(ss.getSpreadsheetTimeZone());   // or the times in the copy would shift
+  const lock = LockService.getScriptLock();
+  lock.waitLock(60000);   // nobody saves while we copy
+  try {
+    names.forEach(function (n) {
+      const sh = ss.getSheetByName(n);
+      sh.copyTo(copy).setName(n);
+      was[n] = JSON.stringify(sh.getDataRange().getValues());
+    });
+    SpreadsheetApp.flush();
+  } finally { lock.releaseLock(); }
+  copy.deleteSheet(first);
+  SpreadsheetApp.flush();
+  const again = SpreadsheetApp.openById(id);
+  names.forEach(function (n) { if (JSON.stringify(again.getSheetByName(n).getDataRange().getValues()) !== was[n]) throw new Error("the copy of the tab " + n + " is not the same"); });
+  PropertiesService.getScriptProperties().setProperty("lastBackup", String(Date.now()));
+  const files = backupFolder_().getFiles(), old = Date.now() - BACKUP_DAYS * 864e5;
+  while (files.hasNext()) { const f = files.next(); if (f.getName().indexOf(BACKUP_NAME) === 0 && f.getDateCreated().getTime() < old) f.setTrashed(true); }
+}
+
+// ================= WARNING EMAILS =================
+// They go to the owner of this Sheet. Another address: Script Properties > ALERT_EMAIL.
+function mail_(subject, text) {
+  try {
+    const to = PropertiesService.getScriptProperties().getProperty("ALERT_EMAIL") || SpreadsheetApp.getActive().getOwner().getEmail();
+    MailApp.sendEmail(to, "WDT Check-in: " + subject, text + "\n\nSheet: " + SpreadsheetApp.getActive().getUrl());
+    return true;
+  } catch (e) { console.log("Email: " + e); return false; }
+}
+// at most one email per problem every 6 hours
+function alert_(kind, text, err) {
+  console.log(kind + ": " + text + " " + (err || ""));
+  const cache = CacheService.getScriptCache();
+  if (cache.get("alert-" + kind)) return;
+  if (mail_("something is wrong", text + (err ? "\n\nError: " + String(err && err.message || err).slice(0, 300) : "") + "\n\nSend this email to Claude in your project to get it fixed.")) cache.put("alert-" + kind, "1", 21600);
+}
+// An error while someone used the app. Google sometimes has a hiccup, so the email goes out at the second error within an hour. Wrong numbers typed by a member are not errors.
+function failed_(action, err) {
+  try {
+    const msg = String(err && err.message || err);
+    if (/^(bad date|weight)$/.test(msg)) return;
+    console.log(action + ": " + msg);
+    const cache = CacheService.getScriptCache(), n = Number(cache.get("failed") || 0) + 1;
+    cache.put("failed", String(n), 3600);
+    if (n >= 2) alert_("app", "People using the app got an error (" + n + " times in the last hour).", String(action).slice(0, 20) + ": " + msg);
+  } catch (e) { console.log("failed_: " + e); }
+}
+// Once an hour: is the website up, does it point to this script, and does the script answer from outside? Two bad checks in a row (5 minutes apart) = email, and one more when it works again.
+const SITE = "https://kimidullz.github.io/FITNESS-QUIZ/checkin/";
+function selfCheck_() {
+  const cache = CacheService.getScriptCache(), props = PropertiesService.getScriptProperties();
+  if (cache.get("checked")) return;
+  let bad = "";
+  try {
+    const get = function (u, o) { const r = UrlFetchApp.fetch(u, Object.assign({ muteHttpExceptions: true }, o)); if (r.getResponseCode() !== 200) throw new Error("code " + r.getResponseCode() + " from " + u.split("?")[0]); return r.getContentText(); };
+    if (get(SITE + "?check=" + Date.now()).indexOf("WDT Check-in") < 0) throw new Error("the website shows the wrong page");
+    const api = /CHECKIN_API = "(https:\/\/script\.google\.com\/[^"]+)"/.exec(get(SITE + "config.js?check=" + Date.now()));
+    if (!api) throw new Error("the website is not connected to the Google Sheet");
+    const g = groups_().filter(function (x) { return String(x.active) !== "no"; })[0];
+    const r = JSON.parse(get(api[1], { method: "post", contentType: "text/plain", payload: JSON.stringify({ action: "groupInfo", g: g ? g.code : "" }) }));
+    if (g ? !r.ok : r.error !== "nogroup") throw new Error("the app answered: " + String(r.error).slice(0, 100));
+  } catch (e) { bad = String(e && e.message || e).slice(0, 300); }
+  const n = Number(props.getProperty("checkFails") || 0);
+  if (bad) {
+    props.setProperty("checkFails", String(n + 1));
+    if (n + 1 >= 2) alert_("site", "The app does not open for your members right now.", bad);
+    return;
+  }
+  cache.put("checked", "1", 3300);
+  if (n) props.setProperty("checkFails", "0");
+  if (n >= 2) { cache.remove("alert-site"); mail_("working again", "The app opens again for your members. You don't need to do anything."); }
+  const last = Number(props.getProperty("lastBackup") || 0);
+  if (last && Date.now() - last > 3 * 864e5) alert_("backup", "There has been no backup of the Google Sheet for 3 days. Open Apps Script, pick the function setup and click Run.");
+}
+
+// ================= DELETE MY DATA =================
+// The member asks (or changes their mind) in the app. They leave the ranking at once; an admin does the real delete on the coach page.
+function wipeAsk_(c, on) {
+  sheet_("Clients").getRange(c._row, TABS.Clients.indexOf("wipe") + 1).setValue(on ? "'" + today_() : "");
+  const cache = CacheService.getScriptCache(), k = "wipe-" + c.key;
+  if (on && !c.wipe && !cache.get(k) && mail_("a member wants their data deleted", clean_(c.name) + " asked in the app to have their data deleted.\n\nTo do it: open the coach page, tap their name under \"Minta padam data\", then \"Padam semua data\".\n" + SITE + "coach/")) cache.put(k, "1", 21600);
+  return { ok: true, wipe: on ? today_() : "" };
+}
+// Deletes every row and photo of one person. Client row last, so it can be done again if it stops halfway.
+function wipe_(c) {
+  const folder = photoFolder_().getId();
+  let left = 0;
+  rows_("Weekly", c.key).forEach(function (w) {
+    const m = /\/d\/([\w-]+)/.exec(String(w.photo || ""));
+    if (!m) return;
+    try { const f = DriveApp.getFileById(m[1]), p = f.getParents(); if (p.hasNext() && p.next().getId() === folder) f.setTrashed(true); else left++; } catch (e) { left++; }
+  });
+  ["Daily", "Weekly", "Meals", "Clients"].forEach(function (name) {
+    const sh = sheet_(name);
+    rows_(name, c.key).map(function (r) { return r._row; }).sort(function (a, b) { return b - a; }).forEach(function (n) { sh.deleteRow(n); });
+  });
+  return { ok: true, left: left };   // left = photos we could not find in the photo folder
 }
 
 // ================= SMART HELP (Claude API) =================
@@ -606,7 +729,8 @@ function readSteps_(r) {
 // Runs every 5 minutes (timer made by setup). First redraws the group leaderboard tabs if something changed. Then writes a reply draft for each new weekly check-in.
 // The coach reads it on the coach page, edits if needed and taps Send. Clients never see a draft.
 function draftReplies() {
-  try { refreshBoards_(); } catch (e) { console.log("Leaderboard tabs: " + e); }
+  try { refreshBoards_(); } catch (e) { failed_("leaderboard tabs", e); }
+  try { selfCheck_(); } catch (e) { failed_("self check", e); }
   if (!apiKey_()) return;
   const since = Utilities.formatDate(new Date(Date.now() - 10 * 864e5), "Asia/Kuala_Lumpur", "yyyy-MM-dd");
   const todo = table_("Weekly").filter(function (w) { return w.date >= since && !w.aiDraft && !w.coachNote; }).slice(0, 8);

@@ -676,8 +676,9 @@
     if (r.action === "readSteps") return c ? { ok: true, steps: 8432 } : { ok: false, error: "nokey" };   // demo: pretend we read the screenshot
     if (r.action === "groupInfo") { const g = demoGroup(d, r.g); return g && g.active !== "no" ? { ok: true, group: g, coaches: ["Kimi"].concat(d.Coaches.filter(function (x) { return x.active !== "no" && !/^(semua|all)\b/i.test(x.name); }).map(function (x) { return x.name; })), season: window.WDTBoard.season(g, W.iso()) } : { ok: false, error: "nogroup" }; }
     if (r.action === "join") return demoJoin(d, r);
-    if (["me", "daily", "weekly", "board"].indexOf(r.action) >= 0) {
+    if (["me", "daily", "weekly", "board", "wipeAsk"].indexOf(r.action) >= 0) {
       if (!c) return { ok: false, error: "nokey" };
+      if (r.action === "wipeAsk") { c.wipe = r.on ? W.iso() : ""; save(d); return { ok: true, wipe: c.wipe }; }
       if (r.action === "board" && r.all) return { ok: true, all: window.WDTBoard.allView(demoAll(d, r.month), c.key) };
       if (r.action === "board") return { ok: true, board: demoBoard(d, c, r.month) };
       if (r.action === "weekly" && r.round) { demoRound(d, c.key, r.data); save(d); return { ok: true }; }
@@ -729,6 +730,11 @@
     }
     if (r.action === "note") { if (!mine(c)) return { ok: false, error: "nokey" }; upsert(d.Weekly, c.key, { date: r.date, coachNote: r.note }); save(d); return { ok: true }; }
     if (!admin) return { ok: false, error: "admin" };
+    if (r.action === "wipe") {
+      if (!c) return { ok: false, error: "nokey" };
+      ["Daily", "Weekly", "Meals", "Clients"].forEach(function (n) { d[n] = (d[n] || []).filter(function (x) { return x.key !== c.key; }); }); save(d);
+      return { ok: true, left: 0 };
+    }
     const newPin = function () { let p; do { p = String(Math.floor(100000 + Math.random() * 900000)); } while (d.Coaches.some(function (x) { return x.pin === p; })); return p; };
     if (r.action === "addCoach") {
       const name = String((r.data || {}).name || "").trim();

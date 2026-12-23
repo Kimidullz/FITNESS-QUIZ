@@ -66,6 +66,7 @@
       <button class="pill hide" id="teamBtn" type="button" data-t="team"></button>
       <button class="pill" id="addBtn" type="button" data-t="add" style="background:var(--red);border-color:var(--red)"></button>
     </div>
+    <div class="saved" id="listMsg" role="status" style="min-height:0"></div>
     <div class="card hide" id="todo"></div>
     <div class="list" id="list"></div>
   </div>
@@ -165,7 +166,8 @@
       coachMsg: "Hai {n}, ni page coach WDT Check-in untuk klien you:\n{l}\n\nPIN you: {p}\nJangan kongsi PIN ni. Tekan \"+ Klien baru\" untuk buat link setiap klien.",
       admin: "admin",
       startW: "mula", stepsDay: "Langkah setiap hari, minggu {d}", end: "Tarikh habis program", m1: "1 bln", m2: "2 bln", m3: "3 bln", m4: "4 bln", endsIn: "habis {d}",
-      todoH: "Perlu buat hari ni ({n})",
+      todoH: "Perlu buat hari ni ({n})", wipeH: "Minta padam data", wipeWhy: "minta pada {d}",
+      wipeT: "Padam data", wipeBtn: "Padam semua data", wipeP: "Semua rekod dan gambar {n} akan dipadam. Tak boleh dapat balik. Salinan backup hilang sendiri dalam ~45 hari.", wipeYes: "Ya, padam {n}", wipeOk: "Data {n} dah dipadam.", wipeLeft: "Data {n} dah dipadam. {x} gambar tak jumpa, semak folder gambar kat Google Drive.", wipeErr: "Tak jadi. Cuba lagi.",
       renewH: "Renewal call", renewLeft: "tinggal {n} hari", renewToday: "habis hari ni", renewPast: "dah habis {n} hari", openC: "Buka",
       remR: "Hai {n}, Coach {c} ni. Program you tinggal {d} hari. Jom set call 15 minit. Kita tengok progress you, lepas tu plan langkah seterusnya. Bila you free?",
       attnH: "Perlu perhatian", mealH: "Makan, anggaran kalori (coach je nampak)", mealPh: "Paste mealform hari tu dari WhatsApp group", mealPhoto: "Tambah gambar mealform", mealPhotoOn: "1 gambar dipilih", mealBtn: "Kira kalori", mealWait: "Tengah kira, ~10 saat…", mealOk: "Siap: ~{k} kcal, ~{p} g protein.", mealErr: "Tak dapat kira sekarang. Cuba lagi.", mealOff: "Kira kalori perlukan API key dalam Sheet script.", mealEmpty: "Paste mealform dulu.", mealAdd: "Paste lagi untuk hari yang sama, ia ditambah ke hari tu.", mealAvg: "Purata ~{k} kcal sehari", mealProt: "~{p} g protein sehari", mealTgt: "sasaran {n}", mealDays: "{n} hari dikira", mealNone: "Belum ada mealform minggu ni.", mealFoot: "Anggaran je. Guna untuk nampak corak, bukan nombor tepat.", mealDate: "Hari", mealLine: "Garis putus-putus: sasaran {n} kcal", mealText: "Mealform", replyH: "Balasan untuk semak", replyWhy: "Check-in {d}. Draf balasan dah siap.", draftHint: "Draf dah siap. Baca, ubah kalau perlu, lepas tu tekan Hantar. Klien nampak lepas you hantar.", draftWait: "Draf balasan siap dalam ~5 minit. Muat semula page nanti.", noteSend: "Hantar ke klien",
@@ -204,7 +206,8 @@
       coachMsg: "Hi {n}, here's the WDT Check-in coach page for your clients:\n{l}\n\nYour PIN: {p}\nDon't share this PIN. Tap \"+ New client\" to make a link for each client.",
       admin: "admin",
       startW: "started", stepsDay: "Steps each day, week of {d}", end: "Program end date", m1: "1 mo", m2: "2 mo", m3: "3 mo", m4: "4 mo", endsIn: "ends {d}",
-      todoH: "To do today ({n})",
+      todoH: "To do today ({n})", wipeH: "Wants their data deleted", wipeWhy: "asked on {d}",
+      wipeT: "Delete data", wipeBtn: "Delete all data", wipeP: "All records and photos of {n} will be deleted. There is no way to get them back. Backup copies disappear by themselves within ~45 days.", wipeYes: "Yes, delete {n}", wipeOk: "{n}'s data is deleted.", wipeLeft: "{n}'s data is deleted. {x} photos were not found, check the photo folder in Google Drive.", wipeErr: "It didn't work. Try again.",
       renewH: "Renewal call", renewLeft: "{n} days left", renewToday: "ends today", renewPast: "ended {n} days ago", openC: "Open",
       remR: "Hi {n}, Coach {c} here. Your program has {d} days left. Let's set a 15-minute call. We'll look at your progress and plan your next step. When are you free?",
       attnH: "Needs attention", mealH: "Food, estimated calories (coaches only)", mealPh: "Paste that day's mealform from the WhatsApp group", mealPhoto: "Add a mealform picture", mealPhotoOn: "1 picture chosen", mealBtn: "Count calories", mealWait: "Counting, ~10 seconds…", mealOk: "Done: ~{k} kcal, ~{p} g protein.", mealErr: "Couldn't count it right now. Try again.", mealOff: "Calorie counting needs the API key in the Sheet script.", mealEmpty: "Paste a mealform first.", mealAdd: "Paste again for the same day and it adds to that day.", mealAvg: "Average ~{k} kcal a day", mealProt: "~{p} g protein a day", mealTgt: "target {n}", mealDays: "{n} days counted", mealNone: "No mealforms this week yet.", mealFoot: "Estimates only. Use them to spot patterns, not exact numbers.", mealDate: "Day", mealLine: "Dotted line: target {n} kcal", mealText: "Mealform", replyH: "Replies to check", replyWhy: "Check-in {d}. Reply draft is ready.", draftHint: "Draft is ready. Read it, edit if needed, then tap Send. The client sees it only after you send it.", draftWait: "A reply draft will be ready in ~5 minutes. Reload the page later.", noteSend: "Send to client",
@@ -226,7 +229,7 @@
   let pin = localStorage.getItem(W.K.pin) || "";
   let db = null, coachF = localStorage.getItem("wdtci-coachf") || "", cur = null, editing = null, weekSel = null;
   const views = ["pinView", "listView", "addView", "detView", "teamView", "cardView", "grpView"];
-  function show(v) { views.forEach(function (x) { $(x).classList.toggle("hide", x !== v); }); window.scrollTo(0, 0); }
+  function show(v) { views.forEach(function (x) { $(x).classList.toggle("hide", x !== v); }); if (v !== "listView") $("listMsg").textContent = ""; window.scrollTo(0, 0); }
 
   function applyLang() {
     document.documentElement.lang = lang === "en" ? "en" : "ms";
@@ -384,7 +387,9 @@
     return x.why.map(function (k) { return t("a_" + k, { r: x.rating, v: v[k] != null ? Math.round(v[k] * 10) / 10 : "" }); }).join(", ");
   }
   function renewTxt(x) { return x.left > 0 ? t("renewLeft", { n: x.left }) : x.left === 0 ? t("renewToday") : t("renewPast", { n: -x.left }); }
+  function wipeDay(c) { return W.parse(c.wipe).toLocaleDateString(lang === "en" ? "en-GB" : "ms-MY", { day: "numeric", month: "short" }); }
   function renderTodo() {
+    const wipes = isAdmin() ? db.clients.filter(function (c) { return c.wipe; }) : [];
     const vis = visible();
     const chase = vis.map(function (c) { return { c: c, x: W.chase(c, of(db.daily, c.key), of(db.weekly, c.key)) }; }).filter(function (r) { return r.x; }).sort(function (a, b) { return (b.x.daily || 0) - (a.x.daily || 0); });
     const attn = vis.map(function (c) { return { c: c, x: W.attention(c, of(db.daily, c.key), of(db.weekly, c.key)) }; }).filter(function (r) { return r.x; });
@@ -392,10 +397,11 @@
     const since = W.addDays(W.iso(), -10);
     const replies = vis.map(function (c) { const l = sorted(of(db.weekly, c.key)).pop(); return { c: c, w: l }; })
       .filter(function (r) { return r.w && r.w.date >= since && r.w.aiDraft && r.w.aiDraft !== "-" && !r.w.coachNote; });
-    const n = chase.length + attn.length + renew.length + replies.length;
+    const n = chase.length + attn.length + renew.length + replies.length + wipes.length;
     $("todo").classList.toggle("hide", !n);
     if (!n) return;
     let h = "<h3>" + t("todoH", { n: n }) + "</h3>";
+    if (wipes.length) h += '<div class="grp"><h4><span class="dot" style="background:var(--red)"></span>' + t("wipeH") + "</h4>" + wipes.map(function (c) { return nameRow(c, t("wipeWhy", { d: wipeDay(c) }), openBtn(c)); }).join("") + "</div>";
     if (chase.length) h += '<div class="grp"><h4><span class="dot" style="background:var(--yel)"></span>' + t("chaseH") + "</h4>" + chase.map(function (r) {
       const c = r.c, x = r.x, why = [];
       if (x.daily) why.push(x.lastD ? t("chaseD", { n: x.daily }) : t("chaseNone"));
@@ -526,6 +532,28 @@
       }).catch(function () { $("mealBtn").disabled = false; $("mealOut").textContent = t("mealErr"); });
     };
   }
+  // admin only: delete everything about one person, two taps
+  function wipeCard(c) {
+    const el = document.createElement("div"); el.className = "card"; $("det").appendChild(el);
+    const draw = function (sure, err) {
+      el.innerHTML = "<h3>" + t("wipeT") + "</h3>" + (c.wipe ? '<p class="sm" style="margin:0 0 8px;color:var(--yel)">' + W.esc(t("wipeH") + ": " + wipeDay(c)) + "</p>" : "") +
+        (sure ? '<p class="sm" style="margin:0">' + W.esc(t("wipeP", { n: c.name })) + '</p><button class="btn" type="button" data-w="yes">' + W.esc(t("wipeYes", { n: c.name })) + '</button><button class="btn ghost" type="button" data-w="no">' + t("cancel") + "</button>"
+          : '<button class="btn ghost" type="button" data-w="ask" style="margin-top:0">' + t("wipeBtn") + "</button>") + '<div class="saved bad">' + (err ? t("wipeErr") : "") + "</div>";
+    };
+    el.onclick = function (e) {
+      const b = e.target.closest("[data-w]"); if (!b) return;
+      if (b.dataset.w !== "yes") return draw(b.dataset.w === "ask");
+      el.querySelectorAll("button").forEach(function (x) { x.disabled = true; });
+      W.api({ action: "wipe", pin: pin, key: c.key }).then(function (r) {
+        if (!r || !r.ok) throw 0;
+        ["daily", "weekly", "meals"].forEach(function (k) { db[k] = (db[k] || []).filter(function (x) { return x.key !== c.key; }); });
+        db.clients = db.clients.filter(function (x) { return x.key !== c.key; });
+        cur = null; renderList(); show("listView");
+        $("listMsg").textContent = t(r.left ? "wipeLeft" : "wipeOk", { n: c.name, x: r.left });
+      }).catch(function () { draw(true, true); });
+    };
+    draw(false);
+  }
   function renderDetail() {
     const c = cur; if (!c) return;
     const s = summary(c), g = s.g;
@@ -617,6 +645,7 @@
       }).catch(function () { b.disabled = false; b.textContent = t("phBtn"); $("phOut").innerHTML = '<p class="sm mut">' + t("phErr") + "</p>"; });
     };
     $("editBtn").onclick = function () { openForm(c); };
+    if (isAdmin()) wipeCard(c);
     $("cardBtn").onclick = function () { openCard(c); };
     $("linkBtn").onclick = function () { const a = $("linkArea"); a.classList.toggle("hide"); if (!a.innerHTML) { a.innerHTML = linkBlock(c); bindLink(c); } };
     if (latest) $("noteBtn").onclick = function () {
