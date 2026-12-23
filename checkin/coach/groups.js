@@ -7,9 +7,9 @@ window.WDTGroups = function (ctx) {
       name: "Nama group", namePh: "Contoh: Hybrid Coaching E", start: "Kira mula dari bulan", startP: "Nombor lama ahli dari bulan ni ke atas masuk ranking.", every: "Check-in setiap", days: "{n} hari", show: "Ahli lain nampak", showkg: "Berat dan %", showpct: "% je", make: "Buat group, dapatkan link", save: "Simpan", saved: "Dah simpan", err: "Tak dapat simpan. Cuba lagi.", old: "Sheet script belum update. Paste script baru dulu.",
       back: "‹ Semua group", backC: "‹ Semua klien", link: "Link untuk group WhatsApp", invite: "Mesej jemputan", remind: "Mesej peringatan", copy: "Salin", copied: "Dah salin", wa: "WhatsApp", settings: "Tukar setting group", close: "Tutup group ni", open: "Buka semula",
       round: "Day {d}", starts: "Mula {d}", over: "Bulan ni dah habis", filled: "{a} daripada {b} dah isi", missH: "Belum isi Day {d} ({n})", allIn: "Semua dah isi.", now: "Bulan ni", prev: "Bulan lepas",
-      tblH: "Semua ahli (coach je nampak)", thName: "Ahli", thW: "Berat", thS: "5 ukuran", thR: "Isi", thF: "", fast: "Turun laju, semak nombor atau tanya dia", low: "Berat dah rendah, tak masuk ranking", gain: "Program naik berat, tak masuk ranking", remove: "Keluarkan", sure: "Betul?", noM: "Belum ada ahli. Hantar link dalam group WhatsApp.",
+      tblH: "Semua ahli (coach je nampak)", thName: "Ahli", thU: "Coach", noU: "Belum pilih", thW: "Berat", thS: "5 ukuran", thR: "Isi", thF: "", fast: "Turun laju, semak nombor atau tanya dia", low: "Berat dah rendah, tak masuk ranking", gain: "Program naik berat, tak masuk ranking", remove: "Keluarkan", sure: "Betul?", noM: "Belum ada ahli. Hantar link dalam group WhatsApp.",
       share: "Gambar ranking untuk group", kw: "Berat", ks: "Ukuran", send: "Kongsi", dl: "Simpan gambar", noRank: "Ranking keluar bila ahli dah isi 2 check-in.",
-      mInvite: "Hai semua, ni link {g}.\n\n1. Tekan: {l}\n2. Isi nama dan berat sendiri. Seminit je. Ukuran badan tak wajib.\n3. Pada {n}, tekan link yang sama dan isi nombor baru.\n\nRanking ikut % turun, kira sampai hujung bulan. Ahli semua group nampak nama pendek{s}. Ada nombor lama? Boleh tambah dalam link tu juga.",
+      mInvite: "Hai semua, ni link {g}.\n\n1. Tekan: {l}\n2. Isi nama dan berat sendiri. Seminit je. Ukuran badan tak wajib.\n3. Pada {n}, tekan link yang sama dan isi nombor baru.\n\nRanking ikut % turun, kira sampai hujung bulan. Ahli semua group nampak nama pendek{s}. Ada nombor untuk Day yang dah lepas? Tekan Day tu dalam app dan isi.",
       mS: ", berat dan %", mP: " dan % je", mRemind: "Hai semua, masa untuk check-in Day {a}. Isi sebelum {d}:\n{l}\n\nTimbang waktu pagi, sebelum makan. Seminit je.", mEnd: "bulan ni habis", mOne: "Hai {n}, check-in Day {d} {g} you belum masuk lagi. Tekan link ni, seminit je:\n{l}"
     },
     en: {
@@ -17,9 +17,9 @@ window.WDTGroups = function (ctx) {
       name: "Group name", namePh: "Example: Hybrid Coaching E", start: "Count from month", startP: "Members' older numbers from this month on count in the ranking.", every: "Check in every", days: "{n} days", show: "Other members see", showkg: "Weight and %", showpct: "% only", make: "Make the group, get the link", save: "Save", saved: "Saved", err: "Couldn't save. Try again.", old: "The Sheet script isn't updated yet. Paste the new script first.",
       back: "‹ All groups", backC: "‹ All clients", link: "Link for the WhatsApp group", invite: "Invite message", remind: "Reminder message", copy: "Copy", copied: "Copied", wa: "WhatsApp", settings: "Change group settings", close: "Close this group", open: "Open it again",
       round: "Day {d}", starts: "Starts {d}", over: "This month is finished", filled: "{a} of {b} done", missH: "Day {d} not filled in yet ({n})", allIn: "Everyone has filled it in.", now: "This month", prev: "Last month",
-      tblH: "All members (coaches only)", thName: "Member", thW: "Weight", thS: "5 sizes", thR: "Done", thF: "", fast: "Dropping fast, check the number or ask them", low: "Weight is already low, not ranked", gain: "Weight gain program, not ranked", remove: "Remove", sure: "Sure?", noM: "No members yet. Send the link in the WhatsApp group.",
+      tblH: "All members (coaches only)", thName: "Member", thU: "Coach", noU: "Not chosen", thW: "Weight", thS: "5 sizes", thR: "Done", thF: "", fast: "Dropping fast, check the number or ask them", low: "Weight is already low, not ranked", gain: "Weight gain program, not ranked", remove: "Remove", sure: "Sure?", noM: "No members yet. Send the link in the WhatsApp group.",
       share: "Ranking picture for the group", kw: "Weight", ks: "Size", send: "Share", dl: "Save image", noRank: "The ranking shows up once members have done 2 check-ins.",
-      mInvite: "Hi everyone, here's the link for {g}.\n\n1. Tap: {l}\n2. Fill in your own name and weight. It takes a minute. Body measurements are optional.\n3. On {n}, tap the same link and add your new numbers.\n\nThe ranking goes by % lost, counted until the end of the month. Members of all groups see your short name{s}. Got older numbers? You can add them in the same link.",
+      mInvite: "Hi everyone, here's the link for {g}.\n\n1. Tap: {l}\n2. Fill in your own name and weight. It takes a minute. Body measurements are optional.\n3. On {n}, tap the same link and add your new numbers.\n\nThe ranking goes by % lost, counted until the end of the month. Members of all groups see your short name{s}. Got numbers for a Day that has passed? Tap that Day in the app and fill it in.",
       mS: ", weight and %", mP: " and % only", mRemind: "Hi everyone, time for the Day {a} check-in. Fill it in before {d}:\n{l}\n\nWeigh in the morning, before you eat. It takes a minute.", mEnd: "the month ends", mOne: "Hi {n}, your {g} Day {d} check-in isn't in yet. Tap this link, it takes a minute:\n{l}"
     }
   };
@@ -111,6 +111,12 @@ window.WDTGroups = function (ctx) {
     if (msgK === "remind" && full.now && full.now.season.cur >= 0) { const s = full.now.season, r = s.rounds[s.cur]; nx = s.rounds[s.cur + 1]; v.a = r.day; v.d = nx ? "Day " + nx.day : t("mEnd", null, msgL); return t("mRemind", v, msgL); }
     return t("mInvite", v, msgL);
   }
+  // which coach a member is under: they pick it when they join, any coach can fix it here
+  function underSel(m) {
+    const l = ["Kimi"].concat(ctx.db().coaches.filter(function (c) { return String(c.active) !== "no" && !/^(semua|all)\b/i.test(c.name); }).map(function (c) { return c.name; })), u = m.under || "";
+    if (u && l.indexOf(u) < 0) l.push(u);
+    return '<select class="und" data-u="' + esc(m.key) + '" aria-label="' + t("thU") + " " + esc(m.name) + '"><option value="">' + t("noU") + "</option>" + l.map(function (n) { return '<option value="' + esc(n) + '"' + (n === u ? " selected" : "") + ">" + esc(n) + "</option>"; }).join("") + "</select>";
+  }
   function paintMsg() { $("gMsg").textContent = msg(); $("gWa").href = "https://wa.me/?text=" + encodeURIComponent(msg()); }
   function render() {
     const b = full[month], s = b && b.season, off = String(cur.active) === "no", focus = document.activeElement && document.activeElement.closest("#gSet");
@@ -129,9 +135,9 @@ window.WDTGroups = function (ctx) {
       const rows = b.members.slice().sort(function (x, y) { return (pos[x.key] || 999) - (pos[y.key] || 999) || (y.w ? y.w.pct : -99) - (x.w ? x.w.pct : -99); }).map(function (m) {
         const cell = function (v, u) { return v ? "<b>" + sg(-v.pct, "%") + '</b><div class="mut">' + v.from + " → " + v.to + "</div>" + sg(v.diff, u) : "–"; };
         const flag = m.fast ? t("fast") : m.why ? t(m.why) : "";
-        return '<tr><td class="disp" style="color:var(--yel)">' + (pos[m.key] || "") + '</td><td><a href="#" data-c="' + esc(m.key) + '">' + esc(m.name) + "</a>" + (flag ? '<div style="color:' + (m.fast ? "#ff8a8a" : "var(--mut)") + '">' + flag + "</div>" : "") + "</td><td>" + (m.w ? cell(m.w, " kg") : m.last ? m.last.weight + " kg" : "–") + "</td><td>" + cell(m.s, " cm") + "</td><td>" + m.count + "/" + s.rounds.length + '</td><td><button class="pill" type="button" data-rm="' + esc(m.key) + '">' + t("remove") + "</button></td></tr>";
+        return '<tr><td class="disp" style="color:var(--yel)">' + (pos[m.key] || "") + '</td><td><a href="#" data-c="' + esc(m.key) + '">' + esc(m.name) + "</a>" + (flag ? '<div style="color:' + (m.fast ? "#ff8a8a" : "var(--mut)") + '">' + flag + "</div>" : "") + "</td><td>" + (m.w ? cell(m.w, " kg") : m.last ? m.last.weight + " kg" : "–") + "</td><td>" + underSel(m) + "</td><td>" + cell(m.s, " cm") + "</td><td>" + m.count + "/" + s.rounds.length + '</td><td><button class="pill" type="button" data-rm="' + esc(m.key) + '">' + t("remove") + "</button></td></tr>";
       }).join("");
-      h += '<div class="card"><div class="wkrow" style="align-items:center;margin-bottom:8px"><h3 style="margin:0">' + t("tblH") + "</h3>" + tog + "</div>" + (rows ? '<div class="scroll"><table class="t nw"><tr><th></th><th>' + [t("thName"), t("thW"), t("thS"), t("thR"), t("thF")].join("</th><th>") + "</th></tr>" + rows + "</table></div>" : '<div class="empty">' + t("noM") + "</div>") + "</div>";
+      h += '<div class="card"><div class="wkrow" style="align-items:center;margin-bottom:8px"><h3 style="margin:0">' + t("tblH") + "</h3>" + tog + "</div>" + (rows ? '<div class="scroll"><table class="t nw"><tr><th></th><th>' + [t("thName"), t("thW"), t("thU"), t("thS"), t("thR"), t("thF")].join("</th><th>") + "</th></tr>" + rows + "</table></div>" : '<div class="empty">' + t("noM") + "</div>") + "</div>";
       h += '<div class="card" style="max-width:560px"><h3>' + t("share") + "</h3>" + (b.boards.w.length || b.boards.s.length ? seg("gImg", [["w", t("kw")], ["s", t("ks")]], imgK) + '<canvas id="gCv" width="1080" height="1350" style="width:100%;border-radius:12px;margin-top:12px;border:1px solid #333"></canvas><div class="grid2"><button class="btn y" type="button" id="gShare">' + t("send") + '</button><button class="btn ghost" type="button" id="gDl">' + t("dl") + "</button></div>" : '<div class="empty">' + t("noRank") + "</div>") + "</div>";
     }
     $("grpBox").innerHTML = h;
@@ -145,6 +151,10 @@ window.WDTGroups = function (ctx) {
     $("gClose").onclick = function () { save({ active: off ? "yes" : "no" }); };
     onSeg("gMonth", function (v) { month = v; render(); if (!full[v]) fetchB(); });
     $("grpBox").querySelectorAll("[data-c]").forEach(function (a) { a.onclick = function (e) { e.preventDefault(); ctx.openClient(a.dataset.c); }; });
+    $("grpBox").querySelectorAll("[data-u]").forEach(function (x) { x.onchange = function () {
+      x.disabled = true; x.classList.remove("bad");
+      W.api({ action: "editClient", pin: ctx.pin(), key: x.dataset.u, data: { under: x.value } }).then(function (r) { if (!r || !r.ok) throw 0; x.disabled = false; Object.keys(full).forEach(function (k) { full[k] && full[k].members.forEach(function (m) { if (m.key === x.dataset.u) m.under = x.value; }); }); }).catch(function () { x.disabled = false; x.classList.add("bad"); });
+    }; });
     $("grpBox").querySelectorAll("[data-rm]").forEach(function (x) { x.onclick = function () {
       if (x.dataset.ok !== "1") { x.dataset.ok = "1"; x.textContent = t("sure"); setTimeout(function () { x.dataset.ok = ""; x.textContent = t("remove"); }, 4000); return; }
       x.disabled = true; W.api({ action: "editClient", pin: ctx.pin(), key: x.dataset.rm, data: { group: "" } }).then(ctx.reload).then(function () { full = {}; fetchB(); });

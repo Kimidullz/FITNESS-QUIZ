@@ -586,7 +586,7 @@
     const g = d.Groups[0], months = [g.start.slice(0, 7), today.slice(0, 7)], r1 = function (v) { return Math.round(v * 10) / 10; };
     P.forEach(function (p, i) {
       const key = i ? "GRUP" + (2340 + i) : "LINDA234";
-      d.Clients.push({ key: key, name: p[0], coach: "", phone: "6012000" + (1000 + i), sex: p[1], height: p[2], group: d.Groups[p[8] || 0].code, active: "yes", created: g.start });
+      d.Clients.push({ key: key, name: p[0], coach: "", phone: "6012000" + (1000 + i), sex: p[1], height: p[2], group: d.Groups[p[8] || 0].code, under: ["Kimi", "Zara", "Mel"][i % 3], active: "yes", created: g.start });
       let w = p[3], z = 1;
       months.forEach(function (m, mi) {
         const se = B.season(g, today, m), n = se.rounds.length;
@@ -620,7 +620,7 @@
     else {
       const x = r.data || {}, ph = function (v) { v = String(v || "").replace(/\D/g, ""); return v.charAt(0) === "0" ? "6" + v : v; };
       if (d.Clients.some(function (y) { return y.phone && ph(y.phone) === ph(x.phone); })) return { ok: false, error: "dup" };
-      c = { key: demoKey(8), name: x.name, coach: "", sex: x.sex, height: x.height, phone: ph(x.phone), group: g.code, active: "yes", created: W.iso() };
+      c = { key: demoKey(8), name: x.name, coach: "", sex: x.sex, height: x.height, phone: ph(x.phone), group: g.code, under: x.under || "", active: "yes", created: W.iso() };
       d.Clients.push(c);
     }
     if (r.week) demoRound(d, c.key, r.week);
@@ -674,7 +674,7 @@
     const c = d.Clients.filter(function (x) { return x.key === String(r.key || "").toUpperCase().trim(); })[0];
     if (r.action === "photos" && !r.pin) return c ? demoPhotos(c, d, r) : { ok: false, error: "nokey" };
     if (r.action === "readSteps") return c ? { ok: true, steps: 8432 } : { ok: false, error: "nokey" };   // demo: pretend we read the screenshot
-    if (r.action === "groupInfo") { const g = demoGroup(d, r.g); return g && g.active !== "no" ? { ok: true, group: g, season: window.WDTBoard.season(g, W.iso()) } : { ok: false, error: "nogroup" }; }
+    if (r.action === "groupInfo") { const g = demoGroup(d, r.g); return g && g.active !== "no" ? { ok: true, group: g, coaches: ["Kimi"].concat(d.Coaches.filter(function (x) { return x.active !== "no" && !/^(semua|all)\b/i.test(x.name); }).map(function (x) { return x.name; })), season: window.WDTBoard.season(g, W.iso()) } : { ok: false, error: "nogroup" }; }
     if (r.action === "join") return demoJoin(d, r);
     if (["me", "daily", "weekly", "board"].indexOf(r.action) >= 0) {
       if (!c) return { ok: false, error: "nokey" };
