@@ -141,6 +141,10 @@
     if (!r) return null;
     return ctx.data().weekly.filter(function (w) { return w.date >= r.from && w.date <= r.to && W.num(w.weight) != null; }).sort(function (a, b) { return a.date < b.date ? -1 : 1; }).pop() || null;
   }
+  function status() {   // for Home: this round's day, done or not, the next day
+    const b = ctx.data().board, se = b && b.season, r = se && se.rounds[se.cur], nx = se && se.rounds[se.cur + 1];
+    return r && W.iso() <= r.to ? { day: r.day, done: !!roundRow(), next: nx ? nx.day : 0 } : null;
+  }
   function render() {
     const d = ctx.data(), box = $("rankBox"); if (!d || !box) return;
     const b = d.board;
@@ -242,5 +246,5 @@
     if ($("rMonth")) $("rMonth").onclick = function (e) { const x = e.target.closest("button"); if (x) { month = x.dataset.v; if (month === "prev" && !old) loadPrev(); if (scope === "a" && !allB[month]) loadAll(); renderList(); } };
     if ($("rScope")) $("rScope").onclick = function (e) { const x = e.target.closest("button"); if (x) { scope = x.dataset.v; if (scope === "a" && !allB[month]) loadAll(); renderList(); } };
   }
-  window.WDTGroup = { init: function (c) { ctx = c; }, join: join, renderJoin: renderJoin, render: render, refresh: refresh, joined: function () { fresh = true; } };
+  window.WDTGroup = { init: function (c) { ctx = c; }, join: join, renderJoin: renderJoin, render: render, refresh: refresh, status: status, joined: function () { fresh = true; } };
 })();

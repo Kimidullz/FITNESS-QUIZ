@@ -333,7 +333,7 @@
     let raf = 0;
     const anim = function () {
       cancelAnimationFrame(raf);
-      const t0 = performance.now(), dur = 900 + (n - 1) * 700;
+      const t0 = performance.now(), dur = Math.min(900 + (n - 1) * 700, 7000);
       const step = function (t) {
         let k = Math.min(1, (t - t0) / dur); k = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
         const p = k * (n - 1); rng.value = Math.round(p * 100); draw(p);
@@ -472,7 +472,7 @@
     dots.forEach(function (p) { s += '<circle cx="' + X(W.parse(p.x).getTime()).toFixed(1) + '" cy="' + Y(p.y).toFixed(1) + '" r="2.4" fill="#6a6a6a"><title>' + W.esc(W.fmt(p.x, o.lang)) + ": " + p.y + (o.unit || "") + "</title></circle>"; });
     const path = pts.map(function (p, i) { return (i ? "L" : "M") + X(xs[i]).toFixed(1) + " " + Y(p.y).toFixed(1); }).join(" ");
     s += '<path d="' + path + '" fill="none" stroke="' + col + '" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
-    pts.forEach(function (p, i) { if (o.thin && i !== pts.length - 1) return; s += '<circle cx="' + X(xs[i]) + '" cy="' + Y(p.y) + '" r="4" fill="' + (i === pts.length - 1 ? col : "#161616") + '" stroke="' + col + '" stroke-width="2"><title>' + W.esc(W.fmt(p.x, o.lang)) + ": " + p.y + (o.unit || "") + "</title></circle>"; });
+    pts.forEach(function (p, i) { if ((o.thin || pts.length > 14) && i !== pts.length - 1) return; s += '<circle cx="' + X(xs[i]) + '" cy="' + Y(p.y) + '" r="4" fill="' + (i === pts.length - 1 ? col : "#161616") + '" stroke="' + col + '" stroke-width="2"><title>' + W.esc(W.fmt(p.x, o.lang)) + ": " + p.y + (o.unit || "") + "</title></circle>"; });
     if (proj) {
       const px = proj.map(function (p) { return X(W.parse(p.x).getTime()).toFixed(1) + " " + Y(p.y).toFixed(1); });
       s += '<path d="M' + px.join(" L") + '" fill="none" stroke="' + col + '" stroke-width="2" stroke-dasharray="4 5" opacity=".55"/>';
@@ -482,6 +482,14 @@
     s += '<text x="' + Math.min(X(xs[xs.length - 1]), w - pr - 4) + '" y="' + (Y(last.y) - 9) + '" class="val" text-anchor="end">' + last.y + (o.unit || "") + "</text>";
     s += '<text x="' + pl + '" y="' + (h - 6) + '" class="ax">' + W.esc(W.fmt(pts[0].x, o.lang)) + '</text><text x="' + (w - pr) + '" y="' + (h - 6) + '" class="ax" text-anchor="end">' + W.esc(W.fmt(proj ? proj[2].x : last.x, o.lang)) + "</text>";
     return s + "</svg>";
+  };
+  // small weight line for the Home card
+  W.spark = function (pts) {
+    if (pts.length < 3) return "";
+    const w = 300, h = 110, ys = pts.map(function (p) { return p.y; }), lo = Math.min.apply(null, ys), hi = Math.max.apply(null, ys), T = function (p) { return W.parse(p.x).getTime(); }, t0 = T(pts[0]), t1 = T(pts[pts.length - 1]);
+    const at = function (p) { return ((T(p) - t0) / (t1 - t0 || 1) * (w - 16) + 6).toFixed(1) + " " + (8 + (hi - p.y) / (hi - lo || 1) * (h - 18)).toFixed(1); };
+    const e = at(pts[pts.length - 1]).split(" ");
+    return '<svg class="spark" viewBox="0 0 ' + w + " " + h + '" aria-hidden="true"><path d="M' + pts.map(at).join("L") + '" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="' + e[0] + '" cy="' + e[1] + '" r="8" fill="currentColor"/></svg>';
   };
   W.barChart = function (bars, o) {
     o = o || {};
@@ -519,7 +527,7 @@
   };
 
   // ---------- demo backend (localStorage) ----------
-  const DK = "wdtci-demo-db12";
+  const DK = "wdtci-demo-db13";
   function db() {
     let d; try { d = JSON.parse(localStorage.getItem(DK)); } catch (e) {}
     if (d && d.seeded && W.daysBetween(d.seeded, W.iso()) > 3) d = null;   // sample dates follow today, so refresh old ones
@@ -551,6 +559,14 @@
         aiDraft: i === 4 ? "Farah, saya nampak minggu ni berat naik ~0.3 kg dan tidur you ~5 jam je. Syif malam memang penat, jadi kita pilih satu benda dulu. Minggu depan, cuba tidur 6 jam pada hari cuti, dan bawa shake masa kerja malam. Check-in sekurang-kurangnya 3 kali, supaya saya boleh tolong lebih tepat." : "" });
     });
     for (let i = 20; i <= 29; i += 2) d.Daily.push({ key: "FARA7788", date: W.addDays(s2, i), weight: Math.round((72.2 + (i - 20) * 0.05 + Math.cos(i) * 0.3) * 10) / 10, shakes: 1, water: 1.5, steps: 4000, workout: "no", sleep: 5, energy: 2, hunger: 4 });
+    // a client who lost a lot: 26 weeks, 84.6 to 66.2 kg
+    const s3 = W.addDays(W.iso(), -183), M = 26;
+    d.Clients.push({ key: "SURIA184", name: "Suria (contoh)", coach: "Kimi", phone: "", start: s3, end: W.addDays(W.iso(), 60), sex: "f", age: 36, height: 160, goal: "Turun 20kg", goalWeight: 64, kcal: 1500, protein: 110, water: 2.5, steps: 8000, active: "yes", created: s3 });
+    for (let i = 0; i <= M; i++) {
+      const f = 1 - Math.pow(1 - i / M, 1.35), wob = i && i < M ? Math.sin(i * 2.3) : 0, v = function (a, b, k) { return Math.round((a - (a - b) * f + wob * k) * 10) / 10; };
+      d.Weekly.push({ key: "SURIA184", date: W.addDays(s3, i * 7), weight: v(84.6, 66.2, 0.3), height: 160, age: 36, waist: v(104, 86, 0.3), hip: v(116, 102, 0.2), chest: v(108, 97, 0.2), arm: v(37, 31.5, 0.1), thigh: v(68, 59, 0.2), photo: i % 4 === 0 || i === M ? "demo" : "", wins: "", struggles: "", rating: 4, nsv: i > 2 ? "clothes,energy" : "", coachNote: i === M - 1 ? "Pinggang turun lagi. Kekalkan shake pagi dan jalan kaki." : "", aiDraft: "-" });
+    }
+    for (let i = 0; i < 21; i++) if (i % 6 !== 4) d.Daily.push({ key: "SURIA184", date: W.addDays(W.iso(), i - 21), shakes: 2, water: 2.2 + (i % 3) * 0.2, steps: 7400 + (i * 311) % 3200, workout: i % 2 ? "yes" : "no", workoutNote: i % 2 ? "WDT app 30 min" : "", sleep: 7, energy: 4, hunger: 2, weight: "" });
     return d;
   }
   // sample coaching groups with made-up members: last month finished + this month running

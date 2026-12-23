@@ -50,8 +50,11 @@
 <!-- APP -->
 <main id="app" class="wrap hide">
 
+  <!-- HOME -->
+  <section id="tHome"><div id="homeBox"></div><div id="homeInstall"></div></section>
+
   <!-- DAILY -->
-  <section id="tDaily">
+  <section id="tDaily" class="hide">
     <div class="datebar">
       <button type="button" id="dPrev" aria-label="prev">‹</button>
       <div class="center"><b id="dLabel"></b><div class="sm mut" id="dSub"></div></div>
@@ -171,11 +174,13 @@
   </section>
 </main>
 
+<!-- icons: Lucide (github.com/lucide-icons/lucide, ISC licence) -->
 <nav class="tabs hide" id="tabs">
-  <button type="button" data-tab="tDaily" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18M8 15l2.5 2.5L16 13"/></svg><span data-t="tabDaily"></span></button>
-  <button type="button" data-tab="tWeekly"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 7l2 12h12l2-12M9 11v4M15 11v4M12 11v4"/><path d="M8 7a4 4 0 0 1 8 0"/></svg><span data-t="tabWeekly"></span></button>
-  <button type="button" data-tab="tRank" class="hide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M9 21V6h6v15M3 21v-9h6M15 21v-6h6v6M2 21h20"/></svg><span data-t="tabRank"></span></button>
-  <button type="button" data-tab="tProg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 20h18"/><path d="M4 16l5-5 4 3 7-8"/><path d="M15 6h5v5"/></svg><span data-t="tabProg"></span></button>
+  <button type="button" data-tab="tHome" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg><span data-t="tabHome"></span></button>
+  <button type="button" data-tab="tDaily"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> <path d="m9 15 2 2 4-4" /></svg><span data-t="tabDaily"></span></button>
+  <button type="button" data-tab="tWeekly"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18" /> <path d="m19 8 3 8a5 5 0 0 1-6 0zV7" /> <path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1" /> <path d="m5 8 3 8a5 5 0 0 1-6 0zV7" /> <path d="M7 21h10" /></svg><span data-t="tabWeekly"></span></button>
+  <button type="button" data-tab="tRank" class="hide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2" /> <path d="M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2" /> <path d="M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3" /> <path d="M4 22h16" /> <path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z" /> <path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3" /></svg><span data-t="tabRank"></span></button>
+  <button type="button" data-tab="tProg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 7h6v6" /> <path d="m22 7-8.5 8.5-5-5L2 17" /></svg><span data-t="tabProg"></span></button>
 </nav>
 
 <script>
@@ -184,6 +189,8 @@
   const T = {
     ms: {
       loginH: "Masukkan kod you", loginP: "Coach you bagi kod 8 huruf. Masuk sekali je, lepas tu telefon ingat.", code: "Kod", enter: "Masuk", badCode: "Kod tak jumpa. Semak balik, atau tanya coach.", netErr: "Takde internet. Cuba lagi sekejap.",
+      tabHome: "Utama", hEye: "Progress you", hHi: "Hi, {n}", hNow: "Berat sekarang", hDown: "turun sejak mula", hUp: "naik sejak mula", hSame: "Sama macam masa mula", hFirst: "Ni nombor pertama you. Lepas check-in seterusnya, beza dia keluar sini.", hNone: "Belum ada berat. Isi check-in pertama you.", hGoal: "{p}% ke sasaran {g} kg", hTot: "Jumlah turun", hTotUp: "Jumlah naik", hSince: "Sejak mula", hSoon: "Lepas check-in kedua", hNoWaist: "Belum ukur", hBmi0: "Masa mula {v}", hBmiN: "Isi tinggi dulu", hStreak: "Hari berturut", hStreakS: "Check-in harian", hChk: "Check-in", hChkS: "Dah isi", hAll: "Tengok semua", hWt: "Berat dari mula", hBody: "Tengok badan you berubah", hBodyP: "Model 3D ikut ukuran pita you.",
+      aDay: "Hari ni belum isi", aDayP: "20 saat je.", aWk: "Check-in mingguan dah sampai masa", aWkP: "Berat, pinggang dan gambar.", aGo: "Isi", aOk: "Hari ni dah isi", aRd: "Day {d} belum isi", aRdP: "Seminit je.", aRdOk: "Day {d} dah isi", aRdN: "Seterusnya Day {d}.",
       tabDaily: "Harian", tabWeekly: "Mingguan", tabRank: "Ranking", tCheck: "check-in", tabProg: "Progress",
       today: "Hari ni", yesterday: "Semalam", logged: "Dah isi", notLogged: "Belum isi",
       dQuick: "Isi 3 hari seminggu. 20 saat je. Mealform hantar dalam group macam biasa.", more: "Makan, tenaga, nota (tak wajib)",
@@ -210,6 +217,8 @@
     },
     en: {
       loginH: "Enter your code", loginP: "Your coach gives you an 8-letter code. You only enter it once. Your phone remembers it.", code: "Code", enter: "Enter", badCode: "Code not found. Check it, or ask your coach.", netErr: "No internet. Try again in a minute.",
+      tabHome: "Home", hEye: "Your progress", hHi: "Hi, {n}", hNow: "Current weight", hDown: "lost since you started", hUp: "gained since you started", hSame: "Same as when you started", hFirst: "This is your first number. After your next check-in, the change shows here.", hNone: "No weight yet. Fill in your first check-in.", hGoal: "{p}% of the way to {g} kg", hTot: "Total lost", hTotUp: "Total gained", hSince: "Since you started", hSoon: "After check-in 2", hNoWaist: "Not measured yet", hBmi0: "{v} at the start", hBmiN: "Add your height first", hStreak: "Days in a row", hStreakS: "Daily check-ins", hChk: "Check-ins", hChkS: "Done so far", hAll: "See all", hWt: "Weight since the start", hBody: "Watch your body change", hBodyP: "A 3D model that follows your tape measurements.",
+      aDay: "Today isn't filled in yet", aDayP: "It takes 20 seconds.", aWk: "Your weekly check-in is due", aWkP: "Weight, waist and a photo.", aGo: "Fill in", aOk: "Today is done", aRd: "Day {d} isn't filled in yet", aRdP: "It takes a minute.", aRdOk: "Day {d} is done", aRdN: "Next is Day {d}.",
       tabDaily: "Daily", tabWeekly: "Weekly", tabRank: "Ranking", tCheck: "check-ins", tabProg: "Progress",
       today: "Today", yesterday: "Yesterday", logged: "Done", notLogged: "Not filled in yet",
       dQuick: "Fill this in 3 days a week. It takes 20 seconds. Keep sending your mealform in the group.", more: "Meals, energy, note (optional)",
@@ -289,20 +298,21 @@
   };
   function openTab(id) {
     $("tabs").querySelectorAll("button").forEach(function (x) { x.classList.toggle("on", x.dataset.tab === id); $(x.dataset.tab).classList.toggle("hide", x.dataset.tab !== id); });
-    if (id === "tProg") renderProgress();
+    if (id === "tProg") renderProgress(); else if (id === "tHome") renderHome();
   }
   // joined by the group link only (no program start date yet): just Ranking + Progress
   function isLite() { return !!data.client.group && !data.client.start && !data.daily.length; }
-  let tabSet = false;
+  let tabSet = false, justJoined = false;
   function groupTabs() {
     const lite = isLite(), has = !!data.client.group && (lite || !!data.board);
     W.dayEvery = lite ? (data.board && data.board.group.every) || 5 : 0;
-    const show = { tDaily: !lite, tWeekly: !lite, tRank: has, tProg: true };
+    const show = { tHome: true, tDaily: !lite, tWeekly: !lite, tRank: has, tProg: true };
     $("tabs").querySelectorAll("button").forEach(function (x) { x.classList.toggle("hide", !show[x.dataset.tab]); });
     ["pWkAvg", "cShake", "cWater", "cSteps", "pWeeks"].forEach(function (id) { $(id).closest(".card").classList.toggle("lite", lite); });
-    if (lite && !$("rankInstall").firstChild) { $("rankInstall").appendChild($("installCard")); $("rankInstall").appendChild($("howLink").parentNode); }
+    const slot = $(lite && justJoined ? "rankInstall" : "homeInstall");   // new members land on Ranking, everyone else on Home
+    if (!slot.firstChild) { slot.appendChild($("installCard")); slot.appendChild($("howLink").parentNode); }
     const on = $("tabs").querySelector("button.on");
-    if (has && !tabSet && (lite || gcode)) openTab("tRank"); else if (on && !show[on.dataset.tab]) openTab(lite ? "tRank" : "tDaily");
+    if (has && !tabSet && (justJoined || gcode)) openTab("tRank"); else if (on && !show[on.dataset.tab]) openTab("tHome");
     if (has) tabSet = true;
     G.render();
   }
@@ -357,12 +367,58 @@
     $("hName").textContent = c.name || "WDT Check-in";
     $("hSub").textContent = (c.coach ? "Coach " + c.coach : data.board ? data.board.group.name : "") + (W.DEMO ? " · demo" : "");
     renderDay(); renderGuarantee(); renderWkAvg(); renderWeeklyForm(); updateSync(); groupTabs();
+    if (!$("tHome").classList.contains("hide")) renderHome();
     if (!$("tProg").classList.contains("hide")) renderProgress();
   }
   function updateSync() {
     const n = W.queue().filter(function (q) { return q.key === key; }).length;
     $("sync").textContent = n ? "⏳ " + n : ""; $("sync").className = "sync" + (n ? " wait" : "");
   }
+
+  // ---------- home: weight now, total change, what to do next ----------
+  const IC = { down: '<path d="M16 17h6v-6" /> <path d="m22 17-8.5-8.5-5 5L2 7" />', up: '<path d="M16 7h6v6" /> <path d="m22 7-8.5 8.5-5-5L2 17" />', ruler: '<path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z" /> <path d="m14.5 12.5 2-2" /> <path d="m11.5 9.5 2-2" /> <path d="m8.5 6.5 2-2" /> <path d="m17.5 15.5 2-2" />', act: '<path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" />', fire: '<path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4" />', check: '<circle cx="12" cy="12" r="10" /> <path d="m16 9-5.5 5.5L8 12" />', next: '<path d="m9 18 6-6-6-6" />' };
+  const svg = function (k) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + IC[k] + "</svg>"; };
+  const r1 = function (v) { return Math.round(v * 10) / 10; };
+  function nextStep() {   // the one thing to do now -> { done, h, p, tab }
+    if (isLite()) {
+      const rd = G.status(); if (!rd) return null;
+      return rd.done ? { done: true, h: t("aRdOk", { d: rd.day }), p: rd.next ? t("aRdN", { d: rd.next }) : "" } : { h: t("aRd", { d: rd.day }), p: t("aRdP"), tab: "tRank" };
+    }
+    const today = W.iso(), lastW = data.weekly.map(function (w) { return w.date; }).sort().pop();
+    if (!lastW || W.daysBetween(lastW, today) >= 7) return { h: t("aWk"), p: t("aWkP"), tab: "tWeekly" };
+    const n = W.thisWeekDays(data.daily), week = n >= W.MIN_DAYS ? t("wkDone", { n: n }) : t("wkDays", { n: n, m: W.MIN_DAYS });
+    if (data.daily.some(function (d) { return d.date === today; })) return { done: true, h: t("aOk"), p: week };
+    return n >= W.MIN_DAYS ? { done: true, h: week, p: "" } : { h: t("aDay"), p: t("aDayP") + " " + week, tab: "tDaily" };
+  }
+  function renderHome() {
+    const c = data.client, male = W.bodySex(c) === "m" ? "m" : "f";
+    const by = function (k) { return data.weekly.filter(function (x) { return W.num(x[k]) != null; }).sort(function (a, b) { return a.date < b.date ? -1 : 1; }).map(function (x) { return { x: x.date, y: W.num(x[k]) }; }); };
+    let ws = by("weight"); if (!ws.length) ws = W.weights(data.daily, []);
+    const wa = by("waist"), hts = by("height"), H = W.num(c.height) || (hts.length ? hts[hts.length - 1].y : null);
+    const a = ws.length ? ws[0].y : null, z = ws.length ? ws[ws.length - 1].y : null, d = ws.length > 1 ? r1(z - a) : null;
+    const dWa = wa.length > 1 ? r1(wa[wa.length - 1].y - wa[0].y) : null;
+    const gain = /naik|gain|tambah/i.test(c.goal || ""), goal = W.num(c.goalWeight);
+    const pct = goal != null && d != null && (gain ? d > 0 && goal > a : d < 0 && goal < a) ? Math.min(100, Math.round((z - a) / (goal - a) * 100)) : null;
+    const first = String(c.name || "").replace(/\s*\(.*\)$/, "").split(" ").slice(0, /^(nur|nurul|noor|nor|siti|muhammad|muhamad|mohamad|mohammad|mohd|muhd|ahmad|abdul|wan|nik|tengku|kak|abang|puan|encik|sharifah|syed)$/i.test(String(c.name || "").split(" ")[0]) ? 2 : 1).join(" ");   // "Mohd Faizal", not "Mohd" (same list as board.js)
+    const bmi = function (kg) { return (kg / Math.pow(H / 100, 2)).toFixed(1); };
+    const line = !ws.length ? W.esc(t("hNone")) : d == null ? W.esc(t("hFirst")) : d === 0 ? W.esc(t("hSame")) : '<i class="ar">' + svg(d < 0 ? "down" : "up") + "</i><span><b>" + Math.abs(d).toFixed(1) + " kg</b> " + W.esc(t(d < 0 ? "hDown" : "hUp")) + "</span>";
+    const tile = function (icon, label, v, unit, sub, cls) { return '<div class="htile ' + (cls || "") + '"><i class="ti">' + svg(icon) + "</i><small>" + W.esc(label) + "</small><b>" + v + (unit ? " <em>" + unit + "</em>" : "") + "</b><span>" + W.esc(sub) + "</span></div>"; };
+    const act = nextStep();
+    let h = '<div class="hhead"><small>' + W.esc(t("hEye")) + "</small><h2>" + W.esc(first ? t("hHi", { n: first }) : "WDT Check-in") + "</h2></div>" +
+      '<div class="hero"><small>' + W.esc(t("hNow")) + '</small><div class="kg">' + (z == null ? "–" : z.toFixed(1)) + " <em>kg</em></div>" + W.spark(ws) + '<div class="chg">' + line + "</div>" +
+      (pct != null ? '<div class="hgoal"><i style="width:' + pct + '%"></i></div><div class="hgt">' + W.esc(t("hGoal", { p: pct, g: goal })) + "</div>" : "") + "</div>";
+    if (act && act.done) h += '<div class="hact done"><i>' + svg("check") + "</i><div><b>" + W.esc(act.h) + "</b>" + (act.p ? "<small>" + W.esc(act.p) + "</small>" : "") + "</div></div>";
+    else if (act) h += '<button type="button" class="hact" data-go="' + act.tab + '"><div><b>' + W.esc(act.h) + "</b><small>" + W.esc(act.p) + '</small></div><span class="go">' + W.esc(t("aGo")) + "</span></button>";
+    h += '<div class="htiles">' +
+      tile(d > 0 ? "up" : "down", t(d > 0 ? "hTotUp" : "hTot"), d == null ? "–" : Math.abs(d).toFixed(1), d == null ? "" : "kg", t(d == null ? "hSoon" : "hSince"), "fig " + male) +
+      tile("ruler", t("waist"), !wa.length ? "–" : dWa == null ? wa[0].y : (dWa < 0 ? "↓ " : dWa > 0 ? "↑ " : "") + Math.abs(dWa), wa.length ? "cm" : "", !wa.length ? t("hNoWaist") : dWa == null ? t("hSince") : wa[0].y + " → " + wa[wa.length - 1].y + " cm") +
+      tile("act", "BMI", H && z != null ? bmi(z) : "–", "", H && a != null ? t("hBmi0", { v: bmi(a) }) : t("hBmiN")) +
+      (isLite() ? tile("check", t("hChk"), ws.length, "", t("hChkS")) : tile("fire", t("hStreak"), W.streak(data.daily), "", t("hStreakS"))) + "</div>";
+    if (wa.length > 1) h += '<button type="button" class="hbody ' + male + '" data-go="tProg"><div><b>' + W.esc(t("hBody")) + "</b><small>" + W.esc(t("hBodyP")) + "</small></div><i>" + svg("next") + "</i></button>";
+    if (ws.length > 1) h += '<div class="card"><div class="wkrow"><h3>' + W.esc(t("hWt")) + '</h3><button type="button" class="hall" data-go="tProg">' + W.esc(t("hAll")) + "</button></div>" + W.lineChart(ws, { goal: goal, goalLabel: lang === "en" ? "goal" : "sasaran", lang: lang, label: t("hWt") }) + "</div>";
+    $("homeBox").innerHTML = h;
+  }
+  $("homeBox").onclick = function (e) { const b = e.target.closest("[data-go]"); if (b) $("tabs").querySelector('[data-tab="' + b.dataset.go + '"]').click(); };
 
   // ---------- daily ----------
   function renderDay() {
@@ -625,7 +681,7 @@
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function () {});
 
   G.init({ lang: function () { return lang; }, key: function () { return key; }, data: function () { return data; }, save: saveCache, send: send,
-    open: function (k, isNew) { key = k; localStorage.setItem(W.K.key, k); if (isNew) G.joined(); $("join").classList.add("hide"); $("join").innerHTML = ""; history.replaceState(null, "", appUrl(k)); load(); } });
+    open: function (k, isNew) { key = k; localStorage.setItem(W.K.key, k); if (isNew) { justJoined = true; G.joined(); } $("join").classList.add("hide"); $("join").innerHTML = ""; history.replaceState(null, "", appUrl(k)); load(); } });
   start();
 })();
 </script>
