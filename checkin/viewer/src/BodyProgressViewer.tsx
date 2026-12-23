@@ -150,7 +150,7 @@ const ghostFragment = /* glsl */ `
   void main() {
     float rim = pow(1.0 - abs(dot(normalize(vN), normalize(vV))), 2.2);
     float there = smoothstep(0.0008, 0.004, vGap);
-    gl_FragColor = vec4(uColor, uOpacity * (0.22 + 4.4 * rim) * there);
+    gl_FragColor = vec4(uColor, uOpacity * (0.05 + 4.6 * rim) * there);
     #include <colorspace_fragment>
   }`;
 
@@ -209,6 +209,9 @@ function Figure({ gender, assetBase, targets, showGhost, showRing }: {
 // ---------- labels at the rings ----------
 const PIN_SIDE: Record<Zone, 1 | -1> = { dada: -1, lengan: 1, pinggang: -1, pinggul: 1, peha: -1 };
 
+/** Metres above or below the ring, so no label sits on an arm or a hand. */
+const PIN_LIFT: Record<Zone, number> = { dada: 0.19, lengan: 0.19, pinggang: -0.13, pinggul: 0, peha: 0 };
+
 const pinStyle: CSSProperties = {
   display: "flex", alignItems: "center", gap: 5, whiteSpace: "nowrap", pointerEvents: "none", userSelect: "none",
   font: "600 11.5px/1 Manrope, system-ui, sans-serif", color: "#fff", background: "rgba(17,17,17,.82)",
@@ -230,7 +233,7 @@ function Pins({ gender, assetBase, deltas, lang }: {
   const heights = useMemo(() => Object.fromEntries(ZONES.map((z) => {
     const g = rings[z].geometry;
     if (!g.boundingBox) g.computeBoundingBox();
-    return [z, g.boundingBox!.getCenter(new THREE.Vector3()).y];
+    return [z, g.boundingBox!.getCenter(new THREE.Vector3()).y + PIN_LIFT[z]];
   })) as Record<Zone, number>, [rings]);
 
   // labels keep to the left and right edge of the card while the body turns between them
@@ -267,7 +270,7 @@ function Pins({ gender, assetBase, deltas, lang }: {
 }
 
 // ---------- stage ----------
-const FRAME = { female: { low: 0.30, high: 1.66 }, male: { low: 0.36, high: 1.81 } };
+const FRAME = { female: { low: 0.28, high: 1.69 }, male: { low: 0.30, high: 1.73 } };
 
 function Stage({ gender }: { gender: "male" | "female" }) {
   const { camera, gl, size, invalidate } = useThree();
@@ -277,7 +280,7 @@ function Stage({ gender }: { gender: "male" | "female" }) {
     const cam = camera as THREE.PerspectiveCamera;
     const half = Math.tan(THREE.MathUtils.degToRad(cam.fov / 2));
     // fit head to knee, and always leave room for both hands
-    const distance = Math.max((high - low) / 2 / half, 0.56 / (half * (size.width / size.height)));
+    const distance = Math.max((high - low) / 2 / half, 0.59 / (half * (size.width / size.height)));
     const turn = Math.atan2(cam.position.x, cam.position.z);
     cam.position.set(Math.sin(turn) * distance, middle, Math.cos(turn) * distance);
     cam.lookAt(0, middle, 0);
@@ -288,9 +291,9 @@ function Stage({ gender }: { gender: "male" | "female" }) {
   useEffect(() => { gl.domElement.style.touchAction = "pan-y"; });
   return (
     <>
-      <hemisphereLight args={["#e6edff", "#17171b", 1.1]} />
-      <directionalLight color="#dbe7ff" intensity={5.2} position={[-1.8, 3.4, 3.2]} />
-      <directionalLight color="#ffffff" intensity={1.5} position={[3, 1.2, 2.6]} />
+      <hemisphereLight args={["#e6edff", "#17171b", 1.25]} />
+      <directionalLight color="#dbe7ff" intensity={6.6} position={[-2.4, 3.2, 2.8]} />
+      <directionalLight color="#ffffff" intensity={2} position={[3, 1.2, 2.6]} />
       <directionalLight color={YELLOW} intensity={2.4} position={[2.6, 2.2, -3]} />
       <directionalLight color={YELLOW} intensity={1.4} position={[-3, 1.4, -2.6]} />
       <OrbitControls makeDefault target={[0, middle, 0]} enableZoom={false} enablePan={false} rotateSpeed={0.8}

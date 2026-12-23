@@ -131,6 +131,8 @@ def head_and_hands(body, clothes):
     neck_z = max(collar, top - 0.30)
     co = plain_head(co, neck_z - 0.02)
     co = relax(bm, co, smoothstep(neck_z, neck_z + 0.05, co[:, 2]) * 0.8, 16)
+    lips = np.exp(-(co[:, 0] / 0.035) ** 4 - ((co[:, 2] - middle.z + 0.075) / 0.035) ** 4) * (co[:, 1] < middle.y)
+    co = relax(bm, co, lips, 60)
     for v, c in zip(bm.verts, co):
         v.co = c
     keep = (co[:, 2] > collar - 0.05) & (abs(co[:, 0]) < 0.13) | (abs(co[:, 0]) > cuff - 0.08)
@@ -176,6 +178,10 @@ def level_hem(obj, share):
     for isle in islands(bm):
         if max(v.co.z for v in isle) < 0.72 * HEIGHT:
             hidden += [v for v in isle if v.co.z > (share + 0.045) * HEIGHT]
+            for v in isle:  # the waistband tucks in, so it can't push through the top
+                tuck = 1 - 0.10 * float(smoothstep(share - 0.015, share + 0.02, v.co.z / HEIGHT))
+                v.co.x *= tuck
+                v.co.y *= tuck
             continue
         hem = [v.co.copy() for v in isle if v.is_boundary and v.co.z < 0.6 * HEIGHT and abs(v.co.x) < 0.3]
         if not hem:
