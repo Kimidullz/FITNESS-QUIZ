@@ -32,7 +32,9 @@
   .prep{white-space:pre-wrap;font-size:14px;background:var(--card2);border-radius:10px;padding:12px;margin-top:8px}
 </style>
 <script src="../config.js"></script>
+<script src="../board.js"></script>
 <script src="../lib.js"></script>
+<script src="groups.js"></script>
 </head>
 <body>
 <div id="demoBar" class="demo hide"></div>
@@ -60,6 +62,7 @@
     <div class="bar2">
       <input id="q" data-ph="search">
       <div class="seg" id="coachF" style="flex:0 0 auto"></div>
+      <button class="pill hide" id="grpBtn" type="button" style="background:var(--yel);border-color:var(--yel);color:#000">Group</button>
       <button class="pill hide" id="teamBtn" type="button" data-t="team"></button>
       <button class="pill" id="addBtn" type="button" data-t="add" style="background:var(--red);border-color:var(--red)"></button>
     </div>
@@ -124,6 +127,9 @@
     </div>
   </div>
 
+  <!-- GROUP CHALLENGE -->
+  <div id="grpView" class="hide"><div id="grpBox"></div></div>
+
   <!-- DETAIL -->
   <div id="detView" class="hide">
     <button class="pill back" type="button" id="backBtn" data-t="back"></button>
@@ -154,7 +160,7 @@
       thW: "Berat", thWa: "Pinggang", thigh: "Peha", arm: "Lengan", chest: "Dada", thHip: "Pinggul", thBody: "Dada, lengan, peha", thIb: "Lemak %, otot", thWins: "Menjadi, susah", thRate: "Markah",
       prep: "{n}, {c}\nMinggu {wk}: isi {d} hari, shake {s} hari, senaman {wo} kali, air ~{wa} L sehari, langkah ~{st} sehari.\nBerat {w0} jadi {w1} kg ({dw}). Pinggang {p0} jadi {p1} cm ({dp}).\nIsi terakhir: {last}.\nTanya: {ask}",
       askHard: "apa yang susah minggu ni", askShake: "kenapa ada hari takde shake", askWater: "macam mana nak tambah air", askCheck: "boleh isi 3 hari seminggu",
-      logout: "Keluar", team: "Team coach", teamP: "Setiap coach ada PIN sendiri. Dia nampak klien dia je. Admin nampak semua.", addCoach: "Tambah coach", role: "Peranan", roleCoach: "Coach (klien sendiri je)", roleAdmin: "Admin (nampak semua)", roleP: "Pilih Admin untuk orang yang patut nampak SEMUA klien je, contoh Coach Zara.", addCoachBtn: "Tambah coach, buat PIN",
+      logout: "Keluar", team: "Team coach", teamP: "Setiap PIN nampak semua group coaching, dan klien personal PIN tu je. Nak satu PIN untuk semua coach? Tambah satu nama, contoh \"Semua coach\", dan kongsi PIN dia. Admin nampak semua.", addCoach: "Tambah coach", role: "Peranan", roleCoach: "Coach (klien sendiri je)", roleAdmin: "Admin (nampak semua)", roleP: "Pilih Admin untuk orang yang patut nampak SEMUA klien je, contoh Coach Zara.", addCoachBtn: "Tambah coach, buat PIN",
       coachMade: "Coach dah masuk. Hantar mesej ni kat WhatsApp {n}:", exists: "Nama ni dah ada.", newPin: "PIN baru", disable: "Tutup", enable: "Buka", inactive: "tutup", clientsN: "{n} klien", pinLabel: "PIN",
       coachMsg: "Hai {n}, ni page coach WDT Check-in untuk klien you:\n{l}\n\nPIN you: {p}\nJangan kongsi PIN ni. Tekan \"+ Klien baru\" untuk buat link setiap klien.",
       admin: "admin",
@@ -172,7 +178,7 @@
       remW: "Hai {n}, Coach {c} ni. Masa untuk check-in mingguan: berat, pinggang dan gambar. Lepas tu kita tengok progress sama-sama:\n{l}",
       wkMin: "Minggu ni: {n} daripada {m}", card: "Kad progress", backClient: "‹ Balik ke klien", cardH: "Kad progress mingguan", cardP: "Hantar kat klien dalam WhatsApp. Nak post sebagai testimoni? Minta izin klien dulu.", focus: "Fokus minggu depan (keluar bila belum ada anggaran)", focusDef: "Shake setiap hari, jalan 15 minit lepas makan",
       share: "Kongsi", download: "Simpan gambar",
-      demo: "DEMO: nombor simpan dalam browser ni je. PIN demo: Kimi 1234 (admin), Zara 1111, Mel 2222. Klien contoh DEMO2026."
+      demo: "DEMO: nombor simpan dalam browser ni je. PIN demo: 1234 (Kimi, admin), semua coach 8888. Klien contoh DEMO2026."
     },
     en: {
       bodyH: "Body shape: start vs now", bodyNote: "Drawn from the client's tape measurements. The client sees the same thing in their app. Tap play to see each week.", bodyEst: "Parts not measured are estimated from the waist.", bodyNone: "No waist measurement yet.", bodyOne: "Only 1 check-in so far. Next week shows the difference.", bodyLost: "What's gone", bodyGain: "What they've built", bodyWeek: "Week {n}", bodyPlay: "Play",
@@ -193,7 +199,7 @@
       thW: "Weight", thWa: "Waist", thigh: "Thigh", arm: "Arm", chest: "Chest", thHip: "Hips", thBody: "Chest, arm, thigh", thIb: "Fat %, muscle", thWins: "Went well, hard", thRate: "Score",
       prep: "{n}, {c}\nWeek of {wk}: filled in {d} days, shake on {s} days, {wo} workouts, ~{wa} L water a day, ~{st} steps a day.\nWeight {w0} to {w1} kg ({dw}). Waist {p0} to {p1} cm ({dp}).\nLast filled in: {last}.\nAsk: {ask}",
       askHard: "what was hard this week", askShake: "why some days had no shake", askWater: "how to drink more water", askCheck: "can you fill it in 3 days a week",
-      logout: "Log out", team: "Coach team", teamP: "Each coach has their own PIN and only sees their own clients. Admins see everyone.", addCoach: "Add a coach", role: "Role", roleCoach: "Coach (own clients only)", roleAdmin: "Admin (sees everyone)", roleP: "Pick Admin only for someone who should see ALL clients, like Coach Zara.", addCoachBtn: "Add coach, make PIN",
+      logout: "Log out", team: "Coach team", teamP: "Every PIN sees all coaching groups, plus only its own personal clients. Want one PIN for all coaches? Add one name, like \"All coaches\", and share its PIN. Admins see everyone.", addCoach: "Add a coach", role: "Role", roleCoach: "Coach (own clients only)", roleAdmin: "Admin (sees everyone)", roleP: "Pick Admin only for someone who should see ALL clients, like Coach Zara.", addCoachBtn: "Add coach, make PIN",
       coachMade: "Coach added. Send this message to {n} on WhatsApp:", exists: "That name is already used.", newPin: "New PIN", disable: "Turn off", enable: "Turn on", inactive: "off", clientsN: "{n} clients", pinLabel: "PIN",
       coachMsg: "Hi {n}, here's the WDT Check-in coach page for your clients:\n{l}\n\nYour PIN: {p}\nDon't share this PIN. Tap \"+ New client\" to make a link for each client.",
       admin: "admin",
@@ -211,15 +217,15 @@
       remW: "Hi {n}, Coach {c} here. Time for your weekly check-in: weight, waist and a photo. Then we'll look at your progress together:\n{l}",
       wkMin: "This week: {n} of {m}", card: "Progress card", backClient: "‹ Back to client", cardH: "Weekly progress card", cardP: "Send it to the client on WhatsApp. Want to post it as a testimonial? Ask the client first.", focus: "Next week's focus (shows when there's no estimate yet)", focusDef: "Shake every day, 15-minute walk after meals",
       share: "Share", download: "Save image",
-      demo: "DEMO: numbers stay in this browser only. Demo PINs: Kimi 1234 (admin), Zara 1111, Mel 2222. Sample client DEMO2026."
+      demo: "DEMO: numbers stay in this browser only. Demo PINs: 1234 (Kimi, admin), 8888 (all coaches). Sample client DEMO2026."
     }
   };
   let lang = localStorage.getItem("wdtci-coach-lang") || "ms";
   const t = function (k, v) { let s = T[lang][k] != null ? T[lang][k] : k; if (v) Object.keys(v).forEach(function (x) { s = s.split("{" + x + "}").join(v[x]); }); return s; };
   const $ = function (id) { return document.getElementById(id); };
-  let pin = localStorage.getItem("wdtci-pin") || "";
+  let pin = localStorage.getItem(W.K.pin) || "";
   let db = null, coachF = localStorage.getItem("wdtci-coachf") || "", cur = null, editing = null, weekSel = null;
-  const views = ["pinView", "listView", "addView", "detView", "teamView", "cardView"];
+  const views = ["pinView", "listView", "addView", "detView", "teamView", "cardView", "grpView"];
   function show(v) { views.forEach(function (x) { $(x).classList.toggle("hide", x !== v); }); window.scrollTo(0, 0); }
 
   function applyLang() {
@@ -229,7 +235,7 @@
     $("langBtn").textContent = lang === "en" ? "BM" : "EN";
     if (W.DEMO) { $("demoBar").textContent = t("demo"); $("demoBar").classList.remove("hide"); }
     segs();
-    if (db) { renderList(); if (!$("detView").classList.contains("hide")) renderDetail(); }
+    if (db) { renderList(); if (!$("detView").classList.contains("hide")) renderDetail(); if (!$("grpView").classList.contains("hide")) groups.relang(); }
   }
   $("langBtn").onclick = function () { lang = lang === "en" ? "ms" : "en"; localStorage.setItem("wdtci-coach-lang", lang); applyLang(); };
 
@@ -255,6 +261,7 @@
     seg("coachF", [""].concat(names), [t("all")].concat(names), function (v) { coachF = v; localStorage.setItem("wdtci-coachf", v); renderList(); });
     $("coachF").classList.toggle("hide", !isAdmin());
     $("teamBtn").classList.toggle("hide", !isAdmin());
+    $("grpBtn").classList.toggle("hide", !(db && db.groups));   // needs the newer Sheet script
     $("a_coachWrap").classList.toggle("hide", !isAdmin());
     seg("a_coach", names, names);
     seg("a_sex", ["m", "f"], [t("m"), t("f")]);
@@ -272,19 +279,20 @@
     $("refresh").disabled = true;
     return W.api({ action: "list", pin: pin }).then(function (r) {
       $("refresh").disabled = false;
-      if (!r || !r.ok) { if (r && r.error === "pin") { pin = ""; localStorage.removeItem("wdtci-pin"); $("pinErr").textContent = t("badPin"); show("pinView"); } return; }
+      if (!r || !r.ok) { if (r && r.error === "pin") { pin = ""; localStorage.removeItem(W.K.pin); $("pinErr").textContent = t("badPin"); show("pinView"); } return; }
       db = r;
       segs();
       if (cur) { cur = db.clients.filter(function (c) { return c.key === cur.key; })[0] || null; }
       if (cur && !$("detView").classList.contains("hide")) renderDetail();
       else if (!$("teamView").classList.contains("hide")) renderTeam();
+      else if (!$("grpView").classList.contains("hide")) return;
       else if ($("addView").classList.contains("hide")) { renderList(); show("listView"); }
     }).catch(function () { $("refresh").disabled = false; $("pinErr").textContent = t("netErr"); if (!db) show("pinView"); });
   }
-  $("pinBtn").onclick = function () { pin = $("pinIn").value.trim(); if (!pin) return; localStorage.setItem("wdtci-pin", pin); $("pinErr").textContent = ""; load(); };
+  $("pinBtn").onclick = function () { pin = $("pinIn").value.trim(); if (!pin) return; localStorage.setItem(W.K.pin, pin); $("pinErr").textContent = ""; load(); };
   $("pinIn").onkeydown = function (e) { if (e.key === "Enter") $("pinBtn").click(); };
   $("refresh").onclick = load;
-  $("outBtn").onclick = function () { pin = ""; db = null; cur = null; localStorage.removeItem("wdtci-pin"); $("pinIn").value = ""; segs(); $("meName").textContent = "WDT Coach"; show("pinView"); };
+  $("outBtn").onclick = function () { pin = ""; db = null; cur = null; localStorage.removeItem(W.K.pin); $("pinIn").value = ""; segs(); $("meName").textContent = "WDT Coach"; show("pinView"); };
 
   // ---------- team (admin) ----------
   function coachPageLink() { return location.origin + location.pathname; }
@@ -368,7 +376,9 @@
   function nameRow(c, why, btns) {
     return '<div class="row-act"><div><b>' + W.esc(c.name) + '</b> <span class="mut sm">· ' + W.esc(c.coach || "") + '</span><div class="why">' + W.esc(why) + '</div></div><div style="display:flex;gap:6px">' + btns + "</div></div>";
   }
-  function visible() { return db.clients.filter(function (c) { return !coachF || c.coach === coachF; }); }
+  function groupName(c) { const g = (db.groups || []).filter(function (x) { return x.code === c.group; })[0]; return g ? g.name : ""; }
+  function groupOnly(c) { return !!c.group && !c.coach && !c.start; }   // joined by a group link: shown on the Group page, not mixed with personal clients
+  function visible() { return db.clients.filter(function (c) { return (!coachF || c.coach === coachF) && !groupOnly(c); }); }
   function attnWhy(x) {
     const v = { sleep: x.sleep, hunger: x.hunger, energy: x.energy };
     return x.why.map(function (k) { return t("a_" + k, { r: x.rating, v: v[k] != null ? Math.round(v[k] * 10) / 10 : "" }); }).join(", ");
@@ -406,7 +416,7 @@
   function renderList() {
     renderTodo();
     const q = $("q").value.toLowerCase();
-    const cs = db.clients.filter(function (c) { return (!coachF || c.coach === coachF) && (!q || String(c.name).toLowerCase().indexOf(q) >= 0); })
+    const cs = db.clients.filter(function (c) { return (!coachF || c.coach === coachF) && (q || !groupOnly(c)) && (!q || String(c.name).toLowerCase().indexOf(q) >= 0); })
       .map(function (c) { return { c: c, s: summary(c) }; })
       .sort(function (a, b) { const ia = String(a.c.active) === "no", ib = String(b.c.active) === "no"; if (ia !== ib) return ia ? 1 : -1; return (b.s.ago == null ? 999 : b.s.ago) - (a.s.ago == null ? 999 : a.s.ago); });
     $("list").innerHTML = cs.length ? cs.map(function (x) {
@@ -438,7 +448,7 @@
   $("addCancel").onclick = function () { if (editing) { renderDetail(); show("detView"); } else show("listView"); };
   $("addView").onsubmit = function (e) {
     e.preventDefault();
-    const d = { coach: isAdmin() ? (sv.a_coach || db.me.name) : db.me.name, sex: sv.a_sex || "" };
+    const d = { coach: isAdmin() ? (sv.a_coach || (editing ? editing.coach || "" : db.me.name)) : db.me.name, sex: sv.a_sex || "" };
     F.forEach(function (k) { d[k] = $("a_" + k).value.trim(); });
     const btn = e.submitter; if (btn) btn.disabled = true;
     const body = editing ? { action: "editClient", pin: pin, key: editing.key, data: Object.assign(d, { active: sv.a_active || "yes" }) } : { action: "addClient", pin: pin, data: d };
@@ -453,7 +463,7 @@
       });
     }).catch(function () { if (btn) btn.disabled = false; $("addOut").textContent = t("netErr"); });
   };
-  function clientLink(c, en) { return location.origin + location.pathname.replace(/coach\/[^/]*$/, "") + "?k=" + c.key + (en ? "&lang=en" : ""); }
+  function clientLink(c, en) { return location.origin + location.pathname.replace(/coach\/[^/]*$/, "") + "?k=" + c.key + W.demoQ + (en ? "&lang=en" : ""); }
   function linkBlock(c) {
     return '<div class="linkbox" id="lk">' + W.esc(clientLink(c)) + '</div><div class="grid2"><button class="btn y" type="button" id="lkCopy">' + t("copy") + '</button><a class="btn" style="text-align:center;text-decoration:none" id="lkWa" target="_blank" rel="noopener">' + t("wa") + "</a></div>" +
       '<p class="sm"><a href="#" id="lkEn">' + t("linkEn") + "</a></p>";
@@ -549,7 +559,7 @@
     const fw = W.forecast(ws, "weight", { gain: gain, goal: W.num(c.goalWeight), cap: gain ? 0.5 : 1 });
     const fwa = gain ? {} : W.forecast(ws, "waist", { cap: 1 });
     $("det").innerHTML =
-      '<div class="card"><div style="display:flex;justify-content:space-between;gap:10px;align-items:start;flex-wrap:wrap"><div><h2>' + W.esc(c.name) + '</h2><div class="sm mut">Coach ' + W.esc(c.coach || "") + (c.age ? " · " + W.esc(c.age) + "y" : "") + (c.height ? " · " + W.esc(c.height) + " cm" : "") + (c.start ? " · " + t("startW") + " " + W.esc(W.fmt(c.start, lang)) : "") + (c.end ? " · " + W.esc(t("endsIn", { d: W.fmt(c.end, lang) })) : "") + "</div>" +
+      '<div class="card"><div style="display:flex;justify-content:space-between;gap:10px;align-items:start;flex-wrap:wrap"><div><h2>' + W.esc(c.name) + '</h2><div class="sm mut">' + W.esc(c.coach ? "Coach " + c.coach : groupName(c)) + (c.age ? " · " + W.esc(c.age) + "y" : "") + (c.height ? " · " + W.esc(c.height) + " cm" : "") + (c.start ? " · " + t("startW") + " " + W.esc(W.fmt(c.start, lang)) : "") + (c.end ? " · " + W.esc(t("endsIn", { d: W.fmt(c.end, lang) })) : "") + "</div>" +
       (c.goal ? '<div class="sm" style="margin-top:4px">' + t("goal") + ": " + W.esc(c.goal) + "</div>" : "") + (c.kcal || c.protein ? '<div class="sm mut">' + (c.kcal ? W.esc(c.kcal) + " kcal" : "") + (c.protein ? " · " + W.esc(c.protein) + "g protein" : "") + "</div>" : "") + (c.note ? '<div class="sm mut" style="margin-top:4px">' + t("pnote") + ": " + W.esc(c.note) + "</div>" : "") +
       '</div><div style="display:flex;gap:8px"><button class="pill" type="button" id="editBtn">' + t("edit") + '</button><button class="pill" type="button" id="linkBtn">' + t("link") + '</button><button class="pill" type="button" id="cardBtn" style="background:var(--yel);color:#000;border-color:var(--yel)">' + t("card") + "</button></div></div>" +
       '<div id="linkArea" class="hide"></div>' +
@@ -748,6 +758,10 @@
       else $("cardDl").click();
     }, "image/png");
   };
+
+  const groups = window.WDTGroups({ $: $, t: t, lang: function () { return lang; }, pin: function () { return pin; }, db: function () { return db; }, show: show, reload: load, waBtn: waBtn, roundRect: roundRect,
+    home: function () { renderList(); show("listView"); }, openClient: function (k) { const c = db.clients.filter(function (x) { return x.key === k; })[0]; if (!c) return; cur = c; weekSel = null; renderDetail(); show("detView"); } });
+  $("grpBtn").onclick = function () { groups.open(); };
 
   applyLang();
   load();
