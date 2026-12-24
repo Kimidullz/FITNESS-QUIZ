@@ -46,9 +46,9 @@ test('people with no loss get no place', () => {
 	assert.strictEqual(rank(people(1, 0)).length, 1);
 });
 
-test('the landing is the same spring as Remotion: stiffness 220, damping 14', () => {
+test('the landing is the same spring as Remotion: stiffness 220, damping 12, mass 0.7', () => {
 	for (let frame = 1; frame <= 60; frame++) {
-		const real = spring({frame, fps: 60, config: {stiffness: 220, damping: 14, mass: 1}});
+		const real = spring({frame, fps: 60, config: {stiffness: 220, damping: 12, mass: 0.7}});
 		assert.ok(Math.abs(real - land(frame / 60)) < 0.02, `frame ${frame}: ${real} and ${land(frame / 60)}`);
 	}
 });

@@ -78,24 +78,27 @@ def part(name,n):
         add(s,hit,0,.8); add(s,crash,0,.35); groove(0,2,claps=False,hats=False); groove(2,4); harm([(Dm,0,2),(Bb,2,2)],1700); rise(3,1); add(s,whoosh,4*H-int(.35*SR),.35)
     if name=='t10':
         add(s,punch,0,.8); add(s,crash,0,.3); groove(0,6); harm([(Dm,0,2),(Bb,2,2),(Cc,4,2)],3000)
-        for k in range(7): add(s,punch,(.05+k*.05)*SR,.24)
-        for k in range(8): add(m,pluck([74,77,81,86,82,86,89,93][k],.22,.24,(-1)**k*.4),(k+1)*B); add(s,punch,(k+1)*B,.28)
+        for k in range(8): add(m,pluck([74,77,81,86,82,86,89,93][k],.22,.24,(-1)**k*.4),(k+1)*B); add(s,punch,(k+1)*B,.34)
         rise(5,1); add(s,whoosh,6*H-int(.35*SR),.35)
     if name=='tease':
+        for k,q in((0,.5),(1,.6),(2,.7),(3,.9)): add(s,punch,k*B,q); add(s,hit,k*B,q*.55)   # TOP, 3, 2, 1
         add(s,boom,0,.75); rolls(0,2); add(m,chord(Am+[69],2*H-F*2,1300),0,.8); add(m,bass(33,2*H-F*2),0,.7); rise(0,2,.22)
-    if name in('p3','p2'):
+    if name in('p3','p2'):   # one beat of air while the number hangs over the stage, then everything lands on beat 1
         c,c2=(Dm,Bb) if name=='p3' else (Ff,Cc)
-        add(s,hit,0,.95); add(s,crash,0,.5); add(s,punch,0,.7); groove(0,3); harm([(c,0,2),(c2,2,1)],3200); add(m,brass([x+12 for x in c],int(1.2*H)),0,.8); add(s,clap2[int(.7*SR):],0,.34 if name=='p3' else .42)
-        for k,x in enumerate((74,77,81) if name=='p3' else (77,81,84)): add(m,pluck(x+12,.3,.13,k*.4-.4),k*B/4)
+        add(s,whoosh,B-int(.35*SR),.6); add(s,boom,0,.35); add(m,bass(33,B-F*2),0,.5)
+        add(s,hit,B,.95); add(s,crash,B,.5); add(s,punch,B,.7); add(s,punch,1.5*B,.45); groove(.5,3); harm([(c,.5,1.5),(c2,2,1)],3200); add(m,brass([x+12 for x in c],int(1.2*H)),B,.8); add(s,clap2[int(.7*SR):],B,.34 if name=='p3' else .42)
+        for k,x in enumerate((74,77,81) if name=='p3' else (77,81,84)): add(m,pluck(x+12,.3,.13,k*.4-.4),B+k*B/4)
         if name=='p3': add(s,whoosh,3*H-int(.35*SR),.4)
     if name=='roll':
         add(s,boom,0,.8); rolls(0,2,.95); rise(0,2,.3); add(m,bass(33,2*H-F*2),0,.7)
         for k in range(16): add(d,C,k*B/4,.12+.045*k)
-    if name=='p1':
-        add(s,hit,0,1); add(s,boom,0,.6); add(s,crash,0,.75); add(s,crash,4*H,.35); add(s,shim,0,.3); add(s,cheer,0,.72); groove(0,6); harm([(Ff,0,1),(Cc,1,1),(Dm,2,1),(Bb,3,1),(Ff,4,1),(Cc,5,1)],4200)
-        for a,l,c in((0,1.4,Ff),(1.5,.45,Cc),(2,1.4,Dm),(3.5,.45,Bb),(4,1,Ff),(5,.95,Cc)): add(m,brass([x+12 for x in c]+[c[0]],int(l*H)),a*H,1.05)
-        for k in range(24): add(m,pluck([77,81,84,89][k%4]+(12 if k%8>3 else 0),.14,.09,(-1)**k*.6),k*B/2)
+    if name=='p1':   # the same, louder, with the crown landing on beat 2
+        add(s,whoosh,B-int(.35*SR),.7); add(m,bass(29,B-F*2),0,.6)
+        add(s,hit,B,1); add(s,boom,B,.6); add(s,crash,B,.75); add(s,punch,2*B,.6); add(s,crash,4*H,.35); add(s,shim,2*B,.35); add(s,cheer,B,.72); groove(.5,6); harm([(Ff,.5,.5),(Cc,1,1),(Dm,2,1),(Bb,3,1),(Ff,4,1),(Cc,5,1)],4200)
+        for a,l,c in((.5,.95,Ff),(1.5,.45,Cc),(2,1.4,Dm),(3.5,.45,Bb),(4,1,Ff),(5,.95,Cc)): add(m,brass([x+12 for x in c]+[c[0]],int(l*H)),a*H,1.05)
+        for k in range(2,24): add(m,pluck([77,81,84,89][k%4]+(12 if k%8>3 else 0),.14,.09,(-1)**k*.6),k*B/2)
     if name=='end':
+        for k in(1,2,3): add(s,punch,k*B,.5+.12*k)   # the three steps of the podium
         groove(0,3); harm([(Bb,0,1),(Cc,1,1)],3600); add(m,brass([70,74,77],H),0,.9); add(m,brass([72,76,79],H),H,.9); add(s,cheer[int(5*SR):],0,.5); add(s,crash,2*H,.8); add(s,hit,2*H,.7)
         add(m,brass([77,81,84,65],int(2.6*H)),2*H,1.1); add(m,chord(Ff+[72,77],int(2.6*H),4200,1.4),2*H,1.5); add(m,bass(29,int(1.8*H)),2*H,.9); add(s,shim,2*H,.35)
         d[int(2*H)+o0+int(.4*SR):]=0
@@ -103,7 +106,7 @@ def part(name,n):
     if name not in('tease','roll'):
         g=np.ones(len(m)); 
         last=4 if name=='end' else n*2
-        for k in range(last): a=k*B+o0; t=np.arange(B)/SR; g[a:a+B]=np.minimum(g[a:a+B],1-.55*np.exp(-t/.11))
+        for k in range(1 if name in('p3','p2','p1') else 0,last): a=k*B+o0; t=np.arange(B)/SR; g[a:a+B]=np.minimum(g[a:a+B],1-.55*np.exp(-t/.11))
         m*=g[:,None]
     x=(m*1.0+d*.85+s*.8)[:N]
     if name=='end': x*=np.clip((N-np.arange(N))/SR/1.6,0,1)[:,None]**1.3

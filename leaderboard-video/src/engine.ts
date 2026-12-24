@@ -1,5 +1,6 @@
 // The drawing lives in the coach page (checkin/coach/video.js), so this video and the one coaches make on their phones are the same.
 import WDTVideo from '../../checkin/coach/video.js';
+import {create} from './phone/stage';
 import type {LeaderboardProps} from './schema';
 
 type Row = {
@@ -18,6 +19,7 @@ type Engine = {
 	FR: number;
 	CUT: Record<string, [number, number]>;
 	FONTS: string[];
+	stage3d: (scale?: number) => {close: () => void};
 	rank: (participants: LeaderboardProps['participants']) => Row[];
 	data: (options: object) => {rows: Row[]};
 	plan: (data: {rows: Row[]}) => Scene[];
@@ -27,6 +29,9 @@ type Engine = {
 		images: object,
 	) => Painter;
 };
+
+// The coach page loads the 3D part as a file of its own (checkin/vendor/stage3d.js). Here it comes straight from the source.
+Object.assign(window, {WDTStage: {create}});
 
 export const engine = WDTVideo as Engine;
 

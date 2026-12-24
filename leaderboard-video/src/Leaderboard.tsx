@@ -1,5 +1,4 @@
 import barlow from '@fontsource/barlow-condensed/files/barlow-condensed-latin-900-italic.woff2';
-import montserrat from '@fontsource/montserrat/files/montserrat-latin-800-normal.woff2';
 import React, {
 	useEffect,
 	useLayoutEffect,
@@ -30,7 +29,11 @@ const loadFonts = () =>
 				weight: '900',
 				style: 'italic',
 			}),
-			new FontFace('Montserrat', `url(${montserrat})`, {weight: '800'}),
+			new FontFace(
+				'Plus Jakarta Sans',
+				`url(${staticFile('fonts/PlusJakartaSans.woff2')})`,
+				{weight: '200 800'},
+			),
 		].map(async (font) => {
 			document.fonts.add(await font.load());
 		}),
@@ -63,7 +66,9 @@ export const Leaderboard: React.FC<LeaderboardProps> = (props) => {
 
 	const painter = useMemo(() => {
 		const context = images && canvas.current?.getContext('2d', {alpha: false});
-		return context ? engine.painter(context, data, images) : null;
+		return context
+			? engine.painter(context, data, {...images, stage: engine.stage3d()})
+			: null;
 	}, [images, data]);
 
 	useLayoutEffect(() => {
