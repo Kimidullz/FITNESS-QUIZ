@@ -34,7 +34,7 @@ var WDTBoard = (function () {
   // every member with their numbers. For coaches and the server only: this has real names and kg.
   function compute(o) {
     var g = o.group, se = season(g, o.today, o.month);
-    var members = o.clients.filter(function (c) { return String(c.group || "") === String(g.code) && String(c.active) !== "no"; });
+    var members = o.clients.filter(function (c) { return String(c.group || "") === String(g.code) && String(c.active) !== "no" && !c.wipe; });   // wipe = asked us to delete their data: out of the ranking at once
     var rows = {};
     o.weekly.forEach(function (w) { if (w.date >= se.start && w.date <= se.end) (rows[w.key] = rows[w.key] || []).push(w); });
     var inRound = function (d) { for (var i = se.rounds.length - 1; i >= 0; i--) if (d >= se.rounds[i].from) return i; return -1; };
