@@ -486,7 +486,7 @@ var WDTBoard = (function () {
         var m = by[r.key], x = { pos: r.pos, name: m.short, pct: r.pct, count: m.count, me: r.key === meKey };
         if (g.show !== "pct" || x.me) { x.diff = m[k].diff; if (k === "w") { x.from = m.w.from; x.to = m.w.to; } }
         if (x.me) mine = x;
-        if (i < 10) rows.push(x);
+        if (i < 20) rows.push(x);
       });
       return { rows: rows, mine: mine, ranked: l.length };
     };

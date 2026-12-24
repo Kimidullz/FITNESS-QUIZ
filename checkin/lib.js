@@ -171,7 +171,7 @@
     const cur = W.weekAvg(series, m), prev = W.weekAvg(series, W.addDays(m, -7));
     return { cur: cur, prev: prev, delta: cur && prev ? Math.round((cur.avg - prev.avg) * 10) / 10 : null };
   };
-  // weight chart: with enough daily weigh-ins, grey dots = each weigh-in and the yellow line = 7-day average
+  // weight chart: with enough daily weigh-ins, grey dots = each weigh-in and the red line = 7-day average
   W.weightChart = function (daily, weekly, o) {
     const series = W.weights(daily, weekly);
     const wk = weekly.filter(function (x) { return W.num(x.weight) != null; }).sort(function (a, b) { return a.date < b.date ? -1 : 1; }).map(function (x) { return { x: x.date, y: W.num(x.weight) }; });
@@ -270,9 +270,9 @@
     let svg = '<svg viewBox="0 0 ' + w + " " + h + '" class="bodyfig" role="img" aria-label="' + W.esc(o.label || "") + '">';
     if (start) {
       const gs = W.bodyShape(start.m, start.sex, { H: H, s: s, c: c, top: top });
-      // yellow band = what's gone: start shape (dashed yellow edge, band fill) under the current shape
+      // red band = what's gone: start shape (dashed red edge, band fill) under the current shape
       // gaining clients: the bigger shape is "now", so the band is what they built
-      svg += o.gain ? bodyDraw(gn, "#8a740b", "#f4f4f4", 1.5, "") + bodyDraw(gs, "#222", "#FFD200", 1.4, "5 4") : bodyDraw(gs, "#8a740b", "#FFD200", 1.4, "5 4") + bodyDraw(gn, "#222", "#f4f4f4", 1.5, "");
+      svg += o.gain ? bodyDraw(gn, "#7a1a1f", "#f4f4f4", 1.5, "") + bodyDraw(gs, "#222", "#FF5A60", 1.4, "5 4") : bodyDraw(gs, "#7a1a1f", "#FF5A60", 1.4, "5 4") + bodyDraw(gn, "#222", "#f4f4f4", 1.5, "");
     } else svg += bodyDraw(gn, "#222", "#f4f4f4", 1.5, "");
     if (o.labels !== false && start) {
       const nm = o.names || {};
@@ -470,7 +470,7 @@
     if (x0 === x1) { x0 -= 3 * 864e5; x1 += 3 * 864e5; }
     const X = function (t) { return pl + (t - x0) / (x1 - x0) * (w - pl - pr); };
     const Y = function (v) { return pt + (hi - v) / (hi - lo) * (h - pt - pb); };
-    const col = "#FFD200";   // one data colour everywhere (quiet design): yellow = your numbers
+    const col = "#FF5A60";   // one data colour everywhere (quiet design): red = your numbers
     let s = '<svg viewBox="0 0 ' + w + " " + h + '" class="chart" role="img" aria-label="' + W.esc(o.label || "") + '">';
     for (let i = 0; i <= 3; i++) {
       const v = lo + (hi - lo) * i / 3, y = Y(v);
@@ -510,7 +510,7 @@
     bars.forEach(function (b, i) {
       const v = b.y || 0, bh = v / max * (h - pt - pb), x = pl + i * bw + bw * 0.18, y = h - pb - bh;
       const now = o.hi != null ? i === o.hi : i === bars.length - 1;   // this week / today stands out, the rest recede
-      s += '<rect x="' + x + '" y="' + y + '" width="' + bw * 0.64 + '" height="' + Math.max(bh, 1) + '" rx="4" fill="' + (now ? "#FFD200" : "#4a4a4a") + '"><title>' + W.esc(b.x) + ": " + (b.label != null ? b.label : (o.dp ? v.toFixed(o.dp) : Math.round(v))) + "</title></rect>";
+      s += '<rect x="' + x + '" y="' + y + '" width="' + bw * 0.64 + '" height="' + Math.max(bh, 1) + '" rx="4" fill="' + (now ? "#FF5A60" : "#4a4a4a") + '"><title>' + W.esc(b.x) + ": " + (b.label != null ? b.label : (o.dp ? v.toFixed(o.dp) : Math.round(v))) + "</title></rect>";
       s += '<text x="' + (x + bw * 0.32) + '" y="' + (y - 4) + '" class="val sm" text-anchor="middle">' + (b.label != null ? b.label : (o.dp ? v.toFixed(o.dp) : Math.round(v))) + "</text>";
       s += '<text x="' + (x + bw * 0.32) + '" y="' + (h - 7) + '" class="ax" text-anchor="middle">' + W.esc(b.x) + "</text>";
     });
@@ -532,6 +532,19 @@
       };
       img.onerror = rej; img.src = url;
     });
+  };
+
+  // ---------- ranking list: gold, silver, bronze, then Top 10 and Top 20 with their own look ----------
+  // rows: { pos, name, tag, lines: [small text], pct, small, me }. extra: my own row when I'm further down.
+  W.tier = function (pos) { return pos <= 3 ? "g" + pos : pos <= 10 ? "t10" : pos <= 20 ? "t20" : ""; };
+  W.ranks = function (rows, extra) {
+    let last = "";
+    const pair = rows.filter(function (x) { return x.pos === 2 || x.pos === 3; }).length === 2;   // No. 2 and 3 stand side by side
+    const li = function (x, i) {
+      const k = W.tier(x.pos), head = k !== last && (k === "t10" || k === "t20") ? '<li class="tier ' + k + '"><b>Top ' + k.slice(1) + "</b></li>" : ""; last = k;
+      return head + '<li class="rk ' + k + (x.me ? " me" : "") + (pair && (k === "g2" || k === "g3") ? " half" : "") + (x.name.length > 14 ? " long" : "") + '" style="--i:' + i + '"><b class="pos">' + x.pos + '</b><div class="nm"><b>' + W.esc(x.name) + (x.tag ? ' <span class="tagme">' + W.esc(x.tag) + "</span>" : "") + "</b>" + (x.lines || []).map(function (l) { return "<small>" + W.esc(l) + "</small>"; }).join("") + '</div><div class="pc"><b>−' + x.pct.toFixed(1) + "%</b>" + (x.small ? "<small>" + W.esc(x.small) + "</small>" : "") + "</div></li>";
+    };
+    return '<ol class="rks">' + rows.map(li).join("") + (extra ? '<li class="gapdots" aria-hidden="true">···</li>' + li(extra, rows.length) : "") + "</ol>";
   };
 
   // ---------- demo backend (localStorage) ----------

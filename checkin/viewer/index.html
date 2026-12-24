@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0b0b0b;--card:#111111;--line:#262626;--tx:#ffffff;--mut:#a0a0a0;--yel:#FFD600}
+:root{--bg:#0b0b0b;--card:#111111;--line:#262626;--tx:#ffffff;--mut:#a0a0a0;--yel:#FF5A60}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--tx);font:14.5px/1.45 Manrope,system-ui,sans-serif}
 main{max-width:860px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 14px 40px}
@@ -87,7 +87,7 @@ function draw() {
   $("title").textContent = t.title; $("when").textContent = t.check + " " + (s.i + 1);
   $("kg").textContent = c.kg.toFixed(1) + " kg"; $("kgd").textContent = change(gap("kg"), "kg");
   $("list").innerHTML = ZONES.map((z, n) => "<li><div>" + t.z[n] + "</div><span>" + CHECKINS[0][z] + " → " + c[z] + "</span><b" + (gap(z) ? "" : ' class="no"') + ">" + change(gap(z), "cm") + "</b></li>").join("");
-  $("key").innerHTML = '<span><i style="background:#34343a"></i>' + t.now + '</span><span><i style="background:rgba(255,214,0,.35);border:1px solid #FFD600"></i>' + t.gone + "</span>";
+  $("key").innerHTML = '<span><i style="background:#34343a"></i>' + t.now + '</span><span><i style="background:rgba(255,90,96,.35);border:1px solid #FF5A60"></i>' + t.gone + "</span>";
   $("e1").textContent = t.start; $("e2").textContent = t.check + " 12"; $("note").textContent = t.note;
   $("play").setAttribute("aria-label", t.play); $("slide").setAttribute("aria-label", t.slide); $("slide").value = s.i;
   if (view) view.update(props()); else view = window.WDTBody.mount($("viewer"), props());

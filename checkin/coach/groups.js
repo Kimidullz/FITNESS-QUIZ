@@ -8,7 +8,7 @@ window.WDTGroups = function (ctx) {
       back: "‹ Semua group", backC: "‹ Semua klien", link: "Link untuk group WhatsApp", invite: "Mesej jemputan", remind: "Mesej peringatan", copy: "Salin", copied: "Dah salin", wa: "WhatsApp", settings: "Tukar setting group", close: "Tutup group ni", open: "Buka semula",
       round: "Day {d}", starts: "Mula {d}", over: "Bulan ni dah habis", filled: "{a} daripada {b} dah isi", missH: "Belum isi Day {d} ({n})", allIn: "Semua dah isi.", now: "Bulan ni", prev: "Bulan lepas",
       tblH: "Semua ahli (coach je nampak)", thName: "Ahli", thU: "Coach", noU: "Belum pilih", thW: "Berat", thS: "5 ukuran", thR: "Isi", thF: "", fast: "Turun laju, semak nombor atau tanya dia", low: "Berat dah rendah, tak masuk ranking", gain: "Program naik berat, tak masuk ranking", remove: "Keluarkan", sure: "Betul?", noM: "Belum ada ahli. Hantar link dalam group WhatsApp.",
-      share: "Gambar ranking untuk group", kw: "Berat", ks: "Ukuran", send: "Kongsi", dl: "Simpan gambar", noRank: "Ranking keluar bila ahli dah isi 2 check-in.",
+      share: "Gambar ranking untuk group", vid: "Video ranking untuk group", vidAll: "Video semua group", vAll: "Semua group", vP: "Kira dari Top 20 sampai nombor 1, siap dengan muzik dan sorakan. Tunjuk nama pendek, % dan jumlah turun je, bukan berat sebenar.", vMake: "Buat video", vBusy: "Tengah buat video, {p}%. Jangan tutup skrin ni.", vSend: "Kongsi video", vDl: "Simpan video", vAgain: "Buat sekali lagi", vOld: "Phone ni belum boleh buat video. Update phone, atau buka page ni guna Chrome kat laptop.", vErr: "Video tak jadi. Cuba sekali lagi.", kw: "Berat", ks: "Ukuran", send: "Kongsi", dl: "Simpan gambar", noRank: "Ranking keluar bila ahli dah isi 2 check-in.",
       mInvite: "Hai semua, ini link {g}.\n\n1. Tekan: {l}\n2. Isi nama dan berat anda. Seminit sahaja. Ukuran badan tidak wajib.\n3. Pada {n}, tekan link yang sama dan isi nombor baharu.\n\nRanking dikira mengikut % turun sehingga hujung bulan. Ahli semua group boleh melihat nama pendek{s} anda. Ada nombor untuk Day yang sudah lepas? Tekan Day itu dalam app dan isi.",
       mS: ", berat dan %", mP: " dan %", mRemind: "Hai semua, tiba masa untuk check-in Day {a}. Sila isi sebelum {d}:\n{l}\n\nTimbang pada waktu pagi, sebelum makan. Seminit sahaja.", mEnd: "bulan ini tamat", mOne: "Hai {n}, check-in Day {d} {g} anda belum diterima. Sila tekan link ini, seminit sahaja:\n{l}"
     },
@@ -18,7 +18,7 @@ window.WDTGroups = function (ctx) {
       back: "‹ All groups", backC: "‹ All clients", link: "Link for the WhatsApp group", invite: "Invite message", remind: "Reminder message", copy: "Copy", copied: "Copied", wa: "WhatsApp", settings: "Change group settings", close: "Close this group", open: "Open it again",
       round: "Day {d}", starts: "Starts {d}", over: "This month is finished", filled: "{a} of {b} done", missH: "Day {d} not filled in yet ({n})", allIn: "Everyone has filled it in.", now: "This month", prev: "Last month",
       tblH: "All members (coaches only)", thName: "Member", thU: "Coach", noU: "Not chosen", thW: "Weight", thS: "5 sizes", thR: "Done", thF: "", fast: "Dropping fast, check the number or ask them", low: "Weight is already low, not ranked", gain: "Weight gain program, not ranked", remove: "Remove", sure: "Sure?", noM: "No members yet. Send the link in the WhatsApp group.",
-      share: "Ranking picture for the group", kw: "Weight", ks: "Size", send: "Share", dl: "Save image", noRank: "The ranking shows up once members have done 2 check-ins.",
+      share: "Ranking picture for the group", vid: "Ranking video for the group", vidAll: "Video for all groups", vAll: "All groups", vP: "Counts down from the Top 20 to number 1, with music and cheering. It shows short names, % and how much each person lost, not their actual weight.", vMake: "Make the video", vBusy: "Making the video, {p}%. Keep this screen open.", vSend: "Share video", vDl: "Save video", vAgain: "Make it again", vOld: "This phone can't make videos yet. Update the phone, or open this page in Chrome on a laptop.", vErr: "The video didn't work. Try again.", kw: "Weight", ks: "Size", send: "Share", dl: "Save image", noRank: "The ranking shows up once members have done 2 check-ins.",
       mInvite: "Hi everyone, here's the link for {g}.\n\n1. Tap: {l}\n2. Fill in your own name and weight. It takes a minute. Body measurements are optional.\n3. On {n}, tap the same link and add your new numbers.\n\nThe ranking goes by % lost, counted until the end of the month. Members of all groups see your short name{s}. Got numbers for a Day that has passed? Tap that Day in the app and fill it in.",
       mS: ", weight and %", mP: " and % only", mRemind: "Hi everyone, time for the Day {a} check-in. Fill it in before {d}:\n{l}\n\nWeigh in the morning, before you eat. It takes a minute.", mEnd: "the month ends", mOne: "Hi {n}, your {g} Day {d} check-in isn't in yet. Tap this link, it takes a minute:\n{l}"
     }
@@ -66,11 +66,48 @@ window.WDTGroups = function (ctx) {
       h += "<h3>" + t("avg") + '</h3><table class="t"><tr><th>' + [t("thG"), t("thW"), t("thS")].join("</th><th>") + "</th></tr>" + a.groups.map(function (g) { return "<tr><td>" + esc(g.name) + "</td><td><b>" + pc(g.avgW) + "</b></td><td>" + pc(g.avgS) + "</td></tr>"; }).join("") + "</table>" +
         '<h3 style="margin-top:18px">' + t("top") + "</h3>" + seg("aKind", [["w", t("kw")], ["s", t("ks")]], allK);
       const l = a.boards[allK].slice(0, 20);
-      h += l.length ? '<ol class="rks">' + l.map(function (x) { const m = by[x.key], v = m[allK]; return '<li class="rk' + (x.pos <= 3 ? " t3" : "") + '"><b class="pos">' + x.pos + '</b><div class="nm"><b>' + esc(m.name) + "</b><small>" + esc(m.group) + '</small></div><div class="pc"><b>−' + x.pct.toFixed(1) + "%</b><small>" + sg(v.diff, allK === "w" ? " kg" : " cm") + "</small></div></li>"; }).join("") + "</ol>" : '<div class="empty">' + t("noAll") + "</div>";
+      h += l.length ? W.ranks(l.map(function (x) { const m = by[x.key]; return { pos: x.pos, name: m.name, lines: [m.group], pct: x.pct, small: sg(m[allK].diff, allK === "w" ? " kg" : " cm") }; })) : '<div class="empty">' + t("noAll") + "</div>";
+      if (l.length) h += '<h3 style="margin-top:20px">' + t("vidAll") + '</h3><div id="aVid"></div>';
     }
     el.innerHTML = h;
     onSeg("aMonth", function (v) { allM = v; paintAll(); if (!allB[v]) loadAll(); });
     if ($("aKind")) onSeg("aKind", function (v) { allK = v; paintAll(); });
+    if ($("aVid")) videoBox($("aVid"), function (l) {
+      const by = {}; a.members.forEach(function (m) { by[m.key] = m; });
+      return { title: t("vAll", null, l), kind: allK, m: allM === "prev" ? prevMonth() : W.iso().slice(0, 7), rows: a.boards[allK].map(function (x) { const m = by[x.key]; return { pos: x.pos, name: m.short, group: m.group, pct: x.pct, diff: m.pctOnly ? null : m[allK].diff }; }) };
+    });
+  }
+
+  // ---------- leaderboard video (video.js draws it, on this phone) ----------
+  let vidRun = 0;
+  const img = function (src) { const i = new Image(); i.src = src; return i.decode().then(function () { return i; }).catch(function () { return null; }); };
+  // get(lang) gives the rows. With langOf/onKind the card starts from the group's own language and weight/size choice.
+  function videoBox(el, get, langOf, onKind) {
+    let l = langOf ? langOf() : L(), url = "";
+    const id = "v" + (++vidRun), kinds = onKind ? seg(id + "K", [["w", t("kw")], ["s", t("ks")]], imgK) : "";
+    el.innerHTML = '<p class="sm mut" style="margin:0 0 10px">' + t("vP") + '</p><div style="display:grid;gap:6px">' + kinds + seg(id + "L", [["ms", "BM"], ["en", "English"]], l) + '</div><div class="vbox"></div><button class="btn y" type="button" data-v="make">' + t("vMake") + '</button><div class="saved" aria-live="polite"></div>';
+    const box = el.querySelector(".vbox"), btn = el.querySelector(".btn"), say = el.querySelector(".saved");
+    const clear = function () { if (url) URL.revokeObjectURL(url); url = ""; box.innerHTML = ""; btn.textContent = t("vMake"); btn.className = "btn y"; say.textContent = ""; };
+    onSeg(id + "L", function (v) { l = v; clear(); });
+    if (onKind) onSeg(id + "K", function (v) { onKind(v); clear(); });
+    btn.onclick = function () {
+      const d = get(l), lang = l; clear(); if (!d.rows.length) { say.textContent = t("noRank"); return; }
+      let lock = null, poster = ""; if (navigator.wakeLock) navigator.wakeLock.request("screen").then(function (x) { lock = x; }).catch(function () {});   // keep the screen on
+      el.querySelectorAll("button").forEach(function (b) { b.disabled = true; });
+      box.innerHTML = '<canvas width="1080" height="1920"></canvas><div class="bar"><i style="width:0"></i></div>'; say.textContent = t("vBusy", { p: 0 });
+      const bar = box.querySelector("i"), month = W.parse(d.m + "-01").toLocaleDateString(lang === "en" ? "en-GB" : "ms-MY", { month: "long", year: "numeric" });
+      Promise.all([img("../logo.png"), img("../icon-512.png")]).then(function (im) {
+        return window.WDTVideo.make({ canvas: box.querySelector("canvas"), lang: lang, title: d.title, month: month, kind: d.kind, rows: d.rows, images: { logo: im[0], icon: im[1] }, stopped: function () { return !el.isConnected; }, first: function (u) { poster = u; }, progress: function (p) { const n = Math.round(p * 100); bar.style.width = n + "%"; say.textContent = t("vBusy", { p: n }); } });
+      }).then(function (blob) {
+        const name = "TPFM-" + d.title.replace(/[^\w]+/g, "-") + "-" + d.m + ".mp4", file = new File([blob], name, { type: "video/mp4" }), can = navigator.canShare && navigator.canShare({ files: [file] });
+        url = URL.createObjectURL(blob); say.textContent = "";
+        box.innerHTML = '<video controls playsinline preload="auto"></video><div class="' + (can ? "grid2" : "") + '">' + (can ? '<button class="btn y" type="button">' + t("vSend") + "</button>" : "") + '<a class="btn ghost" style="text-align:center;text-decoration:none">' + t("vDl") + "</a></div>";
+        const a = box.querySelector("a"); const v = box.querySelector("video"); if (poster) v.poster = poster; v.src = url; a.href = url; a.download = name;
+        if (can) box.querySelector("button").onclick = function () { navigator.share({ files: [file] }).catch(function () {}); };
+        btn.textContent = t("vAgain"); btn.className = "btn ghost";
+      }).catch(function (e) { box.innerHTML = ""; say.textContent = t(e && e.message === "old" ? "vOld" : "vErr"); })
+        .then(function () { if (lock) lock.release().catch(function () {}); el.querySelectorAll("button").forEach(function (b) { b.disabled = false; }); });
+    };
   }
 
   // ---------- list of groups ----------
@@ -140,6 +177,7 @@ window.WDTGroups = function (ctx) {
       }).join("");
       h += '<div class="card"><div class="wkrow" style="align-items:center;margin-bottom:8px"><h3 style="margin:0">' + t("tblH") + "</h3>" + tog + "</div>" + (rows ? '<div class="scroll"><table class="t nw"><tr><th></th><th>' + [t("thName"), t("thW"), t("thU"), t("thS"), t("thR"), t("thF")].join("</th><th>") + "</th></tr>" + rows + "</table></div>" : '<div class="empty">' + t("noM") + "</div>") + "</div>";
       h += '<div class="card" style="max-width:560px"><h3>' + t("share") + "</h3>" + (b.boards.w.length || b.boards.s.length ? seg("gImg", [["w", t("kw")], ["s", t("ks")]], imgK) + '<canvas id="gCv" width="1080" height="1350" style="width:100%;border-radius:12px;margin-top:12px;border:1px solid #333"></canvas><div class="grid2"><button class="btn y" type="button" id="gShare">' + t("send") + '</button><button class="btn ghost" type="button" id="gDl">' + t("dl") + "</button></div>" : '<div class="empty">' + t("noRank") + "</div>") + "</div>";
+      if (b.boards.w.length || b.boards.s.length) h += '<div class="card" style="max-width:560px"><h3>' + t("vid") + '</h3><div id="gVid"></div></div>';
     }
     $("grpBox").innerHTML = h;
     $("gBack").onclick = list;
@@ -160,43 +198,59 @@ window.WDTGroups = function (ctx) {
       if (x.dataset.ok !== "1") { x.dataset.ok = "1"; x.textContent = t("sure"); setTimeout(function () { x.dataset.ok = ""; x.textContent = t("remove"); }, 4000); return; }
       x.disabled = true; W.api({ action: "editClient", pin: ctx.pin(), key: x.dataset.rm, data: { group: "" } }).then(ctx.reload).then(function () { full = {}; fetchB(); });
     }; });
+    if ($("gVid")) videoBox($("gVid"), function () {
+      const by = {}; b.members.forEach(function (m) { by[m.key] = m; });
+      return { title: cur.name, kind: imgK, m: b.season.month, rows: b.boards[imgK].map(function (x) { const m = by[x.key]; return { pos: x.pos, name: m.short, pct: x.pct, diff: cur.show === "pct" ? null : m[imgK].diff }; }) };
+    }, function () { return msgL; }, function (v) { imgK = v; draw(); $("gImg").querySelectorAll("button").forEach(function (x) { x.classList.toggle("on", x.dataset.v === v); }); });
     if ($("gCv")) {
       onSeg("gImg", function (v) { imgK = v; draw(); });
       const name = function () { return "TPFM-ranking-" + b.season.month + ".png"; };
       $("gDl").onclick = function () { const a = document.createElement("a"); a.download = name(); a.href = $("gCv").toDataURL("image/png"); a.click(); };
       $("gShare").onclick = function () { $("gCv").toBlob(function (bl) { const fl = new File([bl], name(), { type: "image/png" }); if (navigator.canShare && navigator.canShare({ files: [fl] })) navigator.share({ files: [fl] }).catch(function () {}); else $("gDl").click(); }, "image/png"); };
-      (document.fonts ? Promise.all([document.fonts.load("italic 80px Anton"), document.fonts.load("700 40px Manrope"), document.fonts.load("800 40px Manrope"), ctx.logoReady]) : ctx.logoReady).then(draw, draw);
+      (document.fonts ? Promise.all([document.fonts.load("italic 80px Anton"), document.fonts.load('italic 800 40px "Barlow Condensed"'), document.fonts.load("700 40px Manrope"), document.fonts.load("800 40px Manrope"), ctx.logoReady]) : ctx.logoReady).then(draw, draw);
     }
   }
 
-  // ---------- leaderboard picture (1080x1350) ----------
+  // ---------- leaderboard picture (1080x1350, taller with a Top 20) ----------
   function draw() {
     const cv = $("gCv"), b = full[month]; if (!cv || !b) return;
     const l = msgL, en = l === "en", g = cv.getContext("2d"), an = function (s) { return "italic 400 " + s + "px Anton, Impact, sans-serif"; }, mn = function (s, w) { return (w || 700) + " " + s + "px Manrope, Arial, sans-serif"; };
     const cut = function (s, max) { s = String(s); if (g.measureText(s).width <= max) return s; while (s && g.measureText(s + "…").width > max) s = s.slice(0, -1); return s + "…"; };
-    g.textAlign = "left"; g.fillStyle = "#0b0b0b"; g.fillRect(0, 0, 1080, 1350);
-    g.save(); g.translate(1080, 0); g.rotate(Math.PI / 4.2); g.fillStyle = "#FFD200"; g.fillRect(-40, 60, 520, 34); g.fillStyle = "#E30613"; g.fillRect(-40, 104, 520, 34); g.restore();
+    const top = b.boards[imgK].slice(0, 20), t20 = top.filter(function (x) { return x.pos > 10; });
+    // room for the rows: gold 140, silver and bronze 100, Top 10 72, Top 20 two in a row
+    const H = Math.max(1350, 308 + top.reduce(function (a, x) { return a + (x.pos === 1 ? 150 : x.pos <= 3 ? 110 : x.pos <= 10 ? 79 : 0); }, 0) + Math.ceil(t20.length / 2) * 63 + 105);
+    cv.height = H; g.textAlign = "left"; g.fillStyle = "#0b0b0b"; g.fillRect(0, 0, 1080, H);
+    g.save(); g.translate(1080, 0); g.rotate(Math.PI / 4.2); g.fillStyle = "#fff"; g.fillRect(-40, 60, 520, 34); g.fillStyle = "#ED1C24"; g.fillRect(-40, 104, 520, 34); g.restore();
     ctx.brand(g, 44, 72);
     g.font = an(84); g.fillStyle = "#fff"; g.fillText(cut(cur.name.toUpperCase(), 860), 66, 210);
     const mon = W.parse(b.season.month + "-01").toLocaleDateString(en ? "en-GB" : "ms-MY", { month: "long", year: "numeric" });
-    g.font = an(42); g.fillStyle = "#FFD200"; g.fillText(((imgK === "w" ? (en ? "Weight, % lost" : "Berat, % turun") : (en ? "Size, % lost" : "Ukuran, % turun")) + " · " + mon).toUpperCase(), 70, 276);
+    g.font = an(42); g.fillStyle = "#FF5A60"; g.fillText(((imgK === "w" ? (en ? "Weight, % lost" : "Berat, % turun") : (en ? "Size, % lost" : "Ukuran, % turun")) + " · " + mon).toUpperCase(), 70, 276);
     const by = {}; b.members.forEach(function (m) { by[m.key] = m; });
-    const top = b.boards[imgK].slice(0, 10), rh = 90, y0 = 318;
-    top.forEach(function (x, i) {
-      const y = y0 + i * (rh + 4), m = by[x.key], v = m[imgK], hi = x.pos <= 3;
-      g.fillStyle = hi ? "#221d05" : "#161616"; ctx.roundRect(g, 60, y, 960, rh, 18); g.fill();
-      if (hi) { g.strokeStyle = "#FFD200"; g.lineWidth = 2; g.stroke(); }
-      g.textAlign = "center"; g.fillStyle = hi ? "#FFD200" : "#9a9a9a"; g.font = an(hi ? 54 : 42); g.fillText(x.pos, 118, y + (hi ? 65 : 60));
-      const kg = cur.show !== "pct";
-      g.textAlign = "left"; g.fillStyle = "#fff"; g.font = mn(36, 800); g.fillText(cut(m.short, 440), 180, y + (kg ? 45 : 58));
-      if (kg) { g.fillStyle = "#a8a8a8"; g.font = mn(24, 600); g.fillText(imgK === "w" ? v.from + " → " + v.to + " kg" : (en ? "5 measurements added up" : "jumlah 5 ukuran"), 180, y + 76); }
-      g.textAlign = "right"; g.fillStyle = hi ? "#FFD200" : "#fff"; g.font = mn(42, 800); g.fillText("−" + x.pct.toFixed(1) + "%", 990, y + (kg ? 48 : 60));
-      if (kg) { g.fillStyle = "#a8a8a8"; g.font = mn(24, 600); g.fillText(sg(v.diff, imgK === "w" ? " kg" : " cm"), 990, y + 78); }
+    const kg = cur.show !== "pct", bc = function (z) { return 'italic 800 ' + z + 'px "Barlow Condensed", Manrope, sans-serif'; }, dk = "#141008";
+    let y = 308;
+    top.forEach(function (x) {
+      const m = by[x.key], v = m[imgK], p = x.pos, medal = p <= 3, t10 = p <= 10, one = p === 1, i20 = t20.indexOf(x), rh = one ? 140 : medal ? 100 : t10 ? 72 : 56, name = m.short.toUpperCase();
+      const w = i20 < 0 ? 960 : 474, X = i20 % 2 === 1 ? 546 : 60, my = y + rh / 2, pct = "−" + x.pct.toFixed(1) + "%", sub = imgK === "w" ? v.from + " → " + v.to + " kg" : (en ? "5 measurements added up" : "jumlah 5 ukuran"), dif = sg(v.diff, imgK === "w" ? " kg" : " cm");
+      ctx.roundRect(g, X, y, w, rh, 16); g.fillStyle = medal ? window.WDTVideo.metal(g, p, X, y, w, rh) : t10 ? "#241315" : "#141414"; g.fill();
+      if (medal) {
+        const z = one ? 1 : .72; g.textAlign = "center"; g.fillStyle = dk; g.font = an(118 * z); g.fillText(p, 126, my + 48 * z);
+        g.textAlign = "left"; g.font = an(62 * z); g.fillText(cut(name, 520), 206, my + (kg ? 6 : 24) * z); if (kg) { g.font = mn(one ? 27 : 23, 700); g.fillText(sub, 206, my + (one ? 46 : 36)); }
+        g.textAlign = "right"; g.font = an(66 * z); g.fillText(pct, 990, my + (kg ? 8 : 24) * z); if (kg) { g.font = mn(one ? 27 : 23, 700); g.fillText(dif, 990, my + (one ? 46 : 36)); }
+      } else if (t10) {
+        g.save(); g.clip(); g.fillStyle = "#ED1C24"; g.beginPath(); g.moveTo(60, y); g.lineTo(182, y); g.lineTo(158, y + rh); g.lineTo(60, y + rh); g.fill(); g.restore();
+        g.textAlign = "center"; g.fillStyle = "#fff"; g.font = an(44); g.fillText(p, 113, my + 17); g.textAlign = "left"; g.font = bc(42); g.fillText(cut(name, 290), 206, my + 14);
+        if (kg) { g.fillStyle = "#a8a8a8"; g.font = mn(23, 600); if (imgK === "w") g.fillText(sub, 520, my + 11); g.textAlign = "right"; g.fillStyle = "#ff9ea1"; g.fillText(dif, 852, my + 11); }
+        g.textAlign = "right"; g.fillStyle = "#fff"; g.font = bc(46); g.fillText(pct, 992, my + 16);
+      } else {
+        g.strokeStyle = "#444"; g.lineWidth = 2; g.stroke(); g.textAlign = "center"; g.fillStyle = "#b5b5b5"; g.font = mn(25, 800); g.fillText(p, X + 40, my + 9);
+        g.textAlign = "left"; g.fillStyle = "#fff"; g.font = mn(26, 700); g.fillText(cut(m.short, 260), X + 78, my + 9); g.textAlign = "right"; g.font = mn(26, 800); g.fillText(pct, X + w - 18, my + 9);
+      }
+      if (i20 < 0) y += rh + (medal ? 10 : 7); else if (i20 % 2 === 1) y += rh + 7;
     });
     g.textAlign = "left";
-    if (!top.length) { g.fillStyle = "#9a9a9a"; g.font = mn(34); g.fillText(en ? "No numbers for this ranking yet." : "Belum ada nombor untuk ranking ni.", 70, 400); }
-    g.fillStyle = "#9a9a9a"; g.font = mn(24, 600); g.fillText(en ? "Counted from the first check-in of the month. Results differ for everyone." : "Kira dari check-in pertama bulan ni. Hasil setiap orang berbeza.", 70, 1290);
-    g.font = mn(26); g.fillText("#TEAMPOWERFITMALAYSIA", 70, 1326); g.textAlign = "right"; g.fillText(cur.name, 1010, 1326); g.textAlign = "left";
+    if (!top.length) { g.fillStyle = "#9a9a9a"; g.font = mn(34); g.fillText(en ? "No numbers for this ranking yet." : "Belum ada nombor untuk ranking ini.", 70, 400); }
+    g.fillStyle = "#9a9a9a"; g.font = mn(24, 600); g.fillText(en ? "Counted from the first check-in of the month. Results differ for everyone." : "Dikira dari check-in pertama bulan ini. Hasil setiap orang berbeza.", 70, H - 60);
+    g.font = mn(26); g.fillText("#TEAMPOWERFITMALAYSIA", 70, H - 24); g.textAlign = "right"; g.fillText(cur.name, 1010, H - 24); g.textAlign = "left";
   }
   return { open: list, relang: function () { if (cur) { msgL = L(); render(); } else list(); } };
 };
