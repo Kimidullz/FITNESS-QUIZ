@@ -1,6 +1,6 @@
 {
-  "name": "WDT Check-in",
-  "short_name": "WDT Check-in",
+  "name": "TPFM Weight Loss Leaderboard",
+  "short_name": "TPFM",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

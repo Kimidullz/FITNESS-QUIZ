@@ -1,4 +1,4 @@
-/* WDT coach page: group challenge. Make a group, get one link for the WhatsApp group, see everyone's numbers, share the leaderboard. */
+/* TPFM coach page: group challenge. Make a group, get one link for the WhatsApp group, see everyone's numbers, share the leaderboard. */
 window.WDTGroups = function (ctx) {
   const W = window.WDT, B = window.WDTBoard, esc = W.esc, $ = ctx.$;
   const T = {
@@ -162,10 +162,10 @@ window.WDTGroups = function (ctx) {
     }; });
     if ($("gCv")) {
       onSeg("gImg", function (v) { imgK = v; draw(); });
-      const name = function () { return "WDT-ranking-" + b.season.month + ".png"; };
+      const name = function () { return "TPFM-ranking-" + b.season.month + ".png"; };
       $("gDl").onclick = function () { const a = document.createElement("a"); a.download = name(); a.href = $("gCv").toDataURL("image/png"); a.click(); };
       $("gShare").onclick = function () { $("gCv").toBlob(function (bl) { const fl = new File([bl], name(), { type: "image/png" }); if (navigator.canShare && navigator.canShare({ files: [fl] })) navigator.share({ files: [fl] }).catch(function () {}); else $("gDl").click(); }, "image/png"); };
-      (document.fonts ? Promise.all([document.fonts.load("italic 80px Anton"), document.fonts.load("700 40px Manrope"), document.fonts.load("800 40px Manrope")]) : Promise.resolve()).then(draw, draw);
+      (document.fonts ? Promise.all([document.fonts.load("italic 80px Anton"), document.fonts.load("700 40px Manrope"), document.fonts.load("800 40px Manrope"), ctx.logoReady]) : ctx.logoReady).then(draw, draw);
     }
   }
 
@@ -176,7 +176,7 @@ window.WDTGroups = function (ctx) {
     const cut = function (s, max) { s = String(s); if (g.measureText(s).width <= max) return s; while (s && g.measureText(s + "…").width > max) s = s.slice(0, -1); return s + "…"; };
     g.textAlign = "left"; g.fillStyle = "#0b0b0b"; g.fillRect(0, 0, 1080, 1350);
     g.save(); g.translate(1080, 0); g.rotate(Math.PI / 4.2); g.fillStyle = "#FFD200"; g.fillRect(-40, 60, 520, 34); g.fillStyle = "#E30613"; g.fillRect(-40, 104, 520, 34); g.restore();
-    g.fillStyle = "#fff"; g.font = an(46); g.fillText("WDT", 70, 100);
+    ctx.brand(g, 44, 72);
     g.font = an(84); g.fillStyle = "#fff"; g.fillText(cut(cur.name.toUpperCase(), 860), 66, 210);
     const mon = W.parse(b.season.month + "-01").toLocaleDateString(en ? "en-GB" : "ms-MY", { month: "long", year: "numeric" });
     g.font = an(42); g.fillStyle = "#FFD200"; g.fillText(((imgK === "w" ? (en ? "Weight, % lost" : "Berat, % turun") : (en ? "Size, % lost" : "Ukuran, % turun")) + " · " + mon).toUpperCase(), 70, 276);
@@ -196,7 +196,7 @@ window.WDTGroups = function (ctx) {
     g.textAlign = "left";
     if (!top.length) { g.fillStyle = "#9a9a9a"; g.font = mn(34); g.fillText(en ? "No numbers for this ranking yet." : "Belum ada nombor untuk ranking ni.", 70, 400); }
     g.fillStyle = "#9a9a9a"; g.font = mn(24, 600); g.fillText(en ? "Counted from the first check-in of the month. Results differ for everyone." : "Kira dari check-in pertama bulan ni. Hasil setiap orang berbeza.", 70, 1290);
-    g.font = mn(26); g.fillText("#WEDOTRANSFORMATIONS", 70, 1326); g.textAlign = "right"; g.fillText(cur.name, 1010, 1326); g.textAlign = "left";
+    g.font = mn(26); g.fillText("#TEAMPOWERFITMALAYSIA", 70, 1326); g.textAlign = "right"; g.fillText(cur.name, 1010, 1326); g.textAlign = "left";
   }
   return { open: list, relang: function () { if (cur) { msgL = L(); render(); } else list(); } };
 };

@@ -1,5 +1,5 @@
 /**
- * WDT Check-in app: backend (Google Sheet + Apps Script). Paste ALL of this once.
+ * TPFM Weight Loss Leaderboard app (used to be called WDT Check-in): backend (Google Sheet + Apps Script). Paste ALL of this once.
  *
  * SETUP (about 5 minutes, only once):
  * 1. Make a NEW Google Sheet, name it "WDT Check-in".
@@ -378,7 +378,7 @@ function drawLog_(book, now, index) {
 }
 
 // >>> board.js (exactly the same code as checkin/board.js)
-/* WDT group challenge: rounds + ranking. Used by the app AND pasted as-is inside apps-script.gs (keep both the same).
+/* TPFM group challenge: rounds + ranking. Used by the app AND pasted as-is inside apps-script.gs (keep both the same).
    A challenge runs month by month. Members check in on Day 1, 5, 10, 15, 20, 25 and 30 (Kimi, 23 Dec: days, not dates), then it starts again at Day 1.
    Ranking = % lost from the member's first check-in of the month to their latest one, so big and small bodies compete fairly. */
 var WDTBoard = (function () {
@@ -638,7 +638,7 @@ function backup_() {
 function mail_(subject, text) {
   try {
     const to = PropertiesService.getScriptProperties().getProperty("ALERT_EMAIL") || SpreadsheetApp.getActive().getOwner().getEmail();
-    MailApp.sendEmail(to, "WDT Check-in: " + subject, text + "\n\nSheet: " + SpreadsheetApp.getActive().getUrl());
+    MailApp.sendEmail(to, "TPFM Leaderboard: " + subject, text + "\n\nSheet: " + SpreadsheetApp.getActive().getUrl());
     return true;
   } catch (e) { console.log("Email: " + e); return false; }
 }
@@ -668,7 +668,7 @@ function selfCheck_() {
   let bad = "";
   try {
     const get = function (u, o) { const r = UrlFetchApp.fetch(u, Object.assign({ muteHttpExceptions: true }, o)); if (r.getResponseCode() !== 200) throw new Error("code " + r.getResponseCode() + " from " + u.split("?")[0]); return r.getContentText(); };
-    if (get(SITE + "?check=" + Date.now()).indexOf("WDT Check-in") < 0) throw new Error("the website shows the wrong page");
+    if (get(SITE + "?check=" + Date.now()).indexOf("TPFM Weight Loss Leaderboard") < 0) throw new Error("the website shows the wrong page");
     const api = /CHECKIN_API = "(https:\/\/script\.google\.com\/[^"]+)"/.exec(get(SITE + "config.js?check=" + Date.now()));
     if (!api) throw new Error("the website is not connected to the Google Sheet");
     const g = groups_().filter(function (x) { return String(x.active) !== "no"; })[0];
