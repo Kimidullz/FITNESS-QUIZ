@@ -1,0 +1,130 @@
+{
+ "handle": "@transformwithkimi",
+ "slides": [
+  {
+   "type": "cover",
+   "shout": "SERIUS?",
+   "headline": [
+    "3 senduk",
+    "sayur ≈ 2",
+    "cawan nasi?"
+   ],
+   "box": [
+    "~370 kcal.",
+    "Sayur je tu."
+   ],
+   "teaser": "Tengok senduk tu →",
+   "save": "SAVE THIS.",
+   "pic": "https://cdn.jsdelivr.net/gh/Kimidullz/FITNESS-QUIZ@ig-media/carousels/K65/photos/cover.jpg"
+  },
+  {
+   "type": "chart",
+   "headline": [
+    "Satu senduk,",
+    "berapa kalori?"
+   ],
+   "note": "Anggaran kcal.",
+   "bars": [
+    [
+     "LEMAK LABU",
+     150,
+     "~150",
+     "bad"
+    ],
+    [
+     "KANGKUNG BELACAN",
+     120,
+     "~120",
+     "bad"
+    ],
+    [
+     "SAYUR GORENG",
+     100,
+     "~100",
+     "bad"
+    ],
+    [
+     "SUP SAYUR",
+     90,
+     "~90",
+     "good"
+    ],
+    [
+     "ULAM + SAMBAL",
+     60,
+     "~60",
+     "good"
+    ]
+   ],
+   "foot": "Anggaran. Kuah dan minyak ikut kedai."
+  },
+  {
+   "type": "vs",
+   "headline": [
+    "Sama sayur.",
+    "Kalori lain."
+   ],
+   "left": [
+    "Sup sayur",
+    "+ ulam",
+    "~150 kcal"
+   ],
+   "right": [
+    "3 sayur",
+    "berminyak",
+    "~370 kcal"
+   ],
+   "takeaway": [
+    "Santan dan minyak",
+    "yang tambah kalori."
+   ],
+   "left_pic": "https://cdn.jsdelivr.net/gh/Kimidullz/FITNESS-QUIZ@ig-media/carousels/K65/photos/sup.jpg",
+   "right_pic": "https://cdn.jsdelivr.net/gh/Kimidullz/FITNESS-QUIZ@ig-media/carousels/K65/photos/lemak.jpg"
+  },
+  {
+   "type": "vs",
+   "headline": [
+    "3 senduk sayur",
+    "vs nasi."
+   ],
+   "left": [
+    "Nasi putih",
+    "1 cawan",
+    "~200 kcal"
+   ],
+   "right": [
+    "3 senduk",
+    "sayur",
+    "~370 kcal"
+   ],
+   "takeaway": [
+    "Hampir 2 cawan nasi,",
+    "tak perasan."
+   ],
+   "left_pic": "https://cdn.jsdelivr.net/gh/Kimidullz/FITNESS-QUIZ@ig-media/carousels/K65/photos/nasi.jpg",
+   "right_pic": "https://cdn.jsdelivr.net/gh/Kimidullz/FITNESS-QUIZ@ig-media/carousels/K65/photos/goreng.jpg"
+  },
+  {
+   "type": "point",
+   "chip": "NASI CAMPUR NANTI",
+   "headline": [
+    "Ambil",
+    "macam ni"
+   ],
+   "big": "1+1",
+   "unit": "",
+   "sub": "1 sayur lemak atau goreng, 1 sup atau ulam."
+  },
+  {
+   "type": "end",
+   "headline": [
+    "Sayur tak",
+    "salah. Tengok",
+    "cara **masak**."
+   ],
+   "tag": "Tag kawan geng sayur.",
+   "cta": "Nak plan makan ikut kedai? Quiz 2 minit, link in bio.",
+   "disclaimer": "Kalori anggaran. Hasil setiap orang berbeza."
+  }
+ ]
+}
