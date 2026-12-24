@@ -16,6 +16,9 @@
  * BACKUP, WARNINGS, DELETE: every night all tabs are copied to a new file in the Drive folder "WDT Check-in Backup (private)" (last 14 days kept).
  * If the app or the backup fails, the owner of this Sheet gets an email. A member can ask to have their data deleted; an admin deletes it on the coach page.
  *
+ * COACH SHEET: a second file, "WDT Check-in Coach", shows coaches the rankings and check-ins of the group members. Anyone with its link can look. Never share this Sheet
+ * (this one has everyone's PIN and the members' private codes).
+ *
  * Client data stays in this Sheet (tabs Clients, Daily, Weekly, Groups) and photos in a private Drive folder.
  * Clients only see their own data (each has a secret code). Coaches only see their own clients (own PIN).
  * Later changes: Deploy > Manage deployments > pencil > Version: New version > Deploy (link stays the same).
@@ -306,8 +309,23 @@ function fulls_(month) {
   const clients = table_("Clients"), weekly = table_("Weekly");
   return groups_().filter(function (g) { return String(g.active) !== "no"; }).map(function (g) { return WDTBoard.compute({ group: g, today: today_(), month: month, clients: clients, weekly: weekly }); });
 }
+// the Sheet for coaches: made once, redrawn together with the tabs here. Anyone with the link can look, nobody else can edit (Kimi, 24 Dec).
+function coachBookId_() {
+  const props = PropertiesService.getScriptProperties(), id = props.getProperty("coachBook");
+  if (id) { try { if (!DriveApp.getFileById(id).isTrashed()) return id; } catch (e) {} }
+  const b = SpreadsheetApp.create("WDT Check-in Coach");
+  b.setSpreadsheetTimeZone(SpreadsheetApp.getActive().getSpreadsheetTimeZone());
+  props.setProperty("coachBook", b.getId());
+  DriveApp.getFileById(b.getId()).setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+  return b.getId();
+}
+// WhatsApp numbers show only if the coach Sheet is shared with named people only. Open to anyone with the link = no numbers.
+function coachPhones_() {
+  try { return DriveApp.getFileById(coachBookId_()).getSharingAccess() === DriveApp.Access.PRIVATE ? "yes" : "no"; } catch (e) { return "no"; }
+}
 function refreshBoards_() {
-  const props = PropertiesService.getScriptProperties(), day = today_();
+  const props = PropertiesService.getScriptProperties(), day = today_(), phones = coachPhones_();
+  if (props.getProperty("coachPhones") !== phones) { props.setProperty("coachPhones", phones); props.setProperty("boardsDay", ""); }   // the sharing changed: redraw now
   if (props.getProperty("boardsDay") === day) return;   // nothing new since last time
   props.setProperty("boardsDay", day);
   const ss = SpreadsheetApp.getActive(), prev = Utilities.formatDate(new Date(new Date(day.slice(0, 7) + "-01T00:00:00Z").getTime() - 864e5), "GMT", "yyyy-MM"), now = fulls_();
@@ -321,18 +339,42 @@ function refreshBoards_() {
       return [pos[m.key] || "", clean_(m.name), m.w ? m.w.pct / 100 : "", m.w ? m.w.from : m.last ? m.last.weight : "", m.w ? m.w.to : "", m.w ? m.w.diff : "", m.s ? m.s.pct / 100 : "", m.s ? m.s.diff : "", m.count + " / " + m.done.length, m.last ? "Day " + WDTBoard.dayOf(m.last.date, m.every) : "", m.phone ? "'" + m.phone : "", clean_(m.group || ""), clean_(m.under || "")];
     }), [blank([""])]);
   };
-  const draw = function (name, rows, index) {
-    const sh = ss.getSheetByName(name) || ss.insertSheet(name, index);
+  const drawn = [];
+  const draw = function (name, rows, index, book) {
+    if (!book) drawn.push([name, rows, index]);
+    const at = book || ss, sh = at.getSheetByName(name) || at.insertSheet(name, index);
     sh.clear();
     sh.getRange(1, 1, rows.length, wide).setValues(rows);
     sh.getRange(1, 3, rows.length, 1).setNumberFormat("0.0%"); sh.getRange(1, 7, rows.length, 1).setNumberFormat("0.0%");
     rows.forEach(function (r, i) { if (r[0] === "No" || (r[0] && r[1] === "")) sh.getRange(i + 1, 1, 1, wide).setFontWeight("bold"); });
+    if (book) { sh.setColumnWidth(1, 45); sh.setColumnWidth(2, 170); }
   };
   const note = "Keluar sendiri, update dalam 5 minit. Jangan taip kat sini.";
   const A = WDTBoard.all(now), B = WDTBoard.all(old);
   const sum = [blank(["Purata setiap group, bulan " + day.slice(0, 7)]), blank(["", "Group", "Turun berat %", "Turun ukuran %", "Ahli"])].concat(A.groups.map(function (g, i) { return blank([i + 1, clean_(g.name), g.avgW == null ? "" : g.avgW / 100, g.avgS == null ? "" : String(g.avgS) + "%", g.total]); }), [blank([""])]);
   draw(ALL_TAB, [blank([note])].concat(sum, block("Semua group, bulan " + day.slice(0, 7), A.members, A.boards), block("Bulan lepas, " + prev, B.members, B.boards)), 0);
   now.forEach(function (f, i) { draw(tabName_(f.group.name), [blank([note])].concat(block(f.group.name + ", bulan " + day.slice(0, 7), f.members, f.boards), block("Bulan lepas, " + prev, old[i].members, old[i].boards)), i + 1); });
+  try {
+    const book = SpreadsheetApp.openById(coachBookId_()), tel = HEAD.indexOf("WhatsApp"), keep = {};
+    drawn.forEach(function (d) { keep[d[0]] = 1; draw(d[0], phones === "yes" ? d[1] : d[1].map(function (r) { const x = r.slice(); x[tel] = ""; return x; }), d[2], book); });
+    keep[LOG_TAB] = 1; drawLog_(book, now, drawn.length);
+    book.getSheets().forEach(function (sh) { if (!keep[sh.getName()]) book.deleteSheet(sh); });   // the empty first tab, and groups that were renamed or closed
+  } catch (e) { props.setProperty("boardsDay", ""); throw new Error("coach Sheet: " + (e && e.message || e)); }
+}
+// every check-in of the group members, newest first
+const LOG_TAB = "Semua check-in";
+function drawLog_(book, now, index) {
+  const who = {}, cols = ["weight"].concat(WDTBoard.PARTS);
+  now.forEach(function (f) { f.members.forEach(function (m) { who[m.key] = { m: m, group: f.group.name }; }); });
+  const rows = table_("Weekly").filter(function (w) { return who[w.key]; }).sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; }).slice(0, 3000).map(function (w) {
+    const x = who[w.key];
+    return ["'" + w.date, "Day " + WDTBoard.dayOf(w.date, x.m.every), clean_(x.m.name), clean_(x.group), clean_(x.m.under || "")].concat(cols.map(function (k) { return w[k]; }));
+  });
+  const all = [["Tarikh", "Day", "Nama", "Group", "Coach", "Berat (kg)", "Pinggang", "Pinggul", "Dada", "Lengan", "Peha"]].concat(rows), sh = book.getSheetByName(LOG_TAB) || book.insertSheet(LOG_TAB, index);
+  sh.clear();
+  sh.getRange(1, 1, all.length, all[0].length).setValues(all);
+  sh.getRange(1, 1, 1, all[0].length).setFontWeight("bold");
+  sh.setFrozenRows(1); sh.setColumnWidth(3, 170); sh.setColumnWidth(4, 150);
 }
 
 // >>> board.js (exactly the same code as checkin/board.js)
