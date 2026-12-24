@@ -16,7 +16,7 @@
  * BACKUP, WARNINGS, DELETE: every night all tabs are copied to a new file in the Drive folder "WDT Check-in Backup (private)" (last 14 days kept).
  * If the app or the backup fails, the owner of this Sheet gets an email. A member can ask to have their data deleted; an admin deletes it on the coach page.
  *
- * COACH SHEET: a second file, "WDT Check-in Coach", shows coaches the rankings and check-ins of the group members. Share THAT one, never this Sheet
+ * COACH SHEET: a second file, "WDT Check-in Coach", shows coaches the rankings and check-ins of the group members. Anyone with its link can look. Never share this Sheet
  * (this one has everyone's PIN and the members' private codes).
  *
  * Client data stays in this Sheet (tabs Clients, Daily, Weekly, Groups) and photos in a private Drive folder.
@@ -309,19 +309,19 @@ function fulls_(month) {
   const clients = table_("Clients"), weekly = table_("Weekly");
   return groups_().filter(function (g) { return String(g.active) !== "no"; }).map(function (g) { return WDTBoard.compute({ group: g, today: today_(), month: month, clients: clients, weekly: weekly }); });
 }
-// the Sheet for coaches: made once, redrawn together with the tabs here. Nobody types in it.
-function coachBook_() {
+// the Sheet for coaches: made once, redrawn together with the tabs here. Anyone with the link can look, nobody else can edit (Kimi, 24 Dec).
+function coachBookId_() {
   const props = PropertiesService.getScriptProperties(), id = props.getProperty("coachBook");
-  if (id) { try { if (!DriveApp.getFileById(id).isTrashed()) return SpreadsheetApp.openById(id); } catch (e) {} }
+  if (id) { try { if (!DriveApp.getFileById(id).isTrashed()) return id; } catch (e) {} }
   const b = SpreadsheetApp.create("WDT Check-in Coach");
   b.setSpreadsheetTimeZone(SpreadsheetApp.getActive().getSpreadsheetTimeZone());
   props.setProperty("coachBook", b.getId());
-  return b;
+  DriveApp.getFileById(b.getId()).setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+  return b.getId();
 }
-// WhatsApp numbers show only while the coach Sheet is shared with named people. Open to anyone with the link = no numbers.
+// WhatsApp numbers show only if the coach Sheet is shared with named people only. Open to anyone with the link = no numbers.
 function coachPhones_() {
-  const id = PropertiesService.getScriptProperties().getProperty("coachBook");
-  try { return !id || DriveApp.getFileById(id).getSharingAccess() === DriveApp.Access.PRIVATE ? "yes" : "no"; } catch (e) { return "no"; }
+  try { return DriveApp.getFileById(coachBookId_()).getSharingAccess() === DriveApp.Access.PRIVATE ? "yes" : "no"; } catch (e) { return "no"; }
 }
 function refreshBoards_() {
   const props = PropertiesService.getScriptProperties(), day = today_(), phones = coachPhones_();
@@ -355,7 +355,7 @@ function refreshBoards_() {
   draw(ALL_TAB, [blank([note])].concat(sum, block("Semua group, bulan " + day.slice(0, 7), A.members, A.boards), block("Bulan lepas, " + prev, B.members, B.boards)), 0);
   now.forEach(function (f, i) { draw(tabName_(f.group.name), [blank([note])].concat(block(f.group.name + ", bulan " + day.slice(0, 7), f.members, f.boards), block("Bulan lepas, " + prev, old[i].members, old[i].boards)), i + 1); });
   try {
-    const book = coachBook_(), tel = HEAD.indexOf("WhatsApp"), keep = {};
+    const book = SpreadsheetApp.openById(coachBookId_()), tel = HEAD.indexOf("WhatsApp"), keep = {};
     drawn.forEach(function (d) { keep[d[0]] = 1; draw(d[0], phones === "yes" ? d[1] : d[1].map(function (r) { const x = r.slice(); x[tel] = ""; return x; }), d[2], book); });
     keep[LOG_TAB] = 1; drawLog_(book, now, drawn.length);
     book.getSheets().forEach(function (sh) { if (!keep[sh.getName()]) book.deleteSheet(sh); });   // the empty first tab, and groups that were renamed or closed
