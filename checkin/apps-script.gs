@@ -811,7 +811,7 @@ function replyFor_(c, w, daily, weekly) {
     "Rules: no emoji, no exclamation marks, no em dashes, no hashtags. Use ~ on estimates. No medical advice, no promises of kg by a date, no spot reduction, no detox, no product or brand names. " +
     "Never invent numbers that are not in the data. Use the client's first name once. Do not sign off with a name.\n" +
     (bm
-      ? "Write in natural spoken Malaysian Malay (BM), the way Malaysians text. Call the client \"you\" (never awak, aku, kau, anda). The coach is \"saya\". English gym/food words Malaysians already use are fine (workout, steps, protein, shake). Use \"tapi\" not \"namun\", \"mula\" not \"bermula\". Do not use the pattern \"bukan X, tapi Y\"."
+      ? "Write in polite, formal but simple Malaysian Malay (BM). Call the client \"anda\" (never you, awak, aku, kau). The coach is \"saya\". Use full words: \"sudah\", \"tidak\", \"ini\", \"sahaja\", never \"dah\", \"tak\", \"ni\", \"je\". English gym/food words Malaysians already use are fine (workout, steps, protein, shake). Do not use the pattern \"bukan X, tapi Y\"."
       : "Write in simple, plain English for Malaysian readers. Short words, short sentences.");
   const out = claude_(system, [{ type: "text", text: "Client data (JSON):\n" + JSON.stringify(info) }],
     { type: "object", properties: { reply: { type: "string" } }, required: ["reply"], additionalProperties: false }, 4000);

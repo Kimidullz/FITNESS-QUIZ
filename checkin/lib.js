@@ -328,7 +328,7 @@
       (n > 1 ? '<div class="bodyctl"><button type="button" class="pill bplay" aria-label="' + W.esc(o.play || "Play") + '"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M7 5v14l12-7z" fill="currentColor"/></svg></button><input type="range" class="brange" min="0" max="' + ((n - 1) * 100) + '" value="' + ((n - 1) * 100) + '" aria-label="' + W.esc(o.week || "") + '"></div>' : "") +
       '<div class="bodycap sm"></div>' +
       '<div class="key">' + (n > 1 ? '<span class="k2d"><i class="dash"></i>' + W.esc(o.startL || "") + " " + W.esc(W.fmt(start.date, o.lang)) + '</span><span' + (o.gain ? ' class="k2d"' : '') + '><i class="band"></i>' + W.esc(o.lostL || "") + "</span>" : "") + "</div>" +
-      '<p class="sm mut" style="margin:6px 0 0">' + W.esc(n > 1 ? o.note || "" : o.one || "") + '<span class="k3d"> ' + (o.lang === "en" ? "Drag sideways to turn it." : "Seret ke tepi untuk pusing.") + "</span></p>";
+      '<p class="sm mut" style="margin:6px 0 0">' + W.esc(n > 1 ? o.note || "" : o.one || "") + '<span class="k3d"> ' + (o.lang === "en" ? "Drag sideways to turn it." : "Seret ke tepi untuk memusingkannya.") + "</span></p>";
     let view = null, at = n - 1;
     const box = el.querySelector(".bodysvg"), cap = el.querySelector(".bodycap"), rng = el.querySelector(".brange"), play = el.querySelector(".bplay");
     const draw = function (p) {
@@ -553,8 +553,8 @@
       d.Daily.push({ key: "DEMO2026", date: W.addDays(start, i), shakes: i % 7 === 3 ? 1 : 2, breakfast: m[0], lunch: m[1], dinner: m[2], snacks: m[3], water: 1.8 + (i % 4) * 0.3, steps: 5200 + (i * 173) % 4800, weight: i % 3 === 2 ? "" : Math.round((69.8 - i * 0.08 + Math.sin(i * 1.7) * 0.35) * 10) / 10, workout: i % 2 ? "yes" : "no", workoutNote: i % 2 ? "WDT app 30 min" : "", sleep: 6 + (i % 3) * 0.5, energy: 3 + (i % 3), hunger: 2 + (i % 2), notes: "" });
     }
     [[0, 69.8, 88], [7, 69.0, 86.5], [14, 68.4, 85.5], [21, 67.9, 84]].forEach(function (x) {
-      d.Weekly.push({ key: "DEMO2026", date: W.addDays(start, x[0]), weight: x[1], height: 158, age: 31, waist: x[2], hip: 102 - x[0] / 7, chest: Math.round((92 - x[0] / 14) * 10) / 10, arm: Math.round((30 - x[0] / 21) * 10) / 10, thigh: 58 - x[0] / 14, bodyfat: "", muscle: "", visceral: "", photo: "demo", wins: "Konsisten shake", struggles: "Hujung minggu makan luar", rating: 4, coachNote: x[0] && x[0] < 21 ? "Bagus. Teruskan jalan kaki lepas makan." : "", nsv: x[0] ? "clothes,energy" : "",
-        aiDraft: x[0] === 21 ? "Aina, pinggang you turun lagi 1.5 cm minggu ni, jadi 84 cm. Dari mula, dah ~4 cm. Berat pun turun ~0.5 kg. Shake you konsisten hampir setiap hari, tu yang bawa hasil ni. Minggu depan, fokus hujung minggu: bila makan luar, pilih nasi separuh dengan lauk bakar. Teruskan macam ni." : "" });
+      d.Weekly.push({ key: "DEMO2026", date: W.addDays(start, x[0]), weight: x[1], height: 158, age: 31, waist: x[2], hip: 102 - x[0] / 7, chest: Math.round((92 - x[0] / 14) * 10) / 10, arm: Math.round((30 - x[0] / 21) * 10) / 10, thigh: 58 - x[0] / 14, bodyfat: "", muscle: "", visceral: "", photo: "demo", wins: "Konsisten shake", struggles: "Hujung minggu makan luar", rating: 4, coachNote: x[0] && x[0] < 21 ? "Bagus. Teruskan jalan kaki selepas makan." : "", nsv: x[0] ? "clothes,energy" : "",
+        aiDraft: x[0] === 21 ? "Aina, pinggang anda turun lagi 1.5 cm minggu ini kepada 84 cm. Dari mula, sudah turun ~4 cm. Berat juga turun ~0.5 kg. Anda minum shake hampir setiap hari, dan itu yang membawa hasil ini. Minggu hadapan, fokus pada hujung minggu: apabila makan di luar, pilih nasi separuh dengan lauk bakar. Teruskan." : "" });
     });
     d.Meals = [];
     const mf = [["Shake 2 kali, nasi + ayam bakar + sayur, ikan + sayur, epal", 1290, 95], ["Shake pagi, mee sup, nasi separuh + ayam + sayur, yogurt, teh tarik", 1420, 78], ["Roti telur, nasi campur ayam, shake malam, kacang", 1560, 82]];
@@ -564,7 +564,7 @@
     d.Clients.push({ key: "FARA7788", name: "Farah (contoh)", coach: "Kimi", phone: "", start: s2, end: W.addDays(s2, 89), sex: "f", age: 42, height: 155, goal: "Turun 6kg", goalWeight: 66, kcal: 1500, protein: 100, water: 2.5, steps: 7000, active: "yes", created: s2 });
     [[0, 72.4, 94], [7, 71.6, 93], [14, 71.9, 93], [21, 72.3, 93.5], [28, 72.6, 93.5]].forEach(function (x, i) {
       d.Weekly.push({ key: "FARA7788", date: W.addDays(s2, x[0]), weight: x[1], waist: x[2], height: 155, age: 42, photo: i < 4 ? "demo" : "", rating: i === 4 ? 2 : 3, wins: "", struggles: i === 4 ? "Kerja syif malam, penat" : "", nsv: "",
-        aiDraft: i === 4 ? "Farah, saya nampak minggu ni berat naik ~0.3 kg dan tidur you ~5 jam je. Syif malam memang penat, jadi kita pilih satu benda dulu. Minggu depan, cuba tidur 6 jam pada hari cuti, dan bawa shake masa kerja malam. Check-in sekurang-kurangnya 3 kali, supaya saya boleh tolong lebih tepat." : "" });
+        aiDraft: i === 4 ? "Farah, minggu ini berat anda naik ~0.3 kg dan tidur anda ~5 jam sahaja. Syif malam memang memenatkan, jadi kita pilih satu perkara dahulu. Minggu hadapan, cuba tidur 6 jam pada hari cuti, dan bawa shake semasa kerja malam. Isi check-in sekurang-kurangnya 3 kali supaya saya boleh membantu dengan lebih tepat." : "" });
     });
     for (let i = 20; i <= 29; i += 2) d.Daily.push({ key: "FARA7788", date: W.addDays(s2, i), weight: Math.round((72.2 + (i - 20) * 0.05 + Math.cos(i) * 0.3) * 10) / 10, shakes: 1, water: 1.5, steps: 4000, workout: "no", sleep: 5, energy: 2, hunger: 4 });
     // a client who lost a lot: 26 weeks, 84.6 to 66.2 kg
@@ -651,7 +651,7 @@
     const first = String(c.name).split(" ")[0], en = lang === "en";
     return en
       ? first + ", thanks for checking in. Your weight this week is " + w.weight + " kg and your waist " + w.waist + " cm. Next week, focus on 3 daily check-ins and your shake every morning. Keep going."
-      : first + ", terima kasih check-in. Berat you minggu ni " + w.weight + " kg, pinggang " + w.waist + " cm. Minggu depan, fokus 3 check-in harian dan shake setiap pagi. Teruskan.";
+      : first + ", terima kasih check-in. Berat anda minggu ini " + w.weight + " kg, pinggang " + w.waist + " cm. Minggu hadapan, fokus pada 3 check-in harian dan shake setiap pagi. Teruskan.";
   }
   // demo only: a stand-in "photo" drawn from that week's measurements
   function demoPhoto(st, label) {

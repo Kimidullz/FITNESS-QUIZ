@@ -50,7 +50,7 @@ const TURN_LIMIT = THREE.MathUtils.degToRad(5);
 const TEXT = {
   ms: {
     zones: { dada: "Dada", lengan: "Lengan", pinggang: "Pinggang", pinggul: "Pinggul", peha: "Peha" },
-    loading: "Sedang buka model 3D", failed: "Model 3D tak dapat dibuka pada phone ni.", figure: "Model badan 3D, mula dan sekarang.",
+    loading: "Sedang buka model 3D", failed: "Model 3D tidak dapat dibuka pada telefon ini.", figure: "Model badan 3D, mula dan sekarang.",
   },
   en: {
     zones: { dada: "Chest", lengan: "Arm", pinggang: "Waist", pinggul: "Hips", peha: "Thigh" },
