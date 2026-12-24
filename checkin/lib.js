@@ -487,7 +487,13 @@
       s += '<text x="' + (w - pr) + '" y="' + (Y(proj[2].y) + 16) + '" class="ax" text-anchor="end">~' + proj[2].y + (o.unit || "") + "</text>";
     }
     const last = pts[pts.length - 1];
-    s += '<text x="' + Math.min(X(xs[xs.length - 1]), w - pr - 4) + '" y="' + (Y(last.y) - 9) + '" class="val" text-anchor="end">' + last.y + (o.unit || "") + "</text>";
+    // the newest number is big, so it sits above every part of the line it would cover
+    const vx = Math.min(X(xs[xs.length - 1]), w - pr - 4), vl = vx - String(last.y + (o.unit || "")).length * 10 - 4;
+    const vy = pts.reduce(function (m, p, i) {
+      const a = X(xs[i]), b = i ? X(xs[i - 1]) : a; if (a < vl) return m;
+      return Math.min(m, Y(p.y), b < vl && a > b ? Y(p.y) + (Y(pts[i - 1].y) - Y(p.y)) * (a - vl) / (a - b) : Y(p.y));
+    }, Y(last.y));
+    s += '<text x="' + vx + '" y="' + Math.max(14, vy - 10) + '" class="val" text-anchor="end">' + last.y + (o.unit || "") + "</text>";
     s += '<text x="' + pl + '" y="' + (h - 6) + '" class="ax">' + W.esc(W.fmt(pts[0].x, o.lang)) + '</text><text x="' + (w - pr) + '" y="' + (h - 6) + '" class="ax" text-anchor="end">' + W.esc(W.fmt(proj ? proj[2].x : last.x, o.lang)) + "</text>";
     return s + "</svg>";
   };
@@ -534,15 +540,15 @@
     });
   };
 
-  // ---------- ranking list: gold, silver, bronze, then Top 10 and Top 20 with their own look ----------
+  // ---------- ranking list: gold, silver, bronze, then Top 10 ----------
   // rows: { pos, name, tag, lines: [small text], pct, small, me }. extra: my own row when I'm further down.
-  W.tier = function (pos) { return pos <= 3 ? "g" + pos : pos <= 10 ? "t10" : pos <= 20 ? "t20" : ""; };
+  W.tier = function (pos) { return pos <= 3 ? "g" + pos : pos <= 10 ? "t10" : ""; };
   W.ranks = function (rows, extra) {
     let last = "";
     const pair = rows.filter(function (x) { return x.pos === 2 || x.pos === 3; }).length === 2;   // No. 2 and 3 stand side by side
     const li = function (x, i) {
-      const k = W.tier(x.pos), head = k !== last && (k === "t10" || k === "t20") ? '<li class="tier ' + k + '"><b>Top ' + k.slice(1) + "</b></li>" : ""; last = k;
-      return head + '<li class="rk ' + k + (x.me ? " me" : "") + (pair && (k === "g2" || k === "g3") ? " half" : "") + (x.name.length > 14 ? " long" : "") + '" style="--i:' + i + '"><b class="pos">' + x.pos + '</b><div class="nm"><b>' + W.esc(x.name) + (x.tag ? ' <span class="tagme">' + W.esc(x.tag) + "</span>" : "") + "</b>" + (x.lines || []).map(function (l) { return "<small>" + W.esc(l) + "</small>"; }).join("") + '</div><div class="pc"><b>−' + x.pct.toFixed(1) + "%</b>" + (x.small ? "<small>" + W.esc(x.small) + "</small>" : "") + "</div></li>";
+      const k = W.tier(x.pos), head = k !== last && k === "t10" ? '<li class="tier t10"><b>Top 10</b></li>' : ""; last = k;
+      return head + '<li class="rk ' + k + (x.me ? " me" : "") + (pair && (k === "g2" || k === "g3") ? " half" : "") + (x.name.length > 14 ? " long" : "") + '" style="--i:' + i + '"><b class="pos">' + x.pos + '</b><div class="nm"><b>' + W.esc(x.name) + (x.tag ? ' <span class="tagme">' + W.esc(x.tag) + "</span>" : "") + "</b>" + (x.lines || []).map(function (l) { return "<small>" + W.esc(l) + "</small>"; }).join("") + '</div><div class="pc">' + (x.small ? "<b>" + W.esc(x.small) + "</b><small>−" + x.pct.toFixed(1) + "%</small>" : "<b>−" + x.pct.toFixed(1) + "%</b>") + "</div></li>";   // kg first and big: older members read it most easily
     };
     return '<ol class="rks">' + rows.map(li).join("") + (extra ? '<li class="gapdots" aria-hidden="true">···</li>' + li(extra, rows.length) : "") + "</ol>";
   };
