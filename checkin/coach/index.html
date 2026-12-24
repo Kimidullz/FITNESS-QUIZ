@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="../icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:ital,wght@1,800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../app.css">
 <style>
   body{padding-bottom:40px}.wrap{max-width:980px}
@@ -36,6 +36,7 @@
 <script src="../config.js"></script>
 <script src="../board.js"></script>
 <script src="../lib.js"></script>
+<script src="video.js"></script>
 <script src="groups.js"></script>
 </head>
 <body>
@@ -149,7 +150,7 @@
       bodyH: "Bentuk badan: mula vs sekarang", bodyNote: "Dilukis ikut ukuran pita klien. Klien nampak benda sama dalam app dia. Tekan main untuk tengok setiap minggu.", bodyEst: "Bahagian yang belum diukur, dianggar ikut pinggang.", bodyNone: "Belum ada ukuran pinggang.", bodyOne: "Baru 1 check-in. Minggu depan nampak beza.", bodyLost: "Yang dah hilang", bodyGain: "Yang dah bertambah", bodyWeek: "Minggu {n}", bodyPlay: "Main",
       lastWt: "Berat terkini", avgWk: "purata minggu ni", todayIn: "Hari ni: dah isi", todayNo: "Hari ni: belum isi", thKg: "Berat",
       wkAvgH: "Berat purata minggu ni", wkAvgLast: "minggu lepas", wkAvgDown: "Turun {v} kg dari minggu lepas", wkAvgUp: "Naik {v} kg dari minggu lepas", wkAvgSame: "Sama macam minggu lepas", wkAvgN: "{n} kali timbang minggu ni", wkAvgNone: "Belum timbang minggu ni.",
-      trendKey: "Titik kelabu: setiap kali timbang. Garis kuning: purata 7 hari.", phH: "Gambar: mula vs terkini", phBtn: "Tunjuk gambar", phWait: "Tengah ambil gambar…", phNone: "Belum ada gambar. Klien tambah gambar masa check-in mingguan.", phOne: "Baru ada 1 gambar. Gambar minggu depan keluar sebelah ni.", phErr: "Tak dapat buka gambar sekarang. Cuba lagi.", phStart: "Mula", phNow: "Terkini", phWipe: "Geser", phSide: "Sebelah-menyebelah", phPickA: "Gambar kiri", phPickB: "Banding dengan",
+      trendKey: "Titik kelabu: setiap kali timbang. Garis merah: purata 7 hari.", phH: "Gambar: mula vs terkini", phBtn: "Tunjuk gambar", phWait: "Tengah ambil gambar…", phNone: "Belum ada gambar. Klien tambah gambar masa check-in mingguan.", phOne: "Baru ada 1 gambar. Gambar minggu depan keluar sebelah ni.", phErr: "Tak dapat buka gambar sekarang. Cuba lagi.", phStart: "Mula", phNow: "Terkini", phWipe: "Geser", phSide: "Sebelah-menyebelah", phPickA: "Gambar kiri", phPickB: "Banding dengan",
       sub: "Progress klien", pinH: "Untuk coach je", pin: "PIN coach", enter: "Masuk", badPin: "PIN salah.", netErr: "Tak dapat sambung. Cuba lagi.",
       search: "Cari nama klien", all: "Semua", add: "+ Klien baru", addH: "Klien baru", editH: "Edit klien",
       name: "Nama", coach: "Coach", start: "Tarikh mula program", sex: "Jantina", m: "Lelaki", f: "Perempuan", age: "Umur", height: "Tinggi (cm)", goalWeight: "Berat sasaran (kg)", kcal: "Kalori sasaran", protein: "Protein sasaran (g)", waterT: "Air sasaran (L)", stepsT: "Langkah sasaran", active: "Aktif", yes: "Ya", no: "Tak",
@@ -189,7 +190,7 @@
       bodyH: "Body shape: start vs now", bodyNote: "Drawn from the client's tape measurements. The client sees the same thing in their app. Tap play to see each week.", bodyEst: "Parts not measured are estimated from the waist.", bodyNone: "No waist measurement yet.", bodyOne: "Only 1 check-in so far. Next week shows the difference.", bodyLost: "What's gone", bodyGain: "What they've built", bodyWeek: "Week {n}", bodyPlay: "Play",
       lastWt: "Latest weight", avgWk: "this week's average", todayIn: "Today: filled in", todayNo: "Today: not yet", thKg: "Weight",
       wkAvgH: "Average weight this week", wkAvgLast: "last week", wkAvgDown: "Down {v} kg from last week", wkAvgUp: "Up {v} kg from last week", wkAvgSame: "Same as last week", wkAvgN: "{n} weigh-ins this week", wkAvgNone: "No weigh-ins this week yet.",
-      trendKey: "Grey dots: each weigh-in. Yellow line: 7-day average.", phH: "Photos: start vs now", phBtn: "Show photos", phWait: "Getting the photos…", phNone: "No photos yet. The client adds one at the weekly check-in.", phOne: "Only 1 photo so far. Next week's photo will show next to it.", phErr: "Can't open the photos right now. Try again.", phStart: "Start", phNow: "Now", phWipe: "Slide", phSide: "Side by side", phPickA: "Left photo", phPickB: "Compare with",
+      trendKey: "Grey dots: each weigh-in. Red line: 7-day average.", phH: "Photos: start vs now", phBtn: "Show photos", phWait: "Getting the photos…", phNone: "No photos yet. The client adds one at the weekly check-in.", phOne: "Only 1 photo so far. Next week's photo will show next to it.", phErr: "Can't open the photos right now. Try again.", phStart: "Start", phNow: "Now", phWipe: "Slide", phSide: "Side by side", phPickA: "Left photo", phPickB: "Compare with",
       sub: "Client progress", pinH: "Coaches only", pin: "Coach PIN", enter: "Enter", badPin: "Wrong PIN.", netErr: "Can't connect. Try again.",
       search: "Search client name", all: "All", add: "+ New client", addH: "New client", editH: "Edit client",
       name: "Name", coach: "Coach", start: "Program start date", sex: "Sex", m: "Male", f: "Female", age: "Age", height: "Height (cm)", goalWeight: "Goal weight (kg)", kcal: "Calorie target", protein: "Protein target (g)", waterT: "Water target (L)", stepsT: "Step target", active: "Active", yes: "Yes", no: "No",
@@ -611,7 +612,7 @@
         return h + '</div><div class="card" id="phCard"><h3>' + t("phH") + '</h3><button class="btn ghost" type="button" id="phBtn" style="margin-top:0">' + t("phBtn") + '</button><div id="phOut"></div></div>';
       })() +
       '<div class="cols"><div class="card"><h3>' + t("wt") + " (kg)</h3>" + (function () { const wch = W.weightChart(s.daily, ws, { proj: fw, goal: W.num(c.goalWeight), goalLabel: lang === "en" ? "goal" : "sasaran", empty: t("none"), lang: lang }); return wch.svg + (wch.trend ? '<div class="key"><span><i class="d"></i>' + (lang === "en" ? "each weigh-in" : "setiap timbang") + '</span><span><i></i>' + (lang === "en" ? "7-day average" : "purata 7 hari") + "</span></div>" : ""); })() + "</div>" +
-      '<div class="card"><h3>' + t("waist") + " (cm)</h3>" + W.lineChart(pts("waist"), { proj: fwa, color: "#FFD200", empty: t("none"), lang: lang }) + "</div>" +
+      '<div class="card"><h3>' + t("waist") + " (cm)</h3>" + W.lineChart(pts("waist"), { proj: fwa, color: "#FF5A60", empty: t("none"), lang: lang }) + "</div>" +
       '<div class="card"><h3>Shake / 7</h3>' + W.barChart(recent.map(function (x) { return { x: lab(x), y: x.shakeDays, label: x.shakeDays + "/7" }; }), { max: 7, target: 7, empty: t("none") }) + "</div>" +
       '<div class="card"><h3>' + t("thWater") + " (L)</h3>" + W.barChart(recent.map(function (x) { return { x: lab(x), y: x.avgWater }; }), { dp: 1, target: W.num(c.water), color: "#3aa0ff", empty: t("none") }) + "</div>" +
       '<div class="card"><h3>' + t("stepsDay", { d: W.fmt(weekSel, lang) }) + "</h3>" + (function () { const sd = W.dayBars(s.daily, weekSel, 7, "steps", lang); const ti = sd.findIndex(function (b) { return b.day === W.iso(); }); return sd.some(function (b) { return b.y != null; }) ? W.barChart(sd, { target: W.num(c.steps), hi: ti >= 0 ? ti : -1 }) : '<div class="empty">' + t("none") + "</div>"; })() + "</div>" +
@@ -693,9 +694,9 @@
     // background
     g.fillStyle = "#0b0b0b"; g.fillRect(0, 0, 1080, 1350);
     g.save(); g.translate(1080, 0); g.rotate(Math.PI / 4.2);
-    g.fillStyle = "#FFD200"; g.fillRect(-40, 60, 520, 34); g.fillStyle = "#E30613"; g.fillRect(-40, 104, 520, 34); g.restore();
+    g.fillStyle = "#fff"; g.fillRect(-40, 60, 520, 34); g.fillStyle = "#ED1C24"; g.fillRect(-40, 104, 520, 34); g.restore();
     brand(g, 66, 84, "#TEAMPOWERFITMALAYSIA");
-    g.fillStyle = "#FFD200"; g.font = font(ANTON, 50); g.fillText(L.prog + " " + weekNo, 70, 250);
+    g.fillStyle = "#FF5A60"; g.font = font(ANTON, 50); g.fillText(L.prog + " " + weekNo, 70, 250);
     g.fillStyle = "#fff"; g.font = font(ANTON, 120); g.fillText(firstName(c).toUpperCase().slice(0, 14), 66, 375);
     // stat blocks
     function stat(x, label, a, b, unit) {
@@ -710,7 +711,7 @@
     // chart
     const pts = ws.filter(function (x) { return W.num(x.weight) != null; }).map(function (x) { return { x: x.date, y: W.num(x.weight) }; });
     const box = { x: 70, y: 690, w: 940, h: 330 };
-    // body shape from the tape measurements, start (dashed, yellow band = what's gone) vs now
+    // body shape from the tape measurements, start (dashed, red band = what's gone) vs now
     const bst = W.bodyStates(ws, c);
     if (bst.length > 1) {
       box.w = 600;
@@ -728,10 +729,10 @@
         g.fillStyle = fill; parts.forEach(function (pp) { g.fill(pp); }); head(); g.fill();
       };
       const first = bst[0], now = bst[bst.length - 1], gainB = /naik|gain|tambah/i.test(c.goal || "");
-      if (gainB) { draw(now, "#8a740b", "#f4f4f4", 3); draw(first, "#262626", "#FFD200", 3, [12, 10]); }
-      else { draw(first, "#8a740b", "#FFD200", 3, [12, 10]); draw(now, "#262626", "#f4f4f4", 3); }
+      if (gainB) { draw(now, "#7a1a1f", "#f4f4f4", 3); draw(first, "#262626", "#FF5A60", 3, [12, 10]); }
+      else { draw(first, "#7a1a1f", "#FF5A60", 3, [12, 10]); draw(now, "#262626", "#f4f4f4", 3); }
       g.font = font(MAN, 22, 700); g.textAlign = "center";
-      g.fillStyle = "#FFD200"; g.fillText("- - " + L.start, bx + bw * 0.3, box.y + box.h - 22);
+      g.fillStyle = "#FF5A60"; g.fillText("- - " + L.start, bx + bw * 0.3, box.y + box.h - 22);
       g.fillStyle = "#f4f4f4"; g.fillText("— " + L.now, bx + bw * 0.7, box.y + box.h - 22); g.textAlign = "left";
     }
     g.fillStyle = "#161616"; roundRect(g, box.x, box.y, box.w, box.h, 26); g.fill();
@@ -743,12 +744,12 @@
       const X = function (p) { return box.x + 60 + (W.parse(p.x).getTime() - t0) / (t1 - t0) * (box.w - 140); };
       const Y = function (p) { return box.y + 50 + (hi - p.y) / (hi - lo) * (box.h - 110); };
       g.strokeStyle = "#2a2a2a"; g.lineWidth = 2; for (let i = 0; i < 4; i++) { const yy = box.y + 50 + i * (box.h - 110) / 3; g.beginPath(); g.moveTo(box.x + 40, yy); g.lineTo(box.x + box.w - 40, yy); g.stroke(); }
-      g.strokeStyle = "#FFD200"; g.lineWidth = 7; g.lineJoin = "round"; g.lineCap = "round"; g.beginPath(); pts.forEach(function (p, i) { if (i) g.lineTo(X(p), Y(p)); else g.moveTo(X(p), Y(p)); }); g.stroke();
-      pts.forEach(function (p) { g.fillStyle = "#FFD200"; g.beginPath(); g.arc(X(p), Y(p), 11, 0, 7); g.fill(); });
+      g.strokeStyle = "#FF5A60"; g.lineWidth = 7; g.lineJoin = "round"; g.lineCap = "round"; g.beginPath(); pts.forEach(function (p, i) { if (i) g.lineTo(X(p), Y(p)); else g.moveTo(X(p), Y(p)); }); g.stroke();
+      pts.forEach(function (p) { g.fillStyle = "#FF5A60"; g.beginPath(); g.arc(X(p), Y(p), 11, 0, 7); g.fill(); });
       if (proj.length) {
-        g.setLineDash([14, 16]); g.strokeStyle = "rgba(255,210,0,.55)"; g.lineWidth = 6; g.beginPath(); proj.forEach(function (p, i) { if (i) g.lineTo(X(p), Y(p)); else g.moveTo(X(p), Y(p)); }); g.stroke(); g.setLineDash([]);
-        const e = proj[2]; g.strokeStyle = "#FFD200"; g.lineWidth = 5; g.beginPath(); g.arc(X(e), Y(e), 13, 0, 7); g.stroke();
-        g.fillStyle = "#FFD200"; g.font = font(MAN, 30, 800); g.textAlign = "right"; g.fillText("~" + e.y + " kg", X(e) + 10, Y(e) - 26); g.textAlign = "left";
+        g.setLineDash([14, 16]); g.strokeStyle = "rgba(255,90,96,.55)"; g.lineWidth = 6; g.beginPath(); proj.forEach(function (p, i) { if (i) g.lineTo(X(p), Y(p)); else g.moveTo(X(p), Y(p)); }); g.stroke(); g.setLineDash([]);
+        const e = proj[2]; g.strokeStyle = "#FF5A60"; g.lineWidth = 5; g.beginPath(); g.arc(X(e), Y(e), 13, 0, 7); g.stroke();
+        g.fillStyle = "#FF5A60"; g.font = font(MAN, 30, 800); g.textAlign = "right"; g.fillText("~" + e.y + " kg", X(e) + 10, Y(e) - 26); g.textAlign = "left";
       }
       const lp = pts[pts.length - 1]; g.fillStyle = "#fff"; g.font = font(MAN, 32, 800); g.textAlign = "center"; g.fillText(lp.y + " kg", X(lp), Y(lp) - 26); g.textAlign = "left";
       g.fillStyle = "#8a8a8a"; g.font = font(MAN, 24, 600); g.fillText(W.fmt(pts[0].x, cardLang), box.x + 40, box.y + box.h - 22);
@@ -758,12 +759,12 @@
     const fy = 1050;
     g.fillStyle = "#161616"; roundRect(g, 70, fy, 940, 190, 26); g.fill();
     if (fw.w8) {
-      g.fillStyle = "#FFD200"; g.font = font(ANTON, 46); g.fillText(L.fcH, 104, fy + 66);
+      g.fillStyle = "#FF5A60"; g.font = font(ANTON, 46); g.fillText(L.fcH, 104, fy + 66);
       let line = "~" + fw.w8.y + " kg" + (fwa && fwa.w8 ? " · " + L.waistW + " ~" + fwa.w8.y + " cm" : "") + " " + L.fcL + " " + W.fmt(fw.w8.x, cardLang);
       g.fillStyle = "#fff"; g.font = font(MAN, fit(g, line, 870, 40, MAN), 800); g.fillText(line, 104, fy + 122);
       g.fillStyle = "#9a9a9a"; g.font = font(MAN, 24, 600); g.fillText(L.fcNote, 104, fy + 164);
     } else {
-      g.fillStyle = "#FFD200"; g.font = font(ANTON, 46); g.fillText(L.focusH, 104, fy + 66);
+      g.fillStyle = "#FF5A60"; g.font = font(ANTON, 46); g.fillText(L.focusH, 104, fy + 66);
       const f = $("cardFocus").value.trim() || T[cardLang].focusDef;
       wrap(g, f, 104, fy + 120, 870, 44, font(MAN, 36, 800), "#fff", 2);
     }

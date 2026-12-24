@@ -28,7 +28,7 @@ export interface BodyProgressViewerProps {
   estimated?: Zone[];
   /** true once the body is on screen, false if it can't be shown on this phone. */
   onState?: (ok: boolean) => void;
-  /** Yellow shell of the starting size. Default true. */
+  /** Red shell of the starting size. Default true. */
   showGhost?: boolean;
   /** Labels at the rings. Default true. */
   showLabels?: boolean;
@@ -42,7 +42,7 @@ export interface BodyProgressViewerProps {
 
 export const DEFAULT_MAX_LOSS: BodyCm = { dada: 12, lengan: 6, pinggang: 18, pinggul: 15, peha: 10 };
 
-const YELLOW = "#FFD600";
+const ACCENT = "#FF5A60";
 const GHOST_OPACITY = 0.16;
 /** The legs fade out into the card, whatever its colour. */
 const FADE = "linear-gradient(#000 calc(100% - 56px), transparent)";
@@ -162,9 +162,10 @@ function Figure({ gender, assetBase, targets, showGhost, showRing }: {
   const live = useRef<number[]>([...targets]);
   const meshes = useRef<(THREE.Mesh | null)[]>([]);
   const stillness = useMemo(() => window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false, []);
+  const ringMat = useMemo(() => new THREE.MeshBasicMaterial({ color: ACCENT, toneMapped: false }), []);
   const ghost = useMemo(() => new THREE.ShaderMaterial({
     vertexShader: ghostVertex, fragmentShader: ghostFragment, transparent: true, depthWrite: false,
-    uniforms: { uColor: { value: new THREE.Color(YELLOW) }, uOpacity: { value: GHOST_OPACITY }, uMorph: { value: [0, 0, 0, 0, 0] } },
+    uniforms: { uColor: { value: new THREE.Color(ACCENT) }, uOpacity: { value: GHOST_OPACITY }, uMorph: { value: [0, 0, 0, 0, 0] } },
   }), []);
   useEffect(() => () => ghost.dispose(), [ghost]);
 
@@ -199,7 +200,7 @@ function Figure({ gender, assetBase, targets, showGhost, showRing }: {
       <mesh ref={hook(0)} geometry={avatar.body.geometry} material={avatar.body.material} />
       {ZONES.map((z, i) => (
         <mesh key={z} ref={hook(i + 1)} geometry={avatar.rings[z].geometry}
-          material={avatar.rings[z].material} visible={showRing[z]} />
+          material={ringMat} visible={showRing[z]} />
       ))}
       {showGhost && <mesh ref={(m) => { m?.updateMorphTargets(); }} geometry={avatar.body.geometry} material={ghost} renderOrder={2} />}
     </group>
@@ -215,7 +216,7 @@ const PIN_LIFT: Record<Zone, number> = { dada: 0.19, lengan: 0.19, pinggang: -0.
 const pinStyle: CSSProperties = {
   display: "flex", alignItems: "center", gap: 5, whiteSpace: "nowrap", pointerEvents: "none", userSelect: "none",
   font: "600 11.5px/1 Manrope, system-ui, sans-serif", color: "#fff", background: "rgba(17,17,17,.82)",
-  border: "1px solid rgba(255,214,0,.45)", borderRadius: 99, padding: "5px 9px",
+  border: "1px solid rgba(255,90,96,.45)", borderRadius: 99, padding: "5px 9px",
 };
 
 const pinNarrow: CSSProperties = { flexDirection: "column", alignItems: "flex-start", gap: 3, borderRadius: 9, padding: "5px 7px", fontSize: 11 };
@@ -261,7 +262,7 @@ function Pins({ gender, assetBase, deltas, lang }: {
         <Html zIndexRange={[4, 0]} style={{ transform: `translate(${PIN_SIDE[z] > 0 ? "-100%" : "0"}, -50%)` }}>
           <div style={narrow ? { ...pinStyle, ...pinNarrow } : pinStyle}>
             <span>{TEXT[lang].zones[z]}</span>
-            <b style={{ color: cm > 0.04 ? YELLOW : "#fff", fontWeight: 800 }}>{deltaText(cm)}</b>
+            <b style={{ color: cm > 0.04 ? ACCENT : "#fff", fontWeight: 800 }}>{deltaText(cm)}</b>
           </div>
         </Html>
       </group>
@@ -298,8 +299,8 @@ function Stage({ gender }: { gender: "male" | "female" }) {
         <hemisphereLight args={["#e6edff", "#17171b", 1.25]} />
         <directionalLight color="#dbe7ff" intensity={6.6} position={[-2.4, 3.2, 2.8]} />
         <directionalLight color="#ffffff" intensity={2} position={[3, 1.2, 2.6]} />
-        <directionalLight color={YELLOW} intensity={2.4} position={[2.6, 2.2, -3]} />
-        <directionalLight color={YELLOW} intensity={1.4} position={[-3, 1.4, -2.6]} />
+        <directionalLight color={ACCENT} intensity={2.4} position={[2.6, 2.2, -3]} />
+        <directionalLight color={ACCENT} intensity={1.4} position={[-3, 1.4, -2.6]} />
       </group>
       <OrbitControls makeDefault target={[0, middle, 0]} enableZoom={false} enablePan={false} rotateSpeed={0.8}
         minPolarAngle={Math.PI / 2 - TURN_LIMIT} maxPolarAngle={Math.PI / 2 + TURN_LIMIT} />
