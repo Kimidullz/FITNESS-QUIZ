@@ -1,0 +1,30 @@
+name = "coach-kimi-ig-bot"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Free KV storage for leads and the log. Create it once in the Cloudflare dashboard
+# (Storage & Databases > KV > "ig-bot").
+[[kv_namespaces]]
+binding = "BOT_KV"
+id = "488bd245124d4528bd165cf8fa36052c"
+
+[vars]
+# Unified login (apps made after Oct 2026) = graph.facebook.com; Instagram Login = graph.instagram.com
+GRAPH_HOST = "graph.facebook.com"
+GRAPH_VERSION = "v25.0"
+IG_USERNAME = "coachkimii_"
+IG_USER_ID = "17841404616908291"
+CLAUDE_MODEL = "claude-opus-5-5"
+CLAUDE_EFFORT = "low"
+PUBLIC_REPLY = "Done!"
+# live = send, draft = only write in the log, off = do nothing
+DM1_MODE = "live"
+REPLY_MODE = "live"
+
+# Refresh the Instagram token every Monday 3 AM Malaysia time (Sunday 19:00 UTC).
+[triggers]
+crons = ["0 19 * * SUN"]
+
+# Secrets (set in Cloudflare dashboard > Worker > Settings > Variables and Secrets, type "Secret"):
+# ANTHROPIC_API_KEY, IG_ACCESS_TOKEN, APP_SECRET, INSTAGRAM_APP_SECRET, WEBHOOK_VERIFY_TOKEN, LOG_KEY
