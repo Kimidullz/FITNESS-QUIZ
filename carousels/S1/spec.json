@@ -1,0 +1,126 @@
+{
+ "handle": "@transformwithkimi",
+ "photo_map": {
+  "cover": "cover",
+  "chart": [
+   "rotican",
+   "nasilemak",
+   "tempe",
+   "telur",
+   "sardin"
+  ],
+  "vs_left": "telur",
+  "vs_right": "rotican",
+  "note": "add chart photos only if all five exist"
+ },
+ "slides": [
+  {
+   "type": "cover",
+   "shout": "SARAPAN",
+   "headline": [
+    "20g protein",
+    "bawah RM5."
+   ],
+   "box": [
+    "Senang je.",
+    "Kedai runcit ada."
+   ],
+   "teaser": "Tengok 5 sarapan →",
+   "save": "SAVE THIS."
+  },
+  {
+   "type": "chart",
+   "headline": [
+    "Berapa protein",
+    "sarapan you?"
+   ],
+   "note": "Semua ~RM2 hingga ~RM4.",
+   "bars": [
+    [
+     "ROTI CANAI 2",
+     13,
+     "~13g",
+     "bad"
+    ],
+    [
+     "NASI LEMAK",
+     10,
+     "~10g",
+     "bad"
+    ],
+    [
+     "TEMPE 100g",
+     20,
+     "~20g",
+     "good"
+    ],
+    [
+     "3 TELUR + SUSU",
+     25,
+     "~25g",
+     "good"
+    ],
+    [
+     "SARDIN + 2 ROTI",
+     25,
+     "~25g",
+     "good"
+    ]
+   ],
+   "foot": "Protein dan harga anggaran. Ikut kedai dan saiz."
+  },
+  {
+   "type": "vs",
+   "headline": [
+    "Harga hampir",
+    "sama."
+   ],
+   "left": [
+    "3 telur +",
+    "susu kotak",
+    "~25g"
+   ],
+   "right": [
+    "Roti canai",
+    "2 keping",
+    "~13g"
+   ],
+   "takeaway": [
+    "Protein hampir",
+    "2 kali ganda."
+   ]
+  },
+  {
+   "type": "point",
+   "chip": "TAK SEMPAT PAGI?",
+   "headline": [
+    "Rebus telur",
+    "malam tu"
+   ],
+   "big": "3",
+   "unit": "telur",
+   "sub": "~19 g. Tambah susu kotak, ~25 g."
+  },
+  {
+   "type": "point",
+   "chip": "NAK NASI LEMAK JUGA?",
+   "headline": [
+    "Tambah",
+    "telur rebus"
+   ],
+   "big": "+2",
+   "unit": "telur",
+   "sub": "Nasi lemak ~10 g jadi ~22 g."
+  },
+  {
+   "type": "end",
+   "headline": [
+    "Sarapan tak",
+    "perlu **mahal**."
+   ],
+   "tag": "Tag kawan yang sarapan roti kosong.",
+   "cta": "Nak plan makan ikut bajet? Quiz 2 minit, link in bio.",
+   "disclaimer": "Anggaran sahaja. Hasil setiap orang berbeza."
+  }
+ ]
+}
