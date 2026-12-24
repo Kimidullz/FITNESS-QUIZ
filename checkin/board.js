@@ -1,4 +1,4 @@
-/* WDT group challenge: rounds + ranking. Used by the app AND pasted as-is inside apps-script.gs (keep both the same).
+/* TPFM group challenge: rounds + ranking. Used by the app AND pasted as-is inside apps-script.gs (keep both the same).
    A challenge runs month by month. Members check in on Day 1, 5, 10, 15, 20, 25 and 30 (Kimi, 23 Dec: days, not dates), then it starts again at Day 1.
    Ranking = % lost from the member's first check-in of the month to their latest one, so big and small bodies compete fairly. */
 var WDTBoard = (function () {

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0b0b0b">
-<title>WDT Coach · Check-in</title>
+<title>Coach · TPFM Weight Loss Leaderboard</title>
 <link rel="icon" href="../icon-192.png">
 <link rel="apple-touch-icon" href="../icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -42,7 +42,7 @@
 <div id="demoBar" class="demo hide"></div>
 <header class="top"><div class="wrap">
   <div class="logo" aria-hidden="true"></div>
-  <div class="who"><b id="meName">WDT Coach</b><small id="meSub" data-t="sub"></small></div>
+  <div class="who"><b id="meName">TPFM Coach</b><small id="meSub" data-t="sub"></small></div>
   <button class="pill" id="refresh" type="button" title="Refresh">↻</button>
   <button class="pill hide" id="outBtn" type="button" data-t="logout"></button>
   <button class="pill" id="langBtn" type="button">EN</button>
@@ -52,6 +52,7 @@
 <main class="wrap">
   <!-- PIN -->
   <div id="pinView" class="card hide" style="max-width:420px;margin:30px auto">
+    <div class="brandbox" style="margin:2px auto 16px"><img src="../logo.png" alt="T.E.A.M Power Fit Malaysia" width="150" height="85"></div>
     <h2 data-t="pinH"></h2>
     <label class="f" for="pinIn" data-t="pin"></label>
     <input id="pinIn" type="password" autocomplete="current-password">
@@ -154,7 +155,7 @@
       name: "Nama", coach: "Coach", start: "Tarikh mula program", sex: "Jantina", m: "Lelaki", f: "Perempuan", age: "Umur", height: "Tinggi (cm)", goalWeight: "Berat sasaran (kg)", kcal: "Kalori sasaran", protein: "Protein sasaran (g)", waterT: "Air sasaran (L)", stepsT: "Langkah sasaran", active: "Aktif", yes: "Ya", no: "Tak",
       goal: "Matlamat", goalPh: "Contoh: turun 5kg, pinggang kurang 6cm", pnote: "Nota peribadi (klien tak nampak)", pnotePh: "Produk, alahan, waktu kerja", cancel: "Batal", save: "Simpan",
       created: "Klien dah masuk. Hantar mesej ni kat WhatsApp klien:", copy: "Salin mesej", copied: "Dah salin", wa: "Hantar kat WhatsApp", linkEn: "Tukar ke versi English",
-      waMsg: "Hai {n}, ini app check-in WDT anda.\n\n1. Tekan link ini: {l}\n2. Tekan lama mesej ini, pilih bintang (star) supaya mudah dicari nanti.\n\nTidak perlu download apa-apa. Isi 3 hari seminggu, 20 saat sahaja. Kod anda: {k}",
+      waMsg: "Hai {n}, ini app TPFM Weight Loss Leaderboard anda.\n\n1. Tekan link ini: {l}\n2. Tekan lama mesej ini, pilih bintang (star) supaya mudah dicari nanti.\n\nTidak perlu download apa-apa. Isi 3 hari seminggu, 20 saat sahaja. Kod anda: {k}",
       back: "‹ Semua klien", lastIn: "Isi terakhir", never: "belum pernah", daysAgo: "{n} hari lepas", today: "hari ni",
       day: "Hari {d}/30", onTrack: "On track", offTrack: "Tak on track", streak: "{n} hari berturut", thisWeek: "Minggu ni: {n} hari, shake {s} hari",
       wt: "Berat", waist: "Pinggang", charts: "Graf", weekSel: "Check-in harian, minggu", weeklyH: "Check-in mingguan", noteH: "Nota coach minggu ni (klien nampak)", noteSave: "Simpan nota", noteSaved: "Nota dah simpan",
@@ -165,7 +166,7 @@
       askHard: "apa yang susah minggu ni", askShake: "kenapa ada hari takde shake", askWater: "macam mana nak tambah air", askCheck: "boleh isi 3 hari seminggu",
       logout: "Keluar", team: "Team coach", teamP: "Setiap PIN nampak semua group coaching, dan klien personal PIN tu je. Nak satu PIN untuk semua coach? Tambah satu nama, contoh \"Semua coach\", dan kongsi PIN dia. Admin nampak semua.", addCoach: "Tambah coach", role: "Peranan", roleCoach: "Coach (klien sendiri je)", roleAdmin: "Admin (nampak semua)", roleP: "Pilih Admin untuk orang yang patut nampak SEMUA klien je, contoh Coach Zara.", addCoachBtn: "Tambah coach, buat PIN",
       coachMade: "Coach dah masuk. Hantar mesej ni kat WhatsApp {n}:", exists: "Nama ni dah ada.", newPin: "PIN baru", disable: "Tutup", enable: "Buka", inactive: "tutup", clientsN: "{n} klien", pinLabel: "PIN",
-      coachMsg: "Hai {n}, ni page coach WDT Check-in untuk klien you:\n{l}\n\nPIN you: {p}\nJangan kongsi PIN ni. Tekan \"+ Klien baru\" untuk buat link setiap klien.",
+      coachMsg: "Hai {n}, ni page coach TPFM Weight Loss Leaderboard untuk klien you:\n{l}\n\nPIN you: {p}\nJangan kongsi PIN ni. Tekan \"+ Klien baru\" untuk buat link setiap klien.",
       admin: "admin",
       startW: "mula", stepsDay: "Langkah setiap hari, minggu {d}", end: "Tarikh habis program", m1: "1 bln", m2: "2 bln", m3: "3 bln", m4: "4 bln", endsIn: "habis {d}",
       todoH: "Perlu buat hari ni ({n})", wipeH: "Minta padam data", wipeWhy: "minta pada {d}",
@@ -194,7 +195,7 @@
       name: "Name", coach: "Coach", start: "Program start date", sex: "Sex", m: "Male", f: "Female", age: "Age", height: "Height (cm)", goalWeight: "Goal weight (kg)", kcal: "Calorie target", protein: "Protein target (g)", waterT: "Water target (L)", stepsT: "Step target", active: "Active", yes: "Yes", no: "No",
       goal: "Goal", goalPh: "Example: lose 5kg, waist down 6cm", pnote: "Private note (client can't see it)", pnotePh: "Products, allergies, work hours", cancel: "Cancel", save: "Save",
       created: "Client added. Send this message to the client on WhatsApp:", copy: "Copy message", copied: "Copied", wa: "Send on WhatsApp", linkEn: "Switch to BM version",
-      waMsg: "Hi {n}, this is your WDT check-in app.\n\n1. Tap this link: {l}\n2. Press and hold this message, then tap the star. That way it's easy to find.\n\nNothing to download. Fill it in 3 days a week, it takes 20 seconds. Your code: {k}",
+      waMsg: "Hi {n}, this is your TPFM Weight Loss Leaderboard app.\n\n1. Tap this link: {l}\n2. Press and hold this message, then tap the star. That way it's easy to find.\n\nNothing to download. Fill it in 3 days a week, it takes 20 seconds. Your code: {k}",
       back: "‹ All clients", lastIn: "Last filled in", never: "never", daysAgo: "{n} days ago", today: "today",
       day: "Day {d}/30", onTrack: "On track", offTrack: "Off track", streak: "{n} days in a row", thisWeek: "This week: {n} days, shake on {s} days",
       wt: "Weight", waist: "Waist", charts: "Charts", weekSel: "Daily check-ins, week of", weeklyH: "Weekly check-ins", noteH: "Coach note for this week (client sees it)", noteSave: "Save note", noteSaved: "Note saved",
@@ -205,7 +206,7 @@
       askHard: "what was hard this week", askShake: "why some days had no shake", askWater: "how to drink more water", askCheck: "can you fill it in 3 days a week",
       logout: "Log out", team: "Coach team", teamP: "Every PIN sees all coaching groups, plus only its own personal clients. Want one PIN for all coaches? Add one name, like \"All coaches\", and share its PIN. Admins see everyone.", addCoach: "Add a coach", role: "Role", roleCoach: "Coach (own clients only)", roleAdmin: "Admin (sees everyone)", roleP: "Pick Admin only for someone who should see ALL clients, like Coach Zara.", addCoachBtn: "Add coach, make PIN",
       coachMade: "Coach added. Send this message to {n} on WhatsApp:", exists: "That name is already used.", newPin: "New PIN", disable: "Turn off", enable: "Turn on", inactive: "off", clientsN: "{n} clients", pinLabel: "PIN",
-      coachMsg: "Hi {n}, here's the WDT Check-in coach page for your clients:\n{l}\n\nYour PIN: {p}\nDon't share this PIN. Tap \"+ New client\" to make a link for each client.",
+      coachMsg: "Hi {n}, here's the TPFM Weight Loss Leaderboard coach page for your clients:\n{l}\n\nYour PIN: {p}\nDon't share this PIN. Tap \"+ New client\" to make a link for each client.",
       admin: "admin",
       startW: "started", stepsDay: "Steps each day, week of {d}", end: "Program end date", m1: "1 mo", m2: "2 mo", m3: "3 mo", m4: "4 mo", endsIn: "ends {d}",
       todoH: "To do today ({n})", wipeH: "Wants their data deleted", wipeWhy: "asked on {d}",
@@ -297,7 +298,7 @@
   $("pinBtn").onclick = function () { pin = $("pinIn").value.trim(); if (!pin) return; localStorage.setItem(W.K.pin, pin); $("pinErr").textContent = ""; load(); };
   $("pinIn").onkeydown = function (e) { if (e.key === "Enter") $("pinBtn").click(); };
   $("refresh").onclick = load;
-  $("outBtn").onclick = function () { pin = ""; db = null; cur = null; localStorage.removeItem(W.K.pin); $("pinIn").value = ""; segs(); $("meName").textContent = "WDT Coach"; show("pinView"); };
+  $("outBtn").onclick = function () { pin = ""; db = null; cur = null; localStorage.removeItem(W.K.pin); $("pinIn").value = ""; segs(); $("meName").textContent = "TPFM Coach"; show("pinView"); };
 
   // ---------- team (admin) ----------
   function coachPageLink() { return location.origin + location.pathname; }
@@ -673,7 +674,7 @@
     const notes = sorted(of(db.weekly, c.key)).filter(function (x) { return x.coachNote; });
     $("cardFocus").value = notes.length ? String(notes[notes.length - 1].coachNote).slice(0, 90) : t("focusDef");
     show("cardView");
-    (document.fonts ? Promise.all([document.fonts.load("italic 80px Anton"), document.fonts.load("700 40px Manrope"), document.fonts.load("800 40px Manrope")]) : Promise.resolve()).then(drawCard, drawCard);
+    (document.fonts ? Promise.all([document.fonts.load("italic 80px Anton"), document.fonts.load("700 40px Manrope"), document.fonts.load("800 40px Manrope"), logoReady]) : logoReady).then(drawCard, drawCard);
   }
   $("cardFocus").oninput = function () { drawCard(); };
   $("cardBack").onclick = function () { renderDetail(); show("detView"); };
@@ -693,8 +694,7 @@
     g.fillStyle = "#0b0b0b"; g.fillRect(0, 0, 1080, 1350);
     g.save(); g.translate(1080, 0); g.rotate(Math.PI / 4.2);
     g.fillStyle = "#FFD200"; g.fillRect(-40, 60, 520, 34); g.fillStyle = "#E30613"; g.fillRect(-40, 104, 520, 34); g.restore();
-    g.fillStyle = "#fff"; g.font = font(ANTON, 54); g.fillText("WDT", 70, 110);
-    g.fillStyle = "#9a9a9a"; g.font = font(MAN, 26, 700); g.fillText("#WEDOTRANSFORMATIONS", 70, 150);
+    brand(g, 66, 84, "#TEAMPOWERFITMALAYSIA");
     g.fillStyle = "#FFD200"; g.font = font(ANTON, 50); g.fillText(L.prog + " " + weekNo, 70, 250);
     g.fillStyle = "#fff"; g.font = font(ANTON, 120); g.fillText(firstName(c).toUpperCase().slice(0, 14), 66, 375);
     // stat blocks
@@ -768,7 +768,17 @@
       wrap(g, f, 104, fy + 120, 870, 44, font(MAN, 36, 800), "#fff", 2);
     }
     g.fillStyle = "#9a9a9a"; g.font = font(MAN, 28, 700); g.fillText("Coach " + (c.coach || ""), 70, 1300);
-    g.textAlign = "right"; g.fillText("WeDoTransformations", 1010, 1300); g.textAlign = "left";
+    g.textAlign = "right"; g.fillText("T.E.A.M Power Fit Malaysia", 1010, 1300); g.textAlign = "left";
+  }
+  // app logo and name at the top of a picture
+  const logo = new Image(); logo.src = "../icon-512.png";
+  const logoReady = logo.decode ? logo.decode().catch(function () {}) : Promise.resolve();
+  function brand(g, y, s, tag) {
+    g.save(); roundRect(g, 70, y, s, s, s * .2); g.clip(); g.fillStyle = "#fff"; g.fillRect(70, y, s, s);
+    if (logo.naturalWidth) g.drawImage(logo, 70, y, s, s);
+    g.restore();
+    g.textAlign = "left"; g.fillStyle = "#fff"; g.font = "italic 400 34px Anton, Impact, sans-serif"; g.fillText("TPFM WEIGHT LOSS LEADERBOARD", 88 + s, y + (tag ? 38 : s / 2 + 14));
+    if (tag) { g.fillStyle = "#9a9a9a"; g.font = "700 24px Manrope, Arial, sans-serif"; g.fillText(tag, 88 + s, y + 74); }
   }
   function roundRect(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
   function fit(g, text, maxW, size, tpl) { let s = size; while (s > 22) { g.font = tpl.replace("{s}", s).replace("{w}", 800); if (g.measureText(text).width <= maxW) break; s -= 2; } return s; }
@@ -780,7 +790,7 @@
     }
     if (line && n < maxLines) g.fillText(line, x, y + n * lh);
   }
-  function cardName() { return "WDT-progress-" + firstName(cardC).replace(/[^\w-]/g, "") + "-" + W.iso() + ".png"; }
+  function cardName() { return "TPFM-progress-" + firstName(cardC).replace(/[^\w-]/g, "") + "-" + W.iso() + ".png"; }
   $("cardDl").onclick = function () { const a = document.createElement("a"); a.download = cardName(); a.href = $("cardCv").toDataURL("image/png"); a.click(); };
   $("cardShare").onclick = function () {
     $("cardCv").toBlob(function (b) {
@@ -790,7 +800,7 @@
     }, "image/png");
   };
 
-  const groups = window.WDTGroups({ $: $, t: t, lang: function () { return lang; }, pin: function () { return pin; }, db: function () { return db; }, show: show, reload: load, waBtn: waBtn, roundRect: roundRect,
+  const groups = window.WDTGroups({ $: $, t: t, lang: function () { return lang; }, pin: function () { return pin; }, db: function () { return db; }, show: show, reload: load, waBtn: waBtn, roundRect: roundRect, brand: brand, logoReady: logoReady,
     home: function () { renderList(); show("listView"); }, openClient: function (k) { const c = db.clients.filter(function (x) { return x.key === k; })[0]; if (!c) return; cur = c; weekSel = null; renderDetail(); show("detView"); } });
   $("grpBtn").onclick = function () { groups.open(); };
 

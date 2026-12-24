@@ -1,4 +1,4 @@
-/* WDT Check-in shared code: API (real or demo), dates, charts, weekly summaries. */
+/* TPFM Weight Loss Leaderboard, shared code: API (real or demo), dates, charts, weekly summaries. */
 (function () {
   const DEMO = !window.CHECKIN_API || /[?&]demo=1/.test(location.search);
   const W = {};
@@ -550,7 +550,7 @@
     for (let i = 0; i <= 24; i++) {
       if (i % 9 === 5) continue;
       const m = meals[i % 3];
-      d.Daily.push({ key: "DEMO2026", date: W.addDays(start, i), shakes: i % 7 === 3 ? 1 : 2, breakfast: m[0], lunch: m[1], dinner: m[2], snacks: m[3], water: 1.8 + (i % 4) * 0.3, steps: 5200 + (i * 173) % 4800, weight: i % 3 === 2 ? "" : Math.round((69.8 - i * 0.08 + Math.sin(i * 1.7) * 0.35) * 10) / 10, workout: i % 2 ? "yes" : "no", workoutNote: i % 2 ? "WDT app 30 min" : "", sleep: 6 + (i % 3) * 0.5, energy: 3 + (i % 3), hunger: 2 + (i % 2), notes: "" });
+      d.Daily.push({ key: "DEMO2026", date: W.addDays(start, i), shakes: i % 7 === 3 ? 1 : 2, breakfast: m[0], lunch: m[1], dinner: m[2], snacks: m[3], water: 1.8 + (i % 4) * 0.3, steps: 5200 + (i * 173) % 4800, weight: i % 3 === 2 ? "" : Math.round((69.8 - i * 0.08 + Math.sin(i * 1.7) * 0.35) * 10) / 10, workout: i % 2 ? "yes" : "no", workoutNote: i % 2 ? "jalan 30 min" : "", sleep: 6 + (i % 3) * 0.5, energy: 3 + (i % 3), hunger: 2 + (i % 2), notes: "" });
     }
     [[0, 69.8, 88], [7, 69.0, 86.5], [14, 68.4, 85.5], [21, 67.9, 84]].forEach(function (x) {
       d.Weekly.push({ key: "DEMO2026", date: W.addDays(start, x[0]), weight: x[1], height: 158, age: 31, waist: x[2], hip: 102 - x[0] / 7, chest: Math.round((92 - x[0] / 14) * 10) / 10, arm: Math.round((30 - x[0] / 21) * 10) / 10, thigh: 58 - x[0] / 14, bodyfat: "", muscle: "", visceral: "", photo: "demo", wins: "Konsisten shake", struggles: "Hujung minggu makan luar", rating: 4, coachNote: x[0] && x[0] < 21 ? "Bagus. Teruskan jalan kaki selepas makan." : "", nsv: x[0] ? "clothes,energy" : "",
@@ -574,7 +574,7 @@
       const f = 1 - Math.pow(1 - i / M, 1.35), wob = i && i < M ? Math.sin(i * 2.3) : 0, v = function (a, b, k) { return Math.round((a - (a - b) * f + wob * k) * 10) / 10; };
       d.Weekly.push({ key: "SURIA184", date: W.addDays(s3, i * 7), weight: v(84.6, 66.2, 0.3), height: 160, age: 36, waist: v(104, 86, 0.3), hip: v(116, 102, 0.2), chest: v(108, 97, 0.2), arm: v(37, 31.5, 0.1), thigh: v(68, 59, 0.2), photo: i % 4 === 0 || i === M ? "demo" : "", wins: "", struggles: "", rating: 4, nsv: i > 2 ? "clothes,energy" : "", coachNote: i === M - 1 ? "Pinggang turun lagi. Kekalkan shake pagi dan jalan kaki." : "", aiDraft: "-" });
     }
-    for (let i = 0; i < 21; i++) if (i % 6 !== 4) d.Daily.push({ key: "SURIA184", date: W.addDays(W.iso(), i - 21), shakes: 2, water: 2.2 + (i % 3) * 0.2, steps: 7400 + (i * 311) % 3200, workout: i % 2 ? "yes" : "no", workoutNote: i % 2 ? "WDT app 30 min" : "", sleep: 7, energy: 4, hunger: 2, weight: "" });
+    for (let i = 0; i < 21; i++) if (i % 6 !== 4) d.Daily.push({ key: "SURIA184", date: W.addDays(W.iso(), i - 21), shakes: 2, water: 2.2 + (i % 3) * 0.2, steps: 7400 + (i * 311) % 3200, workout: i % 2 ? "yes" : "no", workoutNote: i % 2 ? "jalan 30 min" : "", sleep: 7, energy: 4, hunger: 2, weight: "" });
     return d;
   }
   // sample coaching groups with made-up members: last month finished + this month running

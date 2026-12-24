@@ -1,6 +1,8 @@
-# WDT Check-in (client app + coach page)
+# TPFM Weight Loss Leaderboard (client app + coach page)
 
-Private app for WDT coaching clients. Not linked from the site, `noindex`.
+Called "WDT Check-in" until 24 Dec 2026; the main Google Sheet, Drive folders and storage names keep the old name.
+
+Private app for TPFM coaching clients. Not linked from the site, `noindex`.
 
 - Rules (Kimi, 16 Dec grill): daily check-in minimum 3x a week (20 seconds: shake, water, steps, workout, sleep; meals optional because clients still send the mealform in the WhatsApp group, which is also the shake proof for the guarantee). Coaches chase by hand: the coach page shows a "Belum isi" list (no daily check-in for 3+ days, or weekly check-in 8+ days old) with a one-tap WhatsApp reminder. Weekly progress card image with a "kalau konsisten" forecast (own pace from last 3-4 weekly check-ins, needs 2+, capped 1 kg/week, labelled as an estimate).
 - Coach extras (Kimi picked 2, 3, 4, 6 on 16 Dec): Renewal call list (program end date within 14 days, quick 1-4 month buttons on the client form), Perlu perhatian list (weight up 2 weeks in a row, weekly rating 2 or less, average sleep under 6h, hunger 4+, energy 2 or less over the last 7 days), non-scale wins chips in the weekly check-in, and a team dashboard per coach on the Team page (active clients, % filled 3x last week, average waist and weight change, counts of not-filled / attention / renewal).
