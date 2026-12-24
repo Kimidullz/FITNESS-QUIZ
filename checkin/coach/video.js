@@ -111,6 +111,7 @@ window.WDTVideo = (function () {
     };
     const vig = layer(W / 4, H / 4, function (c, w, h) { const r = c.createRadialGradient(w / 2, h * .48, h * .24, w / 2, h * .48, h * .62); r.addColorStop(0, "rgba(0,0,0,0)"); r.addColorStop(1, "rgba(0,0,0,.72)"); c.fillStyle = r; c.fillRect(0, 0, w, h); });
     const small1 = canvas(136, 240), small2 = canvas(54, 96), s1 = small1.getContext("2d"), s2 = small2.getContext("2d");   // the frosted glass: a tiny copy of the picture, stretched back
+    const lights = canvas(W / 4, H / 4), lg = lights.getContext("2d", { alpha: false }); lg.scale(.25, .25);
     s1.imageSmoothingQuality = s2.imageSmoothingQuality = "high";
     // pictures of one scene (cards, big numbers, names) are made at first use and thrown away with the scene
     let pics = {}, picsOf = null;
@@ -133,7 +134,9 @@ window.WDTVideo = (function () {
     const kick = function (u) { return Math.exp(-((u / BEAT) % 1) * 4.2); };   // 1 on the beat, then it fades
     const arena = function (k, time, u, beat, o) {
       const a = theme(k), c = a.c; o = o || {}; const e = o.hot || 0;
-      g.drawImage(a.base, 0, 0, W, H);
+      g.imageSmoothingQuality = "low"; g.drawImage(a.base, 0, 0, W, H);
+      // the big soft lights are mixed in a quarter-size picture first: it looks the same and phones finish much sooner
+      const main = g; g = lg; g.globalCompositeOperation = "source-over"; g.globalAlpha = 1; g.fillStyle = "#000"; g.fillRect(0, 0, W, H);
       add(function () {
         // pulsing light behind the middle, bigger on every beat
         const z = 1500 + beat * 380 + e * 300; g.globalAlpha = .34 + beat * .3 + e * .2; g.drawImage(a.glow, W / 2 - z / 2, 760 - z / 2, z, z);
@@ -145,6 +148,7 @@ window.WDTVideo = (function () {
           g.globalAlpha = .55 + beat * .45; const q = 150 + beat * (on ? 130 : 40); g.drawImage(a.glow, x - q / 2, -20 - q / 2, q, q);
         }
       });
+      g = main; add(function () { g.drawImage(lights, 0, 0, W, H); });
       // the 3D floor: one row of tiles goes by on every beat
       const line = "rgba(" + c.line + ",", vy = HZ, go = (u / BEAT) % 1;
       g.save(); g.beginPath(); g.rect(-80, vy, W + 160, H - vy + 80); g.clip(); g.globalCompositeOperation = "lighter";
@@ -161,12 +165,12 @@ window.WDTVideo = (function () {
           g.globalAlpha = clamp((.25 + .6 * Math.abs(Math.sin(time * (2 + n * 4) + i))) * (.5 + beat * .5)); g.drawImage(a.ember, x - z / 2, y - z / 2, z, z);
         }
       });
-      g.drawImage(vig, 0, 0, W, H);
+      g.drawImage(vig, 0, 0, W, H); g.imageSmoothingQuality = "high";
     };
     const frost = function () { const c = g.canvas; s1.drawImage(c, 0, 0, 136, 240); s2.drawImage(small1, 0, 0, 54, 96); s1.drawImage(small2, 0, 0, 136, 240); };   // call once the arena is drawn
     // a pane of frosted glass at x, y. The picture behind it is blurred and a little brighter
     const pane = function (x, y, w, h, r, dark) {
-      g.save(); box(g, x, y, w, h, r); g.clip(); g.globalAlpha *= .92; g.drawImage(small1, -14, -14, W + 28, H + 28); g.fillStyle = dark || "rgba(12,4,6,.5)"; g.fillRect(x, y, w, h); g.restore();
+      g.save(); box(g, x, y, w, h, r); g.clip(); g.globalAlpha *= .92; g.imageSmoothingQuality = "low"; g.drawImage(small1, -14, -14, W + 28, H + 28); g.fillStyle = dark || "rgba(12,4,6,.5)"; g.fillRect(x, y, w, h); g.restore();
     };
     const sweep = function (x, y, w, h, r, q, a) {   // a band of light running across
       if (q <= 0 || q >= 1) return; const p = x - 260 + (w + 520) * q; g.save(); box(g, x, y, w, h, r); g.clip(); g.globalCompositeOperation = "lighter"; g.transform(1, 0, -.35, 1, (y + h / 2) * .35, 0);
