@@ -111,9 +111,10 @@ window.WDTGroups = function (ctx) {
     if (msgK === "remind" && full.now && full.now.season.cur >= 0) { const s = full.now.season, r = s.rounds[s.cur]; nx = s.rounds[s.cur + 1]; v.a = r.day; v.d = nx ? "Day " + nx.day : t("mEnd", null, msgL); return t("mRemind", v, msgL); }
     return t("mInvite", v, msgL);
   }
-  // which coach a member is under: they pick it when they join, any coach can fix it here
+  // which coach a member is under: they type it when they join, any coach can fix it here
   function underSel(m) {
-    const l = ["Kimi"].concat(ctx.db().coaches.filter(function (c) { return String(c.active) !== "no" && !/^(semua|all)\b/i.test(c.name); }).map(function (c) { return c.name; })), u = m.under || "";
+    const l = ["Kimi"].concat(ctx.db().coaches.filter(function (c) { return String(c.active) !== "no" && !/^(semua|all)\b/i.test(c.name); }).map(function (c) { return c.name; })).map(function (n) { return W.coachFull(n) || n; }), u = W.coachFull(m.under) || m.under || "";
+    ((full[month] && full[month].members) || []).forEach(function (x) { const n = W.coachFull(x.under); if (n && l.indexOf(n) < 0) l.push(n); });   // coaches the members typed
     if (u && l.indexOf(u) < 0) l.push(u);
     return '<select class="und" data-u="' + esc(m.key) + '" aria-label="' + t("thU") + " " + esc(m.name) + '"><option value="">' + t("noU") + "</option>" + l.map(function (n) { return '<option value="' + esc(n) + '"' + (n === u ? " selected" : "") + ">" + esc(n) + "</option>"; }).join("") + "</select>";
   }

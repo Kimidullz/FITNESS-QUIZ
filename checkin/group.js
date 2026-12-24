@@ -5,7 +5,7 @@
     ms: {
       waist: "Pinggang", hip: "Pinggul", chest: "Dada", arm: "Lengan", thigh: "Peha", yes: "Dah isi",
       jP: "Timbang pada {n} setiap bulan. Ranking ikut peratus, jadi badan besar atau kecil sama adil.", jStart: "Mula {d}. Isi nama dulu, berat you isi masa tu.",
-      name: "Nama", nameP: "Dalam ranking, nama pendek je yang keluar.", under: "Coach you siapa?", underPick: "Pilih coach you", underOther: "Coach lain", underNo: "Tak pasti", underPh: "Nama coach you", eUnder: "Pilih coach you.", phone: "Nombor WhatsApp", phoneP: "Coach je nampak.", sex: "Jantina", f: "Perempuan", m: "Lelaki", height: "Tinggi (cm)",
+      name: "Nama", nameP: "Dalam ranking, nama pendek je yang keluar.", under: "Coach you siapa?", underP: "Tulis nama penuh, bukan singkatan.", underPh: "Contoh: Coach Kimi", eUnder: "Tulis nama penuh coach you, contoh Coach Kimi. Jangan guna singkatan.", phone: "Nombor WhatsApp", phoneP: "Coach je nampak.", sex: "Jantina", f: "Perempuan", m: "Lelaki", height: "Tinggi (cm)",
       weight: "Berat hari ni (kg)", size: "Tambah ukuran badan", opt: "tak wajib", sizeP: "Dalam cm. Pinggang: ukur paras pusat. Pinggul: bahagian paling besar. Tak ada ukuran pun boleh hantar. Isi semua 5 kalau nak masuk ranking ukuran.", tip: "Timbang waktu pagi, sebelum makan. Guna penimbang yang sama setiap kali.",
       agreekg: "Saya 18 tahun ke atas. Saya setuju ahli semua group coaching WDT nampak nama pendek, berat, jumlah ukuran dan % saya.", agreepct: "Saya 18 tahun ke atas. Saya setuju ahli semua group coaching WDT nampak nama pendek dan % saya.", priv: "Apa yang kami simpan, dan macam mana nak padam", preg: "Mengandung atau baru bersalin? Tanya coach dulu sebelum join.",
       join: "Hantar", joinWait: "Tengah hantar…", have: "Dah ada app ni? Masuk guna kod you", code: "Kod 8 huruf", go: "Masuk", as: "Sambung sebagai {n}", asNo: "Bukan {n}? Isi form kat bawah.",
@@ -22,7 +22,7 @@
     en: {
       waist: "Waist", hip: "Hips", chest: "Chest", arm: "Arm", thigh: "Thigh", yes: "Done",
       jP: "Weigh in on {n} of every month. The ranking uses percentages, so it's fair for every body size.", jStart: "Starts {d}. Add your name now, and your weight on that day.",
-      name: "Name", nameP: "Only your short name shows in the ranking.", under: "Who is your coach?", underPick: "Choose your coach", underOther: "Another coach", underNo: "Not sure", underPh: "Your coach's name", eUnder: "Choose your coach.", phone: "WhatsApp number", phoneP: "Only your coach sees this.", sex: "Sex", f: "Female", m: "Male", height: "Height (cm)",
+      name: "Name", nameP: "Only your short name shows in the ranking.", under: "Who is your coach?", underP: "Type the full name, no short forms.", underPh: "Example: Coach Kimi", eUnder: "Type your coach's full name, for example Coach Kimi. No short forms.", phone: "WhatsApp number", phoneP: "Only your coach sees this.", sex: "Sex", f: "Female", m: "Male", height: "Height (cm)",
       weight: "Weight today (kg)", size: "Add body measurements", opt: "optional", sizeP: "In cm. Waist: at your belly button. Hips: the widest part. You can send without these. Fill in all 5 if you want to join the size ranking.", tip: "Weigh in the morning, before you eat. Use the same scale every time.",
       agreekg: "I'm 18 or older. I agree that members of all WDT coaching groups can see my short name, weight, total measurements and %.", agreepct: "I'm 18 or older. I agree that members of all WDT coaching groups can see my short name and %.", priv: "What we keep, and how to delete it", preg: "Pregnant or just had a baby? Ask your coach before you join.",
       join: "Send", joinWait: "Sending…", have: "Already have this app? Use your code", code: "8-letter code", go: "Enter", as: "Continue as {n}", asNo: "Not {n}? Fill in the form below.",
@@ -67,7 +67,6 @@
 
   // ---------- join (group link) ----------
   let info = null, mineC = null, sexV = "";
-  const OTHER = "*";   // "another coach": they type the name
   function join(code) {
     const saved = localStorage.getItem(W.K.key);
     const ask = [W.api({ action: "groupInfo", g: code })];
@@ -87,7 +86,7 @@
     $("join").innerHTML = '<div class="card" style="margin-top:14px"><h2>' + esc(g.name) + '</h2><p class="sm mut" style="margin:6px 0 0">' + t("jP", { n: dayList(g.every) }) + "</p>" +
       (mineC ? '<button class="btn y" type="button" id="jAs">' + esc(t("as", { n: n1 })) + '</button><p class="sm mut" style="margin:8px 0 0">' + esc(t("asNo", { n: n1 })) + "</p>" : "") + "</div>" +
       '<form id="jForm" class="card" autocomplete="off" novalidate><label class="f" for="jName" style="margin-top:0">' + t("name") + '</label><input id="jName" maxlength="60" autocomplete="name"><div class="ftxt">' + t("nameP") + "</div>" +
-      (info.coaches ? '<label class="f" for="jUnder">' + t("under") + '</label><select id="jUnder"><option value="">' + t("underPick") + "</option>" + info.coaches.map(function (n) { return '<option value="' + esc(n) + '">' + esc(n) + "</option>"; }).join("") + '<option value="' + OTHER + '">' + t("underOther") + '</option><option value="?">' + t("underNo") + '</option></select><input id="jUnderT" class="hide" maxlength="40" autocomplete="off" style="margin-top:8px" placeholder="' + esc(t("underPh")) + '" aria-label="' + esc(t("underPh")) + '">' : "") +
+      '<label class="f" for="jUnder">' + t("under") + '</label><input id="jUnder" maxlength="40" autocomplete="off" autocapitalize="words" placeholder="' + esc(t("underPh")) + '"><div class="ftxt">' + t("underP") + "</div>" +
       '<label class="f" for="jPhone">' + t("phone") + '</label><input id="jPhone" inputmode="tel" autocomplete="tel" placeholder="012-345 6789"><div class="ftxt">' + t("phoneP") + "</div>" +
       '<div class="grid2"><div><label class="f">' + t("sex") + '</label><div class="gseg" id="jSex"><button type="button" data-v="f">' + t("f") + '</button><button type="button" data-v="m">' + t("m") + '</button></div></div><div><label class="f" for="jHeight">' + t("height") + '</label><input id="jHeight" inputmode="decimal" placeholder="160"></div></div>' +
       (open ? numFields("j_") : '<div class="note">' + t("jStart", { d: fmt(info.season.start) }) + "</div>") +
@@ -98,8 +97,6 @@
     if (open) openSizes("j_");
     const paint = function () { $("jSex").querySelectorAll("button").forEach(function (b) { b.classList.toggle("on", b.dataset.v === sexV); }); }; paint();
     $("jSex").onclick = function (e) { const b = e.target.closest("button"); if (b) { sexV = b.dataset.v; paint(); } };
-    const other = function () { $("jUnderT").classList.toggle("hide", $("jUnder").value !== OTHER); };
-    if ($("jUnder")) { other(); $("jUnder").onchange = function () { other(); if (this.value === OTHER) $("jUnderT").focus(); }; }
     const byKey = function (k, btn, err) {
       btn.disabled = true;
       W.api({ action: "join", g: g.code, key: k }).then(function (r) { btn.disabled = false; if (r && r.ok) ctx.open(r.key); else if (err) err.textContent = t(T.ms[r && r.error] ? r.error : "net"); }).catch(function () { btn.disabled = false; if (err) err.textContent = t("net"); });
@@ -111,12 +108,12 @@
       const bad = function (m, id) { $("jErr").textContent = m; if (id) { $(id).focus(); } };
       const name = $("jName").value.trim(), phone = $("jPhone").value.replace(/\D/g, ""), h = val("jHeight");
       if (name.length < 2) return bad(t("eName"), "jName");
-      const u = $("jUnder") ? $("jUnder").value : "?", under = u === OTHER ? $("jUnderT").value.trim() : u;
-      if (!under) return bad(t("eUnder"), u === OTHER ? "jUnderT" : "jUnder");
+      const under = W.coachFull($("jUnder").value, info.coaches);
+      if (!under) return bad(t("eUnder"), "jUnder");
       if (phone.length < 9 || phone.length > 14) return bad(t("ePhone"), "jPhone");
       if (!sexV) return bad(t("eSex"));
       if (h == null || h < 120 || h > 220) return bad(t("eHeight"), "jHeight");
-      const body = { action: "join", g: g.code, lang: ctx.lang(), data: { name: name, phone: phone, sex: sexV, height: h, under: under === "?" ? "" : under } };
+      const body = { action: "join", g: g.code, lang: ctx.lang(), data: { name: name, phone: phone, sex: sexV, height: h, under: under } };
       if (open) { const n = readNums("j_"); if (n.err) return bad(n.err, n.id); body.week = Object.assign({ date: W.iso() }, n.d); }
       if (!$("jAgree").checked) return bad(t("eAgree"));
       $("jErr").textContent = ""; $("jBtn").disabled = true; $("jBtn").textContent = t("joinWait");
