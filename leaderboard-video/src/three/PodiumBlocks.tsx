@@ -46,9 +46,9 @@ export const PodiumBlocks: React.FC<{readonly bass: number}> = ({bass}) => {
 			turn={-0.9 + frame * 0.007}
 			flare={bass}
 		>
-			{/* the floor plate the three steps stand on */}
-			<mesh position={[0, -0.17, 0]}>
-				<boxGeometry args={[6.5, 0.34, 2]} />
+			{/* the floor the three steps stand on, deep enough to hide them until they rise */}
+			<mesh position={[0, -1, 0]}>
+				<boxGeometry args={[6.5, 2, 2]} />
 				<meshStandardMaterial
 					color="#14141b"
 					metalness={0.85}

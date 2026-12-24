@@ -23,7 +23,7 @@ npm test               # ranking rules, lint and types
 - **Timing:** `src/timeline.ts`. The music is 120 beats a minute, so one beat is 30 frames and every hit sits on a beat. Move a scene and the music has to move with it (`sound/arena.py` makes the track).
 - **3D:** `src/three`, real metal numbers with studio reflections. It needs WebGL. On a computer without a graphics card, add `--gl=swangle`.
 - **Rules for changing the look:** `CLAUDE.md`.
-- The coach page can't play this one, because phones can't run Remotion. It keeps its own version, below.
+- Phones can't run Remotion, so the coach page redraws the same look on a canvas: see the next video. The metal numbers, crown and podium there are the same 3D, from `src/phone/stage.ts`. After a change to that file, run `npm run build:stage`, which writes `checkin/vendor/stage3d.js`.
 
 ## Leaderboard: any group from a list
 

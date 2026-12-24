@@ -405,7 +405,8 @@ export const create = ({slam, ease, decay}: Motion, look: Look, scale = 1) => {
 			mesh.position.set(x, y, z);
 			to.add(mesh);
 		};
-		put(scene, new BoxGeometry(6.5, 0.34, 2), dark, 0, -0.17, 0);
+		// deep enough to hide the steps until they rise
+		put(scene, new BoxGeometry(6.5, 2, 2), dark, 0, -1, 0);
 		put(
 			scene,
 			new BoxGeometry(6.5, 0.05, 0.03),

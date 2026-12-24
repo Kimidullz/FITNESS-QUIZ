@@ -1,7 +1,7 @@
 # Rules for this video project
 
 These rules cover the broadcast cut: `src/RankingVideo.tsx`, `src/scenes`, `src/components`, `src/three`, `src/lib`.
-(`src/Leaderboard.tsx` is the older canvas version that shares its drawing with the coach page.)
+(`src/Leaderboard.tsx` is the version coaches make on their phones. It shares its drawing, `checkin/coach/video.js`, with the coach page.)
 
 ## Motion
 - Zero CSS `@keyframes`. Zero CSS transitions. Zero `Math.random()` or clocks: use `random(seed)` and `noise2D`.
