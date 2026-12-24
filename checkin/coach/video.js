@@ -275,7 +275,8 @@ window.WDTVideo = (function () {
         const by = [2, 1, 3].map(function (p) { return d.rows.filter(function (r) { return r.pos === p; }); }).filter(function (m) { return m.length; }), tall = { 1: 4.3, 2: 3.55, 3: 3.1 }, when = { 1: 90, 2: 60, 3: 30 };
         const steps = by.map(function (m, i) { const p = m[0].pos; return { place: p, x: (i - (by.length - 1) / 2) * 2.08, height: tall[p], at: when[p], m: m }; }), top = 1812 - 1290 + 100;
         const c = solid(function () { return stage.podium(steps, f, bass); }), eye = c ? stage.project(f) : null;
-        if (c) g.drawImage(c, 0, top, W, 1290); else { g.fillStyle = "#0b0b10"; g.fillRect(-60, 1706, W + 120, 120); g.fillStyle = RED; g.fillRect(-60, 1752, W + 120, 6); }
+        if (c) { const q = c.height / 1290; g.drawImage(c, 0, 0, c.width, 1156 * q, 0, top, W, 1156); g.fillStyle = "#08080c"; g.fillRect(-60, top + 1156, W + 120, 42); } else {   // cut just above the running text: the steps rise from behind it
+          g.fillStyle = "#0b0b10"; g.fillRect(-60, 1706, W + 120, 120); g.fillStyle = RED; g.fillRect(-60, 1752, W + 120, 6); }
         steps.forEach(function (st) {
           const p = st.place, k = slam(f, st.at), one = st.m.length === 1, r = st.m[0], v = ease(f, st.at + 6, 30); let x, roof, num, unitPx;
           if (c) { const a = eye(st.x, st.height, .75), b = eye(st.x, st.height, 0), n = eye(st.x, st.height - (p === 1 ? 1.72 : 1.48), .75); x = a.x; roof = top + b.y - 18; num = top + n.y; unitPx = a.unit; }
