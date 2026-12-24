@@ -1,13 +1,31 @@
 # TPFM ranking video (Remotion)
 
-A sports-show ranking video, 1080 x 1920 at 60 frames a second, from a JSON list. Built on [remotion-dev/template-tailwind](https://github.com/remotion-dev/template-tailwind).
+Two videos, both 1080 x 1920 at 60 frames a second, built on [remotion-dev/template-tailwind](https://github.com/remotion-dev/template-tailwind).
 
 ```
 npm install
-npm start          # preview in the browser
-npm run build      # makes out/leaderboard.mp4 from data/hybrid-coaching-a.json
-npm test           # ranking rules, lint and types
+npm run dev            # opens Remotion Studio: pick "Ranking" or "Ranking-BM" and press play
+npm run build          # out/ranking-EN.mp4 (npm run build:bm for Bahasa Malaysia)
+npm run build:list     # out/leaderboard.mp4 from data/hybrid-coaching-a.json
+npm test               # ranking rules, lint and types
 ```
+
+## Ranking: the 30-second 3D cut
+
+| Time | File in `src/scenes` | What happens |
+| --- | --- | --- |
+| 0 to 4 s | `Scene1Intro.tsx` | Logo, group name, total kg counter |
+| 4 to 10 s | `Scene2Top10.tsx` | Number 10 up to 4, one card on every beat |
+| 10 to 25 s | `Scene3Top3Reveal.tsx` | Top 3, 2, 1 countdown, bronze, silver, "who is number 1", champion |
+| 25 to 30 s | `Scene4FinalPodium.tsx` | Podium and thank-you |
+
+- **Names, kg, %, date and colours:** only in `src/data/rankingData.ts`. Places are worked out from the %, so equal % share a place. Only put made-up names here: the repository is public. The reveal needs three different people in first, second and third place, so a tie there stops the video with a message.
+- **Timing:** `src/timeline.ts`. The music is 120 beats a minute, so one beat is 30 frames and every hit sits on a beat. Move a scene and the music has to move with it (`sound/arena.py` makes the track).
+- **3D:** `src/three`, real metal numbers with studio reflections. It needs WebGL. On a computer without a graphics card, add `--gl=swangle`.
+- **Rules for changing the look:** `CLAUDE.md`.
+- The coach page can't play this one, because phones can't run Remotion. It keeps its own version, below.
+
+## Leaderboard: any group from a list
 
 For another group, copy the file in `data/` and pass it: `npx remotion render Leaderboard out/group-b.mp4 --props=data/group-b.json`. Only put made-up names in this folder: the repository is public. Real groups are made on the coach page.
 

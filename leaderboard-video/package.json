@@ -7,20 +7,31 @@
     "*.css"
   ],
   "scripts": {
+    "dev": "remotion studio",
     "start": "remotion studio",
-    "build": "remotion render Leaderboard out/leaderboard.mp4 --props=data/hybrid-coaching-a.json",
+    "build": "remotion render Ranking out/ranking-EN.mp4",
+    "build:bm": "remotion render Ranking-BM out/ranking-BM.mp4",
+    "build:list": "remotion render Leaderboard out/leaderboard.mp4 --props=data/hybrid-coaching-a.json",
     "test": "node --test test/rank.test.js && eslint src --ext ts,tsx && tsc"
   },
   "license": "UNLICENSED",
   "dependencies": {
     "@fontsource/barlow-condensed": "^5.0.0",
     "@fontsource/montserrat": "^5.0.0",
+    "@react-three/drei": "9.122.0",
+    "@react-three/fiber": "8.18.0",
     "@remotion/bundler": "4.0.551",
     "@remotion/cli": "4.0.551",
+    "@remotion/google-fonts": "4.0.551",
+    "@remotion/media-utils": "4.0.551",
+    "@remotion/motion-blur": "4.0.551",
+    "@remotion/noise": "4.0.551",
+    "@remotion/three": "4.0.551",
     "@remotion/zod-types": "4.0.551",
     "react": "^18.0.0",
     "react-dom": "^18.0.0",
     "remotion": "4.0.551",
+    "three": "0.170.0",
     "zod": "4.6.7"
   },
   "devDependencies": {
@@ -28,6 +39,7 @@
     "@remotion/eslint-plugin": "^4.0.551",
     "@remotion/tailwind": "4.0.551",
     "@types/react": "^18.0.26",
+    "@types/three": "0.170.0",
     "@types/web": "^0.0.143",
     "@typescript-eslint/eslint-plugin": "^6.21.0",
     "@typescript-eslint/parser": "^6.21.0",

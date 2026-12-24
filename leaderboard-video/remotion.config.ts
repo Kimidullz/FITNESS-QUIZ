@@ -16,4 +16,7 @@ Config.setPixelFormat('yuv420p');
 Config.setColorSpace('bt709');
 Config.setCrf(20);
 
+// The 3D numbers need the graphics card. On a computer without one, add --gl=swangle to the command.
+Config.setChromiumOpenGlRenderer('angle');
+
 Config.overrideWebpackConfig(webpackOverride);
