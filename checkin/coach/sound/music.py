@@ -6,7 +6,7 @@ from scipy.signal import butter, sosfilt, fftconvolve
 SR=48000; F=1024; H=47*F            # H = half a bar, about 1 second (119.7 BPM)
 B=H//2; rng=np.random.default_rng(7)
 SFX=sys.argv[1]; LIB=sys.argv[2]; OUT=sys.argv[3]
-PARTS=[('intro',4),('t20',4),('t10',6),('tease',2),('p3',3),('p2',3),('roll',2),('p1',6),('end',5)]
+PARTS=[('intro',4),('t10',6),('tease',2),('p3',3),('p2',3),('roll',2),('p1',6),('end',5)]
 def load(p):
     r=subprocess.run(['ffmpeg','-v','error','-i',p,'-ac','2','-ar',str(SR),'-f','f32le','-'],capture_output=True,check=True).stdout
     return np.frombuffer(r,'f4').reshape(-1,2).astype('f8')
@@ -76,12 +76,10 @@ def part(name,n):
         k=int(l*H); t=np.arange(k)/k; x=rng.normal(0,1,(k,2)); lo,hi=filt(x,1200),filt(x,3500,'high'); add(s,(lo*(1-t)[:,None]+hi*t[:,None]*1.4)*(t**2)[:,None],a*H,g)
     if name=='intro':
         add(s,hit,0,.8); add(s,crash,0,.35); groove(0,2,claps=False,hats=False); groove(2,4); harm([(Dm,0,2),(Bb,2,2)],1700); rise(3,1); add(s,whoosh,4*H-int(.35*SR),.35)
-    if name=='t20':
-        add(s,punch,0,.7); groove(0,4); harm([(Dm,0,2),(Cc,2,2)],2200)
-        for k in range(10): add(m,pluck([74,77,81,74,77,81,72,76,79,84][k],pan=(-1)**k*.5),k*H/4)
     if name=='t10':
         add(s,punch,0,.8); add(s,crash,0,.3); groove(0,6); harm([(Dm,0,2),(Bb,2,2),(Cc,4,2)],3000)
-        for k in range(7): add(m,pluck([74,77,81,86,82,86,89][k],.22,.24,(-1)**k*.4),k*B); add(s,punch,k*B,.28)
+        for k in range(7): add(s,punch,(.05+k*.05)*SR,.24)
+        for k in range(8): add(m,pluck([74,77,81,86,82,86,89,93][k],.22,.24,(-1)**k*.4),(k+1)*B); add(s,punch,(k+1)*B,.28)
         rise(5,1); add(s,whoosh,6*H-int(.35*SR),.35)
     if name=='tease':
         add(s,boom,0,.75); rolls(0,2); add(m,chord(Am+[69],2*H-F*2,1300),0,.8); add(m,bass(33,2*H-F*2),0,.7); rise(0,2,.22)
@@ -118,7 +116,7 @@ def lim(x,g):
     x=x*g; a=np.abs(x).max(1); w=480; pad=np.pad(a,(w,w)); 
     from scipy.ndimage import maximum_filter1d,uniform_filter1d
     r=np.minimum(1,.84/np.maximum(1e-6,maximum_filter1d(a,2*w+1))); return x*uniform_filter1d(r,w)[:,None]
-GAIN=dict(intro=.72,t20=.55,t10=.64,tease=.66,p3=.72,p2=.76,roll=.72,p1=.92,end=.82)
+GAIN=dict(intro=.72,t10=.64,tease=.66,p3=.72,p2=.76,roll=.72,p1=.92,end=.82)
 sil=np.zeros((4*F,2)); buf=[sil]; pos=4; meta={}
 for k,n,x in ps: x=lim(x,GAIN[k]); x[:F]=0; meta[k]=[pos,n*47]; buf+=[x,sil]; pos+=n*47+4; print(k,'%.2fs rms %.1f dB peak %.2f'%(n*H/SR,20*np.log10(pk(x)),np.abs(x).max()))
 full=np.concatenate(buf); full.astype('<f4').tofile(OUT+'.full.f32'); np.concatenate([x for *_,x in map(lambda q:q,[(k,lim(x,GAIN[k])) for k,n,x in ps])]).astype('<f4').tofile(OUT+'.song.f32')

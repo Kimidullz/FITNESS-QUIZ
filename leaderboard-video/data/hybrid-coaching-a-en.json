@@ -1,0 +1,73 @@
+{
+  "campaign": {
+    "brandName": "T.E.A.M POWERFIT MALAYSIA",
+    "programTitle": "HYBRID COACHING A",
+    "period": "DECEMBER 2026",
+    "hashtag": "#TEAMPOWERFITMALAYSIA",
+    "disclaimer": "Results differ for everyone.",
+    "audioTrack": "public/audio/hype-beat.mp3",
+    "language": "en"
+  },
+  "participants": [
+    {
+      "name": "Mohd Faizal",
+      "percentLost": 3.1,
+      "kgLost": 2.8
+    },
+    {
+      "name": "Siti Aminah",
+      "percentLost": 2.9,
+      "kgLost": 2.2
+    },
+    {
+      "name": "Aina",
+      "percentLost": 2.7,
+      "kgLost": 1.9
+    },
+    {
+      "name": "Azman",
+      "percentLost": 2.5,
+      "kgLost": 2.1
+    },
+    {
+      "name": "Farid",
+      "percentLost": 1.9,
+      "kgLost": 1.6
+    },
+    {
+      "name": "Amir",
+      "percentLost": 1.7,
+      "kgLost": 1.4
+    },
+    {
+      "name": "Linda",
+      "percentLost": 1.4,
+      "kgLost": 1.0
+    },
+    {
+      "name": "Nurul Huda",
+      "percentLost": 1.4,
+      "kgLost": 0.9
+    },
+    {
+      "name": "Kavitha",
+      "percentLost": 1.2,
+      "kgLost": 0.8
+    },
+    {
+      "name": "Jason",
+      "percentLost": 0.8,
+      "kgLost": 0.7
+    },
+    {
+      "name": "Rosnah",
+      "percentLost": 0.7,
+      "kgLost": 0.5
+    },
+    {
+      "name": "Hana",
+      "percentLost": 0.3,
+      "kgLost": 0.2
+    }
+  ]
+}

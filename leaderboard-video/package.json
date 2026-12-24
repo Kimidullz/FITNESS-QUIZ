@@ -1,0 +1,40 @@
+{
+  "name": "tpfm-leaderboard-video",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TPFM ranking video, made with Remotion (from remotion-dev/template-tailwind)",
+  "sideEffects": [
+    "*.css"
+  ],
+  "scripts": {
+    "start": "remotion studio",
+    "build": "remotion render Leaderboard out/leaderboard.mp4 --props=data/hybrid-coaching-a.json",
+    "test": "node --test test/rank.test.js && eslint src --ext ts,tsx && tsc"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@fontsource/barlow-condensed": "^5.0.0",
+    "@fontsource/montserrat": "^5.0.0",
+    "@remotion/bundler": "4.0.551",
+    "@remotion/cli": "4.0.551",
+    "@remotion/zod-types": "4.0.551",
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0",
+    "remotion": "4.0.551",
+    "zod": "3.22.3"
+  },
+  "devDependencies": {
+    "@remotion/eslint-config": "4.0.551",
+    "@remotion/eslint-plugin": "^4.0.551",
+    "@remotion/tailwind": "4.0.551",
+    "@types/react": "^18.0.26",
+    "@types/web": "^0.0.143",
+    "@typescript-eslint/eslint-plugin": "^6.21.0",
+    "@typescript-eslint/parser": "^6.21.0",
+    "eslint": "^8.43.0",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^4.6.0",
+    "prettier": "^3.2.5",
+    "typescript": "5.4.5"
+  }
+}

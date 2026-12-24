@@ -264,7 +264,8 @@
     else {
       const bd = b.boards[kind], me = b.me || {}, mv = me[kind];
       if (bd.rows.length) {
-        h += W.ranks(bd.rows.map(function (x) { return rowOf(x, kind); }), bd.mine && !bd.rows.some(function (x) { return x.me; }) ? rowOf(bd.mine, kind) : null);
+        const top = bd.rows.filter(function (x) { return x.pos <= 10; });
+        h += W.ranks(top.map(function (x) { return rowOf(x, kind); }), bd.mine && !top.some(function (x) { return x.me; }) ? rowOf(bd.mine, kind) : null);
       } else h += '<div class="empty">' + (month === "now" && cur.season.cur <= 0 && cur.season.rounds[1] ? t("soon", { d: cur.season.rounds[1].day }) : t(kind === "w" ? "empty" : "emptyS")) + "</div>";
       if (bd.mine) {   // their own result comes first
         const p = bd.mine.pos, k = W.tier(p);

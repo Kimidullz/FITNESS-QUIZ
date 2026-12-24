@@ -534,14 +534,14 @@
     });
   };
 
-  // ---------- ranking list: gold, silver, bronze, then Top 10 and Top 20 with their own look ----------
+  // ---------- ranking list: gold, silver, bronze, then Top 10 ----------
   // rows: { pos, name, tag, lines: [small text], pct, small, me }. extra: my own row when I'm further down.
-  W.tier = function (pos) { return pos <= 3 ? "g" + pos : pos <= 10 ? "t10" : pos <= 20 ? "t20" : ""; };
+  W.tier = function (pos) { return pos <= 3 ? "g" + pos : pos <= 10 ? "t10" : ""; };
   W.ranks = function (rows, extra) {
     let last = "";
     const pair = rows.filter(function (x) { return x.pos === 2 || x.pos === 3; }).length === 2;   // No. 2 and 3 stand side by side
     const li = function (x, i) {
-      const k = W.tier(x.pos), head = k !== last && (k === "t10" || k === "t20") ? '<li class="tier ' + k + '"><b>Top ' + k.slice(1) + "</b></li>" : ""; last = k;
+      const k = W.tier(x.pos), head = k !== last && k === "t10" ? '<li class="tier t10"><b>Top 10</b></li>' : ""; last = k;
       return head + '<li class="rk ' + k + (x.me ? " me" : "") + (pair && (k === "g2" || k === "g3") ? " half" : "") + (x.name.length > 14 ? " long" : "") + '" style="--i:' + i + '"><b class="pos">' + x.pos + '</b><div class="nm"><b>' + W.esc(x.name) + (x.tag ? ' <span class="tagme">' + W.esc(x.tag) + "</span>" : "") + "</b>" + (x.lines || []).map(function (l) { return "<small>" + W.esc(l) + "</small>"; }).join("") + '</div><div class="pc"><b>−' + x.pct.toFixed(1) + "%</b>" + (x.small ? "<small>" + W.esc(x.small) + "</small>" : "") + "</div></li>";
     };
     return '<ol class="rks">' + rows.map(li).join("") + (extra ? '<li class="gapdots" aria-hidden="true">···</li>' + li(extra, rows.length) : "") + "</ol>";
