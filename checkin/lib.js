@@ -22,6 +22,14 @@
   W.dayFmt = function (s, every, lang) { return "Day " + window.WDTBoard.dayOf(s, every) + " (" + W.month(s, lang, "short") + ")"; };
   W.num = function (v) { const n = parseFloat(v); return isNaN(n) ? null : n; };
   W.esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+  // a member's coach is always written in full, "Coach Haslina" (Kimi, 24 Dec). "haslina" gets the word Coach; a short form ("CAA", "Zr", "H.") gives "" so the form asks again.
+  W.coachFull = function (v, team) {
+    const bare = function (x) { return String(x).replace(/^\s*coach\b\s*/i, "").replace(/\s+/g, " ").replace(/[.,]+$/, "").trim(); }, n = bare(v || ""), l = n.replace(/[^\p{L}]/gu, "");
+    const known = (team || []).map(bare).filter(function (x) { return x && x.toLowerCase() === n.toLowerCase(); })[0];
+    if (known) return "Coach " + known;
+    if (l.length < 3 || (l.length === 3 && l === l.toUpperCase()) || (/^[a-z]+$/i.test(l) && !/[aeiouy]/i.test(l)) || /^(tak|tk|not) ?(pasti|sure|tahu|tau)$/i.test(n)) return "";
+    return "Coach " + (n === n.toLowerCase() || n === n.toUpperCase() ? n.toLowerCase().replace(/(^|[\s\-])\p{L}/gu, function (c) { return c.toUpperCase(); }) : n);
+  };
 
   // ---------- API ----------
   W.api = function (body) {
