@@ -171,7 +171,7 @@ window.WDTGroups = function (ctx) {
       if (miss && b.members.length) h += '<div class="card"><h3>' + (miss.length ? t("missH", { n: miss.length, d: rd.day }) : t("allIn")) + "</h3>" + miss.map(function (m) { return '<div class="row-act"><div><b>' + esc(m.name) + "</b></div>" + ctx.waBtn(m, t("mOne", { n: m.short, g: cur.name, d: rd.day, l: base("?k=" + m.key) })) + "</div>"; }).join("") + "</div>";
       const pos = {}; b.boards.w.forEach(function (x) { pos[x.key] = x.pos; });
       const rows = b.members.slice().sort(function (x, y) { return (pos[x.key] || 999) - (pos[y.key] || 999) || (y.w ? y.w.pct : -99) - (x.w ? x.w.pct : -99); }).map(function (m) {
-        const cell = function (v, u) { return v ? "<b>" + sg(-v.pct, "%") + '</b><div class="mut">' + v.from + " → " + v.to + "</div>" + sg(v.diff, u) : "–"; };
+        const cell = function (v, u) { return v ? '<b style="font-size:17px;white-space:nowrap">' + sg(v.diff, u) + "</b><div>" + v.from + " → " + v.to + "</div>" + sg(-v.pct, "%") : "–"; };
         const flag = m.fast ? t("fast") : m.why ? t(m.why) : "";
         return '<tr><td class="disp" style="color:var(--yel)">' + (pos[m.key] || "") + '</td><td><a href="#" data-c="' + esc(m.key) + '">' + esc(m.name) + "</a>" + (flag ? '<div style="color:' + (m.fast ? "#ff8a8a" : "var(--mut)") + '">' + flag + "</div>" : "") + "</td><td>" + (m.w ? cell(m.w, " kg") : m.last ? m.last.weight + " kg" : "–") + "</td><td>" + underSel(m) + "</td><td>" + cell(m.s, " cm") + "</td><td>" + m.count + "/" + s.rounds.length + '</td><td><button class="pill" type="button" data-rm="' + esc(m.key) + '">' + t("remove") + "</button></td></tr>";
       }).join("");
@@ -234,13 +234,14 @@ window.WDTGroups = function (ctx) {
       ctx.roundRect(g, X, y, w, rh, 16); g.fillStyle = medal ? window.WDTVideo.metal(g, p, X, y, w, rh) : "#241315"; g.fill();
       if (medal) {
         const z = one ? 1 : .72; g.textAlign = "center"; g.fillStyle = dk; g.font = an(118 * z); g.fillText(p, 126, my + 48 * z);
-        g.textAlign = "left"; g.font = an(62 * z); g.fillText(cut(name, 520), 206, my + (kg ? 6 : 24) * z); if (kg) { g.font = mn(one ? 27 : 23, 700); g.fillText(sub, 206, my + (one ? 46 : 36)); }
-        g.textAlign = "right"; g.font = an(66 * z); g.fillText(pct, 990, my + (kg ? 8 : 24) * z); if (kg) { g.font = mn(one ? 27 : 23, 700); g.fillText(dif, 990, my + (one ? 46 : 36)); }
+        g.textAlign = "left"; g.font = an(62 * z); g.fillText(cut(name, 480), 206, my + (kg ? 4 : 24) * z); if (kg) { g.font = mn(one ? 34 : 29, 700); g.fillText(sub, 206, my + (one ? 50 : 38)); }
+        g.textAlign = "right"; g.font = an((kg ? 74 : 66) * z); g.fillText(kg ? dif : pct, 990, my + (kg ? 8 : 24) * z); if (kg) { g.font = mn(one ? 37 : 31, 800); g.fillText(pct, 990, my + (one ? 53 : 39)); }
       } else {
         g.save(); g.clip(); g.fillStyle = "#ED1C24"; g.beginPath(); g.moveTo(60, y); g.lineTo(182, y); g.lineTo(158, y + rh); g.lineTo(60, y + rh); g.fill(); g.restore();
         g.textAlign = "center"; g.fillStyle = "#fff"; g.font = an(44); g.fillText(p, 113, my + 17); g.textAlign = "left"; g.font = bc(42); g.fillText(cut(name, 290), 206, my + 14);
-        if (kg) { g.fillStyle = "#a8a8a8"; g.font = mn(23, 600); if (imgK === "w") g.fillText(sub, 520, my + 11); g.textAlign = "right"; g.fillStyle = "#ff9ea1"; g.fillText(dif, 852, my + 11); }
-        g.textAlign = "right"; g.fillStyle = "#fff"; g.font = bc(46); g.fillText(pct, 992, my + 16);
+        if (kg && imgK === "w") { g.fillStyle = "#d6d6d6"; g.font = mn(26, 600); g.fillText(sub, 498, my + 11); }
+        g.textAlign = "right"; if (kg) { g.fillStyle = "#fff"; g.font = bc(58); g.fillText(dif, 884, my + 20); }
+        g.fillStyle = kg ? "#ffc9cb" : "#fff"; g.font = bc(kg ? 40 : 46); g.fillText(pct, 996, my + (kg ? 14 : 16));
       }
       y += rh + (medal ? 10 : 7);
     });

@@ -129,6 +129,16 @@ window.WDTVideo = (function () {
     const amount = function (v) { return "−" + v.toFixed(1); };
     const lost = function (r) { return r.diff == null ? "" : amount(Math.abs(r.diff)) + unit; };
 
+    // kg (or cm) and % next to a name, with the kg big enough for older eyes. Tall row: kg above %. Low row: side by side, same size.
+    // v = how far the numbers have counted (0..1). Returns nothing; nameMax says how wide the name may be
+    const TALL = 130, nameMax = function (r, h, max) { return r.diff != null && h < TALL ? Math.min(max, 360) : max; };
+    const results = function (r, v, x, mid, h, fill, rgb) {
+      const pc = amount(r.pct * v) + "%"; if (r.diff == null) { const z = Math.min(140, h * .66); text(g, pc, x, mid + z * .35, bc, z, fill(z, mid + z * .35), "right", rgb); return; }
+      const kg = amount(Math.abs(r.diff) * v) + unit;
+      if (h >= TALL) { const z = Math.min(118, h * .6), z2 = z * .64, gap = z * .25, y1 = mid + (z * .7 - z2 * .7 - gap) / 2, y2 = y1 + gap + z2 * .7; text(g, kg, x, y1, bc, z, "#fff", "right", rgb); text(g, pc, x, y2, bc, z2, fill(z2, y2), "right"); return; }
+      const z = Math.min(74, h * .66), y = mid + z * .35; g.font = bc(z); const w = wide(g, amount(r.pct) + "%", track(z)); text(g, pc, x, y, bc, z, fill(z, y), "right"); text(g, kg, x - w - 26, y, bc, z, "#fff", "right", rgb);
+    };
+
     // ---------- the arena ----------
     // lights never flash more than 3 times a second, so the video is safe for people who react to flashing
     const kick = function (u) { return Math.exp(-((u / BEAT) % 1) * 4.2); };   // 1 on the beat, then it fades
@@ -275,15 +285,14 @@ window.WDTVideo = (function () {
           edge(c, cw, rh, 22, rgb, hard); const X = PAD, Y = PAD;
           c.save(); box(c, X, Y, cw, rh, 22); c.clip(); c.beginPath(); c.moveTo(X, Y); c.lineTo(X + 178, Y); c.lineTo(X + 138, Y + rh); c.lineTo(X, Y + rh); c.closePath(); const l = c.createLinearGradient(0, Y, 0, Y + rh); l.addColorStop(0, "#ff4850"); l.addColorStop(.5, "#e0131c"); l.addColorStop(1, "#8c0a11"); c.fillStyle = l; c.fill(); c.restore();
           const zn = Math.min(112, rh * .7); text(c, String(r.pos), X + 76, Y + rh / 2 + zn * .35, bc, zn, "#fff");
-          const nm = r.name, z = fit(c, nm, mo, Math.min(62, rh * .36), 450, 32), has = r.group && rh > 84; c.font = mo(z); text(c, cut(c, nm, 450, track(z)), X + 204, Y + rh / 2 + (has ? -2 : z * .35), mo, z, "#fff", "left"); if (has) { c.font = mo(27); text(c, cut(c, r.group, 450, track(27)), X + 204, Y + rh / 2 + 38, mo, 27, "rgba(255,255,255,.72)", "left"); }
+          const nm = r.name, nw = nameMax(r, rh, 450), z = fit(c, nm, mo, Math.min(62, rh * .36), nw, 32), has = r.group && rh > 84; c.font = mo(z); text(c, cut(c, nm, nw, track(z)), X + 204, Y + rh / 2 + (has ? -2 : z * .35), mo, z, "#fff", "left"); if (has) { c.font = mo(27); text(c, cut(c, r.group, nw, track(27)), X + 204, Y + rh / 2 + 38, mo, 27, "rgba(255,255,255,.72)", "left"); }
         });
         const put = function (dx, a, k2) { g.save(); g.globalAlpha = a; g.translate(W / 2 + dx, mid); g.scale(k2, k2); g.translate(-W / 2, -mid); return dx; };
         const dx = dir * 420 * (1 - e);
         if (q < .16) for (let j = 2; j > 0; j--) { const e2 = spring(q - j * .016); if (e2 <= 0) continue; put(dir * 420 * (1 - e2), base * .22 / j, 1.42 - .42 * e2); g.drawImage(card, x - PAD, y - PAD); g.restore(); }   // a trail while it is fast
         put(dx, base, sc); pane(x, y, cw, rh, 22, "rgba(38,4,8,.52)"); if (hot > .02) { g.globalAlpha = hot * .5; box(g, x, y, cw, rh, 22); g.fillStyle = "#ff2b33"; g.fill(); g.globalAlpha = base; } g.drawImage(card, x - PAD, y - PAD);
         if (hot > .02) { g.globalCompositeOperation = "lighter"; g.globalAlpha = hot; g.drawImage(card, x - PAD, y - PAD); g.globalCompositeOperation = "source-over"; g.globalAlpha = 1; }
-        const c2 = roll(hu / .55), v = hu <= 0 ? 0 : r.pct * c2, kg = lost(r), zb = Math.min(112, rh * .62);
-        g.globalAlpha = hu > 0 ? 1 : .34; text(g, hu > 0 ? amount(v) + "%" : "–", x + cw - 34, mid + (kg ? zb * .16 : zb * .35), bc, zb, "#fff", "right", hu > 0 ? rgb : ""); if (kg && hu > 0) { g.globalAlpha = clamp(hu / .2); text(g, amount(Math.abs(r.diff) * c2) + unit, x + cw - 36, mid + zb * .16 + Math.min(44, rh * .28), bc, Math.min(42, rh * .27), "#ffb3b5", "right"); }
+        if (hu > 0) results(r, roll(hu / .55), x + cw - 34, mid, rh, function () { return "#ffc9cb"; }, rgb); else { g.globalAlpha = .34; text(g, "–", x + cw - 34, mid + 34, bc, 100, "#fff", "right"); }
         g.globalAlpha = 1; sweep(x, y, cw, rh, 22, hu / .55, .55); if (u > last + 1) sweep(x, y, cw, rh, 22, ((u - last - 1) * U - i * .05) / .7, .32); g.restore();
       }
       g.globalAlpha = 1;
@@ -312,15 +321,15 @@ window.WDTVideo = (function () {
         }), 60 - PAD, py - PAD);
         const c2 = roll((sec - .6) / 1);
         if (single) {
-          const r = m[0], kg = lost(r), v = amount(r.pct * c2) + "%", z = 250; if (sec > .55) {
-            const pop = 1 + .07 * Math.exp(-Math.max(0, sec - 1.2) * 9) * (sec > 1.2 ? 1 : 0); g.font = bc(z); const wa = wide(g, amount(r.pct) + "%", track(z)); g.font = bc(108); const wb = kg ? wide(g, kg, track(108)) + 74 : 0, sc = Math.min(1, 880 / (wa + wb)), x0 = W / 2 - (wa + wb) * sc / 2;
-            g.save(); g.translate(x0, py + ph - 62); g.scale(sc * pop, sc * pop); text(g, v, 0, 0, bc, z, shine(g, tier, -z * .72, z * .74, BRIGHT), "left", rgb); if (kg) { g.fillStyle = "rgba(255,255,255,.35)"; g.fillRect(wa + 34, -z * .66, 4, z * .62); text(g, amount(Math.abs(r.diff) * c2) + unit, wa + 72, -44, bc, 108, "#fff", "left"); } g.restore();
+          const r = m[0], kg = r.diff == null ? "" : amount(Math.abs(r.diff) * c2) + unit, v = amount(r.pct * c2) + "%", z = kg ? 190 : 250; if (sec > .55) {   // kg and % the same size
+            const pop = 1 + .07 * Math.exp(-Math.max(0, sec - 1.2) * 9) * (sec > 1.2 ? 1 : 0); g.font = bc(z); const wb = kg ? wide(g, lost(r), track(z)) + 72 : 0, wa = wide(g, amount(r.pct) + "%", track(z)), sc = Math.min(1, 890 / (wa + wb));
+            g.save(); g.translate(W / 2, py + ph - 72); g.scale(sc * pop, sc * pop); g.translate(-(wa + wb) / 2, 0); if (kg) { text(g, kg, 0, 0, bc, z, "#fff", "left", rgb); g.fillStyle = "rgba(255,255,255,.4)"; g.fillRect(wb - 38, -z * .72, 5, z * .74); } text(g, v, wb, 0, bc, z, shine(g, tier, -z * .72, z * .74, BRIGHT), "left", rgb); g.restore();
           }
         } else {   // a shared place: everyone gets a line
           const show = m.slice(0, 6), h = Math.min(215, (ph - 110) / show.length); show.forEach(function (r, i) {
             const y = py + 78 + (ph - 100 - show.length * h) / 2 + i * h, qq = spring(q - .1 - i * STAG), a = clamp((q - .1 - i * STAG) / .08); if (a <= 0) return; g.save(); g.globalAlpha = a; g.translate((1 - qq) * 260, 0);
-            const l = h > 120 ? lines(g, r.name, mo, 66, 500) : { l: [r.name], s: fit(g, r.name, mo, Math.min(58, h * .42), 500, 28) }, y0 = y + h / 2 + l.s * .35 - (l.l.length - 1) * l.s * .55 - (r.group ? 18 : 0); l.l.forEach(function (x, j) { text(g, x, 104, y0 + j * l.s * 1.1, mo, l.s, "#fff", "left"); }); if (r.group) text(g, r.group, 104, y0 + (l.l.length - 1) * l.s * 1.1 + 40, mo, 28, "rgba(255,255,255,.72)", "left");
-            const zb = Math.min(150, h * .78); g.font = bc(zb); text(g, amount(r.pct * c2) + "%", 976, y + h / 2 + zb * .2, bc, zb, shine(g, tier, y + h / 2 - zb * .52, zb * .74, BRIGHT), "right", rgb); if (r.diff != null) text(g, amount(Math.abs(r.diff) * c2) + unit, 976, y + h / 2 + zb * .2 + Math.min(40, h * .28), bc, Math.min(40, h * .3), "#fff", "right"); g.restore();
+            const l = h >= TALL ? lines(g, r.name, mo, 66, 500) : { l: [r.name], s: fit(g, r.name, mo, Math.min(58, h * .42), nameMax(r, h, 500), 28) }, y0 = y + h / 2 + l.s * .35 - (l.l.length - 1) * l.s * .55 - (r.group ? 18 : 0); l.l.forEach(function (x, j) { text(g, x, 104, y0 + j * l.s * 1.1, mo, l.s, "#fff", "left"); }); if (r.group) text(g, r.group, 104, y0 + (l.l.length - 1) * l.s * 1.1 + 40, mo, 28, "rgba(255,255,255,.72)", "left");
+            results(r, c2, 976, y + h / 2, h, function (z, b) { return shine(g, tier, b - z * .72, z * .74, BRIGHT); }, rgb); g.restore();
           }); if (n > 6) text(g, t.more.replace("{n}", n - 6), W / 2, py + ph - 20, mo, 26, "rgba(255,255,255,.75)");
         }
         sweep(60, py, pw, ph, 34, (sec - .5) / .8, .28); g.restore(); g.globalAlpha = 1;
@@ -368,16 +377,16 @@ window.WDTVideo = (function () {
         const sec = u * U, b = u < 2 ? kick(u) : Math.exp(-(u - 2) * 1.6); shake(sec - 2 * U, 12); arena("red", time, u, b); frost(); logo(W / 2, 300, 430, 1.9 - .9 * spring(sec + LAND));
         const h = up(t.end), z = fit(g, h, bc, 210, 960); const e = spring(sec - .15); g.save(); g.translate(W / 2, 630); g.scale(1.5 - .5 * e, 1.5 - .5 * e); g.globalAlpha = clamp((sec - .15) / .08); text(g, h, 0, 0, bc, z, "#fff", "center", "255,40,48"); g.font = bc(58); text(g, cut(g, title + " · " + up(d.month), 960, track(58)), 0, 76, bc, 58, "#ffc9cb"); g.restore(); g.globalAlpha = 1;
         const by = [2, 1, 3].map(function (p) { return d.rows.filter(function (r) { return r.pos === p; }); }).filter(function (m) { return m.length; }), px = (W - by.length * 327 + 9) / 2;   // the podium
+        burst(sec - 2 * U, W / 2, 900, 120, CONF[1], 12); rain(sec, 60, CONF[1]);   // behind the podium, so nothing covers the numbers
         by.forEach(function (m, i) {
-          const p = m[0].pos, hh = p === 1 ? 560 : p === 2 ? 430 : 330, q = sec - .3 - (p === 1 ? .5 : p === 2 ? .25 : 0) * U, e = spring(q), x = px + i * 327, y = 1640 - hh * e, w = 318; if (q <= 0) return;
-          const c = pic("pod" + p, w, 760, function (c) { box(c, 0, 0, w, 800, 22); c.save(); c.clip(); const l = c.createLinearGradient(0, 0, w, 90); [0, .12, .3, .46, .54, .72, .88, 1].forEach(function (a, j) { l.addColorStop(a, METAL[p][[2, 1, 0, 1, 2, 1, 0, 2][j]]); }); c.fillStyle = l; c.fillRect(0, 0, w, 800); const f = c.createLinearGradient(0, 0, 0, hh); f.addColorStop(0, "rgba(255,255,255,.35)"); f.addColorStop(.08, "rgba(255,255,255,0)"); f.addColorStop(1, "rgba(0,0,0,.42)"); c.fillStyle = f; c.fillRect(0, 0, w, 800); c.fillStyle = "rgba(255,255,255,.75)"; c.fillRect(0, 0, w, 5); c.restore(); text(c, String(p), w / 2 - 6, p === 1 ? 226 : 196, bc, p === 1 ? 270 : 220, "#160b02"); text(c, amount(m[0].pct) + "%", w / 2, p === 1 ? 326 : 280, bc, 92, "#160b02"); });
+          const p = m[0].pos, kg = m.length === 1 && m[0].diff != null, hh = p === 1 ? 580 : p === 2 ? 480 : 400, q = sec - .3 - (p === 1 ? .5 : p === 2 ? .25 : 0) * U, e = spring(q), x = px + i * 327, y = 1640 - hh * e, w = 318; if (q <= 0) return;
+          const c = pic("pod" + p, w, 760, function (c) { box(c, 0, 0, w, 800, 22); c.save(); c.clip(); const l = c.createLinearGradient(0, 0, w, 90); [0, .12, .3, .46, .54, .72, .88, 1].forEach(function (a, j) { l.addColorStop(a, METAL[p][[2, 1, 0, 1, 2, 1, 0, 2][j]]); }); c.fillStyle = l; c.fillRect(0, 0, w, 800); const f = c.createLinearGradient(0, 0, 0, hh); f.addColorStop(0, "rgba(255,255,255,.35)"); f.addColorStop(.08, "rgba(255,255,255,0)"); f.addColorStop(1, "rgba(0,0,0,.42)"); c.fillStyle = f; c.fillRect(0, 0, w, 800); c.fillStyle = "rgba(255,255,255,.75)"; c.fillRect(0, 0, w, 5); c.restore(); text(c, String(p), w / 2 - 6, p === 1 ? 226 : 196, bc, p === 1 ? 270 : 220, "#160b02"); const y1 = p === 1 ? 336 : 292; if (kg) text(c, lost(m[0]), w / 2, y1, bc, fit(c, lost(m[0]), bc, 98, 290), "#160b02"); text(c, amount(m[0].pct) + "%", w / 2, y1 + (kg ? 88 : 0), bc, 98, "#160b02"); });
           g.drawImage(c, 0, 0, w, 1640 - y, x, y, w, 1640 - y); sweep(x, y, w, 1640 - y, 22, (sec - 1.6 - i * .12) / .7, .6);
           const a = clamp((q - .2) / .15); if (a <= 0) return; g.globalAlpha = a; const cx = x + w / 2, ns = m.slice(0, 3); let yy = y - 26;
           if (ns.length === 1) { const wd = m[0].name.split(" "), l = wd.length > 1 && m[0].name.length > 9 ? [wd.slice(0, Math.ceil(wd.length / 2)).join(" "), wd.slice(Math.ceil(wd.length / 2)).join(" ")] : [m[0].name], zz = Math.min.apply(null, l.map(function (n) { return fit(g, n, mo, 50, 300, 24); })); l.reverse().forEach(function (n) { text(g, n, cx, yy, mo, zz, "#fff"); yy -= zz * 1.1; }); }
           else { ns.slice().reverse().forEach(function (r) { const zz = fit(g, r.name, mo, 38, 300, 22); text(g, r.name, cx, yy, mo, zz, "#fff"); yy -= 46; }); }
           if (p === 1) crown(cx + 4, yy - 62, .72 * spring(q - .2), 0); g.globalAlpha = 1;
         });
-        burst(sec - 2 * U, W / 2, 900, 120, CONF[1], 12); rain(sec, 60, CONF[1]);
         g.fillStyle = "#060304"; g.fillRect(-60, 1640, W + 120, 340); g.fillStyle = "#fff"; g.fillRect(-60, 1640, W / 2 + 60, 8); g.fillStyle = RED; g.fillRect(W / 2, 1640, W / 2 + 60, 8); text(g, tag, W / 2, 1756, bc, fit(g, tag, bc, 90, 980), "#fff"); text(g, foot, W / 2, 1822, mo, 32, "rgba(255,255,255,.75)");
       }
     };
