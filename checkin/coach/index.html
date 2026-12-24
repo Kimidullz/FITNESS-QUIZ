@@ -29,6 +29,8 @@
   .back{margin-top:14px}
   .linkbox{background:var(--card2);border:1px dashed #555;border-radius:10px;padding:10px;word-break:break-all;font-size:14px;margin-top:8px}
   #coachF button{flex:0 0 auto;padding:11px 14px}
+  .grid2>*{min-width:0}   /* many coaches: the buttons wrap instead of pushing the page wider than the phone */
+  .grid2 .seg button{min-width:max-content}
   .prep{white-space:pre-wrap;font-size:14px;background:var(--card2);border-radius:10px;padding:12px;margin-top:8px}
 </style>
 <script src="../config.js"></script>
@@ -61,7 +63,7 @@
   <div id="listView" class="hide">
     <div class="bar2">
       <input id="q" data-ph="search">
-      <div class="seg" id="coachF" style="flex:0 0 auto"></div>
+      <div class="seg" id="coachF" style="flex:0 1 auto;min-width:0"></div>
       <button class="pill hide" id="grpBtn" type="button" style="background:var(--yel);border-color:var(--yel);color:#000">Group</button>
       <button class="pill hide" id="teamBtn" type="button" data-t="team"></button>
       <button class="pill" id="addBtn" type="button" data-t="add" style="background:var(--red);border-color:var(--red)"></button>
