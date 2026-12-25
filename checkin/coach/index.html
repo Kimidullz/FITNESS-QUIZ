@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#0b0b0b">
+<meta name="theme-color" content="#0B0B0E">
 <title>Coach · TPFM Weight Loss Leaderboard</title>
 <link rel="icon" href="../icon-192.png">
 <link rel="apple-touch-icon" href="../icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:ital,wght@1,800;1,900&family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:ital,wght@1,800;1,900&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../app.css">
 <style>
   body{padding-bottom:40px}.wrap{max-width:980px}
@@ -36,15 +36,18 @@
 <script src="../config.js"></script>
 <script src="../board.js"></script>
 <script src="../lib.js"></script>
+<script src="../vendor/motion.js"></script>
+<script src="../ui.js"></script>
 <script src="video.js"></script>
 <script src="groups.js"></script>
+<script src="poster.js"></script>
 </head>
 <body>
 <div id="demoBar" class="demo hide"></div>
 <header class="top"><div class="wrap">
   <div class="logo" aria-hidden="true"></div>
   <div class="who"><b id="meName">TPFM Coach</b><small id="meSub" data-t="sub"></small></div>
-  <button class="pill" id="refresh" type="button" title="Refresh">↻</button>
+  <button class="pill" id="refresh" type="button" title="Refresh" aria-label="Refresh"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;margin:auto"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg></button>
   <button class="pill hide" id="outBtn" type="button" data-t="logout"></button>
   <button class="pill" id="langBtn" type="button">EN</button>
 </div></header>
@@ -132,6 +135,9 @@
     </div>
   </div>
 
+  <!-- RESULT POSTER -->
+  <div id="posterView" class="hide"><div id="posterBox"></div></div>
+
   <!-- GROUP CHALLENGE -->
   <div id="grpView" class="hide"><div id="grpBox"></div></div>
 
@@ -182,7 +188,7 @@
       remD: "Hai {n}, ini Coach {c}. Sudah {d} hari saya tidak menerima check-in anda. Sila isi hari ini, 20 saat sahaja:\n{l}",
       remN: "Hai {n}, ini Coach {c}. Saya belum menerima check-in pertama anda. Sila tekan link ini dan isi hari ini, 20 saat sahaja:\n{l}",
       remW: "Hai {n}, ini Coach {c}. Tiba masa untuk check-in mingguan: berat, pinggang dan gambar. Selepas itu kita lihat progress bersama:\n{l}",
-      wkMin: "Minggu ni: {n} daripada {m}", card: "Kad progress", backClient: "‹ Balik ke klien", cardH: "Kad progress mingguan", cardP: "Hantar kat klien dalam WhatsApp. Nak post sebagai testimoni? Minta izin klien dulu.", focus: "Fokus minggu depan (keluar bila belum ada anggaran)", focusDef: "Shake setiap hari, jalan 15 minit lepas makan",
+      wkMin: "Minggu ni: {n} daripada {m}", card: "Kad progress", poster: "Poster result", backClient: "‹ Balik ke klien", cardH: "Kad progress mingguan", cardP: "Hantar kat klien dalam WhatsApp. Nak post sebagai testimoni? Minta izin klien dulu.", focus: "Fokus minggu depan (keluar bila belum ada anggaran)", focusDef: "Shake setiap hari, jalan 15 minit lepas makan",
       share: "Kongsi", download: "Simpan gambar",
       demo: "DEMO: nombor simpan dalam browser ni je. PIN demo: 1234 (Kimi, admin), semua coach 8888. Klien contoh DEMO2026."
     },
@@ -222,7 +228,7 @@
       remD: "Hi {n}, Coach {c} here. I haven't seen your check-in for {d} days. Fill in today's please, it takes 20 seconds:\n{l}",
       remN: "Hi {n}, Coach {c} here. I haven't seen your first check-in yet. Tap this link and fill in today's. 20 seconds:\n{l}",
       remW: "Hi {n}, Coach {c} here. Time for your weekly check-in: weight, waist and a photo. Then we'll look at your progress together:\n{l}",
-      wkMin: "This week: {n} of {m}", card: "Progress card", backClient: "‹ Back to client", cardH: "Weekly progress card", cardP: "Send it to the client on WhatsApp. Want to post it as a testimonial? Ask the client first.", focus: "Next week's focus (shows when there's no estimate yet)", focusDef: "Shake every day, 15-minute walk after meals",
+      wkMin: "This week: {n} of {m}", card: "Progress card", poster: "Result poster", backClient: "‹ Back to client", cardH: "Weekly progress card", cardP: "Send it to the client on WhatsApp. Want to post it as a testimonial? Ask the client first.", focus: "Next week's focus (shows when there's no estimate yet)", focusDef: "Shake every day, 15-minute walk after meals",
       share: "Share", download: "Save image",
       demo: "DEMO: numbers stay in this browser only. Demo PINs: 1234 (Kimi, admin), 8888 (all coaches). Sample client DEMO2026."
     }
@@ -232,7 +238,7 @@
   const $ = function (id) { return document.getElementById(id); };
   let pin = localStorage.getItem(W.K.pin) || "";
   let db = null, coachF = localStorage.getItem("wdtci-coachf") || "", cur = null, editing = null, weekSel = null;
-  const views = ["pinView", "listView", "addView", "detView", "teamView", "cardView", "grpView"];
+  const views = ["pinView", "listView", "addView", "detView", "teamView", "cardView", "grpView", "posterView"];
   function show(v) { views.forEach(function (x) { $(x).classList.toggle("hide", x !== v); }); if (v !== "listView") $("listMsg").textContent = ""; window.scrollTo(0, 0); }
 
   function applyLang() {
@@ -242,7 +248,7 @@
     $("langBtn").textContent = lang === "en" ? "BM" : "EN";
     if (W.DEMO) { $("demoBar").textContent = t("demo"); $("demoBar").classList.remove("hide"); }
     segs();
-    if (db) { renderList(); if (!$("detView").classList.contains("hide")) renderDetail(); if (!$("grpView").classList.contains("hide")) groups.relang(); }
+    if (db) { renderList(); if (!$("detView").classList.contains("hide")) renderDetail(); if (!$("grpView").classList.contains("hide")) groups.relang(); poster.relang(); }
   }
   $("langBtn").onclick = function () { lang = lang === "en" ? "ms" : "en"; localStorage.setItem("wdtci-coach-lang", lang); applyLang(); };
 
@@ -593,7 +599,7 @@
     $("det").innerHTML =
       '<div class="card"><div style="display:flex;justify-content:space-between;gap:10px;align-items:start;flex-wrap:wrap"><div><h2>' + W.esc(c.name) + '</h2><div class="sm mut">' + W.esc(c.coach ? "Coach " + c.coach : groupName(c)) + (c.age ? " · " + W.esc(c.age) + "y" : "") + (c.height ? " · " + W.esc(c.height) + " cm" : "") + (c.start ? " · " + t("startW") + " " + W.esc(W.fmt(c.start, lang)) : "") + (c.end ? " · " + W.esc(t("endsIn", { d: W.fmt(c.end, lang) })) : "") + "</div>" +
       (c.goal ? '<div class="sm" style="margin-top:4px">' + t("goal") + ": " + W.esc(c.goal) + "</div>" : "") + (c.kcal || c.protein ? '<div class="sm mut">' + (c.kcal ? W.esc(c.kcal) + " kcal" : "") + (c.protein ? " · " + W.esc(c.protein) + "g protein" : "") + "</div>" : "") + (c.note ? '<div class="sm mut" style="margin-top:4px">' + t("pnote") + ": " + W.esc(c.note) + "</div>" : "") +
-      '</div><div style="display:flex;gap:8px"><button class="pill" type="button" id="editBtn">' + t("edit") + '</button><button class="pill" type="button" id="linkBtn">' + t("link") + '</button><button class="pill" type="button" id="cardBtn" style="background:var(--yel);color:#000;border-color:var(--yel)">' + t("card") + "</button></div></div>" +
+      '</div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="pill" type="button" id="editBtn">' + t("edit") + '</button><button class="pill" type="button" id="linkBtn">' + t("link") + '</button><button class="pill" type="button" id="cardBtn" style="background:var(--yel);color:#000;border-color:var(--yel)">' + t("card") + '</button><button class="pill" type="button" id="postBtn" style="background:#ED1C24;color:#fff;border-color:#ED1C24">' + t("poster") + "</button></div></div>" +
       '<div id="linkArea" class="hide"></div>' +
       '<div class="tiles"><div class="tile"><b>' + sgn(s.dW) + '</b><small>kg ' + t("wt").toLowerCase() + '</small></div><div class="tile"><b>' + sgn(s.dWa) + '</b><small>cm ' + t("waist").toLowerCase() + '</small></div><div class="tile"><b>' + (g ? g.day : "–") + '</b><small>' + (g ? (g.onTrack ? t("onTrack") : t("offTrack")) : "") + "</small></div></div>" +
       (function () { const a = W.attention(c, s.daily, ws), r = W.renewal(c); return (a ? '<div class="note" style="border-color:#ff8a8a"><b>' + t("attnH") + ":</b> " + W.esc(attnWhy(a)) + "</div>" : "") + (r ? '<div class="note" style="border-color:var(--ok)"><b>' + t("renewH") + ":</b> " + W.esc(renewTxt(r)) + "</div>" : ""); })() +
@@ -651,6 +657,7 @@
     $("editBtn").onclick = function () { openForm(c); };
     if (isAdmin()) wipeCard(c);
     $("cardBtn").onclick = function () { openCard(c); };
+    $("postBtn").onclick = function () { poster.open(c, function () { renderDetail(); show("detView"); }); };
     $("linkBtn").onclick = function () { const a = $("linkArea"); a.classList.toggle("hide"); if (!a.innerHTML) { a.innerHTML = linkBlock(c); bindLink(c); } };
     if (latest) $("noteBtn").onclick = function () {
       const note = $("noteIn").value.trim();
@@ -675,7 +682,7 @@
     const notes = sorted(of(db.weekly, c.key)).filter(function (x) { return x.coachNote; });
     $("cardFocus").value = notes.length ? String(notes[notes.length - 1].coachNote).slice(0, 90) : t("focusDef");
     show("cardView");
-    (document.fonts ? Promise.all([document.fonts.load("italic 80px Anton"), document.fonts.load("700 40px Manrope"), document.fonts.load("800 40px Manrope"), logoReady]) : logoReady).then(drawCard, drawCard);
+    (document.fonts ? Promise.all([document.fonts.load("italic 80px Anton"), document.fonts.load("700 40px Inter"), document.fonts.load("800 40px Inter"), logoReady]) : logoReady).then(drawCard, drawCard);
   }
   $("cardFocus").oninput = function () { drawCard(); };
   $("cardBack").onclick = function () { renderDetail(); show("detView"); };
@@ -689,7 +696,7 @@
     const fwa = gain ? {} : W.forecast(ws, "waist", { cap: 1 });
     const startDate = c.start || first.date || W.iso();
     const weekNo = last.date ? Math.max(1, Math.floor(W.daysBetween(String(startDate).slice(0, 10), last.date) / 7) + 1) : 1;
-    const ANTON = "italic 400 {s}px Anton, Impact, sans-serif", MAN = "{w} {s}px Manrope, Arial, sans-serif";
+    const ANTON = "italic 400 {s}px Anton, Impact, sans-serif", MAN = "{w} {s}px Inter, Arial, sans-serif";
     const font = function (tpl, sz, w) { return tpl.replace("{s}", sz).replace("{w}", w || 700); };
     // background
     g.fillStyle = "#0b0b0b"; g.fillRect(0, 0, 1080, 1350);
@@ -779,7 +786,7 @@
     if (logo.naturalWidth) g.drawImage(logo, 70, y, s, s);
     g.restore();
     g.textAlign = "left"; g.fillStyle = "#fff"; g.font = "italic 400 34px Anton, Impact, sans-serif"; g.fillText("TPFM WEIGHT LOSS LEADERBOARD", 88 + s, y + (tag ? 38 : s / 2 + 14));
-    if (tag) { g.fillStyle = "#9a9a9a"; g.font = "700 24px Manrope, Arial, sans-serif"; g.fillText(tag, 88 + s, y + 74); }
+    if (tag) { g.fillStyle = "#9a9a9a"; g.font = "700 24px Inter, Arial, sans-serif"; g.fillText(tag, 88 + s, y + 74); }
   }
   function roundRect(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
   function fit(g, text, maxW, size, tpl) { let s = size; while (s > 22) { g.font = tpl.replace("{s}", s).replace("{w}", 800); if (g.measureText(text).width <= maxW) break; s -= 2; } return s; }
@@ -801,7 +808,8 @@
     }, "image/png");
   };
 
-  const groups = window.WDTGroups({ $: $, t: t, lang: function () { return lang; }, pin: function () { return pin; }, db: function () { return db; }, show: show, reload: load, waBtn: waBtn, roundRect: roundRect, brand: brand, logoReady: logoReady,
+  const poster = window.WDTPoster({ $: $, t: t, lang: function () { return lang; }, db: function () { return db; }, show: show, roundRect: roundRect });
+  const groups = window.WDTGroups({ poster: function (k, back) { const c = db.clients.filter(function (x) { return x.key === k; })[0]; if (c) poster.open(c, back); }, $: $, t: t, lang: function () { return lang; }, pin: function () { return pin; }, db: function () { return db; }, show: show, reload: load, waBtn: waBtn, roundRect: roundRect, brand: brand, logoReady: logoReady,
     home: function () { renderList(); show("listView"); }, openClient: function (k) { const c = db.clients.filter(function (x) { return x.key === k; })[0]; if (!c) return; cur = c; weekSel = null; renderDetail(); show("detView"); } });
   $("grpBtn").onclick = function () { groups.open(); };
 

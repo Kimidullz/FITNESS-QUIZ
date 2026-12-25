@@ -19,7 +19,15 @@
     return W.parse(s).toLocaleDateString(lang === "en" ? "en-GB" : "ms-MY", { day: "numeric", month: "short" });
   };
   W.month = function (s, lang, len) { return W.parse(String(s).slice(0, 7) + "-01").toLocaleDateString(lang === "en" ? "en-GB" : "ms-MY", { month: len || "long" }); };
-  W.dayFmt = function (s, every, lang) { return "Day " + window.WDTBoard.dayOf(s, every) + " (" + W.month(s, lang, "short") + ")"; };
+  W.dayFmt = function (s, group, lang) { return "Day " + window.WDTBoard.dayOf(s, group) + " (" + W.month(s, lang, "short") + ")"; };
+  // a group's weigh-in days in words: "Day 3, 7, 11 dan 15 (Intake 1) dan Day 18, 22, 26 dan 30 (Intake 2)"
+  W.dayList = function (g, lang) {
+    const and = lang === "en" ? " and " : " dan ", say = function (l) { return "Day " + l.slice(0, -1).join(", ") + and + l[l.length - 1]; }, p = window.WDTBoard.plan(g.days);
+    if (p) return p.map(function (l, i) { return say(l) + (p.length > 1 ? " (Intake " + (i + 1) + ")" : ""); }).join(p.length > 2 ? ", " : and);
+    return say(window.WDTBoard.season({ start: "2027-01-01", every: g.every }, "2027-01-01").rounds.map(function (r) { return r.day; }));
+  };
+  W.monthYear = function (m, lang) { return W.month(m, lang) + " " + String(m).slice(0, 4); };
+  W.period = function (se, lang) { return (se.part ? "Intake " + se.part + ", " : "") + W.monthYear(se.month, lang); };   // "Intake 2, Disember 2026"
   W.num = function (v) { const n = parseFloat(v); return isNaN(n) ? null : n; };
   W.esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
   // a member's coach is always written in full, "Coach Haslina" (Kimi, 24 Dec). "haslina" gets the word Coach; a short form ("CAA", "Zr", "H.") gives "" so the form asks again.
@@ -480,7 +488,7 @@
     dots.forEach(function (p) { s += '<circle cx="' + X(W.parse(p.x).getTime()).toFixed(1) + '" cy="' + Y(p.y).toFixed(1) + '" r="2.4" fill="#6a6a6a"><title>' + W.esc(W.fmt(p.x, o.lang)) + ": " + p.y + (o.unit || "") + "</title></circle>"; });
     const path = pts.map(function (p, i) { return (i ? "L" : "M") + X(xs[i]).toFixed(1) + " " + Y(p.y).toFixed(1); }).join(" ");
     s += '<path d="' + path + '" fill="none" stroke="' + col + '" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
-    pts.forEach(function (p, i) { if ((o.thin || pts.length > 14) && i !== pts.length - 1) return; s += '<circle cx="' + X(xs[i]) + '" cy="' + Y(p.y) + '" r="4" fill="' + (i === pts.length - 1 ? col : "#161616") + '" stroke="' + col + '" stroke-width="2"><title>' + W.esc(W.fmt(p.x, o.lang)) + ": " + p.y + (o.unit || "") + "</title></circle>"; });
+    pts.forEach(function (p, i) { if ((o.thin || pts.length > 14) && i !== pts.length - 1) return; s += '<circle cx="' + X(xs[i]) + '" cy="' + Y(p.y) + '" r="4" fill="' + (i === pts.length - 1 ? col : "#141419") + '" stroke="' + col + '" stroke-width="2"><title>' + W.esc(W.fmt(p.x, o.lang)) + ": " + p.y + (o.unit || "") + "</title></circle>"; });
     if (proj) {
       const px = proj.map(function (p) { return X(W.parse(p.x).getTime()).toFixed(1) + " " + Y(p.y).toFixed(1); });
       s += '<path d="M' + px.join(" L") + '" fill="none" stroke="' + col + '" stroke-width="2" stroke-dasharray="4 5" opacity=".55"/>';
@@ -495,6 +503,46 @@
     }, Y(last.y));
     s += '<text x="' + vx + '" y="' + Math.max(14, vy - 10) + '" class="val" text-anchor="end">' + last.y + (o.unit || "") + "</text>";
     s += '<text x="' + pl + '" y="' + (h - 6) + '" class="ax">' + W.esc(W.fmt(pts[0].x, o.lang)) + '</text><text x="' + (w - pr) + '" y="' + (h - 6) + '" class="ax" text-anchor="end">' + W.esc(W.fmt(proj ? proj[2].x : last.x, o.lang)) + "</text>";
+    return s + "</svg>";
+  };
+  // the weights behind the two Progress cards and the coach's result poster, oldest first.
+  // how: "month" (latest month), "30" (last 30 days) or "all" (whole program, from the starting weight the member typed)
+  W.kg = function (v) { return String(Math.round(v * 100) / 100); };
+  W.recPts = function (client, weekly, how) {
+    const l = weekly.filter(function (w) { return W.num(w.weight) != null; }).sort(function (a, b) { return a.date < b.date ? -1 : 1; }).map(function (w) { return { x: w.date, y: W.num(w.weight) }; });
+    if (!l.length) return l;
+    const z = l[l.length - 1];
+    if (how === "month") return l.filter(function (p) { return p.x.slice(0, 7) === z.x.slice(0, 7); });
+    if (how === "30") return l.filter(function (p) { return W.daysBetween(p.x, z.x) <= 30; });
+    let r = l;
+    if (W.num(client.startWeight) > 0) { const d = String(client.startMonth || "") + "-01"; r = [{ x: d.length === 10 && d < l[0].x ? d : W.addDays(l[0].x, -1), y: W.num(client.startWeight), own: true }].concat(l); }
+    // months or years: one point a month, the last weight of that month
+    if (W.daysBetween(r[0].x, z.x) > 75) r = r.filter(function (p, i) { return !i || i === r.length - 1 || r[i + 1].x.slice(0, 7) !== p.x.slice(0, 7); });
+    return r;
+  };
+  // which points get their number written next to them: the first, the last, and any in between with room
+  W.recLabels = function (xs, room) {
+    const n = xs.length - 1, r = [0]; for (let i = 1; i < n; i++) if (xs[i] - xs[r[r.length - 1]] >= room && xs[n] - xs[i] >= room) r.push(i);
+    if (n) r.push(n); return r;
+  };
+  // highest point of the line from x to its end
+  W.recTop = function (X, Y, x) {
+    let m = Y[Y.length - 1]; for (let i = X.length - 1; i > 0; i--) { if (X[i] < x) break; m = Math.min(m, X[i - 1] >= x ? Y[i - 1] : Y[i] + (Y[i - 1] - Y[i]) * (X[i] - x) / (X[i] - X[i - 1])); } return m;
+  };
+  W.GAP = 45;   // longer than this without a weigh-in: dashed line
+  W.recChart = function (pts, o) {
+    if (pts.length < 2) return "";
+    const w = 340, h = 190, pl = 24, pr = 24, pt = 34, pb = 34, T = function (p) { return W.parse(p.x).getTime(); }, t0 = T(pts[0]), t1 = T(pts[pts.length - 1]), long = W.daysBetween(pts[0].x, pts[pts.length - 1].x) > 75, n = pts.length - 1;
+    const ys = pts.map(function (p) { return p.y; }), hi = Math.max.apply(null, ys), lo = Math.min.apply(null, ys), span = Math.max(hi - lo, 1);
+    const X = pts.map(function (p) { return pl + (T(p) - t0) / (t1 - t0 || 1) * (w - pl - pr); }), Y = pts.map(function (p) { return pt + (hi - p.y) / span * (h - pt - pb); }), f = function (v) { return v.toFixed(1); };
+    const name = function (p) { return p.own || long ? W.month(p.x, o.lang, "short") + " " + p.x.slice(0, 4) : W.fmt(p.x, o.lang); };
+    let s = '<svg viewBox="0 0 ' + w + " " + h + '" class="chart recC" role="img" aria-label="' + W.esc(o.label + ": " + pts.map(function (p) { return name(p) + " " + W.kg(p.y) + " kg"; }).join(", ")) + '">';
+    s += '<path d="M' + X.map(function (x, i) { return f(x) + " " + f(Y[i]); }).join("L") + "L" + f(X[n]) + " " + (h - pb + 8) + "L" + f(X[0]) + " " + (h - pb + 8) + 'Z" fill="#FF5A60" opacity=".12"/><line x1="' + pl + '" x2="' + (w - pr) + '" y1="' + (h - pb + 8) + '" y2="' + (h - pb + 8) + '" class="grid"/>';
+    for (let i = 1; i <= n; i++) s += '<line x1="' + f(X[i - 1]) + '" y1="' + f(Y[i - 1]) + '" x2="' + f(X[i]) + '" y2="' + f(Y[i]) + '" stroke="#FF5A60" stroke-width="3" stroke-linecap="round"' + (W.daysBetween(pts[i - 1].x, pts[i].x) > W.GAP ? ' stroke-dasharray="2 7"' : "") + "/>";
+    X.forEach(function (x, i) { s += '<circle cx="' + f(x) + '" cy="' + f(Y[i]) + '" r="' + (i === n ? 6 : 4.5) + '" fill="' + (i === n ? "#FF5A60" : "#141419") + '" stroke="' + (i === n ? "#141419" : "#FF5A60") + '" stroke-width="2"/>'; });
+    const top = W.recTop(X, Y, w - 6 - W.kg(pts[n].y).length * 10.5);   // the newest number sits above the part of the line it would cover
+    W.recLabels(X, 44).forEach(function (i) { const e = !i || i === n, steep = !e && W.recTop(X.slice(0, i + 1), Y.slice(0, i + 1), X[i] - 16) < Y[i] - 9; s += '<text x="' + f(e ? (i ? w - 6 : 6) : steep ? X[i] - 4 : X[i]) + '" y="' + f((i === n ? top : Y[i]) - 13) + '" class="rv' + (e ? " e" : "") + '" text-anchor="' + (e ? (i ? "end" : "start") : steep ? "start" : "middle") + '">' + W.kg(pts[i].y) + "</text>"; });
+    s += '<text x="6" y="' + (h - 6) + '" class="rx">' + W.esc(name(pts[0])) + '</text><text x="' + (w - 6) + '" y="' + (h - 6) + '" class="rx" text-anchor="end">' + W.esc(name(pts[n])) + "</text>";
     return s + "</svg>";
   };
   // small weight line for the Home card
@@ -546,15 +594,16 @@
   W.ranks = function (rows, extra) {
     let last = "";
     const pair = rows.filter(function (x) { return x.pos === 2 || x.pos === 3; }).length === 2;   // No. 2 and 3 stand side by side
+    const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="→"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>';   // Lucide arrow-right
     const li = function (x, i) {
       const k = W.tier(x.pos), head = k !== last && k === "t10" ? '<li class="tier t10"><b>Top 10</b></li>' : ""; last = k;
-      return head + '<li class="rk ' + k + (x.me ? " me" : "") + (pair && (k === "g2" || k === "g3") ? " half" : "") + (x.name.length > 14 ? " long" : "") + '" style="--i:' + i + '"><b class="pos">' + x.pos + '</b><div class="nm"><b>' + W.esc(x.name) + (x.tag ? ' <span class="tagme">' + W.esc(x.tag) + "</span>" : "") + "</b>" + (x.lines || []).map(function (l) { return "<small>" + W.esc(l) + "</small>"; }).join("") + '</div><div class="pc">' + (x.small ? "<b>" + W.esc(x.small) + "</b><small>−" + x.pct.toFixed(1) + "%</small>" : "<b>−" + x.pct.toFixed(1) + "%</b>") + "</div></li>";   // kg first and big: older members read it most easily
+      return head + '<li class="rk ' + k + (x.me ? " me" : "") + (pair && (k === "g2" || k === "g3") ? " half" : "") + (x.name.length > 14 ? " long" : "") + '" style="--i:' + i + '"><b class="pos">' + x.pos + '</b><div class="nm"><b>' + W.esc(x.name) + (x.tag ? ' <span class="tagme">' + W.esc(x.tag) + "</span>" : "") + "</b>" + (x.lines || []).map(function (l) { return "<small>" + W.esc(l).replace(" → ", arrow) + "</small>"; }).join("") + '</div><div class="pc">' + (x.small ? "<b>" + W.esc(x.small) + "</b><small>−" + x.pct.toFixed(1) + "%</small>" : "<b>−" + x.pct.toFixed(1) + "%</b>") + "</div></li>";   // kg first and big: older members read it most easily
     };
     return '<ol class="rks">' + rows.map(li).join("") + (extra ? '<li class="gapdots" aria-hidden="true">···</li>' + li(extra, rows.length) : "") + "</ol>";
   };
 
   // ---------- demo backend (localStorage) ----------
-  const DK = "wdtci-demo-db13";
+  const DK = "wdtci-demo-db14";
   function db() {
     let d; try { d = JSON.parse(localStorage.getItem(DK)); } catch (e) {}
     if (d && d.seeded && W.daysBetween(d.seeded, W.iso()) > 3) d = null;   // sample dates follow today, so refresh old ones
@@ -600,7 +649,7 @@
   function seedGroup(d) {
     const B = window.WDTBoard; if (!B) return;
     const today = W.iso(), pm = W.parse(today.slice(0, 7) + "-01"); pm.setMonth(pm.getMonth() - 1);
-    d.Groups = [["CONTOH1", "Hybrid Coaching A"], ["CONTOH2", "Hybrid Coaching B"], ["CONTOH3", "Hybrid Coaching D"], ["CONTOH4", "GenZ Coaching"]].map(function (x) { return { code: x[0], name: x[1], coach: "Kimi", start: W.iso(pm), every: 5, show: "kg", active: "yes", created: W.iso(pm) }; });
+    d.Groups = [["CONTOH1", "Hybrid Coaching A", "3,7,11,15|18,22,26,30"], ["CONTOH2", "Hybrid Coaching B", "3,7,12,17|18,22,27,31"], ["CONTOH3", "Hybrid Coaching D", "2,6,11,15|17,21,26,30"], ["CONTOH4", "GenZ Coaching", ""]].map(function (x) { return { code: x[0], name: x[1], coach: "Kimi", start: W.iso(pm), every: 5, days: x[2], show: "kg", active: "yes", created: W.iso(pm) }; });
     d.Coaches.push({ name: "Semua coach", pin: "8888", role: "coach", active: "yes" });
     // name, sex, height, start weight, [waist, hip, chest, arm, thigh], % weight a month, % size a month, rounds skipped
     const P = [["Linda Wong", "f", 160, 71.4, [89, 103, 95, 31, 59], 2.6, 2.2, []], ["Siti Aminah Yusof", "f", 156, 78.2, [96, 108, 101, 33, 62], 3.4, 2.4, []], ["Mohd Faizal Rahman", "m", 172, 94.6, [104, 107, 110, 36, 61], 3.9, 3.1, []],
@@ -611,12 +660,13 @@
       ["Ken Tan", "m", 176, 93.4, [100, 106, 109, 36, 61], 2.2, 1.6, [], 2], ["Fatin Nabila", "f", 158, 70.2, [87, 102, 94, 31, 58], 2.8, 2.6, [], 2], ["Zulaikha Omar", "f", 153, 67.5, [86, 100, 92, 30, 57], 1.5, 1.4, [], 2], ["Rizal Mansor", "m", 170, 90.8, [102, 105, 108, 36, 59], 1.9, 1.5, [3], 2],
       ["Irfan Danish", "m", 174, 82.6, [91, 99, 102, 33, 56], 2.9, 2.3, [], 3], ["Alya Sofea", "f", 161, 66.4, [80, 98, 90, 29, 55], 1.8, 1.9, [], 3], ["Jia Hui", "f", 163, 67.9, [81, 99, 91, 29, 56], 2.3, 1.7, [], 3], ["Haziq Iman", "m", 172, 88.5, [96, 104, 106, 35, 59], 3.2, 2.4, [], 3], ["Danial Rayyan", "m", 169, 79.8, [90, 98, 101, 33, 55], 1.2, 1.0, [], 3]];
     const g = d.Groups[0], months = [g.start.slice(0, 7), today.slice(0, 7)], r1 = function (v) { return Math.round(v * 10) / 10; };
+    const OLD = { 0: { startWeight: 82.6, startMonth: String(+today.slice(0, 4) - 1) + "-02" }, 2: { startWeight: 108.4, startMonth: String(+today.slice(0, 4) - 1) + "-09" } };   // two who have been here long before the app
     P.forEach(function (p, i) {
       const key = i ? "GRUP" + (2340 + i) : "LINDA234";
-      d.Clients.push({ key: key, name: p[0], coach: "", phone: "6012000" + (1000 + i), sex: p[1], height: p[2], group: d.Groups[p[8] || 0].code, under: ["Kimi", "Zara", "Mel"][i % 3], active: "yes", created: g.start });
+      d.Clients.push(Object.assign({ key: key, name: p[0], coach: "", phone: "6012000" + (1000 + i), sex: p[1], height: p[2], group: d.Groups[p[8] || 0].code, under: ["Kimi", "Zara", "Mel"][i % 3], active: "yes", created: g.start }, OLD[i] || {}));
       let w = p[3], z = 1;
       months.forEach(function (m, mi) {
-        const se = B.season(g, today, m), n = se.rounds.length;
+        const se = B.season(d.Groups[p[8] || 0], today, m), n = se.rounds.length;
         se.rounds.forEach(function (rd, ri) {
           const day = W.addDays(rd.from, i % 3 === 0 ? 1 : 0), date = day > rd.to ? rd.to : day, cur = mi === 1 && ri === se.cur;
           if (date > today || p[7].indexOf(ri) >= 0 || (cur && (i === 0 || i === 7 || i === 10))) return;   // Linda (your sample phone) still has to fill in this round
@@ -631,9 +681,9 @@
     const a = d.Clients.filter(function (c) { return c.key === "DEMO2026"; })[0]; if (a) a.group = g.code;
   }
   function demoGroup(d, code) { return (d.Groups || []).filter(function (g) { return g.code === String(code || "").toUpperCase().trim(); })[0] || null; }
-  function demoFull(d, g, month) { return window.WDTBoard.compute({ group: g, today: W.iso(), month: month, clients: d.Clients, weekly: d.Weekly }); }
+  function demoFull(d, g, month, whole) { return window.WDTBoard.compute({ group: g, today: W.iso(), month: month, whole: whole, clients: d.Clients, weekly: d.Weekly }); }
   function demoBoard(d, c, month) { const g = c.group ? demoGroup(d, c.group) : null; if (!g || g.active === "no") return null; const v = window.WDTBoard.view(demoFull(d, g, month), c.key); v.many = d.Groups.length > 1; return v; }
-  function demoAll(d, month) { return window.WDTBoard.all((d.Groups || []).filter(function (g) { return g.active !== "no"; }).map(function (g) { return demoFull(d, g, month); })); }
+  function demoAll(d, month) { return window.WDTBoard.all((d.Groups || []).filter(function (g) { return g.active !== "no"; }).map(function (g) { return demoFull(d, g, month, true); })); }
   function demoRound(d, key, raw) {
     const row = { date: raw.date, weight: raw.weight }; window.WDTBoard.PARTS.forEach(function (k) { row[k] = raw[k]; });
     if (!d.Weekly.some(function (x) { return x.key === key && x.date === raw.date; })) row.aiDraft = "-";
@@ -648,6 +698,7 @@
       const x = r.data || {}, ph = function (v) { v = String(v || "").replace(/\D/g, ""); return v.charAt(0) === "0" ? "6" + v : v; };
       if (d.Clients.some(function (y) { return y.phone && ph(y.phone) === ph(x.phone); })) return { ok: false, error: "dup" };
       c = { key: demoKey(8), name: x.name, coach: "", sex: x.sex, height: x.height, phone: ph(x.phone), group: g.code, under: x.under || "", active: "yes", created: W.iso() };
+      if (x.start0) { c.startWeight = x.start0.weight; c.startMonth = x.start0.month; }
       d.Clients.push(c);
     }
     if (r.week) demoRound(d, c.key, r.week);
@@ -703,8 +754,9 @@
     if (r.action === "readSteps") return c ? { ok: true, steps: 8432 } : { ok: false, error: "nokey" };   // demo: pretend we read the screenshot
     if (r.action === "groupInfo") { const g = demoGroup(d, r.g); return g && g.active !== "no" ? { ok: true, group: g, coaches: ["Kimi"].concat(d.Coaches.filter(function (x) { return x.active !== "no" && !/^(semua|all)\b/i.test(x.name); }).map(function (x) { return x.name; })), season: window.WDTBoard.season(g, W.iso()) } : { ok: false, error: "nogroup" }; }
     if (r.action === "join") return demoJoin(d, r);
-    if (["me", "daily", "weekly", "board", "wipeAsk"].indexOf(r.action) >= 0) {
+    if (["me", "daily", "weekly", "board", "wipeAsk", "startWeight"].indexOf(r.action) >= 0) {
       if (!c) return { ok: false, error: "nokey" };
+      if (r.action === "startWeight") { c.startWeight = r.data.weight; c.startMonth = r.data.month; save(d); return { ok: true }; }
       if (r.action === "wipeAsk") { c.wipe = r.on ? W.iso() : ""; save(d); return { ok: true, wipe: c.wipe }; }
       if (r.action === "board" && r.all) return { ok: true, all: window.WDTBoard.allView(demoAll(d, r.month), c.key) };
       if (r.action === "board") return { ok: true, board: demoBoard(d, c, r.month) };
