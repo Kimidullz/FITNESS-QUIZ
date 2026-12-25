@@ -185,11 +185,11 @@
     const cur = W.weekAvg(series, m), prev = W.weekAvg(series, W.addDays(m, -7));
     return { cur: cur, prev: prev, delta: cur && prev ? Math.round((cur.avg - prev.avg) * 10) / 10 : null };
   };
-  // weight chart: with enough daily weigh-ins, grey dots = each weigh-in and the red line = 7-day average
+  // weight chart: with enough daily weigh-ins, grey dots = each weigh-in and the line = 7-day average
   W.weightChart = function (daily, weekly, o) {
     const series = W.weights(daily, weekly);
     const wk = weekly.filter(function (x) { return W.num(x.weight) != null; }).sort(function (a, b) { return a.date < b.date ? -1 : 1; }).map(function (x) { return { x: x.date, y: W.num(x.weight) }; });
-    if (series.length >= wk.length + 3) return { trend: true, svg: W.lineChart(W.trend(series), Object.assign({}, o, { dots: series, thin: true })) };
+    if (series.length >= wk.length + 3) return { trend: true, col: W.trendCol(W.trend(series), o && o.gain), svg: W.lineChart(W.trend(series), Object.assign({}, o, { dots: series, thin: true })) };
     return { trend: false, svg: W.lineChart(wk, o) };
   };
   // ---------- body figure: a front-view outline drawn from the client's own tape measurements ----------
@@ -338,7 +338,7 @@
     loadViewer().then(function () {
       if (!box.isConnected) return;
       let over = false;
-      const view = window.WDTBody.mount(box, Object.assign(props(first), { gender: start.sex === "m" ? "male" : "female", baselineCm: cm(start.m), turn: { deg: 40 }, lang: o.lang === "en" ? "en" : "ms", assetBase: VIEWER, height: 400, showLabels: o.labels3d !== false,
+      const view = window.WDTBody.mount(box, Object.assign(props(first), { gender: start.sex === "m" ? "male" : "female", baselineCm: cm(start.m), turn: { deg: 40 }, lang: o.lang === "en" ? "en" : "ms", assetBase: VIEWER, height: 350, showLabels: o.labels3d !== false,
         style: { background: "transparent" },
         onTurn: o.onTurn,
         onState: function (ok) { if (over) return; over = true; if (ok) done({ update: function (cur, jump) { view.update(Object.assign(props(cur), { instant: !!jump })); }, turn: function (deg) { view.update({ turn: { deg: deg } }); }, unmount: view.unmount }); else { setTimeout(view.unmount); done(null); } } }));
@@ -356,7 +356,7 @@
     const n = states.length, start = states[0], end = n - 1, plain = !!start.est.waist;
     const PLAY = '<path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/>', PAUSE = '<rect x="14" y="3" width="5" height="18" rx="1"/><rect x="5" y="3" width="5" height="18" rx="1"/>';   // Lucide play, pause
     const at100 = function (i) { return "left:calc(11px + (100% - 22px) * " + (i / Math.max(1, end)).toFixed(4) + ")"; };
-    const views = [[0, en ? "Front" : "Depan"], [40, "40°"], [90, en ? "Side" : "Sisi"]];
+    const views = [[0, en ? "Front" : "Depan"], [40, en ? "Angled" : "Serong"], [90, en ? "Side" : "Sisi"]];
     el.innerHTML = '<div class="bodywrap"><div class="bodysvg"></div><div class="body3d"></div></div>' +
       '<div class="gseg bview" id="bview">' + views.map(function (v) { return '<button type="button" data-v="' + v[0] + '"' + (v[0] === 40 ? ' class="on"' : "") + ">" + v[1] + "</button>"; }).join("") + "</div>" +
       '<div class="bodycap"></div>' +
@@ -371,7 +371,7 @@
       const cur = W.bodyAt(states, p), wk = Math.round(p), s = states[wk];
       at = p;
       if (view) view.update(cur, jump); else box.innerHTML = W.bodySvg(cur, n > 1 ? start : null, Object.assign({}, o, { big: true }));
-      cap.innerHTML = "<div><b>" + W.esc(W.fmt(s.date, o.lang)) + "</b><small>" + W.esc((o.weekL || "").replace("{n}", wk + 1)) + (plain ? "" : " · " + W.esc(o.waistL || "") + " " + s.m.waist + " cm") + "</small></div>" + (s.weight != null ? "<div><b>" + s.weight + " kg</b>" + (wk && start.weight != null ? diff(start.weight, s.weight, "kg") : "") + "</div>" : "");
+      cap.innerHTML = "<div><b>" + W.esc(W.fmt(s.date, o.lang)) + "</b><small>" + W.esc((o.weekL || "").replace("{n}", wk + 1)) + (plain ? "" : " · " + W.esc(o.waistL || "") + " " + s.m.waist + " cm") + "</small></div>" + (s.weight != null ? "<div><b>" + s.weight + " kg</b>" + (o.fromKg ? diff(o.fromKg, s.weight, "kg") : wk && start.weight != null ? diff(start.weight, s.weight, "kg") : "") + "</div>" : "");
       if (track) { track.style.setProperty("--p", end ? p / end : 1); ticks.forEach(function (x, i) { x.classList.toggle("on", i <= p + .01); }); }
       if (hold) { const s0 = p < .01; if (hold.getAttribute("aria-pressed") !== String(s0) || !hold.lastChild.textContent) { hold.setAttribute("aria-pressed", s0); hold.lastChild.textContent = s0 ? (en ? "Back to Current" : "Kembali ke Sekarang") : (en ? "Hold for Start" : "Tahan untuk lihat Mula"); } }
     };
@@ -501,6 +501,8 @@
   };
 
   // ---------- charts (SVG, no library) ----------
+  // one meaning for each colour, same as the boxes: green = the change we want, light grey = not yet. Red stays for buttons and the brand
+  W.trendCol = function (pts, gain) { const d = pts.length > 1 ? pts[pts.length - 1].y - pts[0].y : 0; return (gain ? d > 0 : d < 0) ? "#22C55E" : "#C9C9D1"; };
   W.lineChart = function (pts, o) {
     o = o || {};
     pts = pts.filter(function (p) { return p.y != null; });
@@ -520,7 +522,7 @@
     if (x0 === x1) { x0 -= 3 * 864e5; x1 += 3 * 864e5; }
     const X = function (t) { return pl + (t - x0) / (x1 - x0) * (w - pl - pr); };
     const Y = function (v) { return pt + (hi - v) / (hi - lo) * (h - pt - pb); };
-    const col = "#FF5A60";   // one data colour everywhere (quiet design): red = your numbers
+    const col = W.trendCol(pts, o.gain);
     let s = '<svg viewBox="0 0 ' + w + " " + h + '" class="chart" role="img" aria-label="' + W.esc(o.label || "") + '">';
     for (let i = 0; i <= 3; i++) {
       const v = lo + (hi - lo) * i / 3, y = Y(v);
@@ -574,14 +576,14 @@
   W.GAP = 45;   // longer than this without a weigh-in: dashed line
   W.recChart = function (pts, o) {
     if (pts.length < 2) return "";
-    const w = 340, h = 190, pl = 24, pr = 24, pt = 34, pb = 34, T = function (p) { return W.parse(p.x).getTime(); }, t0 = T(pts[0]), t1 = T(pts[pts.length - 1]), long = W.daysBetween(pts[0].x, pts[pts.length - 1].x) > 75, n = pts.length - 1;
+    const col = W.trendCol(pts, o.gain), w = 340, h = 190, pl = 24, pr = 24, pt = 34, pb = 34, T = function (p) { return W.parse(p.x).getTime(); }, t0 = T(pts[0]), t1 = T(pts[pts.length - 1]), long = W.daysBetween(pts[0].x, pts[pts.length - 1].x) > 75, n = pts.length - 1;
     const ys = pts.map(function (p) { return p.y; }), hi = Math.max.apply(null, ys), lo = Math.min.apply(null, ys), span = Math.max(hi - lo, 1);
     const X = pts.map(function (p) { return pl + (T(p) - t0) / (t1 - t0 || 1) * (w - pl - pr); }), Y = pts.map(function (p) { return pt + (hi - p.y) / span * (h - pt - pb); }), f = function (v) { return v.toFixed(1); };
     const name = function (p) { return p.own || long ? W.month(p.x, o.lang, "short") + " " + p.x.slice(0, 4) : W.fmt(p.x, o.lang); };
     let s = '<svg viewBox="0 0 ' + w + " " + h + '" class="chart recC" role="img" aria-label="' + W.esc(o.label + ": " + pts.map(function (p) { return name(p) + " " + W.kg(p.y) + " kg"; }).join(", ")) + '">';
-    s += '<path d="M' + X.map(function (x, i) { return f(x) + " " + f(Y[i]); }).join("L") + "L" + f(X[n]) + " " + (h - pb + 8) + "L" + f(X[0]) + " " + (h - pb + 8) + 'Z" fill="#FF5A60" opacity=".12"/><line x1="' + pl + '" x2="' + (w - pr) + '" y1="' + (h - pb + 8) + '" y2="' + (h - pb + 8) + '" class="grid"/>';
-    for (let i = 1; i <= n; i++) s += '<line x1="' + f(X[i - 1]) + '" y1="' + f(Y[i - 1]) + '" x2="' + f(X[i]) + '" y2="' + f(Y[i]) + '" stroke="#FF5A60" stroke-width="3" stroke-linecap="round"' + (W.daysBetween(pts[i - 1].x, pts[i].x) > W.GAP ? ' stroke-dasharray="2 7"' : "") + "/>";
-    X.forEach(function (x, i) { s += '<circle cx="' + f(x) + '" cy="' + f(Y[i]) + '" r="' + (i === n ? 6 : 4.5) + '" fill="' + (i === n ? "#FF5A60" : "#141419") + '" stroke="' + (i === n ? "#141419" : "#FF5A60") + '" stroke-width="2"/>'; });
+    s += '<path d="M' + X.map(function (x, i) { return f(x) + " " + f(Y[i]); }).join("L") + "L" + f(X[n]) + " " + (h - pb + 8) + "L" + f(X[0]) + " " + (h - pb + 8) + 'Z" fill="' + col + '" opacity=".12"/><line x1="' + pl + '" x2="' + (w - pr) + '" y1="' + (h - pb + 8) + '" y2="' + (h - pb + 8) + '" class="grid"/>';
+    for (let i = 1; i <= n; i++) s += '<line x1="' + f(X[i - 1]) + '" y1="' + f(Y[i - 1]) + '" x2="' + f(X[i]) + '" y2="' + f(Y[i]) + '" stroke="' + col + '" stroke-width="3" stroke-linecap="round"' + (W.daysBetween(pts[i - 1].x, pts[i].x) > W.GAP ? ' stroke-dasharray="2 7"' : "") + "/>";
+    X.forEach(function (x, i) { s += '<circle cx="' + f(x) + '" cy="' + f(Y[i]) + '" r="' + (i === n ? 6 : 4.5) + '" fill="' + (i === n ? col : "#141419") + '" stroke="' + (i === n ? "#141419" : col) + '" stroke-width="2"/>'; });
     const top = W.recTop(X, Y, w - 6 - W.kg(pts[n].y).length * 10.5);   // the newest number sits above the part of the line it would cover
     W.recLabels(X, 44).forEach(function (i) { const e = !i || i === n, steep = !e && W.recTop(X.slice(0, i + 1), Y.slice(0, i + 1), X[i] - 16) < Y[i] - 9; s += '<text x="' + f(e ? (i ? w - 6 : 6) : steep ? X[i] - 4 : X[i]) + '" y="' + f((i === n ? top : Y[i]) - 13) + '" class="rv' + (e ? " e" : "") + '" text-anchor="' + (e ? (i ? "end" : "start") : steep ? "start" : "middle") + '">' + W.kg(pts[i].y) + "</text>"; });
     s += '<text x="6" y="' + (h - 6) + '" class="rx">' + W.esc(name(pts[0])) + '</text><text x="' + (w - 6) + '" y="' + (h - 6) + '" class="rx" text-anchor="end">' + W.esc(name(pts[n])) + "</text>";
@@ -608,7 +610,7 @@
       const now = o.hi != null ? i === o.hi : i === bars.length - 1;   // this week / today stands out, the rest recede
       s += '<rect x="' + x + '" y="' + y + '" width="' + bw * 0.64 + '" height="' + Math.max(bh, 1) + '" rx="4" fill="' + (now ? "#FF5A60" : "#4a4a4a") + '"><title>' + W.esc(b.x) + ": " + (b.label != null ? b.label : (o.dp ? v.toFixed(o.dp) : Math.round(v))) + "</title></rect>";
       s += '<text x="' + (x + bw * 0.32) + '" y="' + (y - 4) + '" class="val sm" text-anchor="middle">' + (b.label != null ? b.label : (o.dp ? v.toFixed(o.dp) : Math.round(v))) + "</text>";
-      s += '<text x="' + (x + bw * 0.32) + '" y="' + (h - 7) + '" class="ax" text-anchor="middle">' + W.esc(b.x) + "</text>";
+      if (bars.length < 8 || (bars.length - 1 - i) % 2 === 0) s += '<text x="' + (x + bw * 0.32) + '" y="' + (h - 7) + '" class="ax bx" text-anchor="middle">' + W.esc(b.x) + "</text>";   // 8 weeks: every second date, so they don't run into each other
     });
     return s + "</svg>";
   };

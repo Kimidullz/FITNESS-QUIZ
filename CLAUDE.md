@@ -23,6 +23,11 @@ They live at the top of `checkin/app.css`. Use the variable, never a new hex val
 - Icons are Lucide, as inline SVG. No Unicode triangles, no emoji.
 - Controls: pill switches 36px high (`.gseg`), touch area at least 44px.
 - The Top 3 must show without scrolling on a 390 x 844 phone.
+- Ranking: one switch before the first name (Season or month). The other choices stay folded under "Tukar" / "Change". Kg and % are both shown, because places go by %.
+- Progress: the kg result (this month, since the start) stays at the top of the body card, seen without scrolling.
+- One meaning per colour, in boxes and graphs: green = the change we want, light grey = not yet. Red is for buttons, the brand and "what's gone" on the body, never for a weight line.
+- Small text is at least 13px (tags 12px) and uses `--mut` (`#C4C4CD`), nothing fainter.
+- Numbers on one screen must add up. Season rows get a "between seasons" row when weight changed in between.
 
 ## How it is built
 - Plain HTML, CSS and JavaScript on GitHub Pages. No build step for the app, so React packages can't be loaded into it directly.
@@ -35,6 +40,6 @@ They live at the top of `checkin/app.css`. Use the variable, never a new hex val
 - Every text exists in BM (`ms`) and English (`en`). Members' BM is formal with "anda". Coaches' BM is casual.
 - Group members see Day numbers, never dates.
 - The body follows the tape, drawn **3 times bigger** so older clients see it on a phone (Kimi, 25 Dec 2026). The cm and kg shown are always the real ones, and the card must keep the line that says the picture is enlarged. No measurement = no ring and no change in shape. The figures stay fully clothed.
-- 3D body: slate `#3E3E4A`, what is gone in red `#EF4444` with an amber `#FFC53D` line, 40° to start, never turns by itself. Labels at least 14px.
+- 3D body: slate `#3E3E4A`, what is gone in red `#EF4444` with an amber `#FFC53D` line, 40° to start (the button says "Serong" / "Angled"), never turns by itself. Labels at least 14px.
 - Ranking maths lives in `checkin/board.js` and is copied in `checkin/apps-script.gs`. Look changes never touch them. Check: `node checkin/board.test.js`.
 - This repository is public: made-up names only, no PINs, keys or phone numbers.
