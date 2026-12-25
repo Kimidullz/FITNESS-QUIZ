@@ -46,7 +46,7 @@ textarea{min-height:70px;resize:vertical}
 .tile b{display:block;font:800 27px/1.2 Inter,sans-serif;letter-spacing:-.5px}.tile small{color:#cfcfcf;font-size:13.5px;line-height:1.2;display:block}
 .good{color:var(--ok)}.bad{color:#ff8a8a}
 .chart{width:100%;height:auto;display:block}
-.chart .grid{stroke:#2a2a2a;stroke-width:1}.chart .ax{fill:#c9c9d1;font:500 13px Inter,sans-serif}.chart .val{fill:#fff;font:800 17px Inter,sans-serif}.chart .val.sm{font-size:13px}
+.chart .grid{stroke:#2a2a2a;stroke-width:1}.chart .ax{fill:#c9c9d1;font:500 13px Inter,sans-serif}.chart .bx{font-size:12px}.chart .val{fill:#fff;font:800 17px Inter,sans-serif}.chart .val.sm{font-size:13px}
 .chart .goal{stroke:#777;stroke-dasharray:3 4;stroke-width:1}
 .empty{color:var(--mut);text-align:center;padding:26px 0;font-size:14.5px}
 .bar{height:10px;border-radius:99px;background:#26262e;overflow:hidden;margin:8px 0 4px}.bar i{display:block;height:100%;background:var(--red)}

@@ -610,7 +610,7 @@
       const now = o.hi != null ? i === o.hi : i === bars.length - 1;   // this week / today stands out, the rest recede
       s += '<rect x="' + x + '" y="' + y + '" width="' + bw * 0.64 + '" height="' + Math.max(bh, 1) + '" rx="4" fill="' + (now ? "#FF5A60" : "#4a4a4a") + '"><title>' + W.esc(b.x) + ": " + (b.label != null ? b.label : (o.dp ? v.toFixed(o.dp) : Math.round(v))) + "</title></rect>";
       s += '<text x="' + (x + bw * 0.32) + '" y="' + (y - 4) + '" class="val sm" text-anchor="middle">' + (b.label != null ? b.label : (o.dp ? v.toFixed(o.dp) : Math.round(v))) + "</text>";
-      s += '<text x="' + (x + bw * 0.32) + '" y="' + (h - 7) + '" class="ax" text-anchor="middle">' + W.esc(b.x) + "</text>";
+      if (bars.length < 8 || (bars.length - 1 - i) % 2 === 0) s += '<text x="' + (x + bw * 0.32) + '" y="' + (h - 7) + '" class="ax bx" text-anchor="middle">' + W.esc(b.x) + "</text>";   // 8 weeks: every second date, so they don't run into each other
     });
     return s + "</svg>";
   };
