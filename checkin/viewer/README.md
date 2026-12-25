@@ -12,7 +12,7 @@ Preview: `/checkin/viewer/` (add `?s=m` for the man, `?lang=en` for English). Ex
 | `src/embed.tsx` | Puts it on a plain JavaScript page: `WDTBody.mount(el, props)` gives `update(props)` and `unmount()` |
 | `body-viewer.js`, `draco/` | Built files that the page loads. `npm install && npm run build` makes them again |
 
-True to the tape: a shape key at 1.0 takes exactly 12 / 6 / 18 / 15 / 10 cm off chest / arm / waist / hips / thigh. The numbers live in `FULL_LOSS_CM` (Python) and `DEFAULT_MAX_LOSS` (TypeScript); change both together. A zone with no measurement hides its ring and label; one listed in `estimated` still shapes the body.
+The change is drawn `SHAPE_GAIN` (3) times bigger than the tape so it can be seen on a phone; above that it eases off (`shapeKey()`, copied as `bigger()` in `../lib.js` for the flat drawing). The labels show the real cm. Before that, a shape key at 1.0 takes exactly 12 / 6 / 18 / 15 / 10 cm off chest / arm / waist / hips / thigh. The numbers live in `FULL_LOSS_CM` (Python) and `DEFAULT_MAX_LOSS` (TypeScript); change both together. A zone with no measurement hides its ring and label; one listed in `estimated` still shapes the body.
 
 Used by `W.bodyCard` in `../lib.js` (client Progress page and coach client page). It is the first card in Progress, so it loads when that tab opens: about 0.8 MB the first time, then from the phone's cache (`sw.js`). After a build, raise `body-viewer.js?v=` in `../lib.js`. If the phone can't show 3D, is on data saver or the files don't load, the drawn body stays.
 
