@@ -1,0 +1,39 @@
+# Design and working rules: TPFM Weight Loss Leaderboard (`checkin/`)
+
+These rules are for the check-in app in `checkin/`. Other folders have their own look (`leaderboard-video/` has its own CLAUDE.md).
+
+## Design tokens
+They live at the top of `checkin/app.css`. Use the variable, never a new hex value.
+
+| What | Variable | Value |
+|---|---|---|
+| Canvas | `--bg` | `#0B0B0E` |
+| Card surface | `--card` | `#141419` |
+| Elevated well | `--card2` | `#1A1A22` |
+| Border | `--line` | `1px solid rgba(255,255,255,0.08)` |
+| Pill track | `--track` | `#181820` (on = white pill, dark text) |
+| Brand crimson | `--red` | `#E11D2A` |
+| Progress emerald | `--ok` | `#22C55E` (wells: inner glow `rgba(34,197,94,.08)`, green 1px border) |
+| Champion gold | `--gold` | `#F5B700` (number 1 card `linear-gradient(135deg, #F5B700, #D99B00)`, 3D tape rings, starting size) |
+
+- **Barlow Condensed ExtraBold Italic**: only brand headers (HYBRID COACHING A, RANKING) and hero numbers.
+- **Inter**: everything else (buttons, labels, forms, BM and English copy).
+- Numbers use `tabular-nums`. Kg is the biggest number on a card, because older members read it first.
+- Gold is only for number 1 and the 3D body. Silver and bronze are only for places 2 and 3.
+- Icons are Lucide, as inline SVG. No Unicode triangles, no emoji.
+- Controls: pill switches 36px high (`.gseg`), touch area at least 44px.
+- The Top 3 must show without scrolling on a 390 x 844 phone.
+
+## How it is built
+- Plain HTML, CSS and JavaScript on GitHub Pages. No build step for the app, so React packages can't be loaded into it directly.
+- Movement: `checkin/ui.js` with Motion (`vendor/motion.js`, the plain version of framer-motion). Everything stops with "reduce motion".
+- 3D body: `checkin/viewer/` is React Three Fiber, drei and three. `npm install`, `npm run check` (types), `npm run build`. After a build, raise `body-viewer.js?v=` in `checkin/lib.js`.
+- `W.bodyCard` in `checkin/lib.js` is the body card for members and coaches. Phones without WebGL, or with data saver on, keep the flat drawing.
+- Raise the cache name in `checkin/sw.js` with every release.
+
+## Rules
+- Every text exists in BM (`ms`) and English (`en`). Members' BM is formal with "anda". Coaches' BM is casual.
+- Group members see Day numbers, never dates.
+- The body follows the tape and is never exaggerated. No measurement = no ring and no change in shape. The figures stay fully clothed.
+- Ranking maths lives in `checkin/board.js` and is copied in `checkin/apps-script.gs`. Look changes never touch them. Check: `node checkin/board.test.js`.
+- This repository is public: made-up names only, no PINs, keys or phone numbers.

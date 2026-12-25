@@ -210,6 +210,12 @@
       return { date: w.date, weight: W.num(w.weight), m: m, est: est, sex: sex };
     });
   };
+  // members who weigh in without a tape: the body stands still at a normal size, no rings, and the timeline shows their kg
+  W.bodyPlain = function (weekly, client) {
+    const sex = W.bodySex(client), wa = sex === "m" ? 88 : 78, m = { waist: wa }, est = { waist: true };
+    BODY_K.forEach(function (k) { if (k !== "waist") { m[k] = wa * BODY_R[sex][k]; est[k] = true; } });
+    return weekly.filter(function (w) { return W.num(w.weight) != null; }).sort(function (a, b) { return a.date < b.date ? -1 : 1; }).map(function (w) { return { date: w.date, weight: W.num(w.weight), m: m, est: est, sex: sex }; });
+  };
   W.bodyAt = function (states, p) {
     const i = Math.max(0, Math.min(states.length - 1, Math.floor(p))), j = Math.min(states.length - 1, i + 1), t = p - i;
     const a = states[i], b = states[j], m = {};
@@ -278,10 +284,10 @@
     let svg = '<svg viewBox="0 0 ' + w + " " + h + '" class="bodyfig" role="img" aria-label="' + W.esc(o.label || "") + '">';
     if (start) {
       const gs = W.bodyShape(start.m, start.sex, { H: H, s: s, c: c, top: top });
-      // red band = what's gone: start shape (dashed red edge, band fill) under the current shape
+      // gold band = what's gone: start shape (dashed gold edge, band fill) under the current shape
       // gaining clients: the bigger shape is "now", so the band is what they built
-      svg += o.gain ? bodyDraw(gn, "#7a1a1f", "#f4f4f4", 1.5, "") + bodyDraw(gs, "#222", "#FF5A60", 1.4, "5 4") : bodyDraw(gs, "#7a1a1f", "#FF5A60", 1.4, "5 4") + bodyDraw(gn, "#222", "#f4f4f4", 1.5, "");
-    } else svg += bodyDraw(gn, "#222", "#f4f4f4", 1.5, "");
+      svg += o.gain ? bodyDraw(gn, "#4a3a0a", "#f4f4f4", 1.5, "") + bodyDraw(gs, "#1E1E22", "#F5B700", 1.4, "5 4") : bodyDraw(gs, "#4a3a0a", "#F5B700", 1.4, "5 4") + bodyDraw(gn, "#1E1E22", "#f4f4f4", 1.5, "");
+    } else svg += bodyDraw(gn, "#1E1E22", "#f4f4f4", 1.5, "");
     if (o.labels !== false && start) {
       const nm = o.names || {};
       let lastY = -99;
@@ -305,7 +311,8 @@
       const c = navigator.connection, gl = document.createElement("canvas").getContext("webgl2");
       if (!gl || (c && c.saveData)) return no();
       const x = gl.getExtension("WEBGL_lose_context"); if (x) x.loseContext();
-      const s = document.createElement("script"); s.src = VIEWER + "body-viewer.js"; s.onload = ok;
+      const s = document.createElement("script"); s.src = VIEWER + "body-viewer.js?v=2";   // raise v with every new build: the phone keeps this file
+      s.onload = ok;
       s.onerror = function () { viewerJs = null; s.remove(); no(); };
       document.head.appendChild(s);
     });
@@ -318,51 +325,63 @@
     loadViewer().then(function () {
       if (!box.isConnected) return;
       let over = false;
-      const view = window.WDTBody.mount(box, Object.assign(props(first), { gender: start.sex === "m" ? "male" : "female", baselineCm: cm(start.m), lang: o.lang === "en" ? "en" : "ms", assetBase: VIEWER, height: 400, showLabels: o.labels3d !== false,
+      const view = window.WDTBody.mount(box, Object.assign(props(first), { gender: start.sex === "m" ? "male" : "female", baselineCm: cm(start.m), lang: o.lang === "en" ? "en" : "ms", assetBase: VIEWER, height: 380, showLabels: o.labels3d !== false,
         style: { background: "transparent" },
-        onState: function (ok) { if (over) return; over = true; if (ok) done({ update: function (cur) { view.update(props(cur)); }, unmount: view.unmount }); else { setTimeout(view.unmount); done(null); } } }));
+        onTurn: o.onTurn,
+        onState: function (ok) { if (over) return; over = true; if (ok) done({ update: function (cur) { view.update(props(cur)); }, turn: function (deg) { view.update({ turn: { deg: deg } }); }, unmount: view.unmount }); else { setTimeout(view.unmount); done(null); } } }));
       box._view = view;
     }).catch(function () { done(null); });
   }
-  // interactive card: slider through every weekly check-in, play button, start outline + "lost" band
+  // interactive card: 3D stage, timeline through every check-in with play and pause, starting size as a see-through shell
   W.bodyCard = function (el, states, o) {
     o = o || {};
-    const old = el.querySelector(".body3d");
+    const old = el.querySelector(".body3d"), en = o.lang === "en";
     if (old && old._view) old._view.unmount();
+    if (el._stop) el._stop();
     el.classList.remove("is3d");
     if (!states.length) { el.innerHTML = '<div class="empty">' + W.esc(o.none || "") + "</div>"; return; }
-    const n = states.length, start = states[0];
+    const n = states.length, start = states[0], end = n - 1, plain = !!start.est.waist;
+    const PLAY = '<path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/>', PAUSE = '<rect x="14" y="3" width="5" height="18" rx="1"/><rect x="5" y="3" width="5" height="18" rx="1"/>';   // Lucide play, pause
+    const at100 = function (i) { return "left:calc(11px + (100% - 22px) * " + (i / Math.max(1, end)).toFixed(4) + ")"; };
+    const views = [[0, en ? "Front" : "Depan"], [45, "45°"], [90, en ? "Side" : "Sisi"]];
     el.innerHTML = '<div class="bodywrap"><div class="bodysvg"></div><div class="body3d"></div></div>' +
-      (n > 1 ? '<div class="bodyctl"><button type="button" class="pill bplay" aria-label="' + W.esc(o.play || "Play") + '"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M7 5v14l12-7z" fill="currentColor"/></svg></button><input type="range" class="brange" min="0" max="' + ((n - 1) * 100) + '" value="' + ((n - 1) * 100) + '" aria-label="' + W.esc(o.week || "") + '"></div>' : "") +
-      '<div class="bodycap sm"></div>' +
-      '<div class="key">' + (n > 1 ? '<span class="k2d"><i class="dash"></i>' + W.esc(o.startL || "") + " " + W.esc(W.fmt(start.date, o.lang)) + '</span><span' + (o.gain ? ' class="k2d"' : '') + '><i class="band"></i>' + W.esc(o.lostL || "") + "</span>" : "") + "</div>" +
-      '<p class="sm mut" style="margin:6px 0 0">' + W.esc(n > 1 ? o.note || "" : o.one || "") + '<span class="k3d"> ' + (o.lang === "en" ? "Drag sideways to turn it." : "Seret ke tepi untuk memusingkannya.") + "</span></p>";
-    let view = null, at = n - 1;
-    const box = el.querySelector(".bodysvg"), cap = el.querySelector(".bodycap"), rng = el.querySelector(".brange"), play = el.querySelector(".bplay");
+      '<div class="gseg bview" id="bview">' + views.map(function (v) { return '<button type="button" data-v="' + v[0] + '"' + (v[0] ? "" : ' class="on"') + ">" + v[1] + "</button>"; }).join("") + "</div>" +
+      '<div class="bodycap"></div>' +
+      (n > 1 ? '<div class="bodyctl"><button type="button" class="bplay"></button><div class="btime"><i class="btrack"></i>' + (n <= 20 ? states.map(function (_, i) { return '<i class="btick" style="' + at100(i) + '"></i>'; }).join("") : "") + '<input type="range" class="brange" min="0" max="' + end * 100 + '" value="' + end * 100 + '" aria-label="' + W.esc(o.week || "") + '"></div></div>' +
+        '<div class="bends"><span>' + W.esc(W.fmt(start.date, o.lang)) + "</span><span>" + W.esc(W.fmt(states[end].date, o.lang)) + "</span></div>" : "") +
+      (n > 1 && !plain ? '<div class="key bkey"><span><i class="ghost"></i>' + (en ? "Start" : "Mula") + '</span><span><i class="now"></i>' + (en ? "Current" : "Sekarang") + "</span></div>" : "") +
+      '<p class="sm mut" style="margin:8px 0 0">' + W.esc(plain ? o.plain || "" : n > 1 ? o.note || "" : o.one || "") + '<span class="k3d"> ' + (en ? "Drag sideways to turn it." : "Seret ke tepi untuk memusingkannya.") + "</span></p>";
+    let view = null, at = end, raf = 0;
+    const q = function (s) { return el.querySelector(s); }, box = q(".bodysvg"), cap = q(".bodycap"), rng = q(".brange"), play = q(".bplay"), track = q(".btrack"), ticks = el.querySelectorAll(".btick"), vs = q(".bview");
+    const diff = function (a, b, u) { const d = Math.round((b - a) * 10) / 10; return d ? '<em class="' + ((o.gain ? d > 0 : d < 0) ? "good" : "") + '">' + (d < 0 ? "−" : "+") + Math.abs(d).toFixed(1) + " " + u + "</em>" : ""; };
     const draw = function (p) {
-      const cur = W.bodyAt(states, p);
+      const cur = W.bodyAt(states, p), wk = Math.round(p), s = states[wk];
       at = p;
       if (view) view.update(cur); else box.innerHTML = W.bodySvg(cur, n > 1 ? start : null, o);
-      const wk = Math.round(p);
-      cap.innerHTML = "<b>" + W.esc((o.weekL || "").replace("{n}", wk + 1)) + "</b> · " + W.esc(W.fmt(states[wk].date, o.lang)) + (states[wk].weight != null ? " · " + states[wk].weight + " kg" : "") + " · " + W.esc(o.waistL || "") + " " + states[wk].m.waist + " cm";
+      cap.innerHTML = "<div><b>" + W.esc(W.fmt(s.date, o.lang)) + "</b><small>" + W.esc((o.weekL || "").replace("{n}", wk + 1)) + (plain ? "" : " · " + W.esc(o.waistL || "") + " " + s.m.waist + " cm") + "</small></div>" + (s.weight != null ? "<div><b>" + s.weight + " kg</b>" + (wk && start.weight != null ? diff(start.weight, s.weight, "kg") : "") + "</div>" : "");
+      if (track) { track.style.setProperty("--p", end ? p / end : 1); ticks.forEach(function (x, i) { x.classList.toggle("on", i <= p + .01); }); }
     };
-    let raf = 0;
-    const anim = function () {
-      cancelAnimationFrame(raf);
-      const t0 = performance.now(), dur = Math.min(900 + (n - 1) * 700, 7000);
+    const icon = function (on) { if (!play) return; play.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" stroke="none" aria-hidden="true">' + (on ? PAUSE : PLAY) + "</svg>"; play.setAttribute("aria-label", on ? (en ? "Pause" : "Jeda") : o.play || "Play"); };
+    const stop = el._stop = function () { cancelAnimationFrame(raf); raf = 0; icon(false); };
+    const anim = function () {   // from where the slider is, or from the start when it is at the end
+      stop();
+      const from = at >= end - .01 ? 0 : at, dur = Math.min(900 + end * 600, 8000) * (end - from) / end; let t0 = 0;
+      icon(true);
       const step = function (t) {
-        let k = Math.min(1, (t - t0) / dur); k = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
-        const p = k * (n - 1); rng.value = Math.round(p * 100); draw(p);
-        if (k < 1) raf = requestAnimationFrame(step);
+        if (!el.isConnected) return; t0 = t0 || t;
+        const k = Math.min(1, (t - t0) / dur), p = from + (end - from) * k; rng.value = Math.round(p * 100); draw(p);
+        if (k < 1) raf = requestAnimationFrame(step); else stop();
       };
       raf = requestAnimationFrame(step);
     };
-    draw(n - 1);
+    draw(end); icon(false);
+    const pick = function (deg) { vs.querySelectorAll("button").forEach(function (b) { b.classList.toggle("on", Math.abs(Math.abs(deg) - b.dataset.v) < 20); }); if (window.WDTUI) window.WDTUI.segs(el); };
+    vs.onclick = function (e) { const b = e.target.closest("button"); if (b && view) { view.turn(+b.dataset.v); pick(+b.dataset.v); } };
     const still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const open3d = function () {
-      body3d(el.querySelector(".body3d"), start, W.bodyAt(states, at), Object.assign({}, o, { labels3d: n > 1 }), function (v) {
+      body3d(q(".body3d"), start, W.bodyAt(states, at), Object.assign({}, o, { labels3d: n > 1 && !plain, onTurn: pick }), function (v) {
         if (v) { view = v; el.classList.add("is3d"); draw(at); }
-        if (n > 1 && !still) setTimeout(anim, 250);
+        if (n > 1 && !still && !raf && at >= end - .01) setTimeout(function () { if (!raf && at >= end - .01 && el.isConnected) anim(); }, 250);
       });
     };
     // loaded only when the card is on screen, so nobody downloads 3D they don't look at
@@ -371,8 +390,8 @@
       io.observe(el);
     }
     if (n > 1) {
-      rng.oninput = function () { cancelAnimationFrame(raf); draw(rng.value / 100); };
-      play.onclick = anim;
+      rng.oninput = function () { stop(); draw(rng.value / 100); };
+      play.onclick = function () { if (raf) stop(); else anim(); };
     }
   };
   // photo compare: drag to wipe between two check-in photos, or side by side; pick any two weeks
