@@ -14,7 +14,7 @@ They live at the top of `checkin/app.css`. Use the variable, never a new hex val
 | Pill track | `--track` | `#181820` (on = white pill, dark text) |
 | Brand crimson | `--red` | `#E11D2A` |
 | Progress emerald | `--ok` | `#22C55E` (wells: inner glow `rgba(34,197,94,.08)`, green 1px border) |
-| Champion gold | `--gold` | `#F5B700` (number 1 card `linear-gradient(135deg, #F5B700, #D99B00)`, 3D tape rings, starting size) |
+| Champion gold | `--gold` | `#F5B700` (number 1 card `linear-gradient(135deg, #F5B700, #D99B00)`, 3D tape rings) |
 
 - **Barlow Condensed ExtraBold Italic**: only brand headers (HYBRID COACHING A, RANKING) and hero numbers.
 - **Inter**: everything else (buttons, labels, forms, BM and English copy).
@@ -34,6 +34,7 @@ They live at the top of `checkin/app.css`. Use the variable, never a new hex val
 ## Rules
 - Every text exists in BM (`ms`) and English (`en`). Members' BM is formal with "anda". Coaches' BM is casual.
 - Group members see Day numbers, never dates.
-- The body follows the tape and is never exaggerated. No measurement = no ring and no change in shape. The figures stay fully clothed.
+- The body follows the tape, drawn **3 times bigger** so older clients see it on a phone (Kimi, 25 Dec 2026). The cm and kg shown are always the real ones, and the card must keep the line that says the picture is enlarged. No measurement = no ring and no change in shape. The figures stay fully clothed.
+- 3D body: slate `#3E3E4A`, what is gone in red `#EF4444` with an amber `#FFC53D` line, 40° to start, never turns by itself. Labels at least 14px.
 - Ranking maths lives in `checkin/board.js` and is copied in `checkin/apps-script.gs`. Look changes never touch them. Check: `node checkin/board.test.js`.
 - This repository is public: made-up names only, no PINs, keys or phone numbers.

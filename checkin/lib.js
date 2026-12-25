@@ -282,28 +282,35 @@
     const parts = function (st) { return '<path d="' + g.arms[0] + '"' + st + '/><path d="' + g.arms[1] + '"' + st + '/><path d="' + g.body + '"' + st + '/><ellipse cx="' + g.head.cx.toFixed(1) + '" cy="' + g.head.cy.toFixed(1) + '" rx="' + g.head.rx.toFixed(1) + '" ry="' + g.head.ry.toFixed(1) + '"' + st + "/>"; };
     return (stroke ? "<g>" + parts(' fill="none" stroke="' + stroke + '" stroke-width="' + (sw * 2) + '" stroke-linejoin="round"' + (dash ? ' stroke-dasharray="' + dash + '"' : "")) + "</g>" : "") + "<g>" + parts(' fill="' + fill + '"') + "</g>";
   }
-  // o: { H (height cm), lang, names {chest,waist,hip,thigh,arm}, labels: true, w, h }
+  // the change since the start drawn 3 times bigger, so it can be seen on a phone (same curve as shapeKey in the 3D viewer). Labels always use the real cm.
+  const FULL = { chest: 12, arm: 6, waist: 18, hip: 15, thigh: 10 };
+  function bigger(m, from) {
+    const r = {};
+    BODY_K.forEach(function (k) { const x = (from[k] - m[k]) / FULL[k] * 3; r[k] = from[k] - FULL[k] * (x < 0 ? Math.max(x, -0.6) : x <= 0.8 ? x : 0.8 + 0.55 * (1 - Math.exp(-(x - 0.8) / 0.55))); });
+    return r;
+  }
+  // o: { H (height cm), lang, names {chest,waist,hip,thigh,arm}, labels: true, w, h, big (draw the change 3x) }
   W.bodySvg = function (now, start, o) {
     o = o || {};
     const w = o.w || 320, h = o.h || 400, H = o.H || (now.sex === "m" ? 170 : 158), top = 14, s = (h - top - 12) / H, c = o.labels === false ? w / 2 : 98;
-    const gn = W.bodyShape(now.m, now.sex, { H: H, s: s, c: c, top: top });
+    const gn = W.bodyShape(o.big && start ? bigger(now.m, start.m) : now.m, now.sex, { H: H, s: s, c: c, top: top });
     let svg = '<svg viewBox="0 0 ' + w + " " + h + '" class="bodyfig" role="img" aria-label="' + W.esc(o.label || "") + '">';
     if (start) {
       const gs = W.bodyShape(start.m, start.sex, { H: H, s: s, c: c, top: top });
-      // gold band = what's gone: start shape (dashed gold edge, band fill) under the current shape
+      // red band = what's gone: start shape (amber edge, red fill) under the current shape
       // gaining clients: the bigger shape is "now", so the band is what they built
-      svg += o.gain ? bodyDraw(gn, "#4a3a0a", "#f4f4f4", 1.5, "") + bodyDraw(gs, "#1E1E22", "#F5B700", 1.4, "5 4") : bodyDraw(gs, "#4a3a0a", "#F5B700", 1.4, "5 4") + bodyDraw(gn, "#1E1E22", "#f4f4f4", 1.5, "");
-    } else svg += bodyDraw(gn, "#1E1E22", "#f4f4f4", 1.5, "");
+      svg += o.gain ? bodyDraw(gn, "#4a3a0a", "#f4f4f4", 1.5, "") + bodyDraw(gs, "#3E3E4A", "#F5B700", 1.4, "5 4") : bodyDraw(gs, "#8f2a2e", "#FFC53D", 1.8, "") + bodyDraw(gn, "#3E3E4A", "#f4f4f4", 1.5, "");
+    } else svg += bodyDraw(gn, "#3E3E4A", "#f4f4f4", 1.5, "");
     if (o.labels !== false && start) {
       const nm = o.names || {};
       let lastY = -99;
       ["arm", "chest", "waist", "hip", "thigh"].sort(function (a, b) { return gn.lv[a] - gn.lv[b]; }).forEach(function (k) {
         if ((now.est && now.est[k]) || (start.est && start.est[k])) return;
         const d = Math.round((now.m[k] - start.m[k]) * 10) / 10;
-        let y = gn.lv[k]; if (y - lastY < 34) y = lastY + 34; lastY = y;
+        let y = gn.lv[k]; if (y - lastY < 42) y = lastY + 42; lastY = y;
         const x0 = gn.edge[k] + 3, lx = 196;
-        svg += '<line x1="' + x0.toFixed(1) + '" y1="' + gn.lv[k].toFixed(1) + '" x2="' + (lx - 6) + '" y2="' + y.toFixed(1) + '" stroke="#555" stroke-width="1"/>';
-        svg += '<text x="' + lx + '" y="' + (y - 3).toFixed(1) + '" class="bl">' + W.esc(nm[k] || k) + '</text><text x="' + lx + '" y="' + (y + 13).toFixed(1) + '" class="bv">' + (d < 0 ? "↓ " : d > 0 ? "↑ " : "") + Math.abs(d) + " cm</text>";
+        svg += '<line x1="' + x0.toFixed(1) + '" y1="' + gn.lv[k].toFixed(1) + '" x2="' + (lx - 6) + '" y2="' + y.toFixed(1) + '" stroke="#cfcfd6" stroke-width="1.3"/>';
+        svg += '<text x="' + lx + '" y="' + (y - 3).toFixed(1) + '" class="bl">' + W.esc(nm[k] || k) + '</text><text x="' + lx + '" y="' + (y + 14).toFixed(1) + '" class="bv">' + (d < 0 ? "↓ " : d > 0 ? "↑ " : "") + Math.abs(d) + " cm</text>";
       });
     }
     return svg + "</svg>";
@@ -317,7 +324,7 @@
       const c = navigator.connection, gl = document.createElement("canvas").getContext("webgl2");
       if (!gl || (c && c.saveData)) return no();
       const x = gl.getExtension("WEBGL_lose_context"); if (x) x.loseContext();
-      const s = document.createElement("script"); s.src = VIEWER + "body-viewer.js?v=2";   // raise v with every new build: the phone keeps this file
+      const s = document.createElement("script"); s.src = VIEWER + "body-viewer.js?v=3";   // raise v with every new build: the phone keeps this file
       s.onload = ok;
       s.onerror = function () { viewerJs = null; s.remove(); no(); };
       document.head.appendChild(s);
@@ -331,10 +338,10 @@
     loadViewer().then(function () {
       if (!box.isConnected) return;
       let over = false;
-      const view = window.WDTBody.mount(box, Object.assign(props(first), { gender: start.sex === "m" ? "male" : "female", baselineCm: cm(start.m), lang: o.lang === "en" ? "en" : "ms", assetBase: VIEWER, height: 380, showLabels: o.labels3d !== false,
+      const view = window.WDTBody.mount(box, Object.assign(props(first), { gender: start.sex === "m" ? "male" : "female", baselineCm: cm(start.m), turn: { deg: 40 }, lang: o.lang === "en" ? "en" : "ms", assetBase: VIEWER, height: 400, showLabels: o.labels3d !== false,
         style: { background: "transparent" },
         onTurn: o.onTurn,
-        onState: function (ok) { if (over) return; over = true; if (ok) done({ update: function (cur) { view.update(props(cur)); }, turn: function (deg) { view.update({ turn: { deg: deg } }); }, unmount: view.unmount }); else { setTimeout(view.unmount); done(null); } } }));
+        onState: function (ok) { if (over) return; over = true; if (ok) done({ update: function (cur, jump) { view.update(Object.assign(props(cur), { instant: !!jump })); }, turn: function (deg) { view.update({ turn: { deg: deg } }); }, unmount: view.unmount }); else { setTimeout(view.unmount); done(null); } } }));
       box._view = view;
     }).catch(function () { done(null); });
   }
@@ -349,23 +356,24 @@
     const n = states.length, start = states[0], end = n - 1, plain = !!start.est.waist;
     const PLAY = '<path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/>', PAUSE = '<rect x="14" y="3" width="5" height="18" rx="1"/><rect x="5" y="3" width="5" height="18" rx="1"/>';   // Lucide play, pause
     const at100 = function (i) { return "left:calc(11px + (100% - 22px) * " + (i / Math.max(1, end)).toFixed(4) + ")"; };
-    const views = [[0, en ? "Front" : "Depan"], [45, "45°"], [90, en ? "Side" : "Sisi"]];
+    const views = [[0, en ? "Front" : "Depan"], [40, "40°"], [90, en ? "Side" : "Sisi"]];
     el.innerHTML = '<div class="bodywrap"><div class="bodysvg"></div><div class="body3d"></div></div>' +
-      '<div class="gseg bview" id="bview">' + views.map(function (v) { return '<button type="button" data-v="' + v[0] + '"' + (v[0] ? "" : ' class="on"') + ">" + v[1] + "</button>"; }).join("") + "</div>" +
+      '<div class="gseg bview" id="bview">' + views.map(function (v) { return '<button type="button" data-v="' + v[0] + '"' + (v[0] === 40 ? ' class="on"' : "") + ">" + v[1] + "</button>"; }).join("") + "</div>" +
       '<div class="bodycap"></div>' +
-      (n > 1 ? '<div class="bodyctl"><button type="button" class="bplay"></button><div class="btime"><i class="btrack"></i>' + (n <= 20 ? states.map(function (_, i) { return '<i class="btick" style="' + at100(i) + '"></i>'; }).join("") : "") + '<input type="range" class="brange" min="0" max="' + end * 100 + '" value="' + end * 100 + '" aria-label="' + W.esc(o.week || "") + '"></div></div>' +
+      (n > 1 ? '<div class="bodyctl"><button type="button" class="bplay"></button>' + (plain ? "" : '<button type="button" class="bhold" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg><span></span></button>') + '</div><div class="btime"><i class="btrack"></i>' + (n <= 20 ? states.map(function (_, i) { return '<i class="btick" style="' + at100(i) + '"></i>'; }).join("") : "") + '<input type="range" class="brange" min="0" max="' + end * 100 + '" value="' + end * 100 + '" aria-label="' + W.esc(o.week || "") + '"></div>' +
         '<div class="bends"><span>' + W.esc(W.fmt(start.date, o.lang)) + "</span><span>" + W.esc(W.fmt(states[end].date, o.lang)) + "</span></div>" : "") +
-      (n > 1 && !plain ? '<div class="key bkey"><span><i class="ghost"></i>' + (en ? "Start" : "Mula") + '</span><span><i class="now"></i>' + (en ? "Current" : "Sekarang") + "</span></div>" : "") +
-      '<p class="sm mut" style="margin:8px 0 0">' + W.esc(plain ? o.plain || "" : n > 1 ? o.note || "" : o.one || "") + '<span class="k3d"> ' + (en ? "Drag sideways to turn it." : "Seret ke tepi untuk memusingkannya.") + "</span></p>";
+      (n > 1 && !plain && !o.gain ? '<div class="key bkey"><span><i class="ghost"></i>' + (en ? "What's gone" : "Yang sudah hilang") + '</span><span><i class="now"></i>' + (en ? "Current" : "Sekarang") + "</span></div>" : "") +
+      '<p class="sm mut" style="margin:8px 0 0">' + W.esc(plain ? o.plain || "" : n > 1 ? o.note || "" : o.one || "") + (n > 1 && !plain ? " " + (en ? "The cm numbers are exact. The change in the picture is drawn 3 times bigger so it's easy to see." : "Nombor cm adalah tepat. Perubahan pada gambar dibesarkan 3 kali supaya mudah dilihat.") : "") + '<span class="k3d"> ' + (en ? "Drag sideways to turn it." : "Seret ke tepi untuk memusingkannya.") + "</span></p>";
     let view = null, at = end, raf = 0;
-    const q = function (s) { return el.querySelector(s); }, box = q(".bodysvg"), cap = q(".bodycap"), rng = q(".brange"), play = q(".bplay"), track = q(".btrack"), ticks = el.querySelectorAll(".btick"), vs = q(".bview");
+    const q = function (s) { return el.querySelector(s); }, box = q(".bodysvg"), cap = q(".bodycap"), rng = q(".brange"), play = q(".bplay"), track = q(".btrack"), ticks = el.querySelectorAll(".btick"), vs = q(".bview"), hold = q(".bhold");
     const diff = function (a, b, u) { const d = Math.round((b - a) * 10) / 10; return d ? '<em class="' + ((o.gain ? d > 0 : d < 0) ? "good" : "") + '">' + (d < 0 ? "−" : "+") + Math.abs(d).toFixed(1) + " " + u + "</em>" : ""; };
-    const draw = function (p) {
+    const draw = function (p, jump) {
       const cur = W.bodyAt(states, p), wk = Math.round(p), s = states[wk];
       at = p;
-      if (view) view.update(cur); else box.innerHTML = W.bodySvg(cur, n > 1 ? start : null, o);
+      if (view) view.update(cur, jump); else box.innerHTML = W.bodySvg(cur, n > 1 ? start : null, Object.assign({}, o, { big: true }));
       cap.innerHTML = "<div><b>" + W.esc(W.fmt(s.date, o.lang)) + "</b><small>" + W.esc((o.weekL || "").replace("{n}", wk + 1)) + (plain ? "" : " · " + W.esc(o.waistL || "") + " " + s.m.waist + " cm") + "</small></div>" + (s.weight != null ? "<div><b>" + s.weight + " kg</b>" + (wk && start.weight != null ? diff(start.weight, s.weight, "kg") : "") + "</div>" : "");
       if (track) { track.style.setProperty("--p", end ? p / end : 1); ticks.forEach(function (x, i) { x.classList.toggle("on", i <= p + .01); }); }
+      if (hold) { const s0 = p < .01; if (hold.getAttribute("aria-pressed") !== String(s0) || !hold.lastChild.textContent) { hold.setAttribute("aria-pressed", s0); hold.lastChild.textContent = s0 ? (en ? "Back to Current" : "Kembali ke Sekarang") : (en ? "Hold for Start" : "Tahan untuk lihat Mula"); } }
     };
     const icon = function (on) { if (!play) return; play.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" stroke="none" aria-hidden="true">' + (on ? PAUSE : PLAY) + "</svg>"; play.setAttribute("aria-label", on ? (en ? "Pause" : "Jeda") : o.play || "Play"); };
     const stop = el._stop = function () { cancelAnimationFrame(raf); raf = 0; icon(false); };
@@ -398,6 +406,15 @@
     if (n > 1) {
       rng.oninput = function () { stop(); draw(rng.value / 100); };
       play.onclick = function () { if (raf) stop(); else anim(); };
+      // flip between the first check-in and the latest: hold it and let go, or tap once to stay on the first and again to come back
+      if (hold) {
+        let t0 = 0, was = false;
+        const flip = function (first) { stop(); rng.value = first ? 0 : end * 100; draw(first ? 0 : end, true); };
+        hold.onpointerdown = function (e) { if (e.button) return; t0 = Date.now(); was = at < .01; try { hold.setPointerCapture(e.pointerId); } catch (x) {} flip(!was); };
+        hold.onpointerup = hold.onpointercancel = function (e) { if (!t0) return; const long = Date.now() - t0 > 350; t0 = 0; if (long || e.type === "pointercancel") flip(false); };
+        hold.onclick = function (e) { if (!e.detail) flip(at >= .01); };   // keyboard
+        hold.oncontextmenu = function (e) { e.preventDefault(); };
+      }
     }
   };
   // photo compare: drag to wipe between two check-in photos, or side by side; pick any two weeks
