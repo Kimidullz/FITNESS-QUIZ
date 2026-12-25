@@ -20,14 +20,20 @@
   };
   W.month = function (s, lang, len) { return W.parse(String(s).slice(0, 7) + "-01").toLocaleDateString(lang === "en" ? "en-GB" : "ms-MY", { month: len || "long" }); };
   W.dayFmt = function (s, group, lang) { return "Day " + window.WDTBoard.dayOf(s, group) + " (" + W.month(s, lang, "short") + ")"; };
-  // a group's weigh-in days in words: "Day 3, 7, 11 dan 15 (Intake 1) dan Day 18, 22, 26 dan 30 (Intake 2)"
+  // a group's weigh-in days in words: "Day 3, 7, 11 dan 15 (Season 1) dan Day 18, 22, 26 dan 30 (Season 2)"
   W.dayList = function (g, lang) {
     const and = lang === "en" ? " and " : " dan ", say = function (l) { return "Day " + l.slice(0, -1).join(", ") + and + l[l.length - 1]; }, p = window.WDTBoard.plan(g.days);
-    if (p) return p.map(function (l, i) { return say(l) + (p.length > 1 ? " (Intake " + (i + 1) + ")" : ""); }).join(p.length > 2 ? ", " : and);
+    if (p) return p.map(function (l, i) { return say(l) + (p.length > 1 ? " (Season " + (i + 1) + ")" : ""); }).join(p.length > 2 ? ", " : and);
     return say(window.WDTBoard.season({ start: "2027-01-01", every: g.every }, "2027-01-01").rounds.map(function (r) { return r.day; }));
   };
   W.monthYear = function (m, lang) { return W.month(m, lang) + " " + String(m).slice(0, 4); };
-  W.period = function (se, lang) { return (se.part ? "Intake " + se.part + ", " : "") + W.monthYear(se.month, lang); };   // "Intake 2, Disember 2026"
+  W.period = function (se, lang) { return (se.part ? "Season " + se.part + ", " : "") + W.monthYear(se.month, lang); };   // "Season 2, Disember 2026"
+  W.seasonDays = function (days, part, lang) { const l = window.WDTBoard.plan(days)[part - 1]; return "Day " + l[0] + (lang === "en" ? " to " : " hingga ") + l[l.length - 1]; };   // "Day 18 hingga 30"
+  // the two buttons of a group with seasons, oldest first: Season 1 | Season 2, or Season 2 (Dis) | Season 1 when a new month has begun
+  W.seasonTabs = function (se, lang) {
+    const now = ["now", "Season " + se.part]; if (!se.prev) return [now];
+    return [["prev", "Season " + se.before.slice(8) + (se.before.slice(0, 7) === se.month ? "" : " (" + W.month(se.before, lang, "short") + ")")], now];
+  };
   W.num = function (v) { const n = parseFloat(v); return isNaN(n) ? null : n; };
   W.esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
   // a member's coach is always written in full, "Coach Haslina" (Kimi, 24 Dec). "haslina" gets the word Coach; a short form ("CAA", "Zr", "H.") gives "" so the form asks again.

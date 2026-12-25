@@ -1,5 +1,5 @@
 // TPFM Weight Loss Leaderboard: works offline. Network first, cached copy when there is no signal.
-const CACHE = "wdtci-v23";
+const CACHE = "wdtci-v24";
 const SHELL = ["./", "index.html", "app.css", "board.js", "lib.js", "group.js", "ui.js", "vendor/motion.js", "privasi.html", "config.js", "body-female.webp", "body-male.webp", "icon-192.png", "icon-512.png", "logo.png", "manifest.webmanifest"];
 self.addEventListener("install", function (e) { e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(SHELL); }).then(function () { return self.skipWaiting(); })); });
 self.addEventListener("activate", function (e) {
