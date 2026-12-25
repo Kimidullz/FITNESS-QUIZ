@@ -38,6 +38,7 @@
 <script src="../lib.js"></script>
 <script src="video.js"></script>
 <script src="groups.js"></script>
+<script src="poster.js"></script>
 </head>
 <body>
 <div id="demoBar" class="demo hide"></div>
@@ -132,6 +133,9 @@
     </div>
   </div>
 
+  <!-- RESULT POSTER -->
+  <div id="posterView" class="hide"><div id="posterBox"></div></div>
+
   <!-- GROUP CHALLENGE -->
   <div id="grpView" class="hide"><div id="grpBox"></div></div>
 
@@ -182,7 +186,7 @@
       remD: "Hai {n}, ini Coach {c}. Sudah {d} hari saya tidak menerima check-in anda. Sila isi hari ini, 20 saat sahaja:\n{l}",
       remN: "Hai {n}, ini Coach {c}. Saya belum menerima check-in pertama anda. Sila tekan link ini dan isi hari ini, 20 saat sahaja:\n{l}",
       remW: "Hai {n}, ini Coach {c}. Tiba masa untuk check-in mingguan: berat, pinggang dan gambar. Selepas itu kita lihat progress bersama:\n{l}",
-      wkMin: "Minggu ni: {n} daripada {m}", card: "Kad progress", backClient: "‹ Balik ke klien", cardH: "Kad progress mingguan", cardP: "Hantar kat klien dalam WhatsApp. Nak post sebagai testimoni? Minta izin klien dulu.", focus: "Fokus minggu depan (keluar bila belum ada anggaran)", focusDef: "Shake setiap hari, jalan 15 minit lepas makan",
+      wkMin: "Minggu ni: {n} daripada {m}", card: "Kad progress", poster: "Poster result", backClient: "‹ Balik ke klien", cardH: "Kad progress mingguan", cardP: "Hantar kat klien dalam WhatsApp. Nak post sebagai testimoni? Minta izin klien dulu.", focus: "Fokus minggu depan (keluar bila belum ada anggaran)", focusDef: "Shake setiap hari, jalan 15 minit lepas makan",
       share: "Kongsi", download: "Simpan gambar",
       demo: "DEMO: nombor simpan dalam browser ni je. PIN demo: 1234 (Kimi, admin), semua coach 8888. Klien contoh DEMO2026."
     },
@@ -222,7 +226,7 @@
       remD: "Hi {n}, Coach {c} here. I haven't seen your check-in for {d} days. Fill in today's please, it takes 20 seconds:\n{l}",
       remN: "Hi {n}, Coach {c} here. I haven't seen your first check-in yet. Tap this link and fill in today's. 20 seconds:\n{l}",
       remW: "Hi {n}, Coach {c} here. Time for your weekly check-in: weight, waist and a photo. Then we'll look at your progress together:\n{l}",
-      wkMin: "This week: {n} of {m}", card: "Progress card", backClient: "‹ Back to client", cardH: "Weekly progress card", cardP: "Send it to the client on WhatsApp. Want to post it as a testimonial? Ask the client first.", focus: "Next week's focus (shows when there's no estimate yet)", focusDef: "Shake every day, 15-minute walk after meals",
+      wkMin: "This week: {n} of {m}", card: "Progress card", poster: "Result poster", backClient: "‹ Back to client", cardH: "Weekly progress card", cardP: "Send it to the client on WhatsApp. Want to post it as a testimonial? Ask the client first.", focus: "Next week's focus (shows when there's no estimate yet)", focusDef: "Shake every day, 15-minute walk after meals",
       share: "Share", download: "Save image",
       demo: "DEMO: numbers stay in this browser only. Demo PINs: 1234 (Kimi, admin), 8888 (all coaches). Sample client DEMO2026."
     }
@@ -232,7 +236,7 @@
   const $ = function (id) { return document.getElementById(id); };
   let pin = localStorage.getItem(W.K.pin) || "";
   let db = null, coachF = localStorage.getItem("wdtci-coachf") || "", cur = null, editing = null, weekSel = null;
-  const views = ["pinView", "listView", "addView", "detView", "teamView", "cardView", "grpView"];
+  const views = ["pinView", "listView", "addView", "detView", "teamView", "cardView", "grpView", "posterView"];
   function show(v) { views.forEach(function (x) { $(x).classList.toggle("hide", x !== v); }); if (v !== "listView") $("listMsg").textContent = ""; window.scrollTo(0, 0); }
 
   function applyLang() {
@@ -242,7 +246,7 @@
     $("langBtn").textContent = lang === "en" ? "BM" : "EN";
     if (W.DEMO) { $("demoBar").textContent = t("demo"); $("demoBar").classList.remove("hide"); }
     segs();
-    if (db) { renderList(); if (!$("detView").classList.contains("hide")) renderDetail(); if (!$("grpView").classList.contains("hide")) groups.relang(); }
+    if (db) { renderList(); if (!$("detView").classList.contains("hide")) renderDetail(); if (!$("grpView").classList.contains("hide")) groups.relang(); poster.relang(); }
   }
   $("langBtn").onclick = function () { lang = lang === "en" ? "ms" : "en"; localStorage.setItem("wdtci-coach-lang", lang); applyLang(); };
 
@@ -593,7 +597,7 @@
     $("det").innerHTML =
       '<div class="card"><div style="display:flex;justify-content:space-between;gap:10px;align-items:start;flex-wrap:wrap"><div><h2>' + W.esc(c.name) + '</h2><div class="sm mut">' + W.esc(c.coach ? "Coach " + c.coach : groupName(c)) + (c.age ? " · " + W.esc(c.age) + "y" : "") + (c.height ? " · " + W.esc(c.height) + " cm" : "") + (c.start ? " · " + t("startW") + " " + W.esc(W.fmt(c.start, lang)) : "") + (c.end ? " · " + W.esc(t("endsIn", { d: W.fmt(c.end, lang) })) : "") + "</div>" +
       (c.goal ? '<div class="sm" style="margin-top:4px">' + t("goal") + ": " + W.esc(c.goal) + "</div>" : "") + (c.kcal || c.protein ? '<div class="sm mut">' + (c.kcal ? W.esc(c.kcal) + " kcal" : "") + (c.protein ? " · " + W.esc(c.protein) + "g protein" : "") + "</div>" : "") + (c.note ? '<div class="sm mut" style="margin-top:4px">' + t("pnote") + ": " + W.esc(c.note) + "</div>" : "") +
-      '</div><div style="display:flex;gap:8px"><button class="pill" type="button" id="editBtn">' + t("edit") + '</button><button class="pill" type="button" id="linkBtn">' + t("link") + '</button><button class="pill" type="button" id="cardBtn" style="background:var(--yel);color:#000;border-color:var(--yel)">' + t("card") + "</button></div></div>" +
+      '</div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="pill" type="button" id="editBtn">' + t("edit") + '</button><button class="pill" type="button" id="linkBtn">' + t("link") + '</button><button class="pill" type="button" id="cardBtn" style="background:var(--yel);color:#000;border-color:var(--yel)">' + t("card") + '</button><button class="pill" type="button" id="postBtn" style="background:#ED1C24;color:#fff;border-color:#ED1C24">' + t("poster") + "</button></div></div>" +
       '<div id="linkArea" class="hide"></div>' +
       '<div class="tiles"><div class="tile"><b>' + sgn(s.dW) + '</b><small>kg ' + t("wt").toLowerCase() + '</small></div><div class="tile"><b>' + sgn(s.dWa) + '</b><small>cm ' + t("waist").toLowerCase() + '</small></div><div class="tile"><b>' + (g ? g.day : "–") + '</b><small>' + (g ? (g.onTrack ? t("onTrack") : t("offTrack")) : "") + "</small></div></div>" +
       (function () { const a = W.attention(c, s.daily, ws), r = W.renewal(c); return (a ? '<div class="note" style="border-color:#ff8a8a"><b>' + t("attnH") + ":</b> " + W.esc(attnWhy(a)) + "</div>" : "") + (r ? '<div class="note" style="border-color:var(--ok)"><b>' + t("renewH") + ":</b> " + W.esc(renewTxt(r)) + "</div>" : ""); })() +
@@ -651,6 +655,7 @@
     $("editBtn").onclick = function () { openForm(c); };
     if (isAdmin()) wipeCard(c);
     $("cardBtn").onclick = function () { openCard(c); };
+    $("postBtn").onclick = function () { poster.open(c, function () { renderDetail(); show("detView"); }); };
     $("linkBtn").onclick = function () { const a = $("linkArea"); a.classList.toggle("hide"); if (!a.innerHTML) { a.innerHTML = linkBlock(c); bindLink(c); } };
     if (latest) $("noteBtn").onclick = function () {
       const note = $("noteIn").value.trim();
@@ -801,7 +806,8 @@
     }, "image/png");
   };
 
-  const groups = window.WDTGroups({ $: $, t: t, lang: function () { return lang; }, pin: function () { return pin; }, db: function () { return db; }, show: show, reload: load, waBtn: waBtn, roundRect: roundRect, brand: brand, logoReady: logoReady,
+  const poster = window.WDTPoster({ $: $, t: t, lang: function () { return lang; }, db: function () { return db; }, show: show, roundRect: roundRect });
+  const groups = window.WDTGroups({ poster: function (k, back) { const c = db.clients.filter(function (x) { return x.key === k; })[0]; if (c) poster.open(c, back); }, $: $, t: t, lang: function () { return lang; }, pin: function () { return pin; }, db: function () { return db; }, show: show, reload: load, waBtn: waBtn, roundRect: roundRect, brand: brand, logoReady: logoReady,
     home: function () { renderList(); show("listView"); }, openClient: function (k) { const c = db.clients.filter(function (x) { return x.key === k; })[0]; if (!c) return; cur = c; weekSel = null; renderDetail(); show("detView"); } });
   $("grpBtn").onclick = function () { groups.open(); };
 

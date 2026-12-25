@@ -157,3 +157,4 @@ button.hact,.hbody,.hall{cursor:pointer}button.hact:active,.hbody:active{transfo
 .rec>div>span{font-size:15px}.rec>div>b{font:800 21px/1.2 Manrope,sans-serif;white-space:nowrap}
 .recT{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:14px;margin:6px 0 10px;text-align:center}
 .recT small,.recT i{display:block;font-size:14px;font-style:normal;color:#cfcfcf}.rec>.recT b{display:block;font:800 44px/1.2 Manrope,sans-serif;letter-spacing:-1px}
+.recC{margin:4px 0 2px}.recC .rv{fill:#e8e8e8;font:700 13px Manrope,sans-serif;paint-order:stroke;stroke:#161616;stroke-width:4px;stroke-linejoin:round}.recC .rv.e{fill:#fff;font-size:18px;font-weight:800}.recC .rx{fill:#cfcfcf;font:600 13px Manrope,sans-serif}

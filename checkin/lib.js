@@ -505,6 +505,46 @@
     s += '<text x="' + pl + '" y="' + (h - 6) + '" class="ax">' + W.esc(W.fmt(pts[0].x, o.lang)) + '</text><text x="' + (w - pr) + '" y="' + (h - 6) + '" class="ax" text-anchor="end">' + W.esc(W.fmt(proj ? proj[2].x : last.x, o.lang)) + "</text>";
     return s + "</svg>";
   };
+  // the weights behind the two Progress cards and the coach's result poster, oldest first.
+  // how: "month" (latest month), "30" (last 30 days) or "all" (whole program, from the starting weight the member typed)
+  W.kg = function (v) { return String(Math.round(v * 100) / 100); };
+  W.recPts = function (client, weekly, how) {
+    const l = weekly.filter(function (w) { return W.num(w.weight) != null; }).sort(function (a, b) { return a.date < b.date ? -1 : 1; }).map(function (w) { return { x: w.date, y: W.num(w.weight) }; });
+    if (!l.length) return l;
+    const z = l[l.length - 1];
+    if (how === "month") return l.filter(function (p) { return p.x.slice(0, 7) === z.x.slice(0, 7); });
+    if (how === "30") return l.filter(function (p) { return W.daysBetween(p.x, z.x) <= 30; });
+    let r = l;
+    if (W.num(client.startWeight) > 0) { const d = String(client.startMonth || "") + "-01"; r = [{ x: d.length === 10 && d < l[0].x ? d : W.addDays(l[0].x, -1), y: W.num(client.startWeight), own: true }].concat(l); }
+    // months or years: one point a month, the last weight of that month
+    if (W.daysBetween(r[0].x, z.x) > 75) r = r.filter(function (p, i) { return !i || i === r.length - 1 || r[i + 1].x.slice(0, 7) !== p.x.slice(0, 7); });
+    return r;
+  };
+  // which points get their number written next to them: the first, the last, and any in between with room
+  W.recLabels = function (xs, room) {
+    const n = xs.length - 1, r = [0]; for (let i = 1; i < n; i++) if (xs[i] - xs[r[r.length - 1]] >= room && xs[n] - xs[i] >= room) r.push(i);
+    if (n) r.push(n); return r;
+  };
+  // highest point of the line from x to its end
+  W.recTop = function (X, Y, x) {
+    let m = Y[Y.length - 1]; for (let i = X.length - 1; i > 0; i--) { if (X[i] < x) break; m = Math.min(m, X[i - 1] >= x ? Y[i - 1] : Y[i] + (Y[i - 1] - Y[i]) * (X[i] - x) / (X[i] - X[i - 1])); } return m;
+  };
+  W.GAP = 45;   // longer than this without a weigh-in: dashed line
+  W.recChart = function (pts, o) {
+    if (pts.length < 2) return "";
+    const w = 340, h = 190, pl = 24, pr = 24, pt = 34, pb = 34, T = function (p) { return W.parse(p.x).getTime(); }, t0 = T(pts[0]), t1 = T(pts[pts.length - 1]), long = W.daysBetween(pts[0].x, pts[pts.length - 1].x) > 75, n = pts.length - 1;
+    const ys = pts.map(function (p) { return p.y; }), hi = Math.max.apply(null, ys), lo = Math.min.apply(null, ys), span = Math.max(hi - lo, 1);
+    const X = pts.map(function (p) { return pl + (T(p) - t0) / (t1 - t0 || 1) * (w - pl - pr); }), Y = pts.map(function (p) { return pt + (hi - p.y) / span * (h - pt - pb); }), f = function (v) { return v.toFixed(1); };
+    const name = function (p) { return p.own || long ? W.month(p.x, o.lang, "short") + " " + p.x.slice(0, 4) : W.fmt(p.x, o.lang); };
+    let s = '<svg viewBox="0 0 ' + w + " " + h + '" class="chart recC" role="img" aria-label="' + W.esc(o.label + ": " + pts.map(function (p) { return name(p) + " " + W.kg(p.y) + " kg"; }).join(", ")) + '">';
+    s += '<path d="M' + X.map(function (x, i) { return f(x) + " " + f(Y[i]); }).join("L") + "L" + f(X[n]) + " " + (h - pb + 8) + "L" + f(X[0]) + " " + (h - pb + 8) + 'Z" fill="#FF5A60" opacity=".12"/><line x1="' + pl + '" x2="' + (w - pr) + '" y1="' + (h - pb + 8) + '" y2="' + (h - pb + 8) + '" class="grid"/>';
+    for (let i = 1; i <= n; i++) s += '<line x1="' + f(X[i - 1]) + '" y1="' + f(Y[i - 1]) + '" x2="' + f(X[i]) + '" y2="' + f(Y[i]) + '" stroke="#FF5A60" stroke-width="3" stroke-linecap="round"' + (W.daysBetween(pts[i - 1].x, pts[i].x) > W.GAP ? ' stroke-dasharray="2 7"' : "") + "/>";
+    X.forEach(function (x, i) { s += '<circle cx="' + f(x) + '" cy="' + f(Y[i]) + '" r="' + (i === n ? 6 : 4.5) + '" fill="' + (i === n ? "#FF5A60" : "#161616") + '" stroke="' + (i === n ? "#161616" : "#FF5A60") + '" stroke-width="2"/>'; });
+    const top = W.recTop(X, Y, w - 6 - W.kg(pts[n].y).length * 10.5);   // the newest number sits above the part of the line it would cover
+    W.recLabels(X, 44).forEach(function (i) { const e = !i || i === n, steep = !e && W.recTop(X.slice(0, i + 1), Y.slice(0, i + 1), X[i] - 16) < Y[i] - 9; s += '<text x="' + f(e ? (i ? w - 6 : 6) : steep ? X[i] - 4 : X[i]) + '" y="' + f((i === n ? top : Y[i]) - 13) + '" class="rv' + (e ? " e" : "") + '" text-anchor="' + (e ? (i ? "end" : "start") : steep ? "start" : "middle") + '">' + W.kg(pts[i].y) + "</text>"; });
+    s += '<text x="6" y="' + (h - 6) + '" class="rx">' + W.esc(name(pts[0])) + '</text><text x="' + (w - 6) + '" y="' + (h - 6) + '" class="rx" text-anchor="end">' + W.esc(name(pts[n])) + "</text>";
+    return s + "</svg>";
+  };
   // small weight line for the Home card
   W.spark = function (pts) {
     if (pts.length < 3) return "";
