@@ -1,0 +1,117 @@
+{
+ "handle": "@transformwithkimi",
+ "photo_map": {
+  "cover": "cover",
+  "chart": [
+   "tehtarik",
+   "kuih",
+   "rotican",
+   "meegoreng"
+  ],
+  "note": "add chart photos only if all four exist"
+ },
+ "slides": [
+  {
+   "type": "cover",
+   "shout": "BUNCIT?",
+   "headline": [
+    "sejak mula",
+    "kerja."
+   ],
+   "box": [
+    "Dulu kurus.",
+    "Sekarang perut naik."
+   ],
+   "teaser": "Tengok satu hari you →",
+   "save": "SAVE THIS."
+  },
+  {
+   "type": "chart",
+   "headline": [
+    "Satu hari",
+    "kat office"
+   ],
+   "note": "Anggaran kcal yang selalu tak dikira.",
+   "bars": [
+    [
+     "TEH TARIK",
+     150,
+     "~150",
+     "bad"
+    ],
+    [
+     "2 KUIH PETANG",
+     250,
+     "~250",
+     "bad"
+    ],
+    [
+     "ROTI CANAI",
+     300,
+     "~300",
+     "bad"
+    ],
+    [
+     "MEE GORENG MAMAK",
+     600,
+     "~600",
+     "bad"
+    ]
+   ],
+   "foot": "Anggaran. Ikut kedai dan saiz."
+  },
+  {
+   "type": "vs",
+   "headline": [
+    "Dulu vs",
+    "sekarang."
+   ],
+   "left": [
+    "Dulu:",
+    "jalan,",
+    "main bola"
+   ],
+   "right": [
+    "Sekarang:",
+    "duduk",
+    "8 jam"
+   ],
+   "takeaway": [
+    "Gerak makin kurang,",
+    "makan makin senang."
+   ]
+  },
+  {
+   "type": "point",
+   "chip": "TUKAR SATU DULU",
+   "headline": [
+    "Teh tarik jadi",
+    "teh O kosong"
+   ],
+   "big": "~150",
+   "unit": "kcal",
+   "sub": "Jimat satu gelas sehari."
+  },
+  {
+   "type": "point",
+   "chip": "LEPAS KERJA",
+   "headline": [
+    "Angkat berat",
+    "seminggu"
+   ],
+   "big": "3x",
+   "unit": "",
+   "sub": "Jaga otot. Jalan 10 minit lepas makan."
+  },
+  {
+   "type": "end",
+   "headline": [
+    "Perut tak naik",
+    "dalam **sehari**."
+   ],
+   "tag": "Tag kawan office yang perut naik.",
+   "cta": "Nak tahu punca you? Quiz 2 minit, link in bio.",
+   "disclaimer": "Anggaran sahaja. Hasil setiap orang berbeza."
+  }
+ ]
+}
