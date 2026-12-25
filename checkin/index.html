@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#0b0b0b">
+<meta name="theme-color" content="#0B0B0E">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -16,11 +16,13 @@
 <link rel="manifest" id="mf" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:ital,wght@1,800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:ital,wght@1,800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="app.css">
 <script src="config.js"></script>
 <script src="board.js"></script>
 <script src="lib.js"></script>
+<script src="vendor/motion.js"></script>
+<script src="ui.js"></script>
 <script src="group.js"></script>
 </head>
 <body>
@@ -58,9 +60,9 @@
   <!-- DAILY -->
   <section id="tDaily" class="hide">
     <div class="datebar">
-      <button type="button" id="dPrev" aria-label="prev">‹</button>
+      <button type="button" id="dPrev" aria-label="prev"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;margin:auto"><path d="m15 18-6-6 6-6"/></svg></button>
       <div class="center"><b id="dLabel"></b><div class="sm mut" id="dSub"></div></div>
-      <button type="button" id="dNext" aria-label="next">›</button>
+      <button type="button" id="dNext" aria-label="next"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;margin:auto"><path d="m9 18 6-6-6-6"/></svg></button>
     </div>
 
     <div class="card win hide" id="winCard"></div>
@@ -304,6 +306,7 @@
   function openTab(id) {
     $("tabs").querySelectorAll("button").forEach(function (x) { x.classList.toggle("on", x.dataset.tab === id); $(x.dataset.tab).classList.toggle("hide", x.dataset.tab !== id); });
     if (id === "tProg") renderProgress(); else if (id === "tHome") renderHome();
+    window.WDTUI.enter($(id));
   }
   // joined by the group link only (no program start date yet): just Ranking + Progress
   function isLite() { return !!data.client.group && !data.client.start && !data.daily.length; }
@@ -412,7 +415,7 @@
     const tile = function (icon, label, v, unit, sub, cls) { return '<div class="htile ' + (cls || "") + '"><i class="ti">' + svg(icon) + "</i><small>" + W.esc(label) + "</small><b>" + v + (unit ? " <em>" + unit + "</em>" : "") + "</b><span>" + W.esc(sub) + "</span></div>"; };
     const act = nextStep();
     let h = '<div class="hhead"><small>' + W.esc(t("hEye")) + "</small><h2>" + W.esc(first ? t("hHi", { n: first }) : APP) + "</h2></div>" +
-      '<div class="hero"><small>' + W.esc(t("hNow")) + '</small><div class="kg">' + (z == null ? "–" : z.toFixed(1)) + " <em>kg</em></div>" + W.spark(ws) + '<div class="chg">' + line + "</div>" +
+      '<div class="hero"><small>' + W.esc(t("hNow")) + '</small><div class="kg"><span data-count>' + (z == null ? "–" : z.toFixed(1)) + "</span> <em>kg</em></div>" + W.spark(ws) + '<div class="chg">' + line + "</div>" +
       (pct != null ? '<div class="hgoal"><i style="width:' + pct + '%"></i></div><div class="hgt">' + W.esc(t("hGoal", { p: pct, g: goal })) + "</div>" : "") + "</div>";
     if (act && act.done) h += '<div class="hact done"><i>' + svg("check") + "</i><div><b>" + W.esc(act.h) + "</b>" + (act.p ? "<small>" + W.esc(act.p) + "</small>" : "") + "</div></div>";
     else if (act) h += '<button type="button" class="hact" data-go="' + act.tab + '"><div><b>' + W.esc(act.h) + "</b><small>" + W.esc(act.p) + '</small></div><span class="go">' + W.esc(t("aGo")) + "</span></button>";
@@ -425,7 +428,7 @@
     if (ws.length > 1) h += '<div class="card"><div class="wkrow"><h3>' + W.esc(t("hWt")) + '</h3><button type="button" class="hall" data-go="tProg">' + W.esc(t("hAll")) + "</button></div>" + W.lineChart(ws, { goal: goal, goalLabel: lang === "en" ? "goal" : "sasaran", lang: lang, label: t("hWt") }) + "</div>";
     $("homeBox").innerHTML = h;
   }
-  $("homeBox").onclick = function (e) { const b = e.target.closest("[data-go]"); if (b) $("tabs").querySelector('[data-tab="' + b.dataset.go + '"]').click(); };
+  $("homeBox").onclick = function (e) { const b = e.target.closest("[data-go]"); if (b && b.dataset.go === "tRank") G.openFill(); if (b) $("tabs").querySelector('[data-tab="' + b.dataset.go + '"]').click(); };
 
   // ---------- daily ----------
   function renderDay() {
@@ -525,7 +528,7 @@
   // ---------- weekly ----------
   let nsvSel = {};
   function renderNsv() {
-    $("nsv").innerHTML = W.NSV.map(function (k) { return '<button type="button" class="chip" data-k="' + k + '" style="cursor:pointer;font:600 13px Manrope,sans-serif;padding:7px 11px;' + (nsvSel[k] ? "background:var(--yel);color:#000;border-color:var(--yel)" : "color:var(--tx)") + '">' + t("nsv_" + k) + "</button>"; }).join("");
+    $("nsv").innerHTML = W.NSV.map(function (k) { return '<button type="button" class="chip" data-k="' + k + '" style="cursor:pointer;font:600 13px Inter,sans-serif;padding:7px 11px;' + (nsvSel[k] ? "background:var(--yel);color:#000;border-color:var(--yel)" : "color:var(--tx)") + '">' + t("nsv_" + k) + "</button>"; }).join("");
   }
   $("nsv").onclick = function (e) { const b = e.target.closest("button"); if (!b) return; nsvSel[b.dataset.k] = !nsvSel[b.dataset.k]; renderNsv(); };
   function renderWeeklyForm() {
@@ -575,7 +578,7 @@
     if (!l.length) { box.innerHTML = ""; return; }
     const kg = function (v) { return W.kg(v) + " kg"; }, z = l[l.length - 1], m = z.date.slice(0, 7), a = l.filter(function (w) { return w.date.slice(0, 7) === m; })[0], all = B.total(c, l), own = W.num(c.startWeight) > 0;
     const row = function (k, d, v) { return "<div><span>" + W.esc(t(k) + (d ? ", " + d : "")) + "</span><b>" + kg(v) + "</b></div>"; };
-    const sum = function (from, to, k) { const d = Math.round((to - from) * 100) / 100; return '<div class="recT"><small>' + W.esc(t(d > 0 ? "recUp" : k)) + "</small><b" + (d < 0 ? ' class="good"' : "") + ">" + (d > 0 ? "+" : d < 0 ? "−" : "") + Math.abs(d) + " kg</b><i>" + (d > 0 ? "+" : d < 0 ? "−" : "") + Math.abs((to - from) / from * 100).toFixed(1) + "%</i></div>"; };
+    const sum = function (from, to, k) { const d = Math.round((to - from) * 100) / 100; return '<div class="recT' + (d < 0 ? " win" : "") + '"><small>' + W.esc(t(d > 0 ? "recUp" : k)) + "</small><b data-count" + (d < 0 ? ' class="good"' : "") + ">" + (d > 0 ? "+" : d < 0 ? "−" : "") + Math.abs(d) + " kg</b><i>" + (d > 0 ? "+" : d < 0 ? "−" : "") + Math.abs((to - from) / from * 100).toFixed(1) + "%</i></div>"; };
     const graph = function (how, k) { const p = W.recPts(c, l, how); return W.recChart(p, { lang: lang, label: t(k) }) + (p.some(function (x, i) { return i && W.daysBetween(p[i - 1].x, x.x) > W.GAP; }) ? '<p class="sm mut">' + W.esc(t("recGap")) + "</p>" : ""); };
     let h = '<div class="card rec"><h3>' + W.esc(t("recM")) + '</h3><p class="sm mut">' + W.esc(W.monthYear(m, lang)) + "</p>" + row("recFirst", W.fmt(a.date, lang), a.weight) + (a === z ? '<p class="sm mut">' + W.esc(t("recOne")) + "</p>" : row("recNow", W.fmt(z.date, lang), z.weight) + sum(+a.weight, +z.weight, m === W.iso().slice(0, 7) ? "recMt" : "recMt2") + graph("month", "recM")) + "</div>";
     const since = own ? c.startMonth : l[0].date.slice(0, 7);
@@ -675,7 +678,7 @@
   function setManifest() {
     if (!key) return;
     const base = location.origin + location.pathname.replace(/[^/]*$/, "");
-    const m = { name: APP, short_name: "TPFM", start_url: base + appUrl(key), scope: base, display: "standalone", background_color: "#0b0b0b", theme_color: "#0b0b0b",
+    const m = { name: APP, short_name: "TPFM", start_url: base + appUrl(key), scope: base, display: "standalone", background_color: "#0B0B0E", theme_color: "#0b0b0b",
       icons: [{ src: base + "icon-192.png", sizes: "192x192", type: "image/png" }, { src: base + "icon-512.png", sizes: "512x512", type: "image/png", purpose: "any maskable" }] };
     $("mf").href = "data:application/manifest+json," + encodeURIComponent(JSON.stringify(m));
     if (location.search.indexOf("k=") < 0) history.replaceState(null, "", appUrl(key));

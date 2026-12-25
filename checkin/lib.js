@@ -488,7 +488,7 @@
     dots.forEach(function (p) { s += '<circle cx="' + X(W.parse(p.x).getTime()).toFixed(1) + '" cy="' + Y(p.y).toFixed(1) + '" r="2.4" fill="#6a6a6a"><title>' + W.esc(W.fmt(p.x, o.lang)) + ": " + p.y + (o.unit || "") + "</title></circle>"; });
     const path = pts.map(function (p, i) { return (i ? "L" : "M") + X(xs[i]).toFixed(1) + " " + Y(p.y).toFixed(1); }).join(" ");
     s += '<path d="' + path + '" fill="none" stroke="' + col + '" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
-    pts.forEach(function (p, i) { if ((o.thin || pts.length > 14) && i !== pts.length - 1) return; s += '<circle cx="' + X(xs[i]) + '" cy="' + Y(p.y) + '" r="4" fill="' + (i === pts.length - 1 ? col : "#161616") + '" stroke="' + col + '" stroke-width="2"><title>' + W.esc(W.fmt(p.x, o.lang)) + ": " + p.y + (o.unit || "") + "</title></circle>"; });
+    pts.forEach(function (p, i) { if ((o.thin || pts.length > 14) && i !== pts.length - 1) return; s += '<circle cx="' + X(xs[i]) + '" cy="' + Y(p.y) + '" r="4" fill="' + (i === pts.length - 1 ? col : "#141419") + '" stroke="' + col + '" stroke-width="2"><title>' + W.esc(W.fmt(p.x, o.lang)) + ": " + p.y + (o.unit || "") + "</title></circle>"; });
     if (proj) {
       const px = proj.map(function (p) { return X(W.parse(p.x).getTime()).toFixed(1) + " " + Y(p.y).toFixed(1); });
       s += '<path d="M' + px.join(" L") + '" fill="none" stroke="' + col + '" stroke-width="2" stroke-dasharray="4 5" opacity=".55"/>';
@@ -539,7 +539,7 @@
     let s = '<svg viewBox="0 0 ' + w + " " + h + '" class="chart recC" role="img" aria-label="' + W.esc(o.label + ": " + pts.map(function (p) { return name(p) + " " + W.kg(p.y) + " kg"; }).join(", ")) + '">';
     s += '<path d="M' + X.map(function (x, i) { return f(x) + " " + f(Y[i]); }).join("L") + "L" + f(X[n]) + " " + (h - pb + 8) + "L" + f(X[0]) + " " + (h - pb + 8) + 'Z" fill="#FF5A60" opacity=".12"/><line x1="' + pl + '" x2="' + (w - pr) + '" y1="' + (h - pb + 8) + '" y2="' + (h - pb + 8) + '" class="grid"/>';
     for (let i = 1; i <= n; i++) s += '<line x1="' + f(X[i - 1]) + '" y1="' + f(Y[i - 1]) + '" x2="' + f(X[i]) + '" y2="' + f(Y[i]) + '" stroke="#FF5A60" stroke-width="3" stroke-linecap="round"' + (W.daysBetween(pts[i - 1].x, pts[i].x) > W.GAP ? ' stroke-dasharray="2 7"' : "") + "/>";
-    X.forEach(function (x, i) { s += '<circle cx="' + f(x) + '" cy="' + f(Y[i]) + '" r="' + (i === n ? 6 : 4.5) + '" fill="' + (i === n ? "#FF5A60" : "#161616") + '" stroke="' + (i === n ? "#161616" : "#FF5A60") + '" stroke-width="2"/>'; });
+    X.forEach(function (x, i) { s += '<circle cx="' + f(x) + '" cy="' + f(Y[i]) + '" r="' + (i === n ? 6 : 4.5) + '" fill="' + (i === n ? "#FF5A60" : "#141419") + '" stroke="' + (i === n ? "#141419" : "#FF5A60") + '" stroke-width="2"/>'; });
     const top = W.recTop(X, Y, w - 6 - W.kg(pts[n].y).length * 10.5);   // the newest number sits above the part of the line it would cover
     W.recLabels(X, 44).forEach(function (i) { const e = !i || i === n, steep = !e && W.recTop(X.slice(0, i + 1), Y.slice(0, i + 1), X[i] - 16) < Y[i] - 9; s += '<text x="' + f(e ? (i ? w - 6 : 6) : steep ? X[i] - 4 : X[i]) + '" y="' + f((i === n ? top : Y[i]) - 13) + '" class="rv' + (e ? " e" : "") + '" text-anchor="' + (e ? (i ? "end" : "start") : steep ? "start" : "middle") + '">' + W.kg(pts[i].y) + "</text>"; });
     s += '<text x="6" y="' + (h - 6) + '" class="rx">' + W.esc(name(pts[0])) + '</text><text x="' + (w - 6) + '" y="' + (h - 6) + '" class="rx" text-anchor="end">' + W.esc(name(pts[n])) + "</text>";
@@ -594,9 +594,10 @@
   W.ranks = function (rows, extra) {
     let last = "";
     const pair = rows.filter(function (x) { return x.pos === 2 || x.pos === 3; }).length === 2;   // No. 2 and 3 stand side by side
+    const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="→"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>';   // Lucide arrow-right
     const li = function (x, i) {
       const k = W.tier(x.pos), head = k !== last && k === "t10" ? '<li class="tier t10"><b>Top 10</b></li>' : ""; last = k;
-      return head + '<li class="rk ' + k + (x.me ? " me" : "") + (pair && (k === "g2" || k === "g3") ? " half" : "") + (x.name.length > 14 ? " long" : "") + '" style="--i:' + i + '"><b class="pos">' + x.pos + '</b><div class="nm"><b>' + W.esc(x.name) + (x.tag ? ' <span class="tagme">' + W.esc(x.tag) + "</span>" : "") + "</b>" + (x.lines || []).map(function (l) { return "<small>" + W.esc(l) + "</small>"; }).join("") + '</div><div class="pc">' + (x.small ? "<b>" + W.esc(x.small) + "</b><small>−" + x.pct.toFixed(1) + "%</small>" : "<b>−" + x.pct.toFixed(1) + "%</b>") + "</div></li>";   // kg first and big: older members read it most easily
+      return head + '<li class="rk ' + k + (x.me ? " me" : "") + (pair && (k === "g2" || k === "g3") ? " half" : "") + (x.name.length > 14 ? " long" : "") + '" style="--i:' + i + '"><b class="pos">' + x.pos + '</b><div class="nm"><b>' + W.esc(x.name) + (x.tag ? ' <span class="tagme">' + W.esc(x.tag) + "</span>" : "") + "</b>" + (x.lines || []).map(function (l) { return "<small>" + W.esc(l).replace(" → ", arrow) + "</small>"; }).join("") + '</div><div class="pc">' + (x.small ? "<b>" + W.esc(x.small) + "</b><small>−" + x.pct.toFixed(1) + "%</small>" : "<b>−" + x.pct.toFixed(1) + "%</b>") + "</div></li>";   // kg first and big: older members read it most easily
     };
     return '<ol class="rks">' + rows.map(li).join("") + (extra ? '<li class="gapdots" aria-hidden="true">···</li>' + li(extra, rows.length) : "") + "</ol>";
   };

@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#0b0b0b">
+<meta name="theme-color" content="#0B0B0E">
 <title>Coach · TPFM Weight Loss Leaderboard</title>
 <link rel="icon" href="../icon-192.png">
 <link rel="apple-touch-icon" href="../icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:ital,wght@1,800;1,900&family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:ital,wght@1,800;1,900&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../app.css">
 <style>
   body{padding-bottom:40px}.wrap{max-width:980px}
@@ -36,6 +36,8 @@
 <script src="../config.js"></script>
 <script src="../board.js"></script>
 <script src="../lib.js"></script>
+<script src="../vendor/motion.js"></script>
+<script src="../ui.js"></script>
 <script src="video.js"></script>
 <script src="groups.js"></script>
 <script src="poster.js"></script>
@@ -45,7 +47,7 @@
 <header class="top"><div class="wrap">
   <div class="logo" aria-hidden="true"></div>
   <div class="who"><b id="meName">TPFM Coach</b><small id="meSub" data-t="sub"></small></div>
-  <button class="pill" id="refresh" type="button" title="Refresh">↻</button>
+  <button class="pill" id="refresh" type="button" title="Refresh" aria-label="Refresh"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;margin:auto"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg></button>
   <button class="pill hide" id="outBtn" type="button" data-t="logout"></button>
   <button class="pill" id="langBtn" type="button">EN</button>
 </div></header>
@@ -680,7 +682,7 @@
     const notes = sorted(of(db.weekly, c.key)).filter(function (x) { return x.coachNote; });
     $("cardFocus").value = notes.length ? String(notes[notes.length - 1].coachNote).slice(0, 90) : t("focusDef");
     show("cardView");
-    (document.fonts ? Promise.all([document.fonts.load("italic 80px Anton"), document.fonts.load("700 40px Manrope"), document.fonts.load("800 40px Manrope"), logoReady]) : logoReady).then(drawCard, drawCard);
+    (document.fonts ? Promise.all([document.fonts.load("italic 80px Anton"), document.fonts.load("700 40px Inter"), document.fonts.load("800 40px Inter"), logoReady]) : logoReady).then(drawCard, drawCard);
   }
   $("cardFocus").oninput = function () { drawCard(); };
   $("cardBack").onclick = function () { renderDetail(); show("detView"); };
@@ -694,7 +696,7 @@
     const fwa = gain ? {} : W.forecast(ws, "waist", { cap: 1 });
     const startDate = c.start || first.date || W.iso();
     const weekNo = last.date ? Math.max(1, Math.floor(W.daysBetween(String(startDate).slice(0, 10), last.date) / 7) + 1) : 1;
-    const ANTON = "italic 400 {s}px Anton, Impact, sans-serif", MAN = "{w} {s}px Manrope, Arial, sans-serif";
+    const ANTON = "italic 400 {s}px Anton, Impact, sans-serif", MAN = "{w} {s}px Inter, Arial, sans-serif";
     const font = function (tpl, sz, w) { return tpl.replace("{s}", sz).replace("{w}", w || 700); };
     // background
     g.fillStyle = "#0b0b0b"; g.fillRect(0, 0, 1080, 1350);
@@ -784,7 +786,7 @@
     if (logo.naturalWidth) g.drawImage(logo, 70, y, s, s);
     g.restore();
     g.textAlign = "left"; g.fillStyle = "#fff"; g.font = "italic 400 34px Anton, Impact, sans-serif"; g.fillText("TPFM WEIGHT LOSS LEADERBOARD", 88 + s, y + (tag ? 38 : s / 2 + 14));
-    if (tag) { g.fillStyle = "#9a9a9a"; g.font = "700 24px Manrope, Arial, sans-serif"; g.fillText(tag, 88 + s, y + 74); }
+    if (tag) { g.fillStyle = "#9a9a9a"; g.font = "700 24px Inter, Arial, sans-serif"; g.fillText(tag, 88 + s, y + 74); }
   }
   function roundRect(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
   function fit(g, text, maxW, size, tpl) { let s = size; while (s > 22) { g.font = tpl.replace("{s}", s).replace("{w}", 800); if (g.measureText(text).width <= maxW) break; s -= 2; } return s; }

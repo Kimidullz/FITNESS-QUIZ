@@ -34,6 +34,8 @@ Private app for TPFM coaching clients. Not linked from the site, `noindex`.
 - **Same video with Remotion:** `/leaderboard-video` renders the same drawing from a JSON list on a computer (see its README). Change the look in `coach/video.js` and both change.
 - **Sound:** `coach/sound/ranking.aac`, made by `coach/sound/music.py` (sources and licences in `coach/sound/SOURCES.md`). The video copies its AAC packets as they are, so phones without an audio encoder work too. After making a new track, copy the printed positions into `CUT` in `coach/video.js`.
 - **From GitHub**, kept in `vendor/` with their licences: canvas-confetti (ISC) and the MP4 part of mediabunny (MPL-2.0, unchanged source).
+- **Look (25 Dec 2026)**: colours and pill controls after shadcn/ui, icons from Lucide, springs from Motion (the plain JavaScript side of framer-motion). All tokens are at the top of `app.css`; all movement is in `ui.js` (sliding pills, folds, tab change, numbers running up) and stops with "reduce motion". The app stays plain HTML with no build. To remake `vendor/motion.js`: the comment at the top of `ui.js`.
+- Anton and Barlow Condensed italic are only for brand headers and big result numbers. Everything people read is Inter.
 - The app cache name is in `sw.js`: raise it with every release.
 
 ## Sheet for coaches (24 Dec 2026)

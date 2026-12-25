@@ -216,14 +216,14 @@ window.WDTGroups = function (ctx) {
       const name = function () { return "TPFM-ranking-" + (b.season.key || b.season.month) + ".png"; };
       $("gDl").onclick = function () { const a = document.createElement("a"); a.download = name(); a.href = $("gCv").toDataURL("image/png"); a.click(); };
       $("gShare").onclick = function () { $("gCv").toBlob(function (bl) { const fl = new File([bl], name(), { type: "image/png" }); if (navigator.canShare && navigator.canShare({ files: [fl] })) navigator.share({ files: [fl] }).catch(function () {}); else $("gDl").click(); }, "image/png"); };
-      (document.fonts ? Promise.all([document.fonts.load("italic 80px Anton"), document.fonts.load('italic 800 40px "Barlow Condensed"'), document.fonts.load("700 40px Manrope"), document.fonts.load("800 40px Manrope"), ctx.logoReady]) : ctx.logoReady).then(draw, draw);
+      (document.fonts ? Promise.all([document.fonts.load("italic 80px Anton"), document.fonts.load('italic 800 40px "Barlow Condensed"'), document.fonts.load("700 40px Inter"), document.fonts.load("800 40px Inter"), ctx.logoReady]) : ctx.logoReady).then(draw, draw);
     }
   }
 
   // ---------- leaderboard picture (1080x1350, taller when places are shared) ----------
   function draw() {
     const cv = $("gCv"), b = full[month]; if (!cv || !b) return;
-    const l = msgL, en = l === "en", g = cv.getContext("2d"), an = function (s) { return "italic 400 " + s + "px Anton, Impact, sans-serif"; }, mn = function (s, w) { return (w || 700) + " " + s + "px Manrope, Arial, sans-serif"; };
+    const l = msgL, en = l === "en", g = cv.getContext("2d"), an = function (s) { return "italic 400 " + s + "px Anton, Impact, sans-serif"; }, mn = function (s, w) { return (w || 700) + " " + s + "px Inter, Arial, sans-serif"; };
     const cut = function (s, max) { s = String(s); if (g.measureText(s).width <= max) return s; while (s && g.measureText(s + "…").width > max) s = s.slice(0, -1); return s + "…"; };
     const top = b.boards[imgK].filter(function (x) { return x.pos <= 10; });
     // room for the rows: gold 140, silver and bronze 100, Top 10 72
@@ -235,7 +235,7 @@ window.WDTGroups = function (ctx) {
     const mon = W.period(b.season, l), it = b.season.part;
     g.font = an(42); g.fillStyle = "#FF5A60"; g.fillText(((imgK === "w" ? (en ? "Weight, % lost" : "Berat, % turun") : (en ? "Size, % lost" : "Ukuran, % turun")) + " · " + mon).toUpperCase(), 70, 276);
     const by = {}; b.members.forEach(function (m) { by[m.key] = m; });
-    const kg = cur.show !== "pct", bc = function (z) { return 'italic 800 ' + z + 'px "Barlow Condensed", Manrope, sans-serif'; }, dk = "#141008";
+    const kg = cur.show !== "pct", bc = function (z) { return 'italic 800 ' + z + 'px "Barlow Condensed", Inter, sans-serif'; }, dk = "#141008";
     let y = 308;
     top.forEach(function (x) {
       const m = by[x.key], v = m[imgK], p = x.pos, medal = p <= 3, one = p === 1, rh = one ? 140 : medal ? 100 : 72, name = m.short.toUpperCase();

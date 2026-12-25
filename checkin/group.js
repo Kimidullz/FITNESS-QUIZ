@@ -42,7 +42,8 @@
       own: "Program starting weight", ownH: "Been in the program for a while?", ownP: "Fill in your weight from when you first joined the program. The app works out your total loss since day one.", ownW: "Starting weight (kg)", ownM: "Month you started", ownY: "Year", ownPick: "Choose", eOwn: "Check your starting weight, in kg.", eOwnM: "Choose the month and year you started. Not sure? Choose the closest one."
     }
   };
-  const $ = function (id) { return document.getElementById(id); };
+  const $ = function (id) { return document.getElementById(id); }, UI = window.WDTUI;
+  const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';   // Lucide check
   let ctx = null;   // { lang(), key(), data(), send(body, el), open(key) } from index.html
   let intake = false;   // true while drawing something that is counted per intake
   const t = function (k, v) { let s = T[ctx.lang()][(intake && T.ms[k + "_i"]) ? k + "_i" : k]; if (v) Object.keys(v).forEach(function (x) { s = s.split("{" + x + "}").join(v[x]); }); return s; };
@@ -149,7 +150,7 @@
   }
 
   // ---------- ranking tab ----------
-  let kind = "w", month = "", old = null, scope = "g", allB = {}, fresh = false, editing = false, sure = "";
+  let kind = "w", month = "", old = null, scope = "g", allB = {}, fresh = false, editing = false, fillOpen = false, sure = "";
   const monthBefore = B.monthBefore;
   function refresh() {
     return W.api({ action: "board", key: ctx.key() }).then(function (r) { if (r && r.ok) { ctx.data().board = r.board; ctx.save(); if (typing()) renderList(); else render(); allB = {}; if (scope === "a") loadAll(); } }).catch(function () {});
@@ -184,19 +185,21 @@
     if (month === "prev" && !old) loadPrev();
     let h = "";
     if (fresh) h += '<div class="card win"><h3 style="margin:0">' + t("inH") + '</h3><p class="sm" style="margin:4px 0 0">' + esc(t("inP", { k: ctx.key() })) + "</p></div>";
+    const next = nx && cur ? t("next", { d: nx.day, n: left === 1 ? t("in1") : t("inD", { n: left }) }) : cur ? t("final") : "", done = cur && today <= cur.to && mine && !editing;
     // where we are this month
     h += '<div class="card" style="margin-top:14px"><h2>' + esc(b.group.name) + "</h2>" + (se.part ? '<p class="sm mut" style="margin:2px 0 0">' + esc(W.period(se, ctx.lang())) + "</p>" : "") + '<div class="rounds">' + se.rounds.map(function (r, i) {
-      const past = i < se.cur, dn = i === se.cur ? !!mine : past && has(r), c = (dn ? "on" : past ? "miss" : "") + (i === se.cur ? " cur" : ""), in_ = "<i></i>" + (n <= 11 ? "<s>" + r.day + "</s>" : "");
-      return past ? '<button type="button" class="' + c + '" data-old="' + r.day + '" aria-label="' + esc(t(dn ? "dayFix" : "dayAdd", { d: r.day })) + '">' + in_ + "</button>" : '<span class="' + c + '">' + in_ + "</span>";
+      const past = i < se.cur, dn = i === se.cur ? !!mine : past && has(r), c = (dn ? "on" : past ? "miss" : "") + (i === se.cur ? " cur" : ""), in_ = "<i></i>" + (n <= 11 ? "<s>" + (dn && n <= 8 ? CHECK : "") + r.day + "</s>" : ""), at = '" style="--i:' + i + '"';
+      return past ? '<button type="button" class="' + c + at + ' data-old="' + r.day + '" aria-label="' + esc(t(dn ? "dayFix" : "dayAdd", { d: r.day })) + '">' + in_ + "</button>" : '<span class="' + c + at + ">" + in_ + "</span>";
     }).join("") + "</div>" +
-      '<div class="wkrow sm"><b>' + (se.cur < 0 ? t("starts", { d: fmt(se.start) }) : "Day " + cur.day) + '</b><span class="mut">' + (nx && cur ? t("next", { d: nx.day, n: left === 1 ? t("in1") : t("inD", { n: left }) }) : cur ? t("final") : "") + "</span></div>" +
-      (miss.length ? '<button type="button" class="missb" data-old="' + miss[0].day + '"><b>' + t("missH", { d: miss.length > 1 ? miss.slice(0, -1).map(function (r) { return r.day; }).join(", ") + t("and") + miss[miss.length - 1].day : miss[0].day }) + "</b><span>" + t("missP") + "</span></button>" : "") + "</div>";
-    // check-in form
+      (done ? '<div class="wkrow doneline"><b>' + t("doneH", { d: cur.day }) + "</b><b>" + esc(mine.weight) + ' kg</b></div><div class="wkrow sm"><span class="mut">' + next + '</span><button type="button" class="fix" id="rEdit">' + t("edit") + "</button></div>" :
+        '<div class="wkrow sm"><b>' + (se.cur < 0 ? t("starts", { d: fmt(se.start) }) : "Day " + cur.day) + '</b><span class="mut">' + next + "</span></div>") +
+      (miss.length ? '<button type="button" class="missb" data-old="' + miss[0].day + '"><b>' + t("missH", { d: miss.length > 1 ? miss.slice(0, -1).map(function (r) { return r.day; }).join(", ") + t("and") + miss[miss.length - 1].day : miss[0].day }) + "</b><span>" + t("missP") + "</span></button>" : "");
+    // past days: a drawer at the bottom of the same card
+    h += '<details class="past" id="oldBox"' + (oldOpen ? " open" : "") + "><summary>" + t("oldH") + '</summary><p class="sm mut" style="margin:0">' + t("oldP") + '</p><form id="oForm" autocomplete="off" novalidate><label class="f" for="oMonth">' + t("oldM") + '</label><select id="oMonth"></select><label class="f">' + t("oldD") + '</label><div class="days" id="oDays"></div><div class="ftxt" id="oHas"></div>' + numFields("o_", true) + '<button class="btn ghost" type="submit" id="oBtn">' + t("save") + '</button><div class="saved" id="oOut">' + esc(oldMsg) + '</div></form><div class="chips" id="oList"></div></details></div>';
+    // check-in form: one red bar, a tap opens it, so the ranking stays in view
     if (cur && today <= cur.to) {
-      if (mine && !editing) h += '<div class="card"><div class="wkrow"><b>' + t("doneH", { d: cur.day }) + '</b><button type="button" class="pill" id="rEdit">' + t("edit") + '</button></div><div class="sm mut" style="margin-top:4px">' + esc(mine.weight) + " kg</div></div>";
-      else h += '<form class="card hi" id="rForm" autocomplete="off" novalidate><h3 style="margin-bottom:2px">' + t("fillH", { d: cur.day }) + '</h3><p class="sm mut" style="margin:0">' + (cur.to === today ? t("fillL") : nx || se.next ? t("fillP", { d: nx ? nx.day : se.next }) : t("fillE")) + "</p>" + numFields("r_") + '<button class="btn" type="submit" id="rBtn">' + t("save") + '</button><div class="saved" id="rOut"></div></form>';
+      if (!mine || editing) h += '<details class="card fill" id="fillBox"' + (editing || fresh || fillOpen ? " open" : "") + '><summary><span><b>' + t("fillH", { d: cur.day }) + "</b><small>" + (cur.to === today ? t("fillL") : nx || se.next ? t("fillP", { d: nx ? nx.day : se.next }) : t("fillE")) + '</small></span></summary><form id="rForm" autocomplete="off" novalidate>' + numFields("r_") + '<button class="btn" type="submit" id="rBtn">' + t("save") + '</button><div class="saved" id="rOut"></div></form></details>';
     }
-    h += '<details class="card" id="oldBox"' + (oldOpen ? " open" : "") + '><summary style="cursor:pointer;font-weight:700">' + t("oldH") + '</summary><p class="sm mut" style="margin:8px 0 0">' + t("oldP") + '</p><form id="oForm" autocomplete="off" novalidate><label class="f" for="oMonth">' + t("oldM") + '</label><select id="oMonth"></select><label class="f">' + t("oldD") + '</label><div class="days" id="oDays"></div><div class="ftxt" id="oHas"></div>' + numFields("o_", true) + '<button class="btn ghost" type="submit" id="oBtn">' + t("save") + '</button><div class="saved" id="oOut">' + esc(oldMsg) + '</div></form><div class="chips" id="oList"></div></details>';
     h += '<div id="rankList"></div>';
     box.innerHTML = h;
     if ($("rEdit")) $("rEdit").onclick = function () { editing = true; render(); };
@@ -211,6 +214,7 @@
     const last = {}; ["weight"].concat(B.PARTS).forEach(function (k) { ws.forEach(function (w) { if (W.num(w[k]) != null) last[k] = W.num(w[k]); }); });
     ["weight"].concat(B.PARTS).forEach(function (k) { if (mine && mine[k] != null) { $("r_" + k).value = mine[k]; $("r_" + k).dataset.v0 = String(mine[k]); } if (last[k]) $("r_" + k).placeholder = last[k]; });
     if (B.PARTS.some(function (k) { return last[k]; })) $("r_sizes").open = true; else openSizes("r_");   // people who measure see the boxes straight away
+    $("fillBox").ontoggle = function (e) { if (e.target === this) fillOpen = this.open; };
     $("rForm").onsubmit = function (e) {
       e.preventDefault();
       const out = $("rOut"), r = readNums("r_"); out.className = "saved bad";
@@ -276,7 +280,7 @@
     const v = id + ":" + pos; if (cheered.split(",").indexOf(v) >= 0) return;
     cheered = cheered.split(",").slice(-20).concat(v).join(","); try { localStorage.setItem(K, cheered); } catch (e) {}
     const go = function () {
-      const col = { 1: ["#F7BE22", "#FFE98A", "#ffffff"], 2: ["#C9CED6", "#ffffff", "#ED1C24"], 3: ["#D98B4A", "#FFCF9E", "#ffffff"] }[pos] || ["#ED1C24", "#ffffff", "#FF5A60"];
+      const col = { 1: ["#F7BE22", "#FFE98A", "#ffffff"], 2: ["#C9CED6", "#ffffff", "#E11D2A"], 3: ["#D98B4A", "#FFCF9E", "#ffffff"] }[pos] || ["#E11D2A", "#ffffff", "#FF5A60"];
       [60, 120].forEach(function (a) { window.confetti({ particleCount: pos <= 3 ? 70 : 35, angle: a, spread: 60, startVelocity: 48, origin: { x: a === 60 ? 0 : 1, y: .75 }, colors: col, disableForReducedMotion: true }); });
     };
     if (window.confetti) return go();
@@ -286,15 +290,15 @@
     const cur = ctx.data().board, all = scope === "a", b = all ? allB[month] : month === "prev" ? old : cur, el = $("rankList"); if (!el) return;
     intake = !all && !!cur.season.part;   // all groups together is always the whole month
     const seg = function (id, opts, on) { return '<div class="gseg" id="' + id + '">' + opts.map(function (o) { return '<button type="button" data-v="' + o[0] + '" class="' + (o[0] === on ? "on" : "") + '">' + o[1] + "</button>"; }).join("") + "</div>"; };
-    let h = '<div class="card"><div class="wkrow" style="align-items:center"><h2>' + t("rank") + "</h2>" + ((all && cur.season.part ? cur.season.prevM : cur.season.prev) ? '<div class="mini">' + seg("rMonth", [["now", t("now")], ["prev", t("prev")]], month) + "</div>" : "") + "</div>" + (cur.many ? '<div style="margin-top:12px">' + seg("rScope", [["g", t("mineG")], ["a", t("allG")]], scope) + "</div>" : "") + '<div style="margin-top:' + (cur.many ? 6 : 12) + 'px">' + seg("rKind", [["w", t("bw")], ["s", t("bs")]], kind) + "</div>" + "<!--me-->";
+    let h = '<div class="card"><div class="wkrow" style="align-items:center"><h2>' + t("rank") + "</h2>" + ((all && cur.season.part ? cur.season.prevM : cur.season.prev) ? '<div class="mini">' + seg("rMonth", [["now", t("now")], ["prev", t("prev")]], month) + "</div>" : "") + "</div>" + '<div class="gsegs">' + (cur.many ? seg("rScope", [["g", t("mineG")], ["a", t("allG")]], scope) : "") + seg("rKind", [["w", t("bw")], ["s", t("bs")]], kind) + "</div>";
     if (!b) h += '<div class="empty">…</div></div>';
     else {
       const bd = b.boards[kind], me = b.me || {}, mv = me[kind];
       if (bd.rows.length) {
         const top = bd.rows.filter(function (x) { return x.pos <= 10; });
-        h += W.ranks(top.map(function (x) { return rowOf(x, kind); }), bd.mine && !top.some(function (x) { return x.me; }) ? rowOf(bd.mine, kind) : null);
+        h += W.ranks(top.map(function (x) { return rowOf(x, kind); }), bd.mine && !top.some(function (x) { return x.me; }) ? rowOf(bd.mine, kind) : null) + "<!--me-->";
       } else h += '<div class="empty">' + (month === "now" && cur.season.cur <= 0 && cur.season.rounds[1] ? t("soon", { d: cur.season.rounds[1].day }) : t(kind === "w" ? "empty" : "emptyS")) + "</div>";
-      if (bd.mine) {   // their own result comes first
+      if (bd.mine) {   // their own result, right under the list
         const p = bd.mine.pos, k = W.tier(p);
         h = h.replace("<!--me-->", '<div class="grats">' + (k ? '<i class="' + k + '">' + (p <= 3 ? "No. " + p : "Top " + k.slice(1)) + "</i>" : "") + "<div><b>" + esc(t("grats", { n: bd.mine.name })) + "</b><span>" + esc(t("nth", { a: p, b: bd.ranked }) + ". " + t("down", { v: bd.mine.diff != null ? Math.abs(bd.mine.diff).toFixed(1) + (kind === "w" ? " kg" : " cm") : bd.mine.pct.toFixed(1) + "%", m: t(month === "prev" ? "prev" : "now").toLowerCase() })) + "</span></div></div>");
       }
@@ -304,12 +308,12 @@
       if (!all && month === "now" && b.season.cur >= 0) h += '<p class="sm mut" style="margin:10px 0 0">' + t("part", { a: b.filled, b: b.total, d: b.season.rounds[b.season.cur].day }) + "</p>";
       h += '<p class="sm mut" style="margin:6px 0 0">' + t("foot") + " " + t("safe") + "</p></div>";
     }
-    el.innerHTML = h;
+    el.innerHTML = h; UI.segs(el);
     if (b && b.boards[kind].mine && el.offsetParent) cheer([month === "prev" ? (all ? monthBefore(cur.season.month) : cur.season.before || monthBefore(cur.season.month)) : all ? cur.season.month : cur.season.key || cur.season.month, scope, kind].join("-"), b.boards[kind].mine.pos);
     intake = false;
     $("rKind").onclick = function (e) { const x = e.target.closest("button"); if (x) { kind = x.dataset.v; renderList(); } };
     if ($("rMonth")) $("rMonth").onclick = function (e) { const x = e.target.closest("button"); if (x) { month = x.dataset.v; if (month === "prev" && !old) loadPrev(); if (scope === "a" && !allB[month]) loadAll(); renderList(); } };
     if ($("rScope")) $("rScope").onclick = function (e) { const x = e.target.closest("button"); if (x) { scope = x.dataset.v; if (cur.season.part) month = "now"; if (scope === "a" && !allB[month]) loadAll(); renderList(); } };
   }
-  window.WDTGroup = { ownFields: ownFields, readOwn: readOwn, text: t, init: function (c) { ctx = c; }, join: join, renderJoin: renderJoin, render: render, refresh: refresh, status: status, joined: function () { fresh = true; } };
+  window.WDTGroup = { ownFields: ownFields, readOwn: readOwn, text: t, init: function (c) { ctx = c; }, join: join, renderJoin: renderJoin, render: render, refresh: refresh, status: status, joined: function () { fresh = true; }, openFill: function () { fillOpen = true; if ($("fillBox")) $("fillBox").open = true; } };
 })();

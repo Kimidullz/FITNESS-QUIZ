@@ -63,7 +63,7 @@ window.WDTPoster = function (ctx) {
 
   // ---------- the picture: same black arena, red light and metal letters as the ranking video (video.js) ----------
   const RED = "#E11D2A", LINE = "#FF4A55", INK = "#09090D", LT = "#FFB9BE", GREY = "#C9CCD3";
-  const bc = function (z) { return "italic 900 " + z + 'px "Barlow Condensed", Impact, sans-serif'; }, mo = function (z) { return "700 " + z + 'px "Plus Jakarta Sans", Manrope, Arial, sans-serif'; };
+  const bc = function (z) { return "italic 900 " + z + 'px "Barlow Condensed", Impact, sans-serif'; }, mo = function (z) { return "700 " + z + 'px "Plus Jakarta Sans", Inter, Arial, sans-serif'; };
   const rnd = function (i) { const x = Math.sin(i * 127.1 + 11.7) * 43758.5453; return x - Math.floor(x); };
   const stops = function (l, a) { a.forEach(function (x) { l.addColorStop(x[0], x[1]); }); return l; };
   function arena(g) {
