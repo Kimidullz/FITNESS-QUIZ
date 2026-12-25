@@ -339,7 +339,7 @@ function refreshBoards_() {
   if (!now.length) return;
   const old = fulls_(function (g) { return WDTBoard.season(g, day).before; }), wide = 15, blank = function (l) { while (l.length < wide) l.push(""); return l; };
   const HEAD = ["No", "Nama", "Turun berat %", "Berat mula (kg)", "Berat sekarang (kg)", "Beza (kg)", "Turun ukuran %", "Beza 5 ukuran (cm)", "Check-in", "Isi terakhir", "WhatsApp", "Group", "Coach", "Berat asal program (kg)", "Jumlah turun naik (kg)"];
-  const label = function (s) { return (s.part ? "Intake " + s.part + ", " : "") + "bulan " + s.month; };
+  const label = function (s) { return (s.part ? "Season " + s.part + ", " : "") + "bulan " + s.month; };
   const block = function (title, members, boards) {
     const pos = {}; boards.w.forEach(function (x) { pos[x.key] = x.pos; });
     const l = members.slice().sort(function (a, b) { return (pos[a.key] || 9999) - (pos[b.key] || 9999) || (b.w ? b.w.pct : -999) - (a.w ? a.w.pct : -999); });
