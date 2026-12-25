@@ -19,7 +19,15 @@
     return W.parse(s).toLocaleDateString(lang === "en" ? "en-GB" : "ms-MY", { day: "numeric", month: "short" });
   };
   W.month = function (s, lang, len) { return W.parse(String(s).slice(0, 7) + "-01").toLocaleDateString(lang === "en" ? "en-GB" : "ms-MY", { month: len || "long" }); };
-  W.dayFmt = function (s, every, lang) { return "Day " + window.WDTBoard.dayOf(s, every) + " (" + W.month(s, lang, "short") + ")"; };
+  W.dayFmt = function (s, group, lang) { return "Day " + window.WDTBoard.dayOf(s, group) + " (" + W.month(s, lang, "short") + ")"; };
+  // a group's weigh-in days in words: "Day 3, 7, 11 dan 15 (Intake 1) dan Day 18, 22, 26 dan 30 (Intake 2)"
+  W.dayList = function (g, lang) {
+    const and = lang === "en" ? " and " : " dan ", say = function (l) { return "Day " + l.slice(0, -1).join(", ") + and + l[l.length - 1]; }, p = window.WDTBoard.plan(g.days);
+    if (p) return p.map(function (l, i) { return say(l) + (p.length > 1 ? " (Intake " + (i + 1) + ")" : ""); }).join(p.length > 2 ? ", " : and);
+    return say(window.WDTBoard.season({ start: "2027-01-01", every: g.every }, "2027-01-01").rounds.map(function (r) { return r.day; }));
+  };
+  W.monthYear = function (m, lang) { return W.month(m, lang) + " " + String(m).slice(0, 4); };
+  W.period = function (se, lang) { return (se.part ? "Intake " + se.part + ", " : "") + W.monthYear(se.month, lang); };   // "Intake 2, Disember 2026"
   W.num = function (v) { const n = parseFloat(v); return isNaN(n) ? null : n; };
   W.esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
   // a member's coach is always written in full, "Coach Haslina" (Kimi, 24 Dec). "haslina" gets the word Coach; a short form ("CAA", "Zr", "H.") gives "" so the form asks again.
@@ -554,7 +562,7 @@
   };
 
   // ---------- demo backend (localStorage) ----------
-  const DK = "wdtci-demo-db13";
+  const DK = "wdtci-demo-db14";
   function db() {
     let d; try { d = JSON.parse(localStorage.getItem(DK)); } catch (e) {}
     if (d && d.seeded && W.daysBetween(d.seeded, W.iso()) > 3) d = null;   // sample dates follow today, so refresh old ones
@@ -600,7 +608,7 @@
   function seedGroup(d) {
     const B = window.WDTBoard; if (!B) return;
     const today = W.iso(), pm = W.parse(today.slice(0, 7) + "-01"); pm.setMonth(pm.getMonth() - 1);
-    d.Groups = [["CONTOH1", "Hybrid Coaching A"], ["CONTOH2", "Hybrid Coaching B"], ["CONTOH3", "Hybrid Coaching D"], ["CONTOH4", "GenZ Coaching"]].map(function (x) { return { code: x[0], name: x[1], coach: "Kimi", start: W.iso(pm), every: 5, show: "kg", active: "yes", created: W.iso(pm) }; });
+    d.Groups = [["CONTOH1", "Hybrid Coaching A", "3,7,11,15|18,22,26,30"], ["CONTOH2", "Hybrid Coaching B", "3,7,12,17|18,22,27,31"], ["CONTOH3", "Hybrid Coaching D", "2,6,11,15|17,21,26,30"], ["CONTOH4", "GenZ Coaching", ""]].map(function (x) { return { code: x[0], name: x[1], coach: "Kimi", start: W.iso(pm), every: 5, days: x[2], show: "kg", active: "yes", created: W.iso(pm) }; });
     d.Coaches.push({ name: "Semua coach", pin: "8888", role: "coach", active: "yes" });
     // name, sex, height, start weight, [waist, hip, chest, arm, thigh], % weight a month, % size a month, rounds skipped
     const P = [["Linda Wong", "f", 160, 71.4, [89, 103, 95, 31, 59], 2.6, 2.2, []], ["Siti Aminah Yusof", "f", 156, 78.2, [96, 108, 101, 33, 62], 3.4, 2.4, []], ["Mohd Faizal Rahman", "m", 172, 94.6, [104, 107, 110, 36, 61], 3.9, 3.1, []],
@@ -611,12 +619,13 @@
       ["Ken Tan", "m", 176, 93.4, [100, 106, 109, 36, 61], 2.2, 1.6, [], 2], ["Fatin Nabila", "f", 158, 70.2, [87, 102, 94, 31, 58], 2.8, 2.6, [], 2], ["Zulaikha Omar", "f", 153, 67.5, [86, 100, 92, 30, 57], 1.5, 1.4, [], 2], ["Rizal Mansor", "m", 170, 90.8, [102, 105, 108, 36, 59], 1.9, 1.5, [3], 2],
       ["Irfan Danish", "m", 174, 82.6, [91, 99, 102, 33, 56], 2.9, 2.3, [], 3], ["Alya Sofea", "f", 161, 66.4, [80, 98, 90, 29, 55], 1.8, 1.9, [], 3], ["Jia Hui", "f", 163, 67.9, [81, 99, 91, 29, 56], 2.3, 1.7, [], 3], ["Haziq Iman", "m", 172, 88.5, [96, 104, 106, 35, 59], 3.2, 2.4, [], 3], ["Danial Rayyan", "m", 169, 79.8, [90, 98, 101, 33, 55], 1.2, 1.0, [], 3]];
     const g = d.Groups[0], months = [g.start.slice(0, 7), today.slice(0, 7)], r1 = function (v) { return Math.round(v * 10) / 10; };
+    const OLD = { 0: { startWeight: 82.6, startMonth: String(+today.slice(0, 4) - 1) + "-02" }, 2: { startWeight: 108.4, startMonth: String(+today.slice(0, 4) - 1) + "-09" } };   // two who have been here long before the app
     P.forEach(function (p, i) {
       const key = i ? "GRUP" + (2340 + i) : "LINDA234";
-      d.Clients.push({ key: key, name: p[0], coach: "", phone: "6012000" + (1000 + i), sex: p[1], height: p[2], group: d.Groups[p[8] || 0].code, under: ["Kimi", "Zara", "Mel"][i % 3], active: "yes", created: g.start });
+      d.Clients.push(Object.assign({ key: key, name: p[0], coach: "", phone: "6012000" + (1000 + i), sex: p[1], height: p[2], group: d.Groups[p[8] || 0].code, under: ["Kimi", "Zara", "Mel"][i % 3], active: "yes", created: g.start }, OLD[i] || {}));
       let w = p[3], z = 1;
       months.forEach(function (m, mi) {
-        const se = B.season(g, today, m), n = se.rounds.length;
+        const se = B.season(d.Groups[p[8] || 0], today, m), n = se.rounds.length;
         se.rounds.forEach(function (rd, ri) {
           const day = W.addDays(rd.from, i % 3 === 0 ? 1 : 0), date = day > rd.to ? rd.to : day, cur = mi === 1 && ri === se.cur;
           if (date > today || p[7].indexOf(ri) >= 0 || (cur && (i === 0 || i === 7 || i === 10))) return;   // Linda (your sample phone) still has to fill in this round
@@ -631,9 +640,9 @@
     const a = d.Clients.filter(function (c) { return c.key === "DEMO2026"; })[0]; if (a) a.group = g.code;
   }
   function demoGroup(d, code) { return (d.Groups || []).filter(function (g) { return g.code === String(code || "").toUpperCase().trim(); })[0] || null; }
-  function demoFull(d, g, month) { return window.WDTBoard.compute({ group: g, today: W.iso(), month: month, clients: d.Clients, weekly: d.Weekly }); }
+  function demoFull(d, g, month, whole) { return window.WDTBoard.compute({ group: g, today: W.iso(), month: month, whole: whole, clients: d.Clients, weekly: d.Weekly }); }
   function demoBoard(d, c, month) { const g = c.group ? demoGroup(d, c.group) : null; if (!g || g.active === "no") return null; const v = window.WDTBoard.view(demoFull(d, g, month), c.key); v.many = d.Groups.length > 1; return v; }
-  function demoAll(d, month) { return window.WDTBoard.all((d.Groups || []).filter(function (g) { return g.active !== "no"; }).map(function (g) { return demoFull(d, g, month); })); }
+  function demoAll(d, month) { return window.WDTBoard.all((d.Groups || []).filter(function (g) { return g.active !== "no"; }).map(function (g) { return demoFull(d, g, month, true); })); }
   function demoRound(d, key, raw) {
     const row = { date: raw.date, weight: raw.weight }; window.WDTBoard.PARTS.forEach(function (k) { row[k] = raw[k]; });
     if (!d.Weekly.some(function (x) { return x.key === key && x.date === raw.date; })) row.aiDraft = "-";
@@ -648,6 +657,7 @@
       const x = r.data || {}, ph = function (v) { v = String(v || "").replace(/\D/g, ""); return v.charAt(0) === "0" ? "6" + v : v; };
       if (d.Clients.some(function (y) { return y.phone && ph(y.phone) === ph(x.phone); })) return { ok: false, error: "dup" };
       c = { key: demoKey(8), name: x.name, coach: "", sex: x.sex, height: x.height, phone: ph(x.phone), group: g.code, under: x.under || "", active: "yes", created: W.iso() };
+      if (x.start0) { c.startWeight = x.start0.weight; c.startMonth = x.start0.month; }
       d.Clients.push(c);
     }
     if (r.week) demoRound(d, c.key, r.week);
@@ -703,8 +713,9 @@
     if (r.action === "readSteps") return c ? { ok: true, steps: 8432 } : { ok: false, error: "nokey" };   // demo: pretend we read the screenshot
     if (r.action === "groupInfo") { const g = demoGroup(d, r.g); return g && g.active !== "no" ? { ok: true, group: g, coaches: ["Kimi"].concat(d.Coaches.filter(function (x) { return x.active !== "no" && !/^(semua|all)\b/i.test(x.name); }).map(function (x) { return x.name; })), season: window.WDTBoard.season(g, W.iso()) } : { ok: false, error: "nogroup" }; }
     if (r.action === "join") return demoJoin(d, r);
-    if (["me", "daily", "weekly", "board", "wipeAsk"].indexOf(r.action) >= 0) {
+    if (["me", "daily", "weekly", "board", "wipeAsk", "startWeight"].indexOf(r.action) >= 0) {
       if (!c) return { ok: false, error: "nokey" };
+      if (r.action === "startWeight") { c.startWeight = r.data.weight; c.startMonth = r.data.month; save(d); return { ok: true }; }
       if (r.action === "wipeAsk") { c.wipe = r.on ? W.iso() : ""; save(d); return { ok: true, wipe: c.wipe }; }
       if (r.action === "board" && r.all) return { ok: true, all: window.WDTBoard.allView(demoAll(d, r.month), c.key) };
       if (r.action === "board") return { ok: true, board: demoBoard(d, c, r.month) };

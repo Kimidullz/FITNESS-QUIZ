@@ -17,7 +17,10 @@
       rank: "Ranking", bw: "Berat", bs: "Ukuran", now: "Bulan ini", prev: "Bulan lalu", mineG: "Group ini", allG: "Semua group", avgG: "Purata setiap group", you: "anda", nth: "Anda nombor {a} daripada {b}", grats: "Tahniah, {n}", down: "Turun {v} {m}.", cm5: "jumlah 5 ukuran",
       soon: "Ranking dipaparkan selepas check-in kedua, mulai Day {d}.", empty: "Belum ada nombor untuk ranking ini.", emptyS: "Belum ada lagi. Isi semua 5 ukuran dalam dua check-in.",
       meNone: "Isi dua check-in bulan ini untuk menyertai ranking.", meNoneS: "Isi semua 5 ukuran dalam dua check-in untuk menyertai ranking ukuran.", meUp: "Bulan ini belum turun lagi. Hanya anda yang melihat mesej ini. Ikut plan coach, dan kita semak semula pada check-in seterusnya.", meOut: "Ranking ini hanya mengira penurunan, jadi anda tidak disenaraikan. Nombor anda tetap direkodkan dan coach menyemaknya seperti biasa.",
-      foot: "Kedudukan mengikut % turun, dikira dari check-in pertama setiap bulan. Ahli yang belum turun tidak disenaraikan.", safe: "Jangan skip makan untuk mengejar ranking. Penurunan yang perlahan lebih mudah dikekalkan.", part: "{a} daripada {b} orang sudah mengisi Day {d}", dayAdd: "Isi Day {d}", dayFix: "Tukar nombor Day {d}", missH: "Isi Day {d}", missP: "Ada nombor untuk hari itu? Tekan di sini, atau tekan Day di atas.", and: " dan ", oldH: "Isi Day yang sudah lepas", oldP: "Pilih bulan dan Day, kemudian isi. Ulang untuk setiap Day yang anda ada. Tidak ingat dengan tepat? Pilih yang paling hampir.", oldM: "Bulan", oldD: "Day berapa", oldW: "Berat ketika itu (kg)", eDate: "Pilih Day dahulu.", oldOk: "Sudah disimpan untuk {d}. Ada lagi? Pilih Day lain.", oldHas: "Day ini sudah ada nombor. Simpan akan menukar nombor itu.", oldL: "Yang sudah ada", closed: "Cabaran group ini sudah ditutup. Graf anda masih ada dalam tab Progress."
+      foot: "Kedudukan mengikut % turun, dikira dari check-in pertama setiap bulan. Ahli yang belum turun tidak disenaraikan.", safe: "Jangan skip makan untuk mengejar ranking. Penurunan yang perlahan lebih mudah dikekalkan.", part: "{a} daripada {b} orang sudah mengisi Day {d}", dayAdd: "Isi Day {d}", dayFix: "Tukar nombor Day {d}", missH: "Isi Day {d}", missP: "Ada nombor untuk hari itu? Tekan di sini, atau tekan Day di atas.", and: " dan ", oldH: "Isi Day yang sudah lepas", oldP: "Pilih bulan dan Day, kemudian isi. Ulang untuk setiap Day yang anda ada. Tidak ingat dengan tepat? Pilih yang paling hampir.", oldM: "Bulan", oldD: "Day berapa", oldW: "Berat ketika itu (kg)", eDate: "Pilih Day dahulu.", oldOk: "Sudah disimpan untuk {d}. Ada lagi? Pilih Day lain.", oldHas: "Day ini sudah ada nombor. Simpan akan menukar nombor itu.", oldL: "Yang sudah ada", closed: "Cabaran group ini sudah ditutup. Graf anda masih ada dalam tab Progress.",
+      // groups with their own days: the ranking runs per intake, not per month
+      final_i: "Yang terakhir untuk intake ini", now_i: "Intake ini", prev_i: "Intake lalu", meNone_i: "Isi dua check-in dalam intake ini untuk menyertai ranking.", meUp_i: "Intake ini belum turun lagi. Hanya anda yang melihat mesej ini. Ikut plan coach, dan kita semak semula pada check-in seterusnya.", foot_i: "Kedudukan mengikut % turun, dikira dari check-in pertama setiap intake. Ahli yang belum turun tidak disenaraikan.",
+      own: "Berat asal program", ownH: "Sudah lama dalam program?", ownP: "Isi berat anda semasa mula-mula menyertai program. App akan mengira jumlah penurunan anda dari hari pertama.", ownW: "Berat asal (kg)", ownM: "Bulan mula", ownY: "Tahun", ownPick: "Pilih", eOwn: "Sila semak berat asal anda, dalam kg.", eOwnM: "Sila pilih bulan dan tahun anda mula. Tidak ingat dengan tepat? Pilih yang paling hampir."
     },
     en: {
       waist: "Waist", hip: "Hips", chest: "Chest", arm: "Arm", thigh: "Thigh", yes: "Done",
@@ -34,15 +37,17 @@
       rank: "Ranking", bw: "Weight", bs: "Size", now: "This month", prev: "Last month", mineG: "This group", allG: "All groups", avgG: "Average per group", you: "you", nth: "You're number {a} of {b}", grats: "Well done, {n}", down: "Down {v} {m}.", cm5: "5 measurements added up",
       soon: "The ranking starts after the second check-in, from Day {d}.", empty: "No numbers for this ranking yet.", emptyS: "Nothing yet. It needs all 5 measurements in two check-ins.",
       meNone: "Fill in two check-ins this month to join the ranking.", meNoneS: "Fill in all 5 measurements in two check-ins to join the size ranking.", meUp: "No drop yet this month. Only you see this. Follow your coach's plan and look again at the next check-in.", meOut: "This ranking only counts people losing weight, so you're not listed. Your numbers are still saved, and your coach sees them as usual.",
-      foot: "Ranked by % lost, counted from each person's first check-in of the month. Anyone not down yet isn't listed.", safe: "Don't skip meals to climb the ranking. Slow loss is easier to keep.", part: "{a} of {b} people have done Day {d}", dayAdd: "Fill in Day {d}", dayFix: "Change the Day {d} number", missH: "Fill in Day {d}", missP: "Got your numbers from then? Tap here, or tap a Day above.", and: " and ", oldH: "Fill in past days", oldP: "Choose the month and the Day, then fill it in. Repeat for each Day you have. Not sure of the exact day? Choose the closest one.", oldM: "Month", oldD: "Which Day", oldW: "Weight that day (kg)", eDate: "Choose the Day first.", oldOk: "Saved for {d}. Got more? Choose another Day.", oldHas: "This Day already has numbers. Saving will replace them.", oldL: "Already saved", closed: "This group challenge has closed. Your graphs are still in the Progress tab."
+      foot: "Ranked by % lost, counted from each person's first check-in of the month. Anyone not down yet isn't listed.", safe: "Don't skip meals to climb the ranking. Slow loss is easier to keep.", part: "{a} of {b} people have done Day {d}", dayAdd: "Fill in Day {d}", dayFix: "Change the Day {d} number", missH: "Fill in Day {d}", missP: "Got your numbers from then? Tap here, or tap a Day above.", and: " and ", oldH: "Fill in past days", oldP: "Choose the month and the Day, then fill it in. Repeat for each Day you have. Not sure of the exact day? Choose the closest one.", oldM: "Month", oldD: "Which Day", oldW: "Weight that day (kg)", eDate: "Choose the Day first.", oldOk: "Saved for {d}. Got more? Choose another Day.", oldHas: "This Day already has numbers. Saving will replace them.", oldL: "Already saved", closed: "This group challenge has closed. Your graphs are still in the Progress tab.",
+      final_i: "The last one for this intake", now_i: "This intake", prev_i: "Last intake", meNone_i: "Fill in two check-ins in this intake to join the ranking.", meUp_i: "No drop yet this intake. Only you see this. Follow your coach's plan and look again at the next check-in.", foot_i: "Ranked by % lost, counted from each person's first check-in of the intake. Anyone not down yet isn't listed.",
+      own: "Program starting weight", ownH: "Been in the program for a while?", ownP: "Fill in your weight from when you first joined the program. The app works out your total loss since day one.", ownW: "Starting weight (kg)", ownM: "Month you started", ownY: "Year", ownPick: "Choose", eOwn: "Check your starting weight, in kg.", eOwnM: "Choose the month and year you started. Not sure? Choose the closest one."
     }
   };
   const $ = function (id) { return document.getElementById(id); };
   let ctx = null;   // { lang(), key(), data(), send(body, el), open(key) } from index.html
-  const t = function (k, v) { let s = T[ctx.lang()][k]; if (v) Object.keys(v).forEach(function (x) { s = s.split("{" + x + "}").join(v[x]); }); return s; };
-  const every = function () { return (info && info.group.every) || (ctx.data() && ctx.data().board && ctx.data().board.group.every) || 5; };
-  const fmt = function (d) { return W.dayFmt(d, every(), ctx.lang()); };   // "Day 20 (Dis)": Kimi wants days, not dates
-  const dayList = function (n) { const l = B.season({ start: "2027-01-01", every: n }, "2027-01-01").rounds.map(function (r) { return r.day; }), z = l.pop(); return "Day " + l.join(", ") + (ctx.lang() === "en" ? " and " : " dan ") + z; };
+  let intake = false;   // true while drawing something that is counted per intake
+  const t = function (k, v) { let s = T[ctx.lang()][(intake && T.ms[k + "_i"]) ? k + "_i" : k]; if (v) Object.keys(v).forEach(function (x) { s = s.split("{" + x + "}").join(v[x]); }); return s; };
+  const group = function () { return (info && info.group) || (ctx.data() && ctx.data().board && ctx.data().board.group) || { every: 5 }; };
+  const fmt = function (d) { return W.dayFmt(d, group(), ctx.lang()); };   // "Day 20 (Dis)": Kimi wants days, not dates
   const val = function (id) { return W.num(String($(id).value).replace(",", ".")); };
   const minus = function (v, dp) { return (v < 0 ? "−" : v > 0 ? "+" : "") + Math.abs(v).toFixed(dp == null ? 1 : dp); };
 
@@ -51,6 +56,21 @@
       (old ? "" : '<p class="sm mut" style="margin:8px 0 0">' + t("tip") + "</p>") +
       '<details class="szs" id="' + p + 'sizes"><summary>' + t("size") + ' <span class="mut">(' + t("opt") + ')</span></summary><p class="sm mut" style="margin:8px 0 0">' + t("sizeP") + '</p><div class="grid2">' +
       B.PARTS.map(function (k) { return '<div><label class="f" for="' + p + k + '">' + t(k) + '</label><input id="' + p + k + '" inputmode="decimal" autocomplete="off"></div>'; }).join("") + "</div></details>";
+  }
+  // the weight someone started the program with, for members who were here long before the app (join form + Progress)
+  function ownFields(p, w, m) {
+    const y = +W.iso().slice(0, 4), my = m || "", opt = function (v, l, on) { return '<option value="' + v + '"' + (on ? " selected" : "") + ">" + esc(l) + "</option>"; };
+    let ms = opt("", t("ownPick"), !m), ys = ms;
+    for (let i = 1; i <= 12; i++) { const v = (i < 10 ? "0" : "") + i; ms += opt(v, W.month("2027-" + v, ctx.lang()), v === my.slice(5, 7)); }
+    for (let i = y; i > y - 15; i--) ys += opt(i, i, String(i) === my.slice(0, 4));
+    return '<label class="f" for="' + p + 'w">' + t("ownW") + '</label><input id="' + p + 'w" inputmode="decimal" autocomplete="off" value="' + esc(w || "") + '"><div class="grid2"><div><label class="f" for="' + p + 'm">' + t("ownM") + '</label><select id="' + p + 'm">' + ms + '</select></div><div><label class="f" for="' + p + 'y">' + t("ownY") + '</label><select id="' + p + 'y">' + ys + "</select></div></div>";
+  }
+  function readOwn(p) {   // -> { weight, month }, null = left empty, or { err }
+    if (!$(p + "w").value.trim()) return null;
+    const w = val(p + "w"), y = $(p + "y").value, m = $(p + "m").value;
+    if (w == null || w < 25 || w > 300) return { err: t("eOwn"), id: p + "w" };
+    if (!y || !m || y + "-" + m > W.iso().slice(0, 7)) return { err: t("eOwnM"), id: p + (m ? "y" : "m") };
+    return { weight: w, month: y + "-" + m };
   }
   function openSizes(p) { if (B.PARTS.some(function (k) { return $(p + k).value.trim() !== ""; })) $(p + "sizes").open = true; }   // never hide numbers that are filled in
   function readNums(p) {   // -> { d } or { err, id }
@@ -83,18 +103,20 @@
     const g = info.group, open = info.season.cur >= 0, keep = {};
     $("join").querySelectorAll("input,select").forEach(function (i) { keep[i.id] = i.type === "checkbox" ? i.checked : i.value; });
     const n1 = mineC ? String(mineC.name).replace(/\s*\(.*\)$/, "") : "";
-    $("join").innerHTML = '<div class="brandbox"><img src="logo.png" alt="T.E.A.M Power Fit Malaysia" width="150" height="85"></div><div class="card" style="margin-top:14px"><h2>' + esc(g.name) + '</h2><p class="sm mut" style="margin:6px 0 0">' + t("jP", { n: dayList(g.every) }) + "</p>" +
+    $("join").innerHTML = '<div class="brandbox"><img src="logo.png" alt="T.E.A.M Power Fit Malaysia" width="150" height="85"></div><div class="card" style="margin-top:14px"><h2>' + esc(g.name) + '</h2><p class="sm mut" style="margin:6px 0 0">' + t("jP", { n: W.dayList(g, ctx.lang()) }) + "</p>" +
       (mineC ? '<button class="btn y" type="button" id="jAs">' + esc(t("as", { n: n1 })) + '</button><p class="sm mut" style="margin:8px 0 0">' + esc(t("asNo", { n: n1 })) + "</p>" : "") + "</div>" +
       '<form id="jForm" class="card" autocomplete="off" novalidate><label class="f" for="jName" style="margin-top:0">' + t("name") + '</label><input id="jName" maxlength="60" autocomplete="name"><div class="ftxt">' + t("nameP") + "</div>" +
       '<label class="f" for="jUnder">' + t("under") + '</label><input id="jUnder" maxlength="40" autocomplete="off" autocapitalize="words" placeholder="' + esc(t("underPh")) + '"><div class="ftxt">' + t("underP") + "</div>" +
       '<label class="f" for="jPhone">' + t("phone") + '</label><input id="jPhone" inputmode="tel" autocomplete="tel" placeholder="012-345 6789"><div class="ftxt">' + t("phoneP") + "</div>" +
       '<div class="grid2"><div><label class="f">' + t("sex") + '</label><div class="gseg" id="jSex"><button type="button" data-v="f">' + t("f") + '</button><button type="button" data-v="m">' + t("m") + '</button></div></div><div><label class="f" for="jHeight">' + t("height") + '</label><input id="jHeight" inputmode="decimal" placeholder="160"></div></div>' +
       (open ? numFields("j_") : '<div class="note">' + t("jStart", { d: fmt(info.season.start) }) + "</div>") +
+      '<details class="szs" id="j0box"><summary>' + t("ownH") + ' <span class="mut">(' + t("opt") + ')</span></summary><p class="sm mut" style="margin:8px 0 0">' + t("ownP") + "</p>" + ownFields("j0") + "</details>" +
       '<label class="agree"><input type="checkbox" id="jAgree"><span>' + t(g.show === "pct" ? "agreepct" : "agreekg") + '</span></label><p class="sm" style="margin:8px 0 0"><a href="privasi.html?lang=' + ctx.lang() + W.demoQ + '" target="_blank" rel="noopener">' + t("priv") + '</a></p><p class="sm mut" style="margin:8px 0 0">' + t("preg") + "</p>" +
       '<button class="btn" type="submit" id="jBtn">' + t("join") + '</button><div class="saved bad" id="jErr"></div></form>' +
       (mineC ? "" : '<details class="card"><summary style="cursor:pointer;font-weight:700">' + t("have") + '</summary><label class="f" for="jCode">' + t("code") + '</label><input id="jCode" maxlength="12" autocapitalize="characters" autocomplete="off" style="text-transform:uppercase;letter-spacing:3px;font-weight:800"><button class="btn ghost" type="button" id="jCodeBtn">' + t("go") + '</button><div class="saved bad" id="jCodeErr"></div></details>');
     Object.keys(keep).forEach(function (id) { const e = $(id); if (e) { if (e.type === "checkbox") e.checked = keep[id]; else e.value = keep[id]; } });
     if (open) openSizes("j_");
+    if ($("j0w").value) $("j0box").open = true;
     const paint = function () { $("jSex").querySelectorAll("button").forEach(function (b) { b.classList.toggle("on", b.dataset.v === sexV); }); }; paint();
     $("jSex").onclick = function (e) { const b = e.target.closest("button"); if (b) { sexV = b.dataset.v; paint(); } };
     const byKey = function (k, btn, err) {
@@ -115,6 +137,8 @@
       if (h == null || h < 120 || h > 220) return bad(t("eHeight"), "jHeight");
       const body = { action: "join", g: g.code, lang: ctx.lang(), data: { name: name, phone: phone, sex: sexV, height: h, under: under } };
       if (open) { const n = readNums("j_"); if (n.err) return bad(n.err, n.id); body.week = Object.assign({ date: W.iso() }, n.d); }
+      const own = readOwn("j0"); if (own && own.err) { $("j0box").open = true; return bad(own.err, own.id); }
+      if (own) body.data.start0 = own;
       if (!$("jAgree").checked) return bad(t("eAgree"));
       $("jErr").textContent = ""; $("jBtn").disabled = true; $("jBtn").textContent = t("joinWait");
       W.api(body).then(function (r) {
@@ -126,13 +150,13 @@
 
   // ---------- ranking tab ----------
   let kind = "w", month = "", old = null, scope = "g", allB = {}, fresh = false, editing = false, sure = "";
-  function monthBefore(m) { const d = W.parse(m + "-01"); d.setMonth(d.getMonth() - 1); return W.iso(d).slice(0, 7); }
+  const monthBefore = B.monthBefore;
   function refresh() {
     return W.api({ action: "board", key: ctx.key() }).then(function (r) { if (r && r.ok) { ctx.data().board = r.board; ctx.save(); if (typing()) renderList(); else render(); allB = {}; if (scope === "a") loadAll(); } }).catch(function () {});
   }
   function typing() { return Array.prototype.some.call(document.querySelectorAll("#rForm input,#oForm input"), function (i) { return i.value !== "" && i.value !== i.defaultValue && !(i.dataset.v0 === i.value); }) || !!($("oOut") && $("oOut").textContent); }
   function loadPrev() {
-    const b = ctx.data().board, m = monthBefore(b.season.month);
+    const b = ctx.data().board, m = b.season.before || monthBefore(b.season.month);
     return W.api({ action: "board", key: ctx.key(), month: m }).then(function (r) { if (r && r.ok) { old = r.board; renderList(); } }).catch(function () {});
   }
   function loadAll() {
@@ -146,13 +170,14 @@
   }
   function status() {   // for Home: this round's day, done or not, the next day
     const b = ctx.data().board, se = b && b.season, r = se && se.rounds[se.cur], nx = se && se.rounds[se.cur + 1];
-    return r && W.iso() <= r.to ? { day: r.day, done: !!roundRow(), next: nx ? nx.day : 0 } : null;
+    return r && W.iso() <= r.to ? { day: r.day, done: !!roundRow(), next: nx ? nx.day : se.next || 0 } : null;
   }
   function render() {
     const d = ctx.data(), box = $("rankBox"); if (!d || !box) return;
     const b = d.board;
     if (!b) { box.innerHTML = b === null ? '<div class="card" style="margin-top:14px"><p style="margin:0">' + t("closed") + "</p></div>" : '<div class="empty">…</div>'; return; }
     const se = b.season, cur = se.rounds[se.cur], n = se.rounds.length, today = W.iso(), mine = roundRow(), nx = se.rounds[se.cur + 1], left = nx ? W.daysBetween(today, nx.from) : 0;
+    intake = !!se.part;
     const has = function (r) { return d.weekly.some(function (w) { return w.date >= r.from && w.date <= r.to && W.num(w.weight) != null; }); };
     const miss = se.rounds.filter(function (r, i) { return i < se.cur && !has(r); });   // days this month without a number
     if (!month) month = se.cur <= 0 && se.prev && !mine ? "prev" : se.cur <= 0 && se.prev ? "prev" : "now";
@@ -160,7 +185,7 @@
     let h = "";
     if (fresh) h += '<div class="card win"><h3 style="margin:0">' + t("inH") + '</h3><p class="sm" style="margin:4px 0 0">' + esc(t("inP", { k: ctx.key() })) + "</p></div>";
     // where we are this month
-    h += '<div class="card" style="margin-top:14px"><h2>' + esc(b.group.name) + '</h2><div class="rounds">' + se.rounds.map(function (r, i) {
+    h += '<div class="card" style="margin-top:14px"><h2>' + esc(b.group.name) + "</h2>" + (se.part ? '<p class="sm mut" style="margin:2px 0 0">' + esc(W.period(se, ctx.lang())) + "</p>" : "") + '<div class="rounds">' + se.rounds.map(function (r, i) {
       const past = i < se.cur, dn = i === se.cur ? !!mine : past && has(r), c = (dn ? "on" : past ? "miss" : "") + (i === se.cur ? " cur" : ""), in_ = "<i></i>" + (n <= 11 ? "<s>" + r.day + "</s>" : "");
       return past ? '<button type="button" class="' + c + '" data-old="' + r.day + '" aria-label="' + esc(t(dn ? "dayFix" : "dayAdd", { d: r.day })) + '">' + in_ + "</button>" : '<span class="' + c + '">' + in_ + "</span>";
     }).join("") + "</div>" +
@@ -169,7 +194,7 @@
     // check-in form
     if (cur && today <= cur.to) {
       if (mine && !editing) h += '<div class="card"><div class="wkrow"><b>' + t("doneH", { d: cur.day }) + '</b><button type="button" class="pill" id="rEdit">' + t("edit") + '</button></div><div class="sm mut" style="margin-top:4px">' + esc(mine.weight) + " kg</div></div>";
-      else h += '<form class="card hi" id="rForm" autocomplete="off" novalidate><h3 style="margin-bottom:2px">' + t("fillH", { d: cur.day }) + '</h3><p class="sm mut" style="margin:0">' + (cur.to === today ? t("fillL") : nx ? t("fillP", { d: nx.day }) : t("fillE")) + "</p>" + numFields("r_") + '<button class="btn" type="submit" id="rBtn">' + t("save") + '</button><div class="saved" id="rOut"></div></form>';
+      else h += '<form class="card hi" id="rForm" autocomplete="off" novalidate><h3 style="margin-bottom:2px">' + t("fillH", { d: cur.day }) + '</h3><p class="sm mut" style="margin:0">' + (cur.to === today ? t("fillL") : nx || se.next ? t("fillP", { d: nx ? nx.day : se.next }) : t("fillE")) + "</p>" + numFields("r_") + '<button class="btn" type="submit" id="rBtn">' + t("save") + '</button><div class="saved" id="rOut"></div></form>';
     }
     h += '<details class="card" id="oldBox"' + (oldOpen ? " open" : "") + '><summary style="cursor:pointer;font-weight:700">' + t("oldH") + '</summary><p class="sm mut" style="margin:8px 0 0">' + t("oldP") + '</p><form id="oForm" autocomplete="off" novalidate><label class="f" for="oMonth">' + t("oldM") + '</label><select id="oMonth"></select><label class="f">' + t("oldD") + '</label><div class="days" id="oDays"></div><div class="ftxt" id="oHas"></div>' + numFields("o_", true) + '<button class="btn ghost" type="submit" id="oBtn">' + t("save") + '</button><div class="saved" id="oOut">' + esc(oldMsg) + '</div></form><div class="chips" id="oList"></div></details>';
     h += '<div id="rankList"></div>';
@@ -177,6 +202,7 @@
     if ($("rEdit")) $("rEdit").onclick = function () { editing = true; render(); };
     if ($("rForm")) bindForm(mine);
     bindOld();
+    intake = false;
     box.querySelectorAll("[data-old]").forEach(function (x) { x.onclick = function () { openDay(+x.dataset.old); }; });
     renderList();
   }
@@ -209,10 +235,10 @@
     const l = ws().slice(0, 12);
     $("oList").innerHTML = l.length ? '<span class="sm mut" style="width:100%">' + t("oldL") + "</span>" + l.map(function (w) { return '<span class="chip">' + fmt(w.date) + " · " + esc(w.weight) + " kg</span>"; }).join("") : "";
     $("oldBox").ontoggle = function () { oldOpen = this.open; };
-    // months: this one (Days before the current check-in) and the 5 before it
+    // months: this one (Days before the current check-in) and 2 years back
     const today = W.iso(), se = ctx.data().board.season, ms = [];
-    const daysOf = function (m) { return B.season({ start: m + "-01", every: every() }, today, m).rounds.filter(function (r) { return m < today.slice(0, 7) ? true : r.to < today && !(se.rounds[se.cur] && se.rounds[se.cur].day === r.day); }); };
-    for (let i = 0, m = today.slice(0, 7); i < 6; i++, m = monthBefore(m)) if (daysOf(m).length) ms.push(m);
+    const daysOf = function (m) { return B.season({ start: m + "-01", every: group().every, days: group().days }, today, m).rounds.filter(function (r) { return m < today.slice(0, 7) ? true : r.to < today && !(se.rounds[se.cur] && se.rounds[se.cur].day === r.day); }); };
+    for (let i = 0, m = today.slice(0, 7); i < 24; i++, m = monthBefore(m)) if (daysOf(m).length) ms.push(m);
     if (ms.indexOf(oldM) < 0) { oldM = ms[0]; oldD = 0; }
     $("oMonth").innerHTML = ms.map(function (m) { return '<option value="' + m + '"' + (m === oldM ? " selected" : "") + ">" + esc(W.month(m, ctx.lang())) + " " + m.slice(0, 4) + "</option>"; }).join("");
     const round = function () { return daysOf(oldM).filter(function (r) { return r.day === oldD; })[0]; };
@@ -258,8 +284,9 @@
   }
   function renderList() {
     const cur = ctx.data().board, all = scope === "a", b = all ? allB[month] : month === "prev" ? old : cur, el = $("rankList"); if (!el) return;
+    intake = !all && !!cur.season.part;   // all groups together is always the whole month
     const seg = function (id, opts, on) { return '<div class="gseg" id="' + id + '">' + opts.map(function (o) { return '<button type="button" data-v="' + o[0] + '" class="' + (o[0] === on ? "on" : "") + '">' + o[1] + "</button>"; }).join("") + "</div>"; };
-    let h = '<div class="card"><div class="wkrow" style="align-items:center"><h2>' + t("rank") + "</h2>" + (cur.season.prev ? '<div class="mini">' + seg("rMonth", [["now", t("now")], ["prev", t("prev")]], month) + "</div>" : "") + "</div>" + (cur.many ? '<div style="margin-top:12px">' + seg("rScope", [["g", t("mineG")], ["a", t("allG")]], scope) + "</div>" : "") + '<div style="margin-top:' + (cur.many ? 6 : 12) + 'px">' + seg("rKind", [["w", t("bw")], ["s", t("bs")]], kind) + "</div>" + "<!--me-->";
+    let h = '<div class="card"><div class="wkrow" style="align-items:center"><h2>' + t("rank") + "</h2>" + ((all && cur.season.part ? cur.season.prevM : cur.season.prev) ? '<div class="mini">' + seg("rMonth", [["now", t("now")], ["prev", t("prev")]], month) + "</div>" : "") + "</div>" + (cur.many ? '<div style="margin-top:12px">' + seg("rScope", [["g", t("mineG")], ["a", t("allG")]], scope) + "</div>" : "") + '<div style="margin-top:' + (cur.many ? 6 : 12) + 'px">' + seg("rKind", [["w", t("bw")], ["s", t("bs")]], kind) + "</div>" + "<!--me-->";
     if (!b) h += '<div class="empty">…</div></div>';
     else {
       const bd = b.boards[kind], me = b.me || {}, mv = me[kind];
@@ -278,10 +305,11 @@
       h += '<p class="sm mut" style="margin:6px 0 0">' + t("foot") + " " + t("safe") + "</p></div>";
     }
     el.innerHTML = h;
-    if (b && b.boards[kind].mine && el.offsetParent) cheer([month === "prev" ? monthBefore(cur.season.month) : cur.season.month, scope, kind].join("-"), b.boards[kind].mine.pos);
+    if (b && b.boards[kind].mine && el.offsetParent) cheer([month === "prev" ? (all ? monthBefore(cur.season.month) : cur.season.before || monthBefore(cur.season.month)) : all ? cur.season.month : cur.season.key || cur.season.month, scope, kind].join("-"), b.boards[kind].mine.pos);
+    intake = false;
     $("rKind").onclick = function (e) { const x = e.target.closest("button"); if (x) { kind = x.dataset.v; renderList(); } };
     if ($("rMonth")) $("rMonth").onclick = function (e) { const x = e.target.closest("button"); if (x) { month = x.dataset.v; if (month === "prev" && !old) loadPrev(); if (scope === "a" && !allB[month]) loadAll(); renderList(); } };
-    if ($("rScope")) $("rScope").onclick = function (e) { const x = e.target.closest("button"); if (x) { scope = x.dataset.v; if (scope === "a" && !allB[month]) loadAll(); renderList(); } };
+    if ($("rScope")) $("rScope").onclick = function (e) { const x = e.target.closest("button"); if (x) { scope = x.dataset.v; if (cur.season.part) month = "now"; if (scope === "a" && !allB[month]) loadAll(); renderList(); } };
   }
-  window.WDTGroup = { init: function (c) { ctx = c; }, join: join, renderJoin: renderJoin, render: render, refresh: refresh, status: status, joined: function () { fresh = true; } };
+  window.WDTGroup = { ownFields: ownFields, readOwn: readOwn, text: t, init: function (c) { ctx = c; }, join: join, renderJoin: renderJoin, render: render, refresh: refresh, status: status, joined: function () { fresh = true; } };
 })();

@@ -152,3 +152,8 @@ button.hact,.hbody,.hall{cursor:pointer}button.hact:active,.hbody:active{transfo
 .hbody{display:flex;width:100%;align-items:center;gap:12px;min-height:104px;padding:16px 16px 16px 130px;border-radius:18px;border:1px solid var(--line);background:var(--card) url(body-female.webp) left 14px top 10px/auto 190px no-repeat;color:var(--tx);text-align:left;font:14.5px/1.35 Manrope,sans-serif}.hbody.m{background-image:url(body-male.webp)}
 .hbody div{flex:1}.hbody b{display:block;font-weight:700;font-size:15.5px}.hbody small{display:block;color:var(--mut);font-size:12.5px;margin-top:3px}.hbody i{color:var(--yel);display:grid}.hbody svg{width:22px;height:22px}
 .hall{border:0;background:none;color:var(--yel);font:700 13px Manrope,sans-serif;padding:8px 0 8px 12px;margin:-8px 0}
+/* Progress: this month and the whole program */
+.rec>p{margin:2px 0 8px}.rec>div:not(.recT){display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+.rec>div>span{font-size:15px}.rec>div>b{font:800 21px/1.2 Manrope,sans-serif;white-space:nowrap}
+.recT{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:14px;margin:6px 0 10px;text-align:center}
+.recT small,.recT i{display:block;font-size:14px;font-style:normal;color:#cfcfcf}.rec>.recT b{display:block;font:800 44px/1.2 Manrope,sans-serif;letter-spacing:-1px}
