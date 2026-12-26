@@ -29,6 +29,23 @@ function Graph($method, $path, $body = @{}, $token = $tok) {
     throw "Graph $method $path failed: $detail"
   }
 }
+function Add-PagePhoto($pageId, $pageToken, $url) {
+  # Facebook stopped taking image links on /photos (26 Dec 2026, code 324), so upload the JPEG itself.
+  Add-Type -AssemblyName System.Net.Http
+  $tmp = [IO.Path]::GetTempFileName(); $http = New-Object System.Net.Http.HttpClient; $form = New-Object System.Net.Http.MultipartFormDataContent
+  try {
+    Invoke-WebRequest $url -OutFile $tmp -UseBasicParsing
+    $img = New-Object System.Net.Http.ByteArrayContent -ArgumentList @(,[IO.File]::ReadAllBytes($tmp))
+    $img.Headers.ContentType = [System.Net.Http.Headers.MediaTypeHeaderValue]::Parse('image/jpeg')
+    $form.Add((New-Object System.Net.Http.StringContent('false')), '"published"')
+    $form.Add((New-Object System.Net.Http.StringContent($pageToken)), '"access_token"')
+    $form.Add($img, '"source"', '"story.jpg"')
+    $res = $http.PostAsync("$api/$pageId/photos", $form).GetAwaiter().GetResult()
+    $txt = $res.Content.ReadAsStringAsync().GetAwaiter().GetResult()
+    if (-not $res.IsSuccessStatusCode) { throw "Graph POST $pageId/photos failed: $($txt -replace '\s+', ' ')" }
+    return ($txt | ConvertFrom-Json)
+  } finally { $form.Dispose(); $http.Dispose(); Remove-Item $tmp -ErrorAction SilentlyContinue }
+}
 function Wait-Ready($id) {
   for ($i = 0; $i -lt 60; $i++) {
     $s = Graph GET $id @{ fields = 'status_code,status' }
@@ -82,7 +99,7 @@ if (-not $SkipFacebook -and -not $cfg.skip_facebook) {
     $p = if ($isVideo) { $null } else { Get-Page }
     if ($isVideo) { Log "FB SKIP`tvideo stories go to Instagram only" }
     elseif ($p) {
-      $photo = Graph POST "$($p.id)/photos" @{ url = $url; published = 'false' } $p.access_token
+      $photo = Add-PagePhoto $p.id $p.access_token $url
       $st = Graph POST "$($p.id)/photo_stories" @{ photo_id = $photo.id } $p.access_token
       Log "FB OK`t$tag $Index`t$($st.post_id)"
     } else { Log "FB SKIP`tno Page visible to this token" }
