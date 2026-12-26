@@ -42,6 +42,23 @@ function Wait-Ready($id) {
   }
   throw "IG container $id was not ready in time."
 }
+# Sends the image file itself. On 26 Dec 2026 Facebook began refusing GitHub links ("Missing or invalid image file", code 324).
+function Add-PagePhoto($url) {
+  Add-Type -AssemblyName System.Net.Http
+  $tmp = [IO.Path]::GetTempFileName(); $http = New-Object System.Net.Http.HttpClient; $form = New-Object System.Net.Http.MultipartFormDataContent
+  try {
+    Invoke-WebRequest $url -OutFile $tmp -UseBasicParsing
+    $img = New-Object System.Net.Http.ByteArrayContent -ArgumentList @(,[IO.File]::ReadAllBytes($tmp))
+    $img.Headers.ContentType = [System.Net.Http.Headers.MediaTypeHeaderValue]::Parse('image/jpeg')
+    $form.Add((New-Object System.Net.Http.StringContent('false')), '"published"')
+    $form.Add((New-Object System.Net.Http.StringContent($ptok)), '"access_token"')
+    $form.Add($img, '"source"', '"slide.jpg"')
+    $res = $http.PostAsync("$api/$page/photos", $form).GetAwaiter().GetResult()
+    $txt = $res.Content.ReadAsStringAsync().GetAwaiter().GetResult()
+    if (-not $res.IsSuccessStatusCode) { throw "photo upload failed: $($txt -replace '\s+', ' ')" }
+    return ($txt | ConvertFrom-Json)
+  } finally { $form.Dispose(); $http.Dispose(); Remove-Item $tmp -ErrorAction SilentlyContinue }
+}
 function First-Line($text) { if ($text) { ($text -split "`n")[0].Trim() } else { '' } }
 
 if (-not $page -or -not $ptok) { throw 'config.json has no fb_page_id / fb_page_token. Run save-page-token.ps1 first.' }
@@ -97,7 +114,7 @@ foreach ($e in $due) {
       if ($live.Count -gt 0) { Log "FB OK`t$($e.id)`t$($live[0].id)`talready live" }
       else {
         $body = @{ message = $e.caption; access_token = $ptok }; $i = 0
-        foreach ($u in $e.images) { $ph = Call POST "$api/$page/photos" @{ url = $u; published = 'false'; access_token = $ptok }; $body["attached_media[$i]"] = "{`"media_fbid`":`"$($ph.id)`"}"; $i++ }
+        foreach ($u in $e.images) { $ph = Add-PagePhoto $u; $body["attached_media[$i]"] = "{`"media_fbid`":`"$($ph.id)`"}"; $i++ }
         $post = Call POST "$api/$page/feed" $body
         Log "FB OK`t$($e.id)`t$($post.id)"
       }
