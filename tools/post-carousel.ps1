@@ -22,7 +22,16 @@ $log = Join-Path $dir 'carousel-log.txt'
 function Log($msg) { $line = "$(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')`t$msg"; Write-Host $line; Add-Content $log $line -Encoding UTF8 }
 function Call($method, $uri, $body = @{}) {
   try { return Invoke-RestMethod -Method $method $uri -Body $body }
-  catch { $d = $_.ErrorDetails.Message; if (-not $d) { $d = $_.Exception.Message }; throw "$method $uri failed: $d" }
+  catch {
+    # Facebook's reason is in the body or the WWW-Authenticate header; PowerShell often shows only "400 Bad Request".
+    $d = $_.ErrorDetails.Message; $r = $_.Exception.Response
+    if (-not $d -and $r) {
+      try { $s = $r.GetResponseStream(); if ($s.CanSeek) { $s.Position = 0 }; $d = (New-Object IO.StreamReader($s)).ReadToEnd() } catch { }
+      if (-not $d) { $d = "$($r.Headers['WWW-Authenticate'])" }
+    }
+    if (-not $d) { $d = $_.Exception.Message }
+    throw "$method $uri failed: $($d -replace '\s+', ' ')"
+  }
 }
 function Wait-Ready($id) {
   for ($i = 0; $i -lt 60; $i++) {
