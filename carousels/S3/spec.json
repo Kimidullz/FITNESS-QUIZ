@@ -1,0 +1,119 @@
+{
+ "handle": "@transformwithkimi",
+ "photo_map": {
+  "cover": "cover",
+  "chart": [
+   "rotican",
+   "telur",
+   "maggi",
+   "tandoori"
+  ],
+  "note": "add chart photos only if all four exist"
+ },
+ "slides": [
+  {
+   "type": "cover",
+   "shout": "MAMAK?",
+   "headline": [
+    "order mana",
+    "paling",
+    "protein?"
+   ],
+   "box": [
+    "Roti canai?",
+    "~6g je."
+   ],
+   "teaser": "Tengok 4 order →",
+   "save": "SAVE THIS."
+  },
+  {
+   "type": "chart",
+   "headline": [
+    "Protein kat",
+    "mamak"
+   ],
+   "note": "Anggaran gram protein.",
+   "bars": [
+    [
+     "ROTI CANAI 1",
+     6,
+     "~6g",
+     "bad"
+    ],
+    [
+     "2 TELUR",
+     12,
+     "~12g",
+     "good"
+    ],
+    [
+     "MAGGI GORENG",
+     15,
+     "~15g",
+     "bad"
+    ],
+    [
+     "AYAM TANDOORI",
+     30,
+     "~30g",
+     "good"
+    ]
+   ],
+   "foot": "Anggaran. Ikut kedai dan saiz."
+  },
+  {
+   "type": "vs",
+   "headline": [
+    "Pilih",
+    "yang mana?"
+   ],
+   "left": [
+    "Tandoori,",
+    "1 capati",
+    "~35g"
+   ],
+   "right": [
+    "Maggi",
+    "goreng",
+    "~15g"
+   ],
+   "takeaway": [
+    "Tandoori set ~430 kcal.",
+    "Maggi goreng ~600."
+   ]
+  },
+  {
+   "type": "point",
+   "chip": "TAK NAK AYAM?",
+   "headline": [
+    "Tosai tambah",
+    "2 telur"
+   ],
+   "big": "~16g",
+   "unit": "",
+   "sub": "Protein. Roti canai sekeping ~6 g."
+  },
+  {
+   "type": "point",
+   "chip": "MINUM PUN KIRA",
+   "headline": [
+    "Teh tarik jadi",
+    "teh O kosong"
+   ],
+   "big": "~150",
+   "unit": "kcal",
+   "sub": "Jimat satu gelas."
+  },
+  {
+   "type": "end",
+   "headline": [
+    "Mamak pun",
+    "boleh **jaga**",
+    "makan."
+   ],
+   "tag": "Tag geng mamak you.",
+   "cta": "Nak plan makan ikut kedai? Quiz 2 minit, link in bio.",
+   "disclaimer": "Protein dan kalori anggaran. Hasil setiap orang berbeza."
+  }
+ ]
+}
