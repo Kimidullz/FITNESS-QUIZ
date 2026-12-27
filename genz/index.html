@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gen Z coaching quizzes</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Watched the video? Try the quiz.">
+<link rel="icon" href="img/logo.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#07080b;--tile:#0c0e12;--card:#14171d;--line:#2a2f38;--ink:#fff;--dim:#b9c3d2;--amb:#ffc23a;--ok:#b9ec7a;--no:#ff8a70}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.45 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--amb);outline-offset:3px}
+h1,h2,p{margin:0}h1{font-size:clamp(32px,9vw,48px);font-weight:900;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+main{max-width:600px;margin:0 auto;padding:0 16px 48px}
+.hero{position:relative;height:min(46vh,430px);margin:0 -16px;overflow:hidden}
+.hero img{width:100%;height:100%;object-fit:cover;display:block}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(#07080b66,#07080b00 35%,#07080b00 45%,var(--bg))}
+.hero div{position:absolute;z-index:1;left:16px;right:16px;bottom:8px}
+.hero p{color:var(--amb);font-weight:700}
+.top{display:flex;align-items:center;gap:12px;padding:12px 0;min-height:64px}
+.top a{color:var(--dim);display:grid;place-items:center;width:44px;height:44px;margin-left:-10px}
+.dots{flex:1;display:flex;gap:6px}.dots i{flex:1;height:6px;border-radius:3px;background:var(--line)}.dots .on{background:var(--ink)}.dots .ok{background:var(--ok)}.dots .no{background:var(--no)}
+.time{font-weight:800;font-variant-numeric:tabular-nums;color:var(--amb)}
+.q{font-size:clamp(23px,6.4vw,29px);font-weight:800;line-height:1.18;letter-spacing:-.01em;text-wrap:balance}
+.ms{color:var(--dim);margin-top:6px}
+.opts{display:grid;gap:10px;margin-top:20px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;min-height:62px;padding:12px 18px;border-radius:16px;background:var(--card);border:2px solid var(--line);text-align:left;font-weight:700}
+.opt[disabled]{cursor:default;opacity:.5}.opt.ok{border-color:var(--ok);background:#1b2614;opacity:1}.opt.no{border-color:var(--no);background:#2b1714;opacity:1}
+.opt svg{margin-left:auto;flex:none}
+.say{margin-top:16px;min-height:50px}.say b{display:block;font-size:20px;font-weight:800}
+.ok-t{color:var(--ok)}.no-t{color:var(--no)}.amb{color:var(--amb)}
+.go{display:block;width:100%;min-height:58px;margin-top:16px;border-radius:16px;background:var(--amb);color:#191204;font-weight:800;font-size:18px;text-align:center;line-height:58px;text-decoration:none}
+.go.alt{background:var(--card);color:var(--ink);border:2px solid var(--line);line-height:54px}
+.foods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
+.food{background:var(--tile);border:2px solid var(--line);border-radius:16px;overflow:hidden;padding:0 4px 10px;font-weight:700;font-size:14px;line-height:1.2;text-align:center;position:relative}
+.food img{width:100%;aspect-ratio:1.25;object-fit:cover;display:block;pointer-events:none}
+.food small{display:block;color:var(--dim);font-size:13px;font-weight:500}
+.food[aria-pressed=true]{border-color:var(--amb);background:#1c1709}.food.out{opacity:.25;border-style:dashed}.food.keep{border-color:var(--ok)}
+.shake{animation:sh .35s}@keyframes sh{25%{transform:translateX(-7px)}50%{transform:translateX(7px)}75%{transform:translateX(-4px)}}
+.pop{animation:pop .35s cubic-bezier(.2,1.5,.5,1)}@keyframes pop{from{transform:scale(.7);opacity:0}}
+.drag{width:150px;margin:18px auto 0;touch-action:none;cursor:grab;z-index:5;position:relative;user-select:none;-webkit-user-select:none}.drag.food img{aspect-ratio:1.15}
+.plate{width:min(100%,330px);aspect-ratio:1;margin:18px auto 0;border-radius:50%;background:#1b2027;border:10px solid #262c35;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:3px;overflow:hidden;box-shadow:0 24px 60px #000a}
+.bin{background:#12151a;padding:10px;font-weight:800;font-size:16px;line-height:1.15;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.plate .bin:first-child{grid-row:1/3;padding-left:16px}
+.bin span{display:flex;flex-wrap:wrap;justify-content:center;gap:2px}.bin span img{width:46px;height:46px;border-radius:50%;object-fit:cover}
+.bin.hot{background:#2a220c}.bin.yes{background:#1b2614}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}.cols .bin{min-height:136px;border-radius:16px;border:2px solid var(--line)}.cols.two{grid-template-columns:1fr 1fr}.cols.two .bin{min-height:76px}
+.label{width:min(100%,290px);margin:18px auto 0;background:#f3f1ea;color:#14171c;border-radius:14px;padding:16px 18px;touch-action:none;cursor:grab;position:relative;z-index:5;user-select:none;-webkit-user-select:none}
+.label h3{margin:0 0 8px;font-size:22px;font-weight:900;border-bottom:5px solid;padding-bottom:8px}.label p{display:flex;justify-content:space-between;border-bottom:1px solid #14171c55;padding:7px 0;font-weight:700}.label p:last-child{border:0}.label p.bad{color:#b3200f}.label p.fine{color:#1c6b2f}
+.jar{display:grid;grid-template-columns:120px 1fr;gap:18px;align-items:center;margin-top:16px}.jar b{font-size:54px;font-weight:900;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.bars{margin-top:20px;display:grid;gap:10px}.bars div{height:52px;border-radius:12px;background:var(--amb);color:#191204;font-weight:800;display:flex;align-items:center;padding:0 14px;white-space:nowrap;transition:width .8s cubic-bezier(.2,.8,.2,1);min-width:150px}.bars .use{background:#8fd6ff}
+.score{text-align:center;padding-top:8px}.score .n{font-size:112px;font-weight:900;line-height:1;letter-spacing:-.04em;color:var(--amb);font-variant-numeric:tabular-nums}.score .n small{font-size:44px;color:var(--dim);letter-spacing:0}
+.logo{width:64px;height:64px;border-radius:50%;background:#f2e1db;padding:4px;object-fit:contain;margin:0 auto;display:block}
+.miss{margin-top:22px;text-align:left;border-top:1px solid var(--line)}.miss div{padding:12px 0;border-bottom:1px solid var(--line)}.miss p{color:var(--ok);font-weight:700}
+.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
+.list a{position:relative;display:block;border-radius:18px;overflow:hidden;aspect-ratio:.86;color:inherit;text-decoration:none;background:var(--tile)}.list img{width:100%;height:100%;object-fit:cover}.list a::after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 40%,#07080bf2)}.list b{position:absolute;z-index:1;left:12px;right:12px;bottom:12px;font-weight:800;line-height:1.15;font-size:17px}.list b small{display:block;color:var(--amb);font-size:14px;font-weight:700}
+.list a:last-child:nth-child(odd){grid-column:1/3;aspect-ratio:1.7}
+@media(min-width:900px){.wide{max-width:1000px}.wide .list{grid-template-columns:repeat(4,1fr)}.wide .list a:last-child:nth-child(odd){grid-column:auto;aspect-ratio:.86}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.solo .alt{display:none}
+</style>
+</head>
+<body>
+<main id="app"><h1 style="padding-top:40vh;text-align:center">Loading the quiz</h1></main>
+<script>
+{
+const T = {
+ 1:{t:'Did you gain a kilo overnight?',y:42,s:[
+  {q:'Why weigh yourself before you drink?',m:'Kenapa timbang sebelum minum?',o:['The water in a glass has weight too','To feel hungrier','The scale breaks when you’re full'],w:'One glass of water is about 250 g on the scale.'},
+  {q:'Yesterday 60.0 kg, today 60.6 kg. What is it most likely?',m:'Semalam 60.0 kg, hari ni 60.6 kg. Paling mungkin apa?',o:['Water','New fat','New muscle'],w:'Your body can’t make 600 g of fat in one night from a normal day.'},
+  {q:'You slipped on day 8. What do you do on day 9?',m:'Terlajak makan hari ke-8. Hari ke-9 buat apa?',o:['Follow the plan as usual','Fast','Start again from day 1'],w:'One day doesn’t undo a week. Just carry on.'}]},
+ 3:{t:'Rice has to queue',y:40,s:[
+  {k:'place',lay:'plate',q:'Build the plate',m:'Tarik setiap makanan ke tempat dia.',b:['Vegetables and fruit','Protein','Rice'],i:[['Broccoli','broccoli',0],['Chicken','chicken',1],['Rice','rice',2],['Tempeh','tempeh',1],['Papaya','papaya',0]],w:'Quarter, quarter, half. That’s the Health Ministry’s own plate.'},
+  {q:'What should you eat first?',m:'Apa yang kena makan dulu?',o:['Vegetables and protein','Rice','A sweet drink'],w:'Fibre works like a net, so sugar gets into your blood slowly.'},
+  {q:'You weigh 50 kg. How many litres a day?',m:'Berat 50 kg. Berapa liter sehari?',o:['2 litres','1.5 litres','3 litres'],w:'Your weight ÷ 25. So 50 ÷ 25 = 2 litres.'},
+  {q:'Which part of the plate is for potatoes?',m:'Kentang masuk bahagian mana?',o:['The rice part','The vegetable part','The protein part'],w:'Potatoes are a carb, the same as rice.'}]},
+ 4:{t:'Two tables, same calories',y:38,s:[
+  {q:'Why is it easy to eat too much junk food?',m:'Kenapa senang terlebih makan junk food?',o:['It’s soft and goes down fast','It’s low in calories','Because we’re very hungry'],w:'It’s finished before your stomach can say stop.'},
+  {q:'Which one fills you up fastest?',m:'Yang mana paling cepat kenyang?',o:['2 boiled eggs','1 bag of chips','1 glass of juice'],w:'Eggs have protein, and you have to chew them.'},
+  {q:'In the study, how many extra calories a day?',m:'Dalam kajian tu, lebih berapa kalori sehari?',o:['About 500','About 100','About 50'],w:'20 people ate about 500 calories more a day on junk food. (Hall et al., 2019)'}]},
+ 5:{t:'Why sugar is addicting',y:52,s:[
+  {k:'count',q:'Which ones sound like you?',m:'Mana yang macam korang?',i:['I always want something sweet after a meal','I get hungry again fast','I look for boba when I’m stressed','Plain water tastes strange'],r:[[1,'Calm tongue','Nice. Keep it that way.'],[2,'Watch out','Try one sweet drink less this week.'],[4,'Your tongue is hooked','Good news, you can train it back. Start with less sugar in one drink.']]},
+  {q:'The label says 24 g of sugar. How many teaspoons?',m:'Label tulis gula 24 g. Berapa sudu teh?',o:['6','12','24'],w:'Grams ÷ 4. So 24 ÷ 4 = 6 teaspoons.'},
+  {q:'Which one counts as added sugar?',m:'Yang mana dikira gula tambahan?',o:['Honey','An apple','A guava'],w:'Honey, syrup and juice count. Whole fruit doesn’t.'}]},
+ 6:{t:'Scientists set food on fire',y:50,s:[
+  {k:'place',lay:'cols',q:'Give each food its job',m:'Tarik setiap makanan ke kerja dia.',b:['Energy','Build muscle','Protect cells'],i:[['Rice','rice',0],['Chicken breast','chicken',1],['Olive oil','oil',2],['Oats','oats',0],['Avocado','avocado',2],['Egg white','eggs',1]],w:'Carbs give energy. Protein builds muscle. Good fat protects your cells.'},
+  {q:'Bread + jam. What’s missing?',m:'Roti dengan jem. Apa yang kurang?',o:['Protein and good fat','Carbs','Nothing'],w:'Add an egg and some avocado, and all three are at work.'},
+  {q:'Which gram has the most calories?',m:'Satu gram yang mana paling banyak kalori?',o:['Fat','Protein','Carbs'],w:'Fat has 9 calories a gram. Carbs and protein have 4.'}]},
+ 7:{t:'Ten kilos of what?',y:42,s:[
+  {k:'jar',goal:66,q:'Fill the jar to 66 g of protein',m:'Pilih makanan sampai cukup 66 g protein.',i:[['Shake + soy milk','shake',14],['2 boiled eggs','eggs',12],['Chicken, palm size','chicken',25],['A piece of tempeh','tempeh',15],['Greek yogurt, 100 g','yogurt',10],['A bowl of rice','rice',4],['A bag of chips','chips',3]],w:'That’s one day for a goal weight of 55 kg. 55 × 1.2 = 66 g.'},
+  {q:'Goal weight 50 kg. What’s the minimum protein a day?',m:'Berat sasaran 50 kg. Protein minimum sehari?',o:['60 g','25 g','100 g'],w:'50 × 1.2 = 60 g.'},
+  {q:'Which has the most protein?',m:'Yang mana paling banyak protein?',o:['Chicken breast the size of your palm','2 eggs','100 g yogurt'],w:'About 25 g, against 12 g in the eggs and 10 g in the yogurt.'}]},
+ 8:{t:'Fried Maggi against a two-hour walk',y:58,s:[
+  {k:'battle',q:'Pick one food and one exercise',m:'Pilih satu makanan, satu senaman. Habis tak kalori dia?',f:[['Fried Maggi + teh ais','noodles',600],['Boba','boba',400],['2 boiled eggs','eggs',150]],e:[['Fast walk, 1 hour',260],['Fast walk, 2 hours',520],['Bedroom workout, 20 min',100]]},
+  {q:'Which has more calories?',m:'Yang mana lebih banyak kalori?',o:['Fried Maggi + teh ais','1 hour of brisk walking','They’re the same'],w:'About 600 on the plate. An hour of fast walking uses less than half of that.'},
+  {q:'You want to lose weight. What do you fix first?',m:'Nak turun berat. Betulkan apa dulu?',o:['Food','Shoes','Gym schedule'],w:'You can’t out-train a bad diet.'}],task:'One round of the bedroom workout today, then post “DONE” in the group.'},
+ 9:{t:'The fat you can’t pinch',y:60,s:[
+  {k:'shrink',q:'Shrink the fat. Tap what should leave the plate',m:'Tekan makanan yang patut keluar dari pinggan.',i:[['Boba','boba',1],['Fish','fish',0],['Donut','donut',1],['Vegetables','greens',0],['Fried chicken','fried',1],['Eggs','eggs',0]],no:'That one can stay.',w:'Fewer sweet drinks and less fried food. Fish, eggs and vegetables stay.'},
+  {q:'What’s the waist limit for women?',m:'Had pinggang untuk perempuan?',o:['Under 80 cm','Under 90 cm','Under 100 cm'],w:'Women under 80 cm, men under 90 cm.'},
+  {q:'Where does visceral fat sit?',m:'Lemak viseral duduk kat mana?',o:['Around the intestines, near the liver','Under the skin','Inside the muscle'],w:'You can’t pinch it, but the tape can find it.'}]},
+ 10:{t:'Turn the pack around',y:42,s:[
+  {k:'place',lay:'swipe',q:'Pass or put it back?',m:'Tengok label. Lulus atau letak balik?',hint:'Low is: sugar 5 g, fat 3 g, sodium 120 mg or less (per 100 g).',b:['Put it back','Pass'],i:[['Plain oat drink',[3,1.5,45],1],['Chocolate cereal',[28,4,300],0],['Unsweetened soy drink',[1,2,40],1],['Instant noodles',[3,18,1800],0],['Chilli sauce',[32,.5,1300],0]],w:'One look at sugar, fat and sodium is enough.'},
+  {q:'20 g of sugar is how many teaspoons?',m:'Gula 20 g bersamaan berapa sudu teh?',o:['5','10','20'],w:'20 ÷ 4 = 5 teaspoons.'},
+  {q:'Does “cholesterol free” mean fat free?',m:'“Bebas kolesterol” maksudnya bebas lemak?',o:['Not always','Yes'],w:'Palm oil has no cholesterol, but it’s still fat.'}]},
+ 11:{t:'The big quiz',y:44,time:300,s:[
+  {q:'When do you weigh yourself?',m:'Bila nak timbang berat?',o:['In the morning, after the toilet','After lunch','Before bed'],n:1},
+  {q:'What fills half your plate?',m:'Apa yang penuhkan separuh pinggan?',o:['Vegetables and fruit','Rice','Chicken'],n:3},
+  {q:'How much water a day if you weigh 50 kg?',m:'Berat 50 kg, minum berapa sehari?',o:['2 litres','1 litre','4 litres'],n:3},
+  {q:'Why is it easy to eat too much junk food?',m:'Kenapa senang terlebih makan junk food?',o:['It’s soft and goes down fast','It’s low in calories','It’s full of fibre'],n:4},
+  {q:'What’s the sugar limit a day?',m:'Had gula sehari?',o:['12 teaspoons, 6 is better','20 teaspoons','30 teaspoons'],n:5},
+  {q:'What are the three macros?',m:'Apa tiga makro?',o:['Carbs, protein, fat','Sugar, salt, oil','Vitamins, minerals, water'],n:6},
+  {q:'How much protein for a goal weight of 60 kg?',m:'Berat sasaran 60 kg, berapa protein?',o:['72 to 90 g','20 to 30 g','150 to 200 g'],n:7},
+  {q:'Can a workout beat a bad diet?',m:'Boleh tak workout lawan makan yang teruk?',o:['No','Yes, if you sweat enough','Yes, on weekends'],n:8},
+  {q:'What’s the fat deep in your belly called?',m:'Apa nama lemak dalam perut?',o:['Visceral fat','Cellulite','Good fat'],n:9},
+  {q:'What does the first ingredient on a label mean?',m:'Ramuan paling depan kat label maksudnya apa?',o:['There’s the most of it','It’s the healthiest','It’s the cheapest'],n:10}]},
+ 13:{t:'Where does fat go?',y:40,s:[
+  {k:'shrink',q:'Shrink the fat cell. Tap the right habits',m:'Tekan tabiat yang betul.',i:[['Weigh often','',1],['Boba every day','',0],['Walking','',1],['Skipping sleep','',0],['Eating vegetables','',1]],no:'That one makes it harder.',w:'Small habits, every day.'},
+  {q:'How does most of the fat leave?',m:'Kebanyakan lemak keluar ikut mana?',o:['Your breath','Sweat','The toilet'],w:'10 kg of fat turns into 8.4 kg of carbon dioxide and 1.6 kg of water.'},
+  {q:'After you lose weight, what happens to fat cells?',m:'Lepas turun berat, sel lemak jadi apa?',o:['They just shrink','They disappear','They turn into muscle'],w:'They shrink, but you still have about the same number.'}]},
+ 16:{t:'Treat meal',y:40,s:[
+  {q:'You ate too much at lunch. What about dinner?',m:'Terlebih makan tengah hari. Makan malam macam mana?',o:['Back to the meal plan','Skip it','Pizza, since I’ve already started'],w:'Watch out for “since I’ve already started”.'},
+  {q:'How big is a treat meal?',m:'Treat meal tu besar mana?',o:['One meal','One day','One week'],w:'Pick one meal you really want, and enjoy it.'},
+  {q:'800 extra calories can become how much fat at most?',m:'Lebih 800 kalori boleh jadi berapa banyak lemak?',o:['About 100 g','About 1 kg','About 3 kg'],w:'That’s the weight of two eggs. The rest on the scale is mostly water.'}],task:'Post your treat meal in the group.'}
+};
+const app = document.getElementById('app'), H = (h) => { const d = document.createElement('template'); d.innerHTML = h.trim(); return d.content.firstElementChild; }, $ = (s, r = app) => r.querySelector(s), $$ = (s, r = app) => [...r.querySelectorAll(s)];
+const I = { back: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>', ok: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#b9ec7a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>', no: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ff8a70" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>' };
+const pic = n => `img/h_${n == 3 ? '3a' : n}.jpg`, img = f => `<img src="img/${f}.jpg" alt="" draggable="false">`, mix = a => { a = a.map((x, i) => [x, i]); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+let S = null, tick = 0; // S: {id, i, res:[1|0|null], end}
+const route = () => { const m = /^#topik-(\d+)$/.exec(location.hash); clearInterval(tick); S = null; m && T[m[1]] ? intro(+m[1]) : home(); scrollTo(0, 0); };
+function home() { app.className = 'wide'; app.innerHTML = `<div class="top" style="padding-top:20px"><img class="logo" style="margin:0" src="img/logo.png" alt="Team logo"><h1 style="font-size:32px">Pick your quiz</h1></div><div class="list">${Object.entries(T).map(([n, q]) => `<a href="#topik-${n}"><img src="${pic(n)}" alt="" loading="lazy" style="object-position:50% ${q.y}%"><b><small>Topik ${n}</small>${q.t}</b></a>`).join('')}</div>`; }
+function intro(id) { const q = T[id]; app.className = ''; app.innerHTML = `<div class="hero" style="height:min(66vh,620px)"><img src="${pic(id)}" alt="" style="object-position:50% ${q.y}%"><div><p>Topik ${id}</p><h1>${q.t}</h1></div></div><p class="ms" style="margin-top:12px">${q.time ? '10 questions, 5 minutes. The clock starts when you tap.' : 'Watched the video? ' + q.s.length + ' quick ones.'}</p><button class="go" id="start">${q.time ? 'Start the clock' : 'Start'}</button>`; $('#start').onclick = () => { S = { id, i: 0, res: [], end: q.time ? Date.now() + q.time * 1000 : 0 }; step(); }; }
+function bar() { const q = T[S.id]; return `<div class="top"><a href="#" aria-label="Back">${I.back}</a><div class="dots" role="img" aria-label="Question ${S.i + 1} of ${q.s.length}">${q.s.map((_, i) => `<i class="${i < S.i ? (S.res[i] === 0 ? 'no' : 'ok') : i == S.i ? 'on' : ''}"></i>`).join('')}</div>${S.end ? '<span class="time" id="clock"></span>' : ''}</div>`; }
+function step() { const q = T[S.id], s = q.s[S.i]; clearInterval(tick); if (!s) return done(); app.innerHTML = bar() + `<h2 class="q">${s.q}</h2><p class="ms" lang="ms">${s.m}</p><div id="play"></div><div class="say" id="say" aria-live="polite"></div>`; scrollTo(0, 0); if (S.end) { const f = () => { const l = Math.max(0, Math.ceil((S.end - Date.now()) / 1000)), c = $('#clock'); if (c) c.textContent = Math.floor(l / 60) + ':' + String(l % 60).padStart(2, '0'); if (!l) { clearInterval(tick); while (S.res.length < q.s.length) S.res.push(0); S.left = 0; S.i = q.s.length; done(); } }; f(); tick = setInterval(f, 250); } (K[s.k] || K.ask)(s, $('#play')); }
+function next(r, title, text) { S.res[S.i] = r; const last = S.i == T[S.id].s.length - 1; $('#say').innerHTML = `<b class="${r === 0 ? 'no-t' : 'ok-t'}">${title}</b>${text || ''}<button class="go" id="nx">${last ? 'See my score' : 'Next'}</button>`; $('#nx').onclick = () => { if (last && S.end) S.left = Math.max(0, Math.round((S.end - Date.now()) / 1000)); S.i++; step(); }; $('#nx').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); $('#nx').focus({ preventScroll: true }); }
+const anim = (e, c) => { e.classList.remove(c); void e.offsetWidth; e.classList.add(c); };
+// drag el onto one of the bins, or tap a bin
+function dragTo(el, bins, drop) { let x0, y0, on = 0; const at = e => { el.style.visibility = 'hidden'; const b = document.elementFromPoint(e.clientX, e.clientY)?.closest('.bin'); el.style.visibility = ''; return b; }, hot = b => bins.forEach(x => x.classList.toggle('hot', x == b)); el.onpointerdown = e => { on = 1; x0 = e.clientX; y0 = e.clientY; el.setPointerCapture(e.pointerId); el.classList.remove('pop', 'shake'); }; el.onpointermove = e => { if (!on) return; el.style.transform = `translate(${e.clientX - x0}px,${e.clientY - y0}px) rotate(${(e.clientX - x0) * .04}deg)`; hot(at(e)); }; const up = e => { if (!on) return; on = 0; const dx = e.clientX - x0; let b = e.type == 'pointerup' ? at(e) : null; if (!b && el.classList.contains('label') && Math.abs(dx) > 80) b = bins[dx > 0 ? 1 : 0]; hot(null); el.style.transform = ''; if (b) drop(bins.indexOf(b)); }; el.onpointerup = up; el.onpointercancel = up; }
+const K = {
+ ask(s, p) { const o = mix(s.o); p.innerHTML = `<div class="opts">${o.map(([x, i]) => `<button class="opt" data-i="${i}">${x}</button>`).join('')}</div>`; $$('.opt', p).forEach(b => b.onclick = () => { const good = b.dataset.i == 0; $$('.opt', p).forEach(x => { x.disabled = true; if (x.dataset.i == 0) { x.classList.add('ok'); x.innerHTML += I.ok; } }); if (!good) { b.classList.add('no'); b.innerHTML += I.no; anim(b, 'shake'); } next(good ? 1 : 0, good ? 'Yes!' : 'Not quite', s.w || (good ? '' : `It’s in the Topik ${s.n} video.`)); }); },
+ place(s, p) { let n = 0, bad = 0; const sw = s.lay == 'swipe'; p.innerHTML = (s.hint ? `<p class="amb" style="margin-top:12px;font-weight:700">${s.hint}</p>` : '') + `<div id="one"></div><div class="${s.lay == 'plate' ? 'plate' : 'cols' + (sw ? ' two' : '')}">${s.b.map((b, i) => `<button class="bin"><span></span>${b}</button>`).join('')}</div>`; const bins = $$('.bin', p), one = $('#one', p), show = () => { const it = s.i[n]; if (!it) { one.innerHTML = ''; return next(bad ? 0 : 1, bad ? (bad == 1 ? 'Just one slip' : 'Good practice') : 'All correct!', s.w); } const v = it[1]; one.innerHTML = sw ? `<div class="label pop"><h3>${it[0]}</h3>${[['Sugar', v[0], 'g', 5], ['Fat', v[1], 'g', 3], ['Sodium', v[2], 'mg', 120]].map(r => `<p data-b="${r[1] > r[3] ? 'bad' : 'fine'}"><span>${r[0]}</span><span>${r[1]} ${r[2]}</span></p>`).join('')}</div>` : `<div class="food drag pop">${img(v)}${it[0]}</div>`; dragTo(one.firstChild, bins, drop); }; let busy = 0; const drop = b => { const it = s.i[n]; if (!it || busy) return; if (b == it[2]) { n++; if (!sw) { bins[b].firstChild.insertAdjacentHTML('beforeend', img(it[1])); anim(bins[b].firstChild.lastChild, 'pop'); } bins[b].classList.add('yes'); setTimeout(() => bins[b].classList.remove('yes'), 350); $('#say').innerHTML = ''; if (sw) { busy = 1; $$('p', one).forEach(x => x.classList.add(x.dataset.b)); setTimeout(() => { busy = 0; show(); }, 750); } else show(); } else { bad++; if (sw) $$('p', one).forEach(x => x.classList.add(x.dataset.b)); anim(one.firstChild, 'shake'); $('#say').innerHTML = `<b class="no-t">Try again</b>${sw ? (it[2] ? 'All three numbers are low.' : 'Look at the red number.') : ''}`; } }; bins.forEach((b, i) => b.onclick = () => drop(i)); show(); },
+ count(s, p) { p.innerHTML = `<div class="opts">${s.i.map(x => `<button class="opt" aria-pressed="false">${x}</button>`).join('')}</div><button class="go" id="cnt">Check my tongue</button>`; $$('.opt', p).forEach(b => b.onclick = () => { const v = b.getAttribute('aria-pressed') != 'true'; b.setAttribute('aria-pressed', v); b.style.borderColor = v ? 'var(--amb)' : ''; b.style.background = v ? '#1c1709' : ''; }); $('#cnt', p).onclick = () => { const n = $$('[aria-pressed=true]', p).length, r = s.r.find(x => n <= x[0]); $$('.opt', p).forEach(b => { b.disabled = true; b.style.opacity = 1; }); $('#cnt', p).remove(); next(null, `${n} of 4. ${r[1]}`, r[2]); }; },
+ jar(s, p) { let g = 0, over = 0; p.innerHTML = `<div class="jar"><svg viewBox="0 0 120 150" width="120" role="img" aria-label="Protein jar"><defs><clipPath id="jc"><rect x="12" y="26" width="96" height="118" rx="16"/></clipPath><linearGradient id="jg" x1="0" x2="1"><stop stop-color="#ffdf8a"/><stop offset=".5" stop-color="#ffb52a"/><stop offset="1" stop-color="#d8860a"/></linearGradient></defs><g clip-path="url(#jc)"><rect x="12" y="26" width="96" height="118" fill="#10141a"/><rect id="lq" x="12" y="26" width="96" height="118" fill="url(#jg)" style="transform:translateY(118px);transition:transform .6s cubic-bezier(.2,1.2,.4,1)"/></g><rect x="12" y="26" width="96" height="118" rx="16" fill="none" stroke="#dbe7f0" stroke-opacity=".7" stroke-width="3"/><rect x="22" y="8" width="76" height="16" rx="5" fill="#59616f"/><path d="M22 40v84" stroke="#fff" stroke-opacity=".5" stroke-width="5" stroke-linecap="round"/></svg><div><b id="gr">0 g</b><p class="ms">of ${s.goal} g</p></div></div><div class="foods">${s.i.map(([n, f, v], i) => `<button class="food" data-i="${i}" aria-pressed="false">${img(f)}${n}<small>${v} g</small></button>`).join('')}</div>`; $$('.food', p).forEach(b => b.onclick = () => { if (over) return; const v = b.getAttribute('aria-pressed') != 'true'; b.setAttribute('aria-pressed', v); g += (v ? 1 : -1) * s.i[b.dataset.i][2]; $('#gr').textContent = g + ' g'; $('#lq').style.transform = `translateY(${118 * (1 - Math.min(1, g / s.goal) * .97)}px)`; if (g >= s.goal) { over = 1; next(1, 'Jar full! ' + g + ' g', s.w); } }); },
+ battle(s, p) { let f = -1, e = -1, n = 0; p.innerHTML = `<div class="foods">${s.f.map(([a, b, c]) => `<button class="food f" aria-pressed="false">${img(b)}${a}<small>~${c} cal</small></button>`).join('')}</div><div class="foods">${s.e.map(([a, c]) => `<button class="food e" style="padding:14px 6px" aria-pressed="false">${a}</button>`).join('')}</div><div id="res"></div>`; const show = () => { if (f < 0 || e < 0) return; n++; const a = s.f[f][2], b = s.e[e][1], d = a - b; $('#res').innerHTML = `<div class="bars"><div style="width:40%">In ~${a} cal</div><div class="use" style="width:40%">Out ~${b} cal</div></div><p style="margin-top:12px;font-size:21px;font-weight:800" class="${d > 0 ? 'no-t' : 'ok-t'}">${d > 0 ? '~' + d + ' calories stay' : 'All used up'}</p><p class="ms" style="font-size:14px">Estimates for a 60 kg person.</p>`; const w = $$('.bars div', p); requestAnimationFrame(() => requestAnimationFrame(() => { w[0].style.width = a / 6 + '%'; w[1].style.width = b / 6 + '%'; })); if (n == 2) next(null, 'See the pattern?', 'Change the food, and the walk gets a lot shorter.'); }; const pick = (c, set) => $$(c, p).forEach((b, i) => b.onclick = () => { $$(c, p).forEach(x => x.setAttribute('aria-pressed', x == b)); set(i); show(); }); pick('.f', i => f = i); pick('.e', i => e = i); },
+ shrink(s, p) { let left = s.i.filter(x => x[2]).length, all = left, bad = 0; const B = []; for (let i = 0; i < 46; i++) { const a = i * 2.39996, r = 62 * Math.sqrt((i + .5) / 46); B.unshift([150 + Math.cos(a) * r * 1.35, 82 + Math.sin(a) * r, 13 + (i * 7919 % 9)]); } p.innerHTML = `<svg viewBox="0 0 300 164" style="width:100%;margin-top:12px" role="img" aria-label="Fat that shrinks with each right answer"><defs><radialGradient id="fg" cx=".35" cy=".3"><stop stop-color="#fff2bd"/><stop offset=".45" stop-color="#f0b93c"/><stop offset="1" stop-color="#8a5a0c"/></radialGradient></defs>${B.map(b => `<circle cx="${b[0]}" cy="${b[1]}" r="${b[2]}" fill="url(#fg)" style="transform-origin:${b[0]}px ${b[1]}px;transition:transform .7s cubic-bezier(.3,1.3,.5,1)"/>`).join('')}</svg><div class="foods">${s.i.map(([n, f]) => `<button class="food" ${f ? '' : 'style="padding:18px 6px;font-size:16px"'}>${f ? img(f) : ''}${n}</button>`).join('')}</div>`; $$('.food', p).forEach((b, i) => b.onclick = () => { if (b.done || !left) return; if (s.i[i][2]) { b.done = 1; b.classList.add(s.i[i][1] ? 'out' : 'keep'); left--; const k = .22 + .78 * left / all; $$('circle', p).forEach((c, j) => c.style.transform = `translate(${(150 - B[j][0]) * (1 - k) * .5}px,${(82 - B[j][1]) * (1 - k) * .5}px) scale(${k})`); $('#say').innerHTML = ''; if (!left) next(bad ? 0 : 1, bad ? 'It shrank anyway' : 'Look at it shrink!', s.w); } else { bad++; anim(b, 'shake'); $('#say').innerHTML = `<b class="no-t">${s.no}</b>`; } }); }
+};
+function done() { const q = T[S.id], sc = S.res.filter(x => x === 1).length, of = S.res.filter(x => x !== null).length, k = sc / of, ms = q.s.map((s, i) => S.res[i] === 0 && s.n ? s : 0).filter(Boolean); app.innerHTML = `<div class="top"><a href="#" aria-label="Back">${I.back}</a></div><div class="score"><img class="logo pop" src="img/logo.png" alt="Team logo"><p style="margin-top:14px;font-weight:700" class="amb">Topik ${S.id}</p><h1 style="font-size:32px">${q.t}</h1><div class="n pop" style="margin-top:18px">${sc}<small> / ${of}</small></div><p style="font-size:24px;font-weight:800;margin-top:6px">${k == 1 ? 'Full marks!' : k >= .6 ? 'So close!' : 'Watch it once more, then try again'}</p>${S.end ? `<p class="ms">${S.left ? 'Time left: ' + Math.floor(S.left / 60) + ':' + String(S.left % 60).padStart(2, '0') : 'Time’s up'}</p>` : ''}<p class="ms">Screenshot this and post it in the group.</p>${q.task ? `<p style="margin-top:18px;padding:16px;border-radius:16px;background:var(--card)"><b class="amb">Your task today</b><br>${q.task}</p>` : ''}${ms.length ? `<div class="miss">${ms.map(s => `<div>${s.q}<p>${s.o[0]}</p><span class="ms">Topik ${s.n} video</span></div>`).join('')}</div>` : ''}<button class="go" id="again">Play again</button><a class="go alt" href="#">All quizzes</a></div>`; $('#again').onclick = () => intro(S.id); scrollTo(0, 0); }
+addEventListener('hashchange', route);
+// A topic link (genz/5/) shows only that quiz, so members don't see the coming topics.
+// The bare genz/ page lists them all, for the coaches.
+const solo = +(/^#topik-(\d+)$/.exec(location.hash) || [])[1];
+if (T[solo]) { document.body.classList.add('solo'); document.title = T[solo].t; app.addEventListener('click', e => { if (e.target.closest('a[href="#"]')) { e.preventDefault(); route(); } }); }
+route();
+}
+</script>
+</body>
+</html>
