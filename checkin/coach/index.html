@@ -27,6 +27,20 @@
   @media(max-width:760px){.cols{grid-template-columns:1fr}}
   .scroll{overflow-x:auto}
   .back{margin-top:14px}
+  .grow{display:flex;align-items:center;gap:10px;width:100%;min-height:64px;padding:10px 0;border:0;border-top:1px solid var(--line);background:none;color:var(--tx);text-align:left;font:inherit;cursor:pointer}
+  .grow>span{flex:1;min-width:0}.grow b{font-size:16px}.grow small{display:block;font-size:14px;color:var(--mut);margin-top:2px}.grow svg{flex:none;width:22px;height:22px;color:var(--yel)}
+  .po{background:var(--red);border-color:var(--red);color:#fff}
+  /* phones: every member is a small block instead of a table that runs off the screen */
+  @media(max-width:760px){
+    table.mt,.mt tbody{display:block}.mt tr:first-child{display:none}
+    .mt tr{display:grid;grid-template-columns:22px 1fr 1fr minmax(84px,auto);gap:10px 8px;padding:14px 0;border-top:1px solid var(--line)}
+    table.mt.nw td{display:block;padding:0;border:0;white-space:normal;min-width:0;font-size:14px}
+    table.mt.nw .c-p{font-size:20px;line-height:1.2}.mt .c-n{grid-column:2/4}.mt .c-n a{display:inline-block;font-size:16px;font-weight:700;line-height:1.3;padding:12px 0;margin:-12px 0}.mt .c-w{text-align:right}
+    .mt .c-u,.mt .c-a{grid-column:2/5}.mt .c-u select{width:100%;min-height:44px;font-size:16px}.mt .c-s{grid-column:2}.mt .c-c{text-align:right}
+    .mt .c-s::before,.mt .c-t::before,.mt .c-c::before{content:attr(data-l);display:block;color:var(--mut);font-size:13px}.mt .c-s div,.mt .c-t div{display:none}.mt .c-s b,.mt .c-t b{display:block}
+    table.mt.nw .c-a{display:flex;gap:8px}.mt .c-a .pill{flex:1;min-height:44px;font-size:14px}
+  }
+  .msgs{margin-top:10px;display:grid;grid-template-columns:minmax(0,1fr);gap:6px}@media(max-width:359px){.msgs .gseg button{padding:0 5px;font-size:13px}.mt tr{column-gap:6px}.mt .c-s b,.mt .c-t b{font-size:15px!important;letter-spacing:-.3px}.mt .c-s::before,.mt .c-t::before,.mt .c-c::before{letter-spacing:-.3px}.mt .c-a .pill{padding:6px 4px}}
   .linkbox{background:var(--card2);border:1px dashed #555;border-radius:10px;padding:10px;word-break:break-all;font-size:14px;margin-top:8px}
   #coachF button{flex:0 0 auto;padding:11px 14px}
   .grid2>*{min-width:0}   /* many coaches: the buttons wrap instead of pushing the page wider than the phone */
@@ -71,7 +85,7 @@
       <div class="seg" id="coachF" style="flex:0 1 auto;min-width:0"></div>
       <button class="pill hide" id="grpBtn" type="button" style="background:var(--yel);border-color:var(--yel);color:#000">Group</button>
       <button class="pill hide" id="teamBtn" type="button" data-t="team"></button>
-      <button class="pill" id="addBtn" type="button" data-t="add" style="background:var(--red);border-color:var(--red)"></button>
+      <button class="pill" id="addBtn" type="button" data-t="add" style="background:var(--red);border-color:var(--red);color:#fff"></button>
     </div>
     <div class="saved" id="listMsg" role="status" style="min-height:0"></div>
     <div class="card hide" id="todo"></div>
@@ -166,7 +180,7 @@
       back: "‹ Semua klien", lastIn: "Isi terakhir", never: "belum pernah", daysAgo: "{n} hari lepas", today: "hari ni",
       day: "Hari {d}/30", onTrack: "On track", offTrack: "Tak on track", streak: "{n} hari berturut", thisWeek: "Minggu ni: {n} hari, shake {s} hari",
       wt: "Berat", waist: "Pinggang", charts: "Graf", weekSel: "Check-in harian, minggu", weeklyH: "Check-in mingguan", noteH: "Nota coach minggu ni (klien nampak)", noteSave: "Simpan nota", noteSaved: "Nota dah simpan",
-      prepH: "Ringkasan untuk call", photo: "gambar", none: "Belum ada nombor.", edit: "Edit", link: "Link klien",
+      prepH: "Ringkasan untuk call", photo: "gambar", none: "Belum ada nombor.", noneOwn: "Belum ada klien peribadi. Ahli group ada dalam Group.", edit: "Edit", link: "Link klien",
       thDate: "Tarikh", thShake: "Shake", thFood: "Makan", thWater: "Air", thSteps: "Langkah", thWo: "Senaman", thSleep: "Tidur", thEn: "Tenaga, lapar", thNote: "Nota",
       thW: "Berat", thWa: "Pinggang", thigh: "Peha", arm: "Lengan", chest: "Dada", thHip: "Pinggul", thBody: "Dada, lengan, peha", thIb: "Lemak %, otot", thWins: "Menjadi, susah", thRate: "Markah",
       prep: "{n}, {c}\nMinggu {wk}: isi {d} hari, shake {s} hari, senaman {wo} kali, air ~{wa} L sehari, langkah ~{st} sehari.\nBerat {w0} jadi {w1} kg ({dw}). Pinggang {p0} jadi {p1} cm ({dp}).\nIsi terakhir: {last}.\nTanya: {ask}",
@@ -206,7 +220,7 @@
       back: "‹ All clients", lastIn: "Last filled in", never: "never", daysAgo: "{n} days ago", today: "today",
       day: "Day {d}/30", onTrack: "On track", offTrack: "Off track", streak: "{n} days in a row", thisWeek: "This week: {n} days, shake on {s} days",
       wt: "Weight", waist: "Waist", charts: "Charts", weekSel: "Daily check-ins, week of", weeklyH: "Weekly check-ins", noteH: "Coach note for this week (client sees it)", noteSave: "Save note", noteSaved: "Note saved",
-      prepH: "Call summary", photo: "photo", none: "No numbers yet.", edit: "Edit", link: "Client link",
+      prepH: "Call summary", photo: "photo", none: "No numbers yet.", noneOwn: "No personal clients yet. Group members are under Group.", edit: "Edit", link: "Client link",
       thDate: "Date", thShake: "Shake", thFood: "Food", thWater: "Water", thSteps: "Steps", thWo: "Workout", thSleep: "Sleep", thEn: "Energy, hunger", thNote: "Note",
       thW: "Weight", thWa: "Waist", thigh: "Thigh", arm: "Arm", chest: "Chest", thHip: "Hips", thBody: "Chest, arm, thigh", thIb: "Fat %, muscle", thWins: "Went well, hard", thRate: "Score",
       prep: "{n}, {c}\nWeek of {wk}: filled in {d} days, shake on {s} days, {wo} workouts, ~{wa} L water a day, ~{st} steps a day.\nWeight {w0} to {w1} kg ({dw}). Waist {p0} to {p1} cm ({dp}).\nLast filled in: {last}.\nAsk: {ask}",
@@ -293,18 +307,19 @@
     return W.api({ action: "list", pin: pin }).then(function (r) {
       $("refresh").disabled = false;
       if (!r || !r.ok) { if (r && r.error === "pin") { pin = ""; localStorage.removeItem(W.K.pin); $("pinErr").textContent = t("badPin"); show("pinView"); } return; }
+      const first = !db;   // just signed in, not a refresh
       db = r;
       segs();
       if (cur) { cur = db.clients.filter(function (c) { return c.key === cur.key; })[0] || null; }
       if (cur && !$("detView").classList.contains("hide")) renderDetail();
       else if (!$("teamView").classList.contains("hide")) renderTeam();
       else if (!$("grpView").classList.contains("hide")) return;
-      else if ($("addView").classList.contains("hide")) { renderList(); show("listView"); }
+      else if ($("addView").classList.contains("hide")) { renderList(); if (first && noOwn() && (db.groups || []).length) groups.open(); else show("listView"); }   // coaches with only group members start on Group
     }).catch(function () { $("refresh").disabled = false; $("pinErr").textContent = t("netErr"); if (!db) show("pinView"); });
   }
   $("pinBtn").onclick = function () { pin = $("pinIn").value.trim(); if (!pin) return; localStorage.setItem(W.K.pin, pin); $("pinErr").textContent = ""; load(); };
   $("pinIn").onkeydown = function (e) { if (e.key === "Enter") $("pinBtn").click(); };
-  $("refresh").onclick = load;
+  $("refresh").onclick = function () { const g = !$("grpView").classList.contains("hide"); load().then(function () { if (g) groups.refresh(); }); };
   $("outBtn").onclick = function () { pin = ""; db = null; cur = null; localStorage.removeItem(W.K.pin); $("pinIn").value = ""; segs(); $("meName").textContent = "TPFM Coach"; show("pinView"); };
 
   // ---------- team (admin) ----------
@@ -391,6 +406,7 @@
   }
   function groupName(c) { const g = (db.groups || []).filter(function (x) { return x.code === c.group; })[0]; return g ? g.name : ""; }
   function groupOnly(c) { return !!c.group && !c.coach && !c.start; }   // joined by a group link: shown on the Group page, not mixed with personal clients
+  function noOwn() { return !db.clients.some(function (c) { return !groupOnly(c); }); }
   function visible() { return db.clients.filter(function (c) { return (!coachF || c.coach === coachF) && !groupOnly(c); }); }
   function attnWhy(x) {
     const v = { sleep: x.sleep, hunger: x.hunger, energy: x.energy };
@@ -444,7 +460,7 @@
         '<div class="sm" style="margin-top:' + (s.lastWt ? 4 : 10) + 'px">' + t("wt") + " <b>" + arrow(s.dW, "kg") + "</b> &nbsp;·&nbsp; " + t("waist") + " <b>" + arrow(s.dWa, "cm") + "</b></div>" +
         '<div class="sm" style="margin-top:6px;' + (late ? "color:#ff8a8a" : "color:var(--mut)") + '">' + t("lastIn") + ": " + agoTxt(s) + ' &nbsp;·&nbsp; <span style="color:' + (s.todayIn ? "var(--ok)" : "var(--mut)") + '">' + t(s.todayIn ? "todayIn" : "todayNo") + "</span></div>" +
         '<div class="sm mut" style="margin-top:4px">' + t("wkMin", { n: s.tw ? s.tw.days : 0, m: W.MIN_DAYS }) + (g && !g.done && g.day > 0 ? " &nbsp;·&nbsp; " + t("day", { d: g.day }) + (g.onTrack ? "" : ", " + t("offTrack").toLowerCase()) : "") + "</div></button>";
-    }).join("") : '<div class="empty">' + t("none") + "</div>";
+    }).join("") : '<div class="empty">' + t(!q && noOwn() && (db.groups || []).length ? "noneOwn" : "none") + "</div>";
   }
   $("q").oninput = renderList;
   $("list").onclick = function (e) { const b = e.target.closest(".cl"); if (!b) return; cur = db.clients.filter(function (c) { return c.key === b.dataset.k; })[0]; weekSel = null; renderDetail(); show("detView"); };

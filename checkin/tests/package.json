@@ -1,0 +1,7 @@
+{
+  "name": "checkin-tests",
+  "private": true,
+  "description": "Opens every screen of the check-in app on a phone size and stops an update that breaks one",
+  "scripts": { "test": "node ../board.test.js && node app.test.js" },
+  "devDependencies": { "axe-core": "4.14.1", "playwright": "1.63.0" }
+}
