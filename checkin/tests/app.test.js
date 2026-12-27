@@ -1,0 +1,98 @@
+// Opens every screen of the app in demo mode, BM and English, on two phone sizes, and fails if a member or a coach would see a problem.
+// Run: cd checkin/tests && npm ci && npx playwright install chromium && npm test
+// Pictures land in shots/. Demo mode only: nothing here reaches the real Google Sheet.
+const { chromium } = require("playwright"), http = require("http"), fs = require("fs"), path = require("path");
+const ROOT = path.join(__dirname, ".."), SHOTS = path.join(__dirname, "shots"), AXE = fs.readFileSync(require.resolve("axe-core/axe.min.js"), "utf8");
+const NOW = new Date("2026-12-27T21:00:00+08:00");   // Day 26 of Season 2 for Hybrid Coaching A
+const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".png": "image/png", ".webp": "image/webp", ".webmanifest": "application/manifest+json" };
+const bad = [];
+let where = "", BASE = "";
+const fail = function (m) { bad.push(where + ": " + m); };
+const check = function (ok, m) { if (!ok) fail(m); };
+
+const server = http.createServer(function (q, r) {
+  let f = path.join(ROOT, decodeURIComponent(new URL(q.url, "http://x").pathname)); if (f.endsWith(path.sep)) f += "index.html";
+  if (f.indexOf(ROOT) !== 0 || !fs.existsSync(f)) { r.writeHead(404); return r.end(); }
+  r.writeHead(200, { "content-type": TYPES[path.extname(f)] || "application/octet-stream" }); fs.createReadStream(f).pipe(r);
+});
+
+// what must hold on every screen
+async function screen(p, name) {
+  where = name; await p.waitForTimeout(350);
+  await p.screenshot({ path: path.join(SHOTS, name + ".png"), fullPage: true });
+  const r = await p.evaluate(function () {
+    const seen = function (e) { return e.offsetParent && e.getBoundingClientRect().width > 0; }, small = [];
+    document.querySelectorAll("button,a,summary").forEach(function (e) {
+      if (!seen(e) || e.disabled) return;
+      e.scrollIntoView({ block: "center" });
+      const b = e.getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + b.height / 2, hit = function (v) { const t = document.elementFromPoint(x, v); return t && (t === e || e.contains(t)); };
+      let up = 0, down = 0; while (up < 40 && hit(y - up)) up++; while (down < 40 && hit(y + down)) down++;
+      if (up + down > 0 && up + down < 43) small.push((e.textContent || e.id).trim().slice(0, 24) + " " + (up + down) + "px");
+    });
+    window.scrollTo(0, 0);
+    return { wide: document.documentElement.scrollWidth - innerWidth, small: small, text: document.body.innerText };
+  });
+  check(r.wide <= 0, "wider than the phone by " + r.wide + "px");
+  check(!r.small.length, "too small for a finger: " + r.small.join(", "));
+  const odd = r.text.match(/undefined|NaN|\[object|\{[a-z]\}/); check(!odd, "broken text: " + (odd && odd[0]));
+  await p.evaluate(AXE);
+  const v = await p.evaluate(function () { return window.axe.run(document, { resultTypes: ["violations"] }).then(function (x) { return x.violations.filter(function (y) { return y.impact === "serious" || y.impact === "critical"; }).map(function (y) { return y.id + " " + y.nodes.slice(0, 3).map(function (n) { return n.target.join(" "); }).join(" | "); }); }); });
+  check(!v.length, "hard to read or use: " + v.join("; "));
+}
+const tab = async function (p, id) { await p.click('[data-tab="' + id + '"]'); };
+const top = function (p, sel) { return p.evaluate(function (s) { const e = [...document.querySelectorAll(s)].filter(function (x) { return x.offsetParent; })[0]; return e ? Math.round(e.getBoundingClientRect().top + scrollY) : null; }, sel); };
+
+async function member(p, l, w, key, tabs) {
+  await p.goto(BASE + "?demo=1&k=" + key + "&lang=" + l); await p.waitForSelector("#homeBox .hero");
+  for (const id of tabs) { await tab(p, id); await screen(p, [w, l, key, id].join("-")); }
+  if (w === 390 && key === "GRUP2341") {   // the Top 3 and the kg result are seen without scrolling
+    await tab(p, "tRank"); await p.waitForTimeout(300);
+    const y = await p.evaluate(function () { const l = document.querySelectorAll(".rks>li"); return { third: l[2].getBoundingClientRect().bottom, bar: document.getElementById("tabs").getBoundingClientRect().top }; });
+    check(y.third <= y.bar, "the Top 3 is under the bottom menu (" + Math.round(y.third) + " / " + Math.round(y.bar) + ")");
+    await tab(p, "tProg"); await p.waitForTimeout(300); check(await top(p, "#pSum") < 300, "the kg result is not at the top of Progress");
+  }
+}
+async function joins(p, l, w) {   // someone new: the steps to save the app come first, and they are told how to get into the ranking
+  await p.goto(BASE + "?demo=1&g=CONTOH1&lang=" + l); await p.waitForSelector("#jName"); await screen(p, [w, l, "join"].join("-"));
+  await p.fill("#jName", "Aminah Contoh"); await p.fill("#jUnder", "Coach Contoh"); await p.fill("#jPhone", "0128887776"); await p.click('#jSex [data-v="f"]'); await p.fill("#jHeight", "160"); await p.fill("#j_weight", "70"); await p.check("#jAgree"); await p.click("#jBtn");
+  await p.waitForSelector("#rankHi .win"); await screen(p, [w, l, "joined"].join("-"));
+  check(await top(p, "#installCard") < 420, "the steps to save the app are not at the top after joining");
+  check(/Day 30/.test(await p.textContent("#rankHi")), "no next weigh-in day after joining");
+  check(await top(p, ".note.why") < await top(p, ".rks"), "the reason they are not in the ranking is not above the names");
+  await tab(p, "tHome"); await screen(p, [w, l, "joined-home"].join("-"));
+  check(!(await p.$(".htile.fig")), "Home shows a slimmer body to someone with one check-in");
+  check(await top(p, "#installCard"), "Home has no steps to save the app");
+}
+async function coach(p, l, w) {
+  await p.goto(BASE + "coach/?demo=1"); await p.evaluate(function (x) { localStorage.setItem("wdtci-coach-lang", x); }, l); await p.reload();
+  await screen(p, [w, l, "coach-pin"].join("-"));
+  await p.fill("#pinIn", "8888"); await p.click("#pinBtn"); await p.waitForSelector("#gAll .rks"); await screen(p, [w, l, "coach-groups"].join("-"));
+  await p.click('[data-g="CONTOH1"]'); await p.waitForSelector("table.mt"); await screen(p, [w, l, "coach-group"].join("-"));
+  const cut = await p.evaluate(function () { const s = document.querySelector("table.mt").parentNode; return s.scrollWidth - s.clientWidth; }); check(cut <= 0, "the member list is cut off by " + cut + "px");
+  const over = await p.evaluate(function () { return [...document.querySelectorAll(".mt td")].filter(function (e) { return e.scrollWidth > e.clientWidth + 1; }).length; }); check(!over, over + " numbers in the member list run into each other");
+  await p.click("#refresh"); await p.waitForSelector("table.mt");
+  await p.click("#gBack"); await p.click("#gBack"); await screen(p, [w, l, "coach-list"].join("-"));
+  await p.click("#outBtn"); await p.fill("#pinIn", "1234"); await p.click("#pinBtn"); await p.waitForSelector("#list .cl"); await screen(p, [w, l, "admin-list"].join("-"));
+}
+
+(async function () {
+  fs.rmSync(SHOTS, { recursive: true, force: true }); fs.mkdirSync(SHOTS);
+  await new Promise(function (ok) { server.listen(0, "127.0.0.1", ok); }); BASE = "http://127.0.0.1:" + server.address().port + "/";
+  const b = await chromium.launch();
+  const run = async function (w, h, fn) {   // a fresh phone every time
+    const c = await b.newContext({ viewport: { width: w, height: h }, timezoneId: "Asia/Kuala_Lumpur", reducedMotion: "reduce", serviceWorkers: "block" }), p = await c.newPage(); p.setDefaultTimeout(15000);
+    p.on("pageerror", function (e) { fail("page error: " + e.message); });
+    await p.clock.setFixedTime(NOW);
+    try { await fn(p); } catch (e) { fail("stopped: " + e.message.split("\n")[0]); }
+    await c.close();
+  };
+  for (const s of [[390, 844], [320, 640]]) for (const l of ["ms", "en"]) {
+    await run(s[0], s[1], function (p) { return member(p, l, s[0], "GRUP2341", ["tHome", "tRank", "tProg"]); });
+    await run(s[0], s[1], function (p) { return joins(p, l, s[0]); });
+    await run(s[0], s[1], function (p) { return coach(p, l, s[0]); });
+    if (s[0] === 390) await run(390, 844, function (p) { return member(p, l, 390, "SURIA184", ["tHome", "tDaily", "tWeekly", "tProg"]); });
+  }
+  await b.close(); server.close();
+  if (bad.length) { console.error("\n" + bad.length + " problem(s):\n- " + bad.join("\n- ")); process.exit(1); }
+  console.log("ok, " + fs.readdirSync(SHOTS).length + " screens");
+})();

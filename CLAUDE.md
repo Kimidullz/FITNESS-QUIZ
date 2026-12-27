@@ -27,6 +27,8 @@ They live at the top of `checkin/app.css`. Use the variable, never a new hex val
 - Progress: the kg result (this month, since the start) stays at the top of the body card, seen without scrolling.
 - One meaning per colour, in boxes and graphs: green = the change we want, light grey = not yet. Red is for buttons, the brand and "what's gone" on the body, never for a weight line.
 - Small text is at least 13px (tags 12px) and uses `--mut` (`#C4C4CD`), nothing fainter.
+- The body picture with something gone only shows after a real drop on the tape.
+- Someone new sees, in this order: the next weigh-in Day, how to put the app on the phone, then the ranking.
 - Numbers on one screen must add up. Season rows get a "between seasons" row when weight changed in between.
 
 ## How it is built
@@ -35,6 +37,7 @@ They live at the top of `checkin/app.css`. Use the variable, never a new hex val
 - 3D body: `checkin/viewer/` is React Three Fiber, drei and three. `npm install`, `npm run check` (types), `npm run build`. After a build, raise `body-viewer.js?v=` in `checkin/lib.js`.
 - `W.bodyCard` in `checkin/lib.js` is the body card for members and coaches. Phones without WebGL, or with data saver on, keep the flat drawing.
 - Raise the cache name in `checkin/sw.js` with every release.
+- Before every release: `cd checkin/tests && npm ci && npm test` (all screens, BM and English). Never skip a failing check, fix the screen.
 
 ## Rules
 - Every text exists in BM (`ms`) and English (`en`). Members' BM is formal with "anda". Coaches' BM is casual.

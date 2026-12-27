@@ -1,0 +1,41 @@
+name: Check-in app tests
+
+on:
+  pull_request:
+    paths: ["checkin/**", ".github/workflows/checkin-tests.yml"]
+  push:
+    branches: [main]
+    paths: ["checkin/**", ".github/workflows/checkin-tests.yml"]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checkin-tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  screens:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: checkin/tests
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: checkin/tests/package-lock.json
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm test
+      - name: Keep the pictures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: screens
+          path: checkin/tests/shots
+          retention-days: 14

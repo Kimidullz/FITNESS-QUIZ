@@ -74,7 +74,7 @@
       <h3 data-t="dShake"></h3>
       <div class="seg" data-field="shakes" data-opts="0,1,2,3"></div>
 
-      <label class="f" data-t="water"></label>
+      <label class="f" for="water" data-t="water"></label>
       <div class="step"><button type="button" data-step="water" data-d="-0.25">−</button><input id="water" name="water" inputmode="decimal" value="0"><button type="button" data-step="water" data-d="0.25">+</button></div>
       <div class="sm mut" id="waterHint"></div>
 
@@ -109,7 +109,7 @@
       <div class="saved" id="dSaved"></div>
     </form>
     <div class="card hide" id="wkAvg"></div>
-    <p class="center sm"><a href="#" id="howLink" class="hide" data-t="howInstall"></a><br><a href="privasi.html" id="privLink" data-t="privacy" style="display:inline-block;margin-top:10px"></a></p>
+    <p class="center sm" style="margin:4px 0"><a href="#" id="howLink" class="hide lk" data-t="howInstall"></a><br><a href="privasi.html" id="privLink" class="lk" data-t="privacy"></a></p>
   </section>
 
   <!-- WEEKLY -->
@@ -143,7 +143,7 @@
           <div><label class="f" for="visceral" data-t="visceral"></label><input id="visceral" name="visceral" inputmode="decimal"></div>
         </div>
       </details>
-      <label class="f" data-t="photo"></label>
+      <label class="f" for="photo" data-t="photo"></label>
       <input type="file" id="photo" accept="image/*" capture="environment">
       <div class="sm mut" id="photoState"></div>
       <img id="photoPrev" class="photo-prev hide" alt="">
@@ -160,7 +160,7 @@
   </section>
 
   <!-- GROUP RANKING -->
-  <section id="tRank" class="hide"><div id="rankBox"></div><div id="rankInstall"></div></section>
+  <section id="tRank" class="hide"><div id="rankHi"></div><div id="rankInstall"></div><div id="rankBox"></div><div id="rankFoot"></div></section>
 
   <!-- PROGRESS -->
   <section id="tProg" class="hide">
@@ -306,7 +306,12 @@
   function openTab(id) {
     $("tabs").querySelectorAll("button").forEach(function (x) { x.classList.toggle("on", x.dataset.tab === id); $(x.dataset.tab).classList.toggle("hide", x.dataset.tab !== id); });
     if (id === "tProg") renderProgress(); else if (id === "tHome") renderHome();
+    placeInstall();
     window.WDTUI.enter($(id));
+  }
+  function placeInstall() {   // someone who just joined gets the "put it on your phone" steps first on Ranking; everyone else finds them on Home
+    const rank = justJoined && isLite() && !$("tRank").classList.contains("hide");
+    $(rank ? "rankInstall" : "homeInstall").appendChild($("installCard")); $(rank ? "rankFoot" : "homeInstall").appendChild($("howLink").parentNode);
   }
   // joined by the group link only (no program start date yet): just Ranking + Progress
   function isLite() { return !!data.client.group && !data.client.start && !data.daily.length; }
@@ -317,8 +322,7 @@
     const show = { tHome: true, tDaily: !lite, tWeekly: !lite, tRank: has, tProg: true };
     $("tabs").querySelectorAll("button").forEach(function (x) { x.classList.toggle("hide", !show[x.dataset.tab]); });
     ["pWkAvg", "cShake", "cWater", "cSteps", "pWeeks"].forEach(function (id) { $(id).closest(".card").classList.toggle("lite", lite); });
-    const slot = $(lite && justJoined ? "rankInstall" : "homeInstall");   // new members land on Ranking, everyone else on Home
-    if (!slot.firstChild) { slot.appendChild($("installCard")); slot.appendChild($("howLink").parentNode); }
+    placeInstall();
     const on = $("tabs").querySelector("button.on");
     if (has && !tabSet && (justJoined || gcode)) openTab("tRank"); else if (on && !show[on.dataset.tab]) openTab("tHome");
     if (has) tabSet = true;
@@ -420,11 +424,11 @@
     if (act && act.done) h += '<div class="hact done"><i>' + svg("check") + "</i><div><b>" + W.esc(act.h) + "</b>" + (act.p ? "<small>" + W.esc(act.p) + "</small>" : "") + "</div></div>";
     else if (act) h += '<button type="button" class="hact" data-go="' + act.tab + '"><div><b>' + W.esc(act.h) + "</b><small>" + W.esc(act.p) + '</small></div><span class="go">' + W.esc(t("aGo")) + "</span></button>";
     h += '<div class="htiles">' +
-      tile(d > 0 ? "up" : "down", t(d > 0 ? "hTotUp" : "hTot"), d == null ? "–" : Math.abs(d).toFixed(1), d == null ? "" : "kg", t(d == null ? "hSoon" : "hSince"), "fig " + male) +
+      tile(d > 0 ? "up" : "down", t(d > 0 ? "hTotUp" : "hTot"), d == null ? "–" : Math.abs(d).toFixed(1), d == null ? "" : "kg", t(d == null ? "hSoon" : "hSince"), dWa < 0 ? "fig " + male : "") +
       tile("ruler", t("waist"), !wa.length ? "–" : dWa == null ? wa[0].y : (dWa < 0 ? "↓ " : dWa > 0 ? "↑ " : "") + Math.abs(dWa), wa.length ? "cm" : "", !wa.length ? t("hNoWaist") : dWa == null ? t("hSince") : wa[0].y + " → " + wa[wa.length - 1].y + " cm") +
       tile("act", "BMI", H && z != null ? bmi(z) : "–", "", H && a != null ? t("hBmi0", { v: bmi(a) }) : t("hBmiN")) +
       (isLite() ? tile("check", t("hChk"), ws.length, "", t("hChkS")) : tile("fire", t("hStreak"), W.streak(data.daily), "", t("hStreakS"))) + "</div>";
-    if (wa.length > 1) h += '<button type="button" class="hbody ' + male + '" data-go="tProg"><div><b>' + W.esc(t("hBody")) + "</b><small>" + W.esc(t("hBodyP")) + "</small></div><i>" + svg("next") + "</i></button>";
+    if (wa.length > 1) h += '<button type="button" class="hbody ' + (dWa < 0 ? male : "plain") + '" data-go="tProg"><div><b>' + W.esc(t("hBody")) + "</b><small>" + W.esc(t("hBodyP")) + "</small></div><i>" + svg("next") + "</i></button>";
     if (ws.length > 1) h += '<div class="card"><div class="wkrow"><h3>' + W.esc(t("hWt")) + '</h3><button type="button" class="hall" data-go="tProg">' + W.esc(t("hAll")) + "</button></div>" + W.lineChart(ws, { gain: gain, goal: goal, goalLabel: lang === "en" ? "goal" : "sasaran", lang: lang, label: t("hWt") }) + "</div>";
     $("homeBox").innerHTML = h;
   }
@@ -528,7 +532,7 @@
   // ---------- weekly ----------
   let nsvSel = {};
   function renderNsv() {
-    $("nsv").innerHTML = W.NSV.map(function (k) { return '<button type="button" class="chip" data-k="' + k + '" style="cursor:pointer;font:600 13px Inter,sans-serif;padding:7px 11px;' + (nsvSel[k] ? "background:var(--yel);color:#000;border-color:var(--yel)" : "color:var(--tx)") + '">' + t("nsv_" + k) + "</button>"; }).join("");
+    $("nsv").innerHTML = W.NSV.map(function (k) { return '<button type="button" class="chip" data-k="' + k + '" style="cursor:pointer;font:600 14px Inter,sans-serif;min-height:44px;padding:7px 14px;' + (nsvSel[k] ? "background:var(--yel);color:#000;border-color:var(--yel)" : "color:var(--tx)") + '">' + t("nsv_" + k) + "</button>"; }).join("");
   }
   $("nsv").onclick = function (e) { const b = e.target.closest("button"); if (!b) return; nsvSel[b.dataset.k] = !nsvSel[b.dataset.k]; renderNsv(); };
   function renderWeeklyForm() {
@@ -649,7 +653,7 @@
     const sd = W.dayBars(data.daily, W.addDays(W.iso(), -6), 7, "steps", lang);
     $("cSteps").innerHTML = sd.some(function (b) { return b.y != null; }) ? W.barChart(sd, { target: W.num(data.client.steps), label: t("cSteps") }) + (data.client.steps ? '<div class="ftxt">' + t("stepsT", { n: data.client.steps }) + "</div>" : "") : '<div class="empty">' + t("noDaily") + "</div>";
     const body = [["hip"], ["thigh"], ["arm"], ["chest"]].filter(function (k) { return ws.some(function (x) { return W.num(x[k[0]]) != null; }); });
-    $("cBody").innerHTML = body.length ? body.map(function (k) { return '<div class="sm" style="margin-top:6px"><b>' + t(k[0]) + "</b></div>" + W.lineChart(pts(k[0]), { h: 120, lang: lang, gain: gain }); }).join("") : '<div class="empty">' + t("noData") + "</div>";
+    $("cBody").innerHTML = body.length ? body.map(function (k) { return '<div class="sm" style="margin-top:6px"><b>' + t(k[0]) + "</b></div>" + W.lineChart(pts(k[0]), { h: 120, label: t(k[0]), lang: lang, gain: gain }); }).join("") : '<div class="empty">' + t("noData") + "</div>";
     $("pWeeks").innerHTML = weeks.length ? weeks.slice().reverse().map(function (w) {
       const c = w.check || {};
       return '<div class="wk"><b>' + t("wk", { d: W.fmt(w.monday, lang) }) + "</b>" + (c.weight ? ' <span class="mut sm">· ' + c.weight + " kg · " + (c.waist || "–") + " cm</span>" : "") +
@@ -723,11 +727,11 @@
     if (deferred) h += '<button class="btn y" type="button" id="instGo">' + t("iBtn") + "</button>";
     else {
       h += '<div class="sm" style="margin-top:14px;font-weight:700">' + (ios ? t("iIos") : t("iAnd")) + "</div>" + steps(ios ? IOS : AND);
-      h += '<p class="sm" style="margin:8px 0 0"><a href="#" id="instOther">' + (ios ? t("iAnd") : t("iIos")) + " ›</a></p>" + (showOther ? steps(ios ? AND : IOS) : "");
+      h += '<p class="sm" style="margin:0"><a href="#" id="instOther" class="lk" style="padding-left:0">' + (ios ? t("iAnd") : t("iIos")) + " ›</a></p>" + (showOther ? steps(ios ? AND : IOS) : "");
     }
     h += '<p class="sm mut" style="margin:14px 0 0">' + t("iEasy") + '</p><button class="btn ghost" type="button" id="instNo">' + t("later") + "</button>";
     $("installCard").innerHTML = h;
-    $("installCard").classList.remove("hide");
+    $("installCard").classList.remove("hide"); $("howLink").classList.add("hide");   // the steps are already open
     if ($("instGo")) $("instGo").onclick = function () { deferred.prompt(); deferred.userChoice.then(function () { deferred = null; showInstall(); }); };
     if ($("instOther")) $("instOther").onclick = function (e) { e.preventDefault(); showOther = !showOther; showInstall(true); };
     $("instNo").onclick = function () { localStorage.setItem("wdtci-noinstall", "1"); showInstall(); };
