@@ -63,6 +63,23 @@ async function joins(p, l, w) {   // someone new: the steps to save the app come
   check(!(await p.$(".htile.fig")), "Home shows a slimmer body to someone with one check-in");
   check(await top(p, "#installCard"), "Home has no steps to save the app");
 }
+// movement on: a check-in is saved, the row slides to its new place, the graphs draw, and nothing stays half way
+async function moves(p, l) {
+  where = l + "-moves"; await p.goto(BASE + "?demo=1&k=LINDA234&lang=" + l); await p.waitForSelector("#homeBox .hero"); await tab(p, "tRank"); await p.waitForTimeout(900);
+  const place = function () { return p.evaluate(function () { return +document.querySelector(".rk.me .pos").textContent; }); }, was = await place();
+  await p.click("#fillBox summary"); await p.waitForTimeout(600); await p.fill("#r_weight", "66.9"); await p.click("#rBtn");
+  await p.waitForSelector(".tk.draw"); check(await p.$(".rounds .just"), "the Day just saved does not fill");
+  await p.waitForFunction(function () { const r = document.querySelector(".rk.me"); return r && r.style.transform; }, null, { timeout: 5000 }).catch(function () { fail("the row did not slide"); });
+  await p.waitForTimeout(3000);
+  check(await place() < was, "a bigger loss did not move the row up");
+  const left = await p.evaluate(function () { return [...document.querySelectorAll(".rk")].filter(function (r) { return r.style.transform || r.style.zIndex; }).length; }); check(!left, left + " ranking rows stopped half way");
+  await screen(p, "390-" + l + "-moved");
+  await tab(p, "tProg"); await p.waitForTimeout(500);
+  const drew = await p.evaluate(function () { return document.querySelector("#pRec svg.chart .ln").getAnimations().length; }); check(drew, "the graph does not draw itself");
+  for (const s of await p.$$("#tProg svg.chart")) if (await s.isVisible()) { await s.scrollIntoViewIfNeeded(); await p.waitForTimeout(150); }
+  await p.waitForTimeout(1800);
+  const still = await p.evaluate(function () { return [...document.querySelectorAll("#tProg svg.chart *")].filter(function (e) { return e.getClientRects().length && e.getAnimations().length; }).length; }); check(!still, still + " parts of a graph never finished");
+}
 async function coach(p, l, w) {
   await p.goto(BASE + "coach/?demo=1"); await p.evaluate(function (x) { localStorage.setItem("wdtci-coach-lang", x); }, l); await p.reload();
   await screen(p, [w, l, "coach-pin"].join("-"));
@@ -79,8 +96,8 @@ async function coach(p, l, w) {
   fs.rmSync(SHOTS, { recursive: true, force: true }); fs.mkdirSync(SHOTS);
   await new Promise(function (ok) { server.listen(0, "127.0.0.1", ok); }); BASE = "http://127.0.0.1:" + server.address().port + "/";
   const b = await chromium.launch();
-  const run = async function (w, h, fn) {   // a fresh phone every time
-    const c = await b.newContext({ viewport: { width: w, height: h }, timezoneId: "Asia/Kuala_Lumpur", reducedMotion: "reduce", serviceWorkers: "block" }), p = await c.newPage(); p.setDefaultTimeout(15000);
+  const run = async function (w, h, fn, motion) {   // a fresh phone every time
+    const c = await b.newContext({ viewport: { width: w, height: h }, timezoneId: "Asia/Kuala_Lumpur", reducedMotion: motion ? "no-preference" : "reduce", serviceWorkers: "block" }), p = await c.newPage(); p.setDefaultTimeout(15000);
     p.on("pageerror", function (e) { fail("page error: " + e.message); });
     await p.clock.setFixedTime(NOW);
     try { await fn(p); } catch (e) { fail("stopped: " + e.message.split("\n")[0]); }
@@ -92,6 +109,7 @@ async function coach(p, l, w) {
     await run(s[0], s[1], function (p) { return coach(p, l, s[0]); });
     if (s[0] === 390) await run(390, 844, function (p) { return member(p, l, 390, "SURIA184", ["tHome", "tDaily", "tWeekly", "tProg"]); });
   }
+  for (const l of ["ms", "en"]) await run(390, 844, function (p) { return moves(p, l); }, true);
   await b.close(); server.close();
   if (bad.length) { console.error("\n" + bad.length + " problem(s):\n- " + bad.join("\n- ")); process.exit(1); }
   console.log("ok, " + fs.readdirSync(SHOTS).length + " screens");

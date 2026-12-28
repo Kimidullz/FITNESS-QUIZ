@@ -152,7 +152,7 @@
   }
 
   // ---------- ranking tab ----------
-  let kind = "w", month = "", old = null, scope = "g", allB = {}, fresh = false, editing = false, fillOpen = false, sure = "";
+  let kind = "w", month = "", old = null, scope = "g", allB = {}, fresh = false, editing = false, fillOpen = false, sure = "", justDay = 0, follow = false;   // just saved: that Day's bar fills (justDay), and the screen goes to their own row if it moves (follow)
   const monthBefore = B.monthBefore;
   function refresh() {
     return W.api({ action: "board", key: ctx.key() }).then(function (r) { if (r && r.ok) { ctx.data().board = r.board; ctx.save(); if (typing()) renderList(); else render(); allB = {}; if (scope === "a") loadAll(); } }).catch(function () {});
@@ -190,14 +190,14 @@
     $("rankHi").innerHTML = !fresh ? "" : '<div class="card win"><h3 style="margin:0;font-size:17px">' + t("inH") + "</h3>" + (nx || se.next ? '<p style="margin:6px 0 0;font-size:15.5px">' + esc(t("inN", { d: nx ? nx.day : se.next })) + "</p>" : "") + '<p class="sm mut" style="margin:6px 0 0">' + esc(t("inP", { k: ctx.key() })) + "</p></div>";
     // where we are this month
     h += '<div class="card" style="margin-top:14px"><h2>' + esc(b.group.name) + "</h2>" + (se.part ? '<p class="sm mut" style="margin:2px 0 0">' + esc(W.period(se, ctx.lang()) + " · " + W.seasonDays(b.group.days, se.part, ctx.lang())) + "</p>" : "") + '<div class="rounds">' + se.rounds.map(function (r, i) {
-      const past = i < se.cur, dn = i === se.cur ? !!mine : past && has(r), c = (dn ? "on" : past ? "miss" : "") + (i === se.cur ? " cur" : ""), in_ = "<i></i>" + (n <= 11 ? "<s>" + (dn && n <= 8 ? CHECK : "") + r.day + "</s>" : ""), at = '" style="--i:' + i + '"';
+      const past = i < se.cur, dn = i === se.cur ? !!mine : past && has(r), c = (dn ? "on" : past ? "miss" : "") + (i === se.cur ? " cur" : "") + (dn && r.day === justDay ? " just" : ""), in_ = "<i></i>" + (n <= 11 ? "<s>" + (dn && n <= 8 ? CHECK : "") + r.day + "</s>" : ""), at = '" style="--i:' + i + '"';
       return past ? '<button type="button" class="' + c + at + ' data-old="' + r.day + '" aria-label="' + esc(t(dn ? "dayFix" : "dayAdd", { d: r.day })) + '">' + in_ + "</button>" : '<span class="' + c + at + ">" + in_ + "</span>";
     }).join("") + "</div>" +
-      (done ? '<div class="wkrow doneline"><b>' + t("doneH", { d: cur.day }) + "</b><b>" + esc(mine.weight) + ' kg</b></div><div class="wkrow sm"><span class="mut">' + next + '</span><button type="button" class="fix" id="rEdit">' + t("edit") + "</button></div>" :
+      (done ? '<div class="wkrow doneline"><b class="dn">' + UI.tick(cur.day === justDay) + t("doneH", { d: cur.day }) + "</b><b>" + esc(mine.weight) + ' kg</b></div><div class="wkrow sm"><span class="mut">' + next + '</span><button type="button" class="fix" id="rEdit">' + t("edit") + "</button></div>" :
         '<div class="wkrow sm"><b>' + (se.cur < 0 ? t("starts", { d: fmt(se.start) }) : "Day " + cur.day) + '</b><span class="mut">' + next + "</span></div>") +
       (miss.length ? '<button type="button" class="missb" data-old="' + miss[0].day + '"><b>' + t("missH", { d: miss.length > 1 ? miss.slice(0, -1).map(function (r) { return r.day; }).join(", ") + t("and") + miss[miss.length - 1].day : miss[0].day }) + "</b><span>" + t("missP") + "</span></button>" : "");
     // past days: a drawer at the bottom of the same card
-    h += '<details class="past" id="oldBox"' + (oldOpen ? " open" : "") + "><summary>" + t("oldH") + '</summary><p class="sm mut" style="margin:0">' + t("oldP") + '</p><form id="oForm" autocomplete="off" novalidate><label class="f" for="oMonth">' + t("oldM") + '</label><select id="oMonth"></select><label class="f">' + t("oldD") + '</label><div class="days" id="oDays"></div><div class="ftxt" id="oHas"></div>' + numFields("o_", true) + '<button class="btn ghost" type="submit" id="oBtn">' + t("save") + '</button><div class="saved" id="oOut">' + esc(oldMsg) + '</div></form><div class="chips" id="oList"></div></details></div>';
+    h += '<details class="past" id="oldBox"' + (oldOpen ? " open" : "") + "><summary>" + t("oldH") + '</summary><p class="sm mut" style="margin:0">' + t("oldP") + '</p><form id="oForm" autocomplete="off" novalidate><label class="f" for="oMonth">' + t("oldM") + '</label><select id="oMonth"></select><label class="f">' + t("oldD") + '</label><div class="days" id="oDays"></div><div class="ftxt" id="oHas"></div>' + numFields("o_", true) + '<button class="btn ghost" type="submit" id="oBtn">' + t("save") + '</button><div class="saved" id="oOut">' + (oldMsg ? UI.tick(true) + " " + esc(oldMsg) : "") + '</div></form><div class="chips" id="oList"></div></details></div>';
     // check-in form: one red bar, a tap opens it, so the ranking stays in view
     if (cur && today <= cur.to) {
       if (!mine || editing) h += '<details class="card fill" id="fillBox"' + (editing || fresh || fillOpen ? " open" : "") + '><summary><span><b>' + t("fillH", { d: cur.day }) + "</b><small>" + (cur.to === today ? t("fillL") : nx || se.next ? t("fillP", { d: nx ? nx.day : se.next }) : t("fillE")) + '</small></span></summary><form id="rForm" autocomplete="off" novalidate>' + numFields("r_") + '<button class="btn" type="submit" id="rBtn">' + t("save") + '</button><div class="saved" id="rOut"></div></form></details>';
@@ -225,7 +225,13 @@
       const sig = JSON.stringify(r.d);
       if (odd && sure !== sig) { sure = sig; out.textContent = t("diff", { p: odd === "weight" ? t("wt") : t(odd), a: last[odd], b: r.d[odd] }); $("rBtn").textContent = t("sure"); return; }
       sure = ""; $("rBtn").disabled = true; out.className = "saved";
-      ctx.send({ action: "weekly", round: true, key: ctx.key(), lang: ctx.lang(), data: Object.assign({ date: mine ? mine.date : W.iso() }, r.d) }, out).then(function () { editing = false; month = "now"; render(); return refresh(); });
+      const day = ctx.data().board.season.rounds[ctx.data().board.season.cur].day;
+      ctx.send({ action: "weekly", round: true, key: ctx.key(), lang: ctx.lang(), data: Object.assign({ date: mine ? mine.date : W.iso() }, r.d) }, out).then(function () {
+        editing = false; month = "now"; justDay = day; render(); justDay = 0;
+        window.scrollTo({ top: 0, behavior: UI.on() ? "smooth" : "auto" });
+        // the tick and the Day bar finish first, then the new ranking comes in and the rows change places
+        return new Promise(function (ok) { setTimeout(ok, UI.on() ? 1700 : 0); }).then(function () { follow = scrollY < 60; return refresh(); }).then(function () { follow = false; });
+      });
     };
   }
   // numbers from before they joined: any past date, saved like a normal check-in
@@ -267,16 +273,16 @@
       const w = saved(rd), date = w ? w.date : rd.from;
       const r = readNums("o_"); if (r.err) { out.textContent = r.err; $(r.id).focus(); return; }
       $("oBtn").disabled = true; out.className = "saved";
-      ctx.send({ action: "weekly", round: true, key: ctx.key(), lang: ctx.lang(), data: Object.assign({ date: date }, r.d) }, out).then(function () { oldOpen = true; oldMsg = t("oldOk", { d: fmt(date) }); oldD = 0; render(); oldMsg = ""; return refresh(); });
+      ctx.send({ action: "weekly", round: true, key: ctx.key(), lang: ctx.lang(), data: Object.assign({ date: date }, r.d) }, out).then(function () { oldOpen = true; oldMsg = t("oldOk", { d: fmt(date) }); justDay = rd.from.slice(0, 7) === W.iso().slice(0, 7) ? rd.day : 0; oldD = 0; render(); oldMsg = ""; justDay = 0; return refresh(); });
     };
   }
   function rowOf(x, k) {
     const l = x.group ? [x.group] : []; if (x.from != null) l.push(x.from + " → " + x.to + " kg"); else if (x.diff != null) l.push(t("cm5"));
-    return { pos: x.pos, name: x.name, tag: x.me ? t("you") : "", me: x.me, lines: l, pct: x.pct, small: x.diff != null ? minus(x.diff) + (k === "w" ? " kg" : " cm") : "" };
+    return { pos: x.pos, name: x.name, who: x.name + "|" + (x.group || ""), tag: x.me ? t("you") : "", me: x.me, lines: l, pct: x.pct, small: x.diff != null ? minus(x.diff) + (k === "w" ? " kg" : " cm") : "" };
   }
   // confetti for a member in the Top 10, once for each place they reach
   let cheered = null, swOpen = false;   // swOpen: the folded ranking switches
-  function cheer(id, pos) {
+  function cheer(id, pos, ms) {
     if (pos > 10 || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const K = "wdtci-cheer"; if (cheered === null) try { cheered = localStorage.getItem(K) || ""; } catch (e) { cheered = ""; }
     const v = id + ":" + pos; if (cheered.split(",").indexOf(v) >= 0) return;
@@ -285,6 +291,10 @@
       const col = { 1: ["#F7BE22", "#FFE98A", "#ffffff"], 2: ["#C9CED6", "#ffffff", "#E11D2A"], 3: ["#D98B4A", "#FFCF9E", "#ffffff"] }[pos] || ["#E11D2A", "#ffffff", "#FF5A60"];
       [60, 120].forEach(function (a) { window.confetti({ particleCount: pos <= 3 ? 70 : 35, angle: a, spread: 60, startVelocity: 48, origin: { x: a === 60 ? 0 : 1, y: .75 }, colors: col, disableForReducedMotion: true }); });
     };
+    if (ms) return void setTimeout(function () { load(go); }, ms);
+    load(go);
+  }
+  function load(go) {
     if (window.confetti) return go();
     const s = document.createElement("script"); s.src = "vendor/confetti.js"; s.onload = go; document.head.appendChild(s);
   }
@@ -319,8 +329,8 @@
       if (!all && month === "now" && b.season.cur >= 0) h += '<p class="sm mut" style="margin:10px 0 0">' + t("part", { a: b.filled, b: b.total, d: b.season.rounds[b.season.cur].day }) + "</p>";
       h += '<p class="sm mut" style="margin:6px 0 0">' + t("foot") + " " + t("safe") + "</p></div>";
     }
-    el.innerHTML = h; UI.segs(el);
-    if (b && b.boards[kind].mine && el.offsetParent) cheer([month === "prev" ? (all ? monthBefore(cur.season.month) : cur.season.before || monthBefore(cur.season.month)) : all ? cur.season.month : cur.season.key || cur.season.month, scope, kind].join("-"), b.boards[kind].mine.pos);
+    el.innerHTML = h; UI.segs(el); const ms = b ? UI.slide(el, [scope, kind, b.season.key || b.season.month].join("-"), follow) : 0;
+    if (b && b.boards[kind].mine && el.offsetParent) cheer([month === "prev" ? (all ? monthBefore(cur.season.month) : cur.season.before || monthBefore(cur.season.month)) : all ? cur.season.month : cur.season.key || cur.season.month, scope, kind].join("-"), b.boards[kind].mine.pos, ms);
     perSeason = false;
     $("rSw").ontoggle = function () { swOpen = this.open; };
     $("rKind").onclick = function (e) { const x = e.target.closest("button"); if (x) { kind = x.dataset.v; renderList(); } };

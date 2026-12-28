@@ -495,7 +495,7 @@
     saveCache(); W.enqueue(body); updateSync();
     out.textContent = "…";
     return W.flush().then(function (left) {
-      out.textContent = left ? t("savedQ") : t("savedOk");
+      if (left) out.textContent = t("savedQ"); else out.innerHTML = window.WDTUI.tick(true) + " " + W.esc(t("savedOk"));
       if (!left && body.photo) { row.photo = row.photo === "pending" ? "sent" : row.photo; saveCache(); }
       updateSync(); renderGuarantee(); renderWkAvg(); if (body.action === "daily") $("dSub").textContent = W.fmt(day, lang) + " · " + t("logged");
     });

@@ -33,7 +33,7 @@ They live at the top of `checkin/app.css`. Use the variable, never a new hex val
 
 ## How it is built
 - Plain HTML, CSS and JavaScript on GitHub Pages. No build step for the app, so React packages can't be loaded into it directly.
-- Movement: `checkin/ui.js` with Motion (`vendor/motion.js`, the plain version of framer-motion). Everything stops with "reduce motion".
+- Movement: `checkin/ui.js` with Motion (`vendor/motion.js`, the plain version of framer-motion). Everything stops with "reduce motion". Movement only shows something that happened: saved (tick, Day bar), a graph drawing, a changed place in the ranking. No loops, no moving backgrounds, no intros (older members, slower phones).
 - 3D body: `checkin/viewer/` is React Three Fiber, drei and three. `npm install`, `npm run check` (types), `npm run build`. After a build, raise `body-viewer.js?v=` in `checkin/lib.js`.
 - `W.bodyCard` in `checkin/lib.js` is the body card for members and coaches. Phones without WebGL, or with data saver on, keep the flat drawing.
 - Raise the cache name in `checkin/sw.js` with every release.
