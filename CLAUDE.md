@@ -50,6 +50,6 @@ They live at the top of `checkin/app.css`. Use the variable, never a new hex val
 
 ## Senior Eat Clean Challenge (`senior/`)
 - Its own page, Google Sheet and script. **Not part of the check-in app** (Kimi, 28 Dec 2026): nothing in `checkin/` links to it or reads it.
-- 6 days: Pre (morning of Day 1), Day 3, Final (morning of Day 6). Places go by % lost, kg is the biggest number. Same look and language rules as above.
+- Weigh-ins on the mornings of 2, 4 and 6 January 2027 (Kimi, 28 Dec): Pre, Day 3, Final. This page shows those dates, unlike the app. Places go by % lost, kg is the biggest number. Same look and language rules as above.
 - Rules and ranking are in `senior/core.js`, copied as-is at the end of `senior/apps-script.gs`. Check: `node senior/test.js`. After a change raise `?v=` in `senior/index.html`.
 - Members open `?g=CODE`, coaches `?g=CODE&c=CODE`. The real codes are only in the Sheet, never here. Demo: `?demo=1&day=3&as=new|member|coach`.

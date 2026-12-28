@@ -3,30 +3,30 @@
   const Q = new URLSearchParams(location.search), DEMO = Q.has("demo") || !window.SENIOR_API, S = Senior, $ = function (id) { return document.getElementById(id); };
   const G = DEMO ? "DEMO" : String(Q.get("g") || "").toUpperCase(), C = DEMO ? (Q.get("as") === "coach" ? "coach" : "") : Q.get("c") || "", KEY = "senior-" + G;
   const T = {
-    ms: { lang: "EN", demo: "Contoh sahaja. Semua nama di sini rekaan.", pre: "Pre", d3: "Day 3", fin: "Final", s_pre: "Pagi Day 1", s_d3: "Pagi Day 3", s_fin: "Pagi Day 6", s_now: "Hari ini",
+    ms: { lang: "EN", demo: "Contoh sahaja. Semua nama di sini rekaan.", pre: "Pre", d3: "Day 3", fin: "Final", am: "Pagi {d}", s_now: "Hari ini",
       loading: "Sebentar...", nolink: "Link ini tidak lengkap. Sila buka semula link daripada coach anda.", neterr: "Tiada sambungan internet. Sila cuba lagi.", again: "Cuba lagi",
       jT: "Masuk cabaran", jP: "Masukkan nombor telefon anda.", tel: "Nombor telefon", go: "Teruskan", who: "Siapa anda?", newp: "Orang lain, daftar baru", nm: "Nama anda", nmPh: "Contoh: Aminah Yusof", co: "Coach anda", coPh: "Nama penuh coach", join: "Masuk", joinW: "Masuk dan simpan berat",
       see: "Nama dan berat anda boleh dilihat oleh semua yang ada link ini. Nombor telefon anda hanya dilihat oleh coach.", back: "Kembali",
-      wT: "Berat {s} anda", wHow: "Timbang pada waktu pagi, sebelum sarapan.", wLate: "Isi berat anda pada pagi Day 1.", wNone: "Tiada berat Pre? Sila beritahu coach anda.", save: "Simpan", saving: "Menyimpan...", sure: "{a} kg berbeza {d} kg daripada berat sebelum ini. Jika betul, tekan Simpan sekali lagi.",
+      wT: "Berat {s} anda", wHow: "Timbang pada waktu pagi, sebelum sarapan.", wLate: "Isi berat anda pada pagi {d}.", wNone: "Tiada berat Pre? Sila beritahu coach anda.", save: "Simpan", saving: "Menyimpan...", sure: "{a} kg berbeza {d} kg daripada berat sebelum ini. Jika betul, tekan Simpan sekali lagi.",
       care: "Makan dan minum air seperti dalam pelan. Jika pening atau tidak sihat, sila berhenti dan beritahu coach anda.",
-      saved: "Berat {s} sudah disimpan: {a} kg", next: "Seterusnya: {s}, {p}.", soon: "Cabaran bermula pada pagi Day 1, {d}. Pada pagi itu, timbang berat sebelum sarapan dan isi di sini.", in: "Anda sudah masuk, {n}.", fix: "Betulkan berat", notme: "Bukan {n}?",
+      saved: "Berat {s} sudah disimpan: {a} kg", next: "Seterusnya: {s}, pagi {d}.", soon: "Cabaran bermula pada pagi {d}. Pada pagi itu, timbang berat sebelum sarapan dan isi di sini.", in: "Anda sudah masuk, {n}.", fix: "Betulkan berat", notme: "Bukan {n}?",
       down: "turun", up: "naik", same: "Berat anda sama seperti Pre.", place: "Tempat ke-{p}", overT: "Cabaran sudah tamat", overNo: "Cabaran ini sudah tamat.",
       rT: "Kedudukan", rF: "Kedudukan akhir", rBy: "Ikut % berat yang turun", you: "Anda", rNone: "Kedudukan keluar selepas berat Day 3 diisi.", cnt: "{n} orang sudah masuk", only: "Belum Final", onlyO: "Tanpa Final", diff: "Hasil setiap orang berbeza.",
       e_phone: "Sila semak nombor telefon anda.", e_name: "Sila isi nama anda.", e_coach: "Sila isi nama coach anda.", e_weight: "Sila isi berat dalam kg, contohnya 72.5.", e_closed: "Masa untuk berat ini sudah tamat. Sila beritahu coach anda.", e_full: "Cabaran sudah penuh. Sila beritahu coach anda.", e_off: "Sila hubungi coach anda untuk masuk semula.", e_over: "Cabaran ini sudah tamat.", e_nome: "Sila masukkan nombor telefon anda semula.", e_x: "Belum berjaya. Sila cuba lagi.",
       bT: "Untuk coach", bTot: "dah isi", bMiss: "Belum isi {s} ({n})", bAll: "Semua ahli ({n})", bNoMiss: "Semua dah isi {s}.", bEdit: "Ubah", bWa: "WhatsApp", bInv: "Salin jemputan", bRem: "Salin peringatan", bCopied: "Dah disalin. Tampal dalam group.", bAdd: "Tambah orang", bAddHow: "Untuk yang tak ada telefon sendiri. Nombor telefon boleh dikosongkan.", bOut: "Keluarkan dari cabaran", bOutSure: "Tekan sekali lagi untuk keluarkan {n}", bIn: "Masukkan semula", bGone: "Dikeluarkan ({n})", bNm: "Nama", bCo: "Coach", bNone: "Belum ada orang masuk. Salin jemputan dan hantar dalam group.", bEmpty: "Belum",
-      inv: "SENIOR EAT CLEAN CHALLENGE TPFM\n\nCabaran 6 hari. Timbang berat 3 kali sahaja:\nPre: pagi Day 1\nDay 3: pagi Day 3\nFinal: pagi Day 6\n\nMasuk dan isi berat anda di sini:\n{l}", rem: "Peringatan Senior Eat Clean Challenge\n\nHari ini hari timbang {s}. Timbang sebelum sarapan, kemudian isi berat anda di sini:\n{l}", one: "Hi {n}, berat {s} anda untuk Senior Eat Clean Challenge belum diisi. Boleh isi di sini:\n{l}" },
-    en: { lang: "BM", demo: "Sample only. Every name here is made up.", pre: "Pre", d3: "Day 3", fin: "Final", s_pre: "Morning, Day 1", s_d3: "Morning, Day 3", s_fin: "Morning, Day 6", s_now: "Today",
+      inv: "SENIOR EAT CLEAN CHALLENGE TPFM\n\nTimbang berat 3 kali sahaja:\nPre: pagi {d1}\nDay 3: pagi {d2}\nFinal: pagi {d3}\n\nMasuk dan isi berat anda di sini:\n{l}", rem: "Peringatan Senior Eat Clean Challenge\n\nHari ini hari timbang {s}. Timbang sebelum sarapan, kemudian isi berat anda di sini:\n{l}", one: "Hi {n}, berat {s} anda untuk Senior Eat Clean Challenge belum diisi. Boleh isi di sini:\n{l}" },
+    en: { lang: "BM", demo: "Sample only. Every name here is made up.", pre: "Pre", d3: "Day 3", fin: "Final", am: "Morning, {d}", s_now: "Today",
       loading: "One moment...", nolink: "This link is not complete. Please open the link from your coach again.", neterr: "No internet connection. Please try again.", again: "Try again",
       jT: "Join the challenge", jP: "Enter your phone number.", tel: "Phone number", go: "Continue", who: "Who are you?", newp: "Someone else, join as new", nm: "Your name", nmPh: "Example: Aminah Yusof", co: "Your coach", coPh: "Coach's full name", join: "Join", joinW: "Join and save weight",
       see: "Everyone with this link can see your name and weight. Only coaches can see your phone number.", back: "Back",
-      wT: "Your {s} weight", wHow: "Weigh in the morning, before breakfast.", wLate: "Enter your weight from the morning of Day 1.", wNone: "No Pre weight? Please tell your coach.", save: "Save", saving: "Saving...", sure: "{a} kg is {d} kg away from your last weight. If it is right, tap Save again.",
+      wT: "Your {s} weight", wHow: "Weigh in the morning, before breakfast.", wLate: "Enter your weight from the morning of {d}.", wNone: "No Pre weight? Please tell your coach.", save: "Save", saving: "Saving...", sure: "{a} kg is {d} kg away from your last weight. If it is right, tap Save again.",
       care: "Eat and drink water as in your plan. If you feel dizzy or unwell, please stop and tell your coach.",
-      saved: "{s} weight saved: {a} kg", next: "Next: {s}, {p}.", soon: "The challenge starts on the morning of Day 1, {d}. That morning, weigh yourself before breakfast and enter it here.", in: "You are in, {n}.", fix: "Correct the weight", notme: "Not {n}?",
+      saved: "{s} weight saved: {a} kg", next: "Next: {s}, on the morning of {d}.", soon: "The challenge starts on the morning of {d}. That morning, weigh yourself before breakfast and enter it here.", in: "You are in, {n}.", fix: "Correct the weight", notme: "Not {n}?",
       down: "lost", up: "gained", same: "Your weight is the same as Pre.", place: "Place {p}", overT: "The challenge has ended", overNo: "This challenge has ended.",
       rT: "Ranking", rF: "Final ranking", rBy: "By % of weight lost", you: "You", rNone: "The ranking appears after the Day 3 weights are in.", cnt: "{n} people have joined", only: "No Final yet", onlyO: "No Final", diff: "Results differ for everyone.",
       e_phone: "Please check your phone number.", e_name: "Please enter your name.", e_coach: "Please enter your coach's name.", e_weight: "Please enter your weight in kg, for example 72.5.", e_closed: "The time for this weight has passed. Please tell your coach.", e_full: "The challenge is full. Please tell your coach.", e_off: "Please contact your coach to join again.", e_over: "This challenge has ended.", e_nome: "Please enter your phone number again.", e_x: "That did not work. Please try again.",
       bT: "For coaches", bTot: "filled in", bMiss: "No {s} yet ({n})", bAll: "All members ({n})", bNoMiss: "Everyone has filled in {s}.", bEdit: "Edit", bWa: "WhatsApp", bInv: "Copy invite", bRem: "Copy reminder", bCopied: "Copied. Paste it in the group.", bAdd: "Add someone", bAddHow: "For people without their own phone. The phone number can stay empty.", bOut: "Take out of the challenge", bOutSure: "Tap again to take out {n}", bIn: "Put back in", bGone: "Taken out ({n})", bNm: "Name", bCo: "Coach", bNone: "Nobody has joined yet. Copy the invite and send it in the group.", bEmpty: "Not yet",
-      inv: "TPFM SENIOR EAT CLEAN CHALLENGE\n\nA 6-day challenge. Weigh yourself only 3 times:\nPre: morning of Day 1\nDay 3: morning of Day 3\nFinal: morning of Day 6\n\nJoin and enter your weight here:\n{l}", rem: "Senior Eat Clean Challenge reminder\n\nToday is the {s} weigh-in. Weigh yourself before breakfast, then enter your weight here:\n{l}", one: "Hi {n}, your {s} weight for the Senior Eat Clean Challenge is not in yet. You can enter it here:\n{l}" }
+      inv: "TPFM SENIOR EAT CLEAN CHALLENGE\n\nWeigh yourself only 3 times:\nPre: morning of {d1}\nDay 3: morning of {d2}\nFinal: morning of {d3}\n\nJoin and enter your weight here:\n{l}", rem: "Senior Eat Clean Challenge reminder\n\nToday is the {s} weigh-in. Weigh yourself before breakfast, then enter your weight here:\n{l}", one: "Hi {n}, your {s} weight for the Senior Eat Clean Challenge is not in yet. You can enter it here:\n{l}" }
   };
   let L = Q.get("lang") === "en" || (!Q.get("lang") && get("senior-lang") === "en") ? "en" : "ms", D = null, id = "", step = { at: "phone" }, fixing = false, openId = "", note = "";
   function get(k) { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } }
@@ -38,6 +38,10 @@
   const TICK = svg('<path d="M20 6 9 17l-5-5"/>'), ARROW = "&#8594;";
   const errText = function (e) { return T[L]["e_" + e] || t("e_x"); };
   const date = function (s) { return new Intl.DateTimeFormat(L === "en" ? "en-GB" : "ms-MY", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(s + "T00:00:00Z")).replace(/ /g, "\u00a0"); };
+  const on = function (k, brief) {   // the date of a weigh-in, for example "4 Januari"
+    const n = S.STAGES.filter(function (s) { return s.k === k; })[0].day, d = new Date(Date.parse(D.start + "T00:00:00Z") + (n - 1) * 864e5);
+    return new Intl.DateTimeFormat(L === "en" ? "en-GB" : "ms-MY", { day: "numeric", month: brief ? "short" : "long", timeZone: "UTC" }).format(d).replace(/ /g, "\u00a0");
+  };
   const link = function () { return location.origin + location.pathname + "?g=" + G + (L === "en" ? "&lang=en" : ""); };
 
   // ---------- asking the script. Google takes about 30 requests at once, so a busy answer is asked again. Every request here is safe to repeat ----------
@@ -68,7 +72,7 @@
     if (!D) return;
     const me = D.me, now = S.open(D.day);
     document.title = D.title; document.querySelector("h1").textContent = D.title;
-    $("days").innerHTML = S.STAGES.map(function (s) { const ok = me && me[s.k] !== ""; return '<li class="' + (s.k === now ? "now" : ok ? "done" : "") + '">' + t(s.k) + (ok ? TICK : "") + "<small>" + (s.k === now && D.day === s.day ? t("s_now") : t("s_" + s.k)) + "</small></li>"; }).join("");
+    $("days").innerHTML = S.STAGES.map(function (s) { const ok = me && me[s.k] !== ""; return '<li class="' + (s.k === now ? "now" : ok ? "done" : "") + '">' + t(s.k) + (ok ? TICK : "") + "<small>" + (s.k === now && D.day === s.day ? t("s_now") : t("am", { d: on(s.k, true) })) + "</small></li>"; }).join("");
     $("mine").innerHTML = me ? mine(me) : C ? "" : D.day > S.END ? '<div class="card"><p>' + t("overNo") + "</p></div>" : joining();
     $("board").innerHTML = board(); if (C && D.boss) boss();
   }
@@ -78,25 +82,25 @@
     if (step.at === "phone") return '<form class="card" data-form="phone"><h2>' + t("jT") + "</h2>" + (D.day < 1 ? "<p>" + t("soon", { d: date(D.start) }) + "</p>" : "") + '<label for="ph">' + t("tel") + '</label><input id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="012-345 6789" value="' + esc(step.phone || "") + '">' + b + '<button class="btn">' + t("go") + "</button></form>";
     if (step.at === "who") return '<div class="card"><h2>' + t("who") + "</h2>" + step.people.map(function (p) { return '<button type="button" class="btn" data-do="iam" data-id="' + esc(p.id) + '">' + esc(p.name) + "</button>"; }).join("") + '<button type="button" class="btn quiet" data-do="new">' + t("newp") + '</button><button type="button" class="link" data-do="phone">' + t("back") + "</button></div>";
     return '<form class="card" data-form="join"><h2>' + t("jT") + '</h2><label for="nm">' + t("nm") + '</label><input id="nm" autocomplete="name" maxlength="60" placeholder="' + t("nmPh") + '"><label for="co">' + t("co") + '</label><input id="co" autocomplete="off" maxlength="40" placeholder="' + t("coPh") + '">' +
-      (w ? '<label for="kg">' + t("wT", { s: t("pre") }) + "</label>" + kgBox("kg", "") + '<p class="sm mut">' + (D.day > 2 ? t("wLate") + " " + t("wNone") : t("wHow")) + "</p>" : "") + b + '<button class="btn">' + t(w ? "joinW" : "join") + '</button><p class="sm mut">' + t("see") + '</p><button type="button" class="link" data-do="phone">' + t("back") + "</button></form>";
+      (w ? '<label for="kg">' + t("wT", { s: t("pre") }) + "</label>" + kgBox("kg", "") + '<p class="sm mut">' + (D.day > 2 ? t("wLate", { d: on("pre") }) + " " + t("wNone") : t("wHow")) + "</p>" : "") + b + '<button class="btn">' + t(w ? "joinW" : "join") + '</button><p class="sm mut">' + t("see") + '</p><button type="button" class="link" data-do="phone">' + t("back") + "</button></form>";
   }
   function mine(me) {
     const day = D.day, todo = S.todo(me, day), now = S.open(day), r = S.result(me), k = todo || (fixing && S.may(me, now, day) ? now : ""), pos = D.board.filter(function (x) { return x.me; })[0];
     const notme = '<button type="button" class="link" data-do="notme">' + esc(t("notme", { n: me.name })) + "</button>";
-    if (k) return '<form class="card" data-form="save" data-k="' + k + '"><h2>' + t("wT", { s: t(k) }) + '</h2><p class="mut">' + (k === "pre" && day > 2 ? t("wLate") + " " + t("wNone") : t("wHow")) + "</p>" + kgBox("kg", me[k], t("wT", { s: t(k) })) + '<p class="err" id="err" role="alert"></p><button class="btn">' + t("save") + '</button><p class="sm mut">' + t("care") + "</p>" + notme + "</form>";
+    if (k) return '<form class="card" data-form="save" data-k="' + k + '"><h2>' + t("wT", { s: t(k) }) + '</h2><p class="mut">' + (k === "pre" && day > 2 ? t("wLate", { d: on("pre") }) + " " + t("wNone") : t("wHow")) + "</p>" + kgBox("kg", me[k], t("wT", { s: t(k) })) + '<p class="err" id="err" role="alert"></p><button class="btn">' + t("save") + '</button><p class="sm mut">' + t("care") + "</p>" + notme + "</form>";
     let h = '<div class="card">';
     if (day > S.END) h += "<h3>" + t("overT") + "</h3>";
     if (r) h += (day <= S.END ? '<div class="savedline">' + TICK + "<span>" + t("saved", { s: t(r.at), a: n1(r.to) }) + "</span></div>" : "") + (r.kg ? '<div class="res"><b class="' + (r.kg < 0 ? "good" : "") + '">' + sign(r.kg) + " <i>kg</i></b><em>" + sign(-r.pct) + "%</em>" + (pos ? "<em>" + t("place", { p: pos.pos }) + "</em>" : "") + '</div><p class="mut">' + n1(r.from) + " " + ARROW + " " + n1(r.to) + " kg</p>" : "<p>" + t("same") + "</p>");
     else if (me.pre !== "") h += '<div class="savedline">' + TICK + "<span>" + t("saved", { s: t("pre"), a: n1(me.pre) }) + "</span></div>";
     else h += '<div class="savedline">' + TICK + "<span>" + esc(t("in", { n: me.name })) + "</span></div>";
     const nx = S.STAGES.filter(function (s) { return s.day > day; })[0];
-    if (day < 1) h += "<p>" + t("soon", { d: date(D.start) }) + "</p>"; else if (nx) h += "<p>" + t("next", { s: t(nx.k), p: t("s_" + nx.k).toLowerCase().replace("day", "Day") }) + "</p>";
+    if (day < 1) h += "<p>" + t("soon", { d: date(D.start) }) + "</p>"; else if (nx) h += "<p>" + t("next", { s: t(nx.k), d: on(nx.k) }) + "</p>";
     return h + '<div class="row" style="gap:18px">' + (S.may(me, now, day) ? '<button type="button" class="link" data-do="fix">' + t("fix") + "</button>" : "") + notme + "</div></div>";
   }
   function board() {
     const l = D.board, top = l.slice(0, 10), mine = l.filter(function (x) { return x.me && l.indexOf(x) > 9; })[0], pair = l.filter(function (x) { return x.pos === 2 || x.pos === 3; }).length === 2;
     const li = function (x) {
-      return '<li class="rk' + (x.pos < 4 ? " g" + x.pos : "") + (pair && (x.pos === 2 || x.pos === 3) ? " half" : "") + (x.me ? " me" : "") + '"><b class="pos">' + x.pos + '</b><div class="nm"><b>' + esc(x.name) + (x.me ? ' <span class="tag">' + t("you") + "</span>" : "") + "</b><small>" + n1(x.from) + " " + ARROW + " " + n1(x.to) + " kg</small>" + (D.day >= 6 && x.at === "d3" ? "<small>" + t(D.day > S.END ? "onlyO" : "only") + "</small>" : "") + '</div><div class="pc"><b>' + sign(x.kg) + " kg</b><small>" + sign(-x.pct) + "%</small></div></li>";
+      return '<li class="rk' + (x.pos < 4 ? " g" + x.pos : "") + (pair && (x.pos === 2 || x.pos === 3) ? " half" : "") + (x.me ? " me" : "") + '"><b class="pos">' + x.pos + '</b><div class="nm"><b>' + esc(x.name) + (x.me ? ' <span class="tag">' + t("you") + "</span>" : "") + "</b><small>" + n1(x.from) + " " + ARROW + " " + n1(x.to) + " kg</small>" + (S.open(D.day) !== "d3" && x.at === "d3" ? "<small>" + t(D.day > S.END ? "onlyO" : "only") + "</small>" : "") + '</div><div class="pc"><b>' + sign(x.kg) + " kg</b><small>" + sign(-x.pct) + "%</small></div></li>";
     };
     return '<div class="head"><h2>' + t(D.day > S.END ? "rF" : "rT") + '</h2><span class="mut sm">' + t("cnt", { n: D.total }) + "</span></div>" + (l.length ? '<p class="mut sm">' + t("rBy") + '</p><ol class="rks">' + top.map(li).join("") + (mine ? '<li class="gap" aria-hidden="true">...</li>' + li(mine) : "") + '</ol><p class="mut sm">' + t("diff") + "</p>" : '<div class="card"><p>' + t("rNone") + "</p></div>");
   }
@@ -174,7 +178,7 @@
     else if (a === "edit") { openId = b.dataset.id; draw(); $("f_name").focus(); }
     else if (a === "add") { openId = "+"; draw(); $("f_name").focus(); }
     else if (a === "close") { openId = ""; draw(); }
-    else if (a === "inv") copy(t("inv", { l: link() }));
+    else if (a === "inv") copy(t("inv", { l: link(), d1: on("pre"), d2: on("d3"), d3: on("fin") }));
     else if (a === "rem") copy(t("rem", { s: t(stageNow()), l: link() }));
     else if (a === "in") send(null, { action: "edit", id: b.dataset.id, data: { off: false } }, function (r) { take(r); draw(); });
     else if (a === "out") {
@@ -190,11 +194,11 @@
   // ---------- made-up people, kept only while the page is open: ?demo=1&day=3&as=new|member|coach ----------
   let db = null;
   function demo(r) {
-    const today = new Date(Date.now() + 8 * 36e5).toISOString().slice(0, 10), day = Q.has("day") ? parseInt(Q.get("day"), 10) : 6;
+    const today = new Date(Date.now() + 8 * 36e5).toISOString().slice(0, 10), day = Q.has("day") ? parseInt(Q.get("day"), 10) : 5;
     if (!db) {
       const back = new Date(Date.parse(today + "T00:00:00Z") - (day - 1) * 864e5).toISOString().slice(0, 10), P = [["Rohana Contoh", 78.4, 77.0, 75.9], ["Zainal Contoh", 91.2, 89.9, 88.7], ["Siti Aminah Contoh", 69.5, 68.8, 68.0], ["Kamariah Contoh", 74.0, 73.2, 72.6], ["Osman Contoh", 84.6, 83.9, 83.3], ["Latifah Contoh", 66.3, 65.9, 65.5], ["Halim Contoh", 95.1, 94.6, 94.0], ["Noraini Contoh", 71.8, 71.5, 71.1], ["Salmah Contoh", 80.2, 80.0, 79.6], ["Rahman Contoh", 88.0, 87.8, ""], ["Faridah Contoh", 63.4, 63.3, ""], ["Yusof Contoh", 79.9, "", ""], ["Mariam Contoh", 72.7, 72.9, ""]];
-      db = { title: "Senior Eat Clean Challenge", start: back, code: "DEMO", coach: "coach", people: P.map(function (x, i) { return { id: "p" + i, name: x[0], coach: ["Lina Contoh", "Badrul Contoh"][i % 2], phone: "6012000" + (1000 + i), pre: day >= 1 && (day > 1 || i % 3) ? x[1] : "", d3: day > 3 || (day === 3 && i % 3) ? x[2] : "", fin: day > 6 || (day === 6 && i % 4) ? x[3] : "", off: "" }; }) };
-      if (day <= 6 && day >= 1) { const m = db.people[3]; m[S.open(day)] = Q.get("filled") ? P[3][1 + (day > 2) + (day > 5)] : ""; if (day === 2 && !Q.get("filled")) m.pre = ""; }
+      db = { title: "Senior Eat Clean Challenge", start: back, code: "DEMO", coach: "coach", people: P.map(function (x, i) { return { id: "p" + i, name: x[0], coach: ["Lina Contoh", "Badrul Contoh"][i % 2], phone: "6012000" + (1000 + i), pre: day >= 1 && (day > 1 || i % 3) ? x[1] : "", d3: day > 3 || (day === 3 && i % 3) ? x[2] : "", fin: day > 5 || (day === 5 && i % 4) ? x[3] : "", off: "" }; }) };
+      if (day <= S.END && day >= 1) { const m = db.people[3]; m[S.open(day)] = Q.get("filled") ? P[3][1 + (day > 2) + (day > 4)] : ""; if (day === 2 && !Q.get("filled")) m.pre = ""; }
     }
     return S.route(db, r, today, function () { return "n" + db.people.length; }).res;
   }

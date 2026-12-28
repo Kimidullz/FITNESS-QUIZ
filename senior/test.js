@@ -6,7 +6,7 @@ const read = function (f) { return fs.readFileSync(path.join(__dirname, f), "utf
 
 // ---------- 1. the script and a pretend Sheet ----------
 assert(read("apps-script.gs").endsWith(read("core.js")), "core.js and the copy in apps-script.gs are different");
-let TODAY = "2026-12-30";
+let TODAY = "2026-12-31";
 function google() {
   const tabs = {}, cache = {}, g = { tabs: tabs, reads: 0 }; let n = 0;
   const sheet = function () {
@@ -36,10 +36,10 @@ function google() {
   assert.equal(join("aminah  contoh", "+60128887776").me.id, a.me.id, "asking twice made a second person"); assert.equal(g.tabs.Ahli.rows.length, 2); assert.equal(g.tabs.Ahli.rows[1][2], "60128887776");
   const b = join("=Osman Contoh", "0128887776"); assert.notEqual(b.me.id, a.me.id); assert.equal(q({ action: "find", phone: "0128887776" }).people.length, 2, "two people on one phone");
   assert.equal(join("X", "0128887776").error, "name"); assert.equal(join("Ali", "12").error, "phone");
-  TODAY = "2027-01-01"; const save = function (id, st, w) { return q({ action: "save", k: id, stage: st, weight: w }); };
+  TODAY = "2027-01-02"; const save = function (id, st, w) { return q({ action: "save", k: id, stage: st, weight: w }); };
   assert.equal(save(a.me.id, "d3", 79).error, "closed"); assert.equal(save(a.me.id, "pre", 8).error, "weight"); assert(save(a.me.id, "pre", "80,4").ok); assert(save(a.me.id, "pre", 80).ok, "no correction on the same day");
   assert.equal(save("nobody", "pre", 80).error, "nome"); assert.equal(q({ action: "view" }).board.length, 0);
-  TODAY = "2027-01-03"; g.fresh(); assert.equal(save(a.me.id, "pre", 90).error, "closed", "Pre can be made bigger later"); assert.equal(save(b.me.id, "d3", 89).error, "closed", "Day 3 without Pre"); assert(save(b.me.id, "pre", 100).ok);
+  TODAY = "2027-01-04"; g.fresh(); assert.equal(save(a.me.id, "pre", 90).error, "closed", "Pre can be made bigger later"); assert.equal(save(b.me.id, "d3", 89).error, "closed", "Day 3 without Pre"); assert(save(b.me.id, "pre", 100).ok);
   save(a.me.id, "d3", 78.4); const r = save(b.me.id, "d3", 98); assert.deepEqual(r.board.map(function (x) { return [x.pos, x.kg, x.pct, !!x.me]; }), [[1, -1.6, 2, false], [1, -2, 2, true]].sort(function (x, y) { return x[1] - y[1]; }), "same % is not the same place");
   assert.equal(g.tabs.Ahli.rows[1][6], -1.6); assert.equal(g.tabs.Ahli.rows[1][7], 2);
   const open = JSON.stringify(q({ action: "view" })); assert(!/60128887776/.test(open) && !open.includes(a.me.id) && !open.includes(C), "a member's phone sees numbers or codes of others");
@@ -52,7 +52,7 @@ function google() {
   TODAY = "2027-01-06"; assert(save(a.me.id, "fin", 77.6).ok); assert.equal(q({ action: "view" }).board[0].at, "fin"); TODAY = "2027-01-08"; assert.equal(save(a.me.id, "fin", 70).error, "closed"); assert.equal(join("Lambat", "0127776665", 80).error, "over");
   g.fresh(); g.reads = 0; for (let i = 0; i < 50; i++) q({ action: "view" }); assert(g.reads <= 2, "50 phones read the Sheet " + g.reads + " times");
   g.locked = true; assert.equal(save(a.me.id, "fin", 70).error, "busy"); assert(q({ action: "view" }).ok); g.locked = false;
-  TODAY = "2027-01-01"; g.fresh(); for (let i = 0; i < 50; i++) assert(join("Orang " + i, "01290000" + (10 + i), 70 + i).me.pre === 70 + i); assert.equal(g.tabs.Ahli.rows.length, 54);
+  TODAY = "2027-01-02"; g.fresh(); for (let i = 0; i < 50; i++) assert(join("Orang " + i, "01290000" + (10 + i), 70 + i).me.pre === 70 + i); assert.equal(g.tabs.Ahli.rows.length, 54);
   console.log("senior script ok");
 })();
 
@@ -66,23 +66,23 @@ const server = http.createServer(function (q, r) { let f = path.join(__dirname, 
   for (const w of [390, 320]) for (const l of ["ms", "en"]) {
     const ctx = await br.newContext({ viewport: { width: w, height: w === 390 ? 844 : 568 }, deviceScaleFactor: 2 }), p = await ctx.newPage(); p.on("pageerror", function (e) { bad.push(where + ": " + e.message); });
     await ctx.route(/fonts\.g/, function (r) { return r.abort(); });
-    await p.clock.setFixedTime(new Date("2027-01-06T08:00:00+08:00"));
-    const go = async function (q) { await p.goto(base + "?demo=1&lang=" + l + "&" + q); await p.waitForSelector("#board h2"); };
+    const go = async function (q) { await p.clock.setFixedTime(new Date(Date.UTC(2027, 0, 1 + +q.match(/day=(-?\d+)/)[1])));   // the real dates: Pre is 2 January
+      await p.goto(base + "?demo=1&lang=" + l + "&" + q); await p.waitForSelector("#board h2"); };
     const shot = async function (name) {
       where = ["senior", w, l, name].join("-"); count++; await p.waitForTimeout(60); await p.screenshot({ path: path.join(SHOTS, where + ".png"), fullPage: true });
       const r = await p.evaluate(function () { return { wide: document.documentElement.scrollWidth - innerWidth, text: document.body.innerText, small: [...document.querySelectorAll("button,a,summary,input")].filter(function (e) { const b = e.getBoundingClientRect(); return b.width && b.height < 44; }).map(function (e) { return e.textContent.slice(0, 20); }), cut: [...document.querySelectorAll(".rk,.nums span,.days li,.tiles div")].filter(function (e) { return e.scrollWidth > e.clientWidth + 1; }).length }; });
       no(r.wide <= 0, "wider than the phone by " + r.wide + "px"); no(!r.small.length, "too small for a finger: " + r.small.join(", ")); no(!r.cut, r.cut + " boxes with words cut off"); no(!/undefined|NaN|\[object|\{[a-z]\}|e_x/.test(r.text), "broken text");
       await p.evaluate(AXE); const v = await p.evaluate(function () { return axe.run().then(function (x) { return x.violations.filter(function (y) { return /serious|critical/.test(y.impact); }).map(function (y) { return y.id + " " + y.nodes[0].target; }); }); }); no(!v.length, v.join("; "));
     };
-    await go("as=new&day=-1"); await shot("before"); no(!(await p.$("#kg")), "asks for a weight before Day 1");
+    await go("as=new&day=-1"); await shot("before"); no(/2.Jan.*4.Jan.*6.Jan/.test(await p.textContent("#days")), "wrong weigh-in dates: " + await p.textContent("#days")); no(!(await p.$("#kg")), "asks for a weight before Day 1");
     await go("as=new&day=1"); await p.click(".btn"); no((await p.textContent("#err")).length > 5, "no message for an empty phone number"); await p.fill("#ph", "012-888 7776"); await p.click(".btn"); await p.waitForSelector("#nm"); await shot("join");
     await p.fill("#nm", "Aminah Contoh"); await p.fill("#co", "Lina Contoh"); await p.fill("#kg", "72,5"); await p.click("form .btn"); await p.waitForSelector(".savedline"); await shot("joined"); no(/72\.5/.test(await p.textContent("#mine")), "the weight is not shown after joining");
     await go("as=new&day=3"); await p.fill("#ph", "60120001003"); await p.click(".btn"); await p.waitForSelector('[data-do="iam"]'); await shot("who"); await p.click('[data-do="iam"]'); await p.waitForSelector("#kg"); await shot("day3");
     await p.fill("#kg", "37"); await p.click("form .btn"); no(/37\.0/.test(await p.textContent("#err")), "a typing slip is saved without asking"); await p.fill("#kg", "72.8"); await p.click("form .btn"); await p.waitForSelector(".res"); await shot("day3-saved"); no(/1\.2/.test(await p.textContent(".res")), "wrong kg");
     await p.click('[data-do="fix"]'); await p.fill("#kg", "72.6"); await p.click("form .btn"); await p.waitForSelector(".res"); no(/1\.4/.test(await p.textContent(".res")), "a correction does not count");
-    await go("day=6"); await shot("final-todo"); await go("day=6&filled=1"); await shot("final");
+    await go("day=5"); await shot("final-todo"); await go("day=5&filled=1"); await shot("final");
     if (w === 390) { const y = await p.evaluate(function () { const e = document.querySelectorAll(".rk")[2].getBoundingClientRect(); return e.bottom; }); no(y <= 844, "the Top 3 needs scrolling (" + Math.round(y) + ")"); }
-    await p.click('[data-do="notme"]'); no(await p.$("#ph"), "no way back to the phone number"); await go("day=9"); await shot("over");
+    await p.click('[data-do="notme"]'); no(await p.$("#ph"), "no way back to the phone number"); await go("day=8"); await shot("over");
     await go("as=coach&day=3"); await shot("coach"); no((await p.$$('a[href^="https://wa.me/"]')).length === 6, "WhatsApp buttons are not the people who are missing");
     await p.click('[data-do="edit"]'); await shot("coach-edit"); await p.fill("#f_d3", "7"); await p.click('form[data-form="edit"] .btn'); no((await p.textContent("#ferr")).length > 5, "a wrong weight goes through"); await p.click('[data-do="out"]'); await p.click('[data-do="out"]'); await p.waitForSelector('[data-do="in"]', { state: "attached" }); await p.click("summary"); await p.click('[data-do="in"]'); await p.waitForSelector('[data-do="in"]', { state: "detached" });
     await p.click('[data-do="add"]'); await p.fill("#f_name", "Orang Baru"); await p.fill("#f_coach", "Lina"); await p.fill("#f_pre", "70"); await p.click('form[data-form="add"] .btn'); await p.waitForFunction(function () { return /Orang Baru/.test(document.body.innerText); });

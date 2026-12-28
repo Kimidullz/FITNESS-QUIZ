@@ -1,9 +1,9 @@
 /* Senior Eat Clean Challenge: the rules and the ranking. The page uses it AND it is pasted as-is inside apps-script.gs (keep both the same, senior/test.js checks).
-   6 days, 3 weigh-ins: Pre (morning of Day 1), Day 3, Final (morning of Day 6). Places go by % lost from Pre to the newest weight. */
+   3 weigh-ins, every second morning: Pre, Day 3, Final (2, 4 and 6 January 2027; Kimi, 28 Dec). Each one stays open the day after too. Places go by % lost from Pre to the newest weight. */
 var Senior = (function () {
-  var STAGES = [{ k: "pre", day: 1, last: 2 }, { k: "d3", day: 3, last: 5 }, { k: "fin", day: 6, last: 7 }], END = 7, MAX = 200;
+  var STAGES = [{ k: "pre", day: 1, last: 2 }, { k: "d3", day: 3, last: 4 }, { k: "fin", day: 5, last: 6 }], END = 6, MAX = 200;
   function utc(s) { var p = String(s).slice(0, 10).split("-"); return Date.UTC(+p[0], +p[1] - 1, +p[2]); }
-  function dayNo(start, today) { return Math.round((utc(today) - utc(start)) / 864e5) + 1; }   // 1 = Day 1, 0 or less = not started
+  function dayNo(start, today) { return Math.round((utc(today) - utc(start)) / 864e5) + 1; }   // 1 = the day of Pre, 0 or less = not started
   function num(v) { var n = parseFloat(String(v === null || v === undefined ? "" : v).replace(",", ".")); return isNaN(n) ? null : n; }
   function r1(v) { return Math.round(v * 10) / 10; }
   function kg(v) { var n = num(v); return n !== null && n >= 25 && n <= 300 ? r1(n) : null; }

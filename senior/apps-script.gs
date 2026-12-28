@@ -5,10 +5,10 @@
  * Then Deploy > New deployment > Web app > Execute as: Me, Who has access: Anyone. Put the /exec address in senior/config.js.
  * "setup" makes two tabs:
  *   Ahli     one row per person: name, coach, phone, the 3 weights, kg and % lost. A weight can also be corrected here.
- *   Tetapan  the name of the challenge, the date of Day 1, and the two links (members, coaches). Never put those codes in the website: this repository is public.
+ *   Tetapan  the name of the challenge, the date of Pre (Day 3 and Final are 2 and 4 days later), and the two links (members, coaches). Never put those codes in the website: this repository is public.
  */
 const SITE = "https://kimidullz.github.io/FITNESS-QUIZ/senior/";
-const FIRST = { title: "Senior Eat Clean Challenge", start: "2027-01-01" };
+const FIRST = { title: "Senior Eat Clean Challenge", start: "2027-01-02" };
 const HEAD = ["Nama", "Coach", "Telefon", "Pre", "Day 3", "Final", "Turun (kg)", "Turun (%)", "Keluar", "Masuk pada", "Dikemas kini", "id"];
 const COLS = { name: 0, coach: 1, phone: 2, pre: 3, d3: 4, fin: 5, off: 8, id: 11 };
 
@@ -21,7 +21,7 @@ function setup() {
   if (!st) {   // run again = the links stay the same
     st = ss.insertSheet("Tetapan", 1);
     const g = code_(7), c = code_(14);
-    st.getRange(1, 1, 6, 2).setValues([["Nama cabaran", FIRST.title], ["Tarikh Day 1", "'" + FIRST.start], ["Kod ahli", g], ["Kod coach", c], ["Link ahli", SITE + "?g=" + g], ["Link coach (untuk coach sahaja)", SITE + "?g=" + g + "&c=" + c]]);
+    st.getRange(1, 1, 6, 2).setValues([["Nama cabaran", FIRST.title], ["Tarikh Pre", "'" + FIRST.start], ["Kod ahli", g], ["Kod coach", c], ["Link ahli", SITE + "?g=" + g], ["Link coach (untuk coach sahaja)", SITE + "?g=" + g + "&c=" + c]]);
     st.getRange(1, 1, 6, 1).setFontWeight("bold"); st.setColumnWidth(1, 230); st.setColumnWidth(2, 620);
   }
   const s1 = ss.getSheetByName("Sheet1");
@@ -70,11 +70,11 @@ function write_(db, p) {
 
 // ---------- the rules, the same text as senior/core.js ----------
 /* Senior Eat Clean Challenge: the rules and the ranking. The page uses it AND it is pasted as-is inside apps-script.gs (keep both the same, senior/test.js checks).
-   6 days, 3 weigh-ins: Pre (morning of Day 1), Day 3, Final (morning of Day 6). Places go by % lost from Pre to the newest weight. */
+   3 weigh-ins, every second morning: Pre, Day 3, Final (2, 4 and 6 January 2027; Kimi, 28 Dec). Each one stays open the day after too. Places go by % lost from Pre to the newest weight. */
 var Senior = (function () {
-  var STAGES = [{ k: "pre", day: 1, last: 2 }, { k: "d3", day: 3, last: 5 }, { k: "fin", day: 6, last: 7 }], END = 7, MAX = 200;
+  var STAGES = [{ k: "pre", day: 1, last: 2 }, { k: "d3", day: 3, last: 4 }, { k: "fin", day: 5, last: 6 }], END = 6, MAX = 200;
   function utc(s) { var p = String(s).slice(0, 10).split("-"); return Date.UTC(+p[0], +p[1] - 1, +p[2]); }
-  function dayNo(start, today) { return Math.round((utc(today) - utc(start)) / 864e5) + 1; }   // 1 = Day 1, 0 or less = not started
+  function dayNo(start, today) { return Math.round((utc(today) - utc(start)) / 864e5) + 1; }   // 1 = the day of Pre, 0 or less = not started
   function num(v) { var n = parseFloat(String(v === null || v === undefined ? "" : v).replace(",", ".")); return isNaN(n) ? null : n; }
   function r1(v) { return Math.round(v * 10) / 10; }
   function kg(v) { var n = num(v); return n !== null && n >= 25 && n <= 300 ? r1(n) : null; }
