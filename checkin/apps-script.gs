@@ -65,6 +65,9 @@ function setup() {
   if (timers.indexOf("dailyBackup") < 0) ScriptApp.newTrigger("dailyBackup").timeBased().everyDays(1).atHour(3).inTimezone("Asia/Kuala_Lumpur").create();
 }
 
+// Google answers about 30 requests at the same moment. A whole group opens the app together, so every request has to be short:
+// inside one request each tab is read from the Sheet once (TABLES), and nobody waits long in the saving queue. The phone tries again by itself.
+let TABLES = null;
 const READS = ["me", "board", "groupInfo", "list", "groupBoard", "allBoard"];
 function doGet() { return out_({ ok: true, app: "wdt-checkin" }); }
 
@@ -81,11 +84,13 @@ function doPost(e) {
     try { return out_(readSteps_(req)); } catch (err) { failed_("readSteps", err); return out_({ ok: false, error: "read" }); }
   }
   if (READS.indexOf(req.action) >= 0) {   // only reading: no queue, so a whole group can open the app at the same time
+    TABLES = {};
     try { return out_(route_(req)); } catch (err) { failed_(req.action, err); return out_({ ok: false, error: String(err && err.message || err) }); }
   }
   const lock = LockService.getScriptLock();
-  if (!lock.tryLock(30000)) { failed_(req.action, "too many people saving at the same time"); return out_({ ok: false, error: "busy" }); }   // the phone keeps the entry and tries again
+  if (!lock.tryLock(10000)) { console.log(req.action + ": many people are saving, the phone tries again"); return out_({ ok: false, error: "busy" }); }
   try {
+    if (req.action === "join" || (req.action === "weekly" && req.round)) TABLES = {};
     const res = out_(route_(req));
     if (req.action !== "daily") PropertiesService.getScriptProperties().setProperty("boardsDay", "");   // leaderboard tabs get redrawn by the 5-minute timer
     return res;
@@ -93,7 +98,7 @@ function doPost(e) {
     failed_(req.action, err);
     return out_({ ok: false, error: String(err && err.message || err) });
   } finally {
-    lock.releaseLock();
+    try { SpreadsheetApp.flush(); } finally { lock.releaseLock(); }   // the next person in line must see this number
   }
 }
 
@@ -291,10 +296,15 @@ function join_(r) {
     const c = findClient_(r.key);
     if (!c || String(c.active) === "no") return { ok: false, error: "nokey" };
     key = c.key;
-    if (c.group !== g.code) sheet_("Clients").getRange(c._row, TABS.Clients.indexOf("group") + 1).setValue(g.code);
+    if (c.group !== g.code) { sheet_("Clients").getRange(c._row, TABS.Clients.indexOf("group") + 1).setValue(g.code); changed_("Clients"); }
   } else {
-    const cache = CacheService.getScriptCache(), n = Number(cache.get("joins") || 0);
-    if (n >= 80) return { ok: false, error: "busy" };   // stops someone from flooding the Sheet
+    const cache = CacheService.getScriptCache(), n = Number(cache.get("joins") || 0), rid = /^[a-z0-9]{20,40}$/.test(String(r.rid || "")) ? "join-" + r.rid : "";
+    key = rid && cache.get(rid);
+    if (key) {   // the same phone asks again because our first answer never reached it: same person, same code, no second row
+      if (r.week) saveRound_(findClient_(key), r.week, r.lang);
+      return { ok: true, key: key };
+    }
+    if (n >= 300) return { ok: false, error: "busy" };   // stops someone from flooding the Sheet. 4 groups of 50 can join on one Zoom
     const d = r.data || {}, name = String(d.name || "").trim().slice(0, 60), phone = phone_(d.phone), all = table_("Clients");
     if (name.length < 2) return { ok: false, error: "name" };
     if (phone.length < 9) return { ok: false, error: "phone" };
@@ -304,6 +314,7 @@ function join_(r) {
     key = newKey_();
     const h = parseFloat(d.height);
     appendObj_("Clients", Object.assign({ key: key, name: name, coach: "", sex: d.sex === "m" ? "m" : "f", height: h > 100 && h < 230 ? h : "", phone: phone, group: g.code, under: String(d.under || "").trim().slice(0, 40), active: "yes", created: new Date() }, startWeight_(d.start0)));
+    if (rid) cache.put(rid, key, 3600);
   }
   if (r.week) saveRound_(findClient_(key), r.week, r.lang);
   return { ok: true, key: key };
@@ -566,11 +577,16 @@ function fmtDate_(v) {
   if (v instanceof Date) return Utilities.formatDate(v, "Asia/Kuala_Lumpur", "yyyy-MM-dd");
   return String(v || "");
 }
+function cells_(name) {
+  if (TABLES && TABLES[name]) return TABLES[name];
+  const sh = sheet_(name), n = sh.getLastRow() - 1, v = n < 1 ? [] : sh.getRange(2, 1, n, TABS[name].length).getValues();
+  if (TABLES) TABLES[name] = v;
+  return v;
+}
+function changed_(name) { if (TABLES) delete TABLES[name]; }   // after writing: read that tab again
 function table_(name) {
-  const sh = sheet_(name), head = TABS[name];
-  const n = sh.getLastRow() - 1;
-  if (n < 1) return [];
-  return sh.getRange(2, 1, n, head.length).getValues().map(function (row, i) {
+  const head = TABS[name];
+  return cells_(name).map(function (row, i) {
     const o = { _row: i + 2 };
     head.forEach(function (h, j) {
       let v = row[j];
@@ -599,6 +615,7 @@ function appendObj_(name, obj) {
     if (h === "phone") return obj[h] ? "'" + phone_(obj[h]) : "";
     return clean_(obj[h]);
   }));
+  changed_(name);
 }
 function upsert_(name, key, data) {
   if (!data || !/^\d{4}-\d{2}-\d{2}$/.test(String(data.date || ""))) throw new Error("bad date");
@@ -609,6 +626,7 @@ function upsert_(name, key, data) {
   head.forEach(function (h, j) {
     if (h in obj && h !== "key") sh.getRange(found._row, j + 1).setValue(h === "date" ? "'" + obj.date : clean_(obj[h]));
   });
+  changed_(name);
 }
 function randCode_(n) {
   const abc = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";

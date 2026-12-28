@@ -37,6 +37,7 @@ They live at the top of `checkin/app.css`. Use the variable, never a new hex val
 - 3D body: `checkin/viewer/` is React Three Fiber, drei and three. `npm install`, `npm run check` (types), `npm run build`. After a build, raise `body-viewer.js?v=` in `checkin/lib.js`.
 - `W.bodyCard` in `checkin/lib.js` is the body card for members and coaches. Phones without WebGL, or with data saver on, keep the flat drawing.
 - Raise the cache name in `checkin/sw.js` with every release.
+- Google answers about 30 requests at the same moment, and a group is 20 to 50 people. `W.api` in `checkin/lib.js` asks again by itself (only for requests that are safe to repeat), and one request in `checkin/apps-script.gs` reads each tab once. `checkin/tests/script.test.js` checks 50 and 120 phones at once.
 - Before every release: `cd checkin/tests && npm ci && npm test` (all screens, BM and English). Never skip a failing check, fix the screen.
 
 ## Rules

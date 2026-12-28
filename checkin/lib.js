@@ -46,10 +46,33 @@
   };
 
   // ---------- API ----------
-  W.api = function (body) {
-    if (DEMO) return Promise.resolve(demo(body));
+  // Google answers about 30 phones at the same moment. When a whole group opens the app together some get turned away,
+  // so the phone waits a little (every phone a different time) and asks again. Only for requests that are safe to repeat.
+  const AGAIN = ["me", "board", "groupInfo", "list", "groupBoard", "allBoard", "daily", "weekly", "join", "startWeight"], WAITS = [1500, 3000, 5000, 8000, 12000];
+  let waiting = 0;
+  function waitbar(n) {   // a quiet line at the bottom while a phone is waiting its turn
+    waiting += n; let el = document.getElementById("waitbar");
+    if (!el) { if (!waiting) return; el = document.createElement("div"); el.id = "waitbar"; el.setAttribute("role", "status"); document.body.appendChild(el); }
+    el.textContent = waiting ? (document.documentElement.lang === "en" ? "Still loading. One moment." : "App sedang dimuatkan. Sebentar.") : "";
+  }
+  W.newId = function () { return Array.from(crypto.getRandomValues(new Uint8Array(16)), function (x) { return x.toString(16).padStart(2, "0"); }).join(""); };
+  function ask(body) {
     return fetch(window.CHECKIN_API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(body) })
       .then(function (r) { return r.json(); });
+  }
+  W.api = function (body) {
+    if (DEMO) return Promise.resolve(demo(body));
+    let turn = 0, shown = false;
+    const done = function () { if (shown) { shown = false; waitbar(-1); } };
+    const go = function () {
+      return ask(body).then(function (r) { if (r && r.error === "busy") throw r; return r; }).catch(function (e) {
+        if (AGAIN.indexOf(body.action) < 0 || turn >= WAITS.length || !navigator.onLine) { if (e && e.error) return e; throw e; }
+        if (!shown) { shown = true; waitbar(1); }
+        const w = WAITS[turn++];
+        return new Promise(function (ok) { setTimeout(ok, w * (.4 + Math.random() * 1.2)); }).then(go);
+      });
+    };
+    return go().then(function (r) { done(); return r; }, function (e) { done(); throw e; });
   };
 
   // ---------- offline queue (client saves) ----------
