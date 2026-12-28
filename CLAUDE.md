@@ -29,6 +29,7 @@ They live at the top of `checkin/app.css`. Use the variable, never a new hex val
 - Small text is at least 13px (tags 12px) and uses `--mut` (`#C4C4CD`), nothing fainter.
 - The body picture with something gone only shows after a real drop on the tape.
 - Someone new sees, in this order: the next weigh-in Day, how to put the app on the phone, then the ranking.
+- 6-day challenge (Kimi, 28 Dec): a row in Groups with `kind` = "challenge", days counted from its own Day 1: Pre (Day 1), Day 3, Final (Day 6). It sits on top of the Hybrid groups: joining never takes anyone out of their group, it is never counted in "Semua group", and one weigh-in counts in both. Someone in both gets one extra switch at the top of Ranking.
 - Numbers on one screen must add up. Season rows get a "between seasons" row when weight changed in between.
 
 ## How it is built

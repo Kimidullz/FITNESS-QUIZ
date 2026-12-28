@@ -26,8 +26,8 @@ function google() {
     Utilities: { formatDate: function (d) { return new Date(+d + 8 * 36e5).toISOString().slice(0, 10); } },
     ContentService: { MimeType: {}, createTextOutput: function (t) { return { text: t, setMimeType: function () { return this; } }; } },
     LockService: { getScriptLock: function () { return { tryLock: function () { return true; }, releaseLock: function () {} }; } } };
-  const script = new vm.Script(code + "\n;({ TABS: TABS, doPost: doPost })"), run = function () { return script.runInNewContext(Object.assign({}, box)); };   // like Google: every request starts fresh
-  const g = { tabs: tabs, now: 0, most: 0, refused: 0, busy: 0, queue: Promise.resolve(), waiting: 0, full: null, sheetFull: 0, mails: [],
+  const script = new vm.Script(code + "\n;({ TABS: TABS, doPost: doPost, draw: refreshBoards_ })"), run = function () { return script.runInNewContext(Object.assign({}, box)); };   // like Google: every request starts fresh
+  const g = { tabs: tabs, box: box, draw: function () { run().draw(); }, now: 0, most: 0, refused: 0, busy: 0, queue: Promise.resolve(), waiting: 0, full: null, sheetFull: 0, mails: [],
     post: function (body) { return JSON.parse(run().doPost({ postData: { contents: JSON.stringify(body) } }).text); } };
   const T = g.T = run().TABS; Object.keys(T).forEach(function (n) { tabs[n] = sheet(); tabs[n].rows.push(T[n]); });
   g.add = function (name, o) { tabs[name].rows.push(T[name].map(function (h) { return o[h] == null ? "" : o[h]; })); };
@@ -73,6 +73,33 @@ const today = new Date(Date.now() + 8 * 36e5).toISOString().slice(0, 10);
   const join = { action: "join", g: "CONTOH1", rid: "a".repeat(32), data: { name: "Budi", phone: "0123456789", sex: "m", height: 170 }, week: { date: today, weight: 80 } };
   const k1 = g.post(join), k2 = g.post(join); assert(k1.ok && k1.key === k2.key, "asked twice, two answers"); assert.strictEqual(g.all("Clients").length, 2); assert.strictEqual(g.all("Weekly").length, 2);
   assert.strictEqual(g.post(Object.assign({}, join, { rid: "b".repeat(32) })).error, "dup", "someone else must never get a code by phone number");
+
+  // ---- a 6-day challenge next to the groups: joining it never takes someone out of their group, and one weigh-in counts in both
+  g.add("Coaches", { name: "Contoh", pin: "4321", role: "coach", active: "yes" });
+  const race = g.post({ action: "addGroup", pin: "4321", data: { name: "Cabaran", kind: "challenge", start: today, show: "kg" } }), who = function (k) { return g.all("Clients").filter(function (c) { return c.key === k; })[0]; }, open = function (k) { return g.post({ action: "me", key: k }); };
+  assert(race.ok); assert.strictEqual(g.all("Groups")[1].kind + g.all("Groups")[1].days, "challenge1,3,6"); assert.strictEqual(g.post({ action: "groupInfo", g: race.code }).group.kind, "challenge");
+  assert(!open("AAAA2222").ch); assert(g.post({ action: "join", g: race.code, key: "AAAA2222" }).ok); assert(g.post({ action: "join", g: race.code, key: "AAAA2222" }).ok);
+  assert.deepStrictEqual([who("AAAA2222").group, who("AAAA2222").challenge], ["CONTOH1", race.code]);
+  const both = open("AAAA2222"); assert.strictEqual(both.board.group.code, "CONTOH1"); assert.strictEqual(both.ch.group.code, race.code); assert.deepStrictEqual(both.ch.me.done, [true, false, false]); assert.strictEqual(both.board.many, false, "the challenge counts as a group");
+  assert(!/AAAA2222|phone/.test(JSON.stringify(both.ch)), "the challenge shows a private code or phone number");
+  const fresh = g.post({ action: "join", g: race.code, rid: "c".repeat(32), data: { name: "Citra", phone: "0139999999", sex: "f", height: 160 }, week: { date: today, weight: 65 } }), only = open(fresh.key);
+  assert.deepStrictEqual([who(fresh.key).group, who(fresh.key).challenge, only.board.group.code, only.ch], ["", race.code, race.code, null]); assert.strictEqual(only.board.total, 2);
+  assert(g.post({ action: "join", g: "CONTOH1", key: fresh.key }).ok); assert.deepStrictEqual([who(fresh.key).group, who(fresh.key).challenge], ["CONTOH1", race.code], "joining a group later took them out of the challenge");
+  assert.strictEqual(g.post({ action: "challenge", g: race.code, keys: [k1.key], on: true }).error, "pin", "only coaches add people"); assert.strictEqual(g.post({ action: "challenge", pin: "4321", g: "CONTOH1", keys: [k1.key], on: true }).error, "nogroup");
+  assert.strictEqual(g.post({ action: "challenge", pin: "4321", g: race.code, keys: [k1.key, "AAAA2222", "NOBODY22"], on: true }).n, 1); assert.strictEqual(g.post({ action: "groupBoard", pin: "4321", g: race.code }).full.members.length, 3);
+  assert.strictEqual(g.post({ action: "challenge", pin: "4321", g: race.code, keys: ["AAAA2222"], on: false }).n, 1); assert.deepStrictEqual([who("AAAA2222").group, who("AAAA2222").challenge], ["CONTOH1", ""]);
+  assert.deepStrictEqual(g.post({ action: "allBoard", pin: "4321" }).all.groups.map(function (x) { return x.code; }), ["CONTOH1"], "the challenge is counted in all groups together");
+  assert.strictEqual(g.post({ action: "editClient", pin: "4321", key: k1.key, data: { group: "" } }).ok, true); assert.strictEqual(open(k1.key).board.group.code, race.code, "out of the group, still in the challenge");
+
+  // ---- the timer draws the tabs for coaches: one per group, one for the challenge, and nobody counted twice in "Semua Group"
+  const book = function (at) { return { getSheetByName: function (n) { return at[n] || null; }, getSheets: function () { return Object.keys(at).map(function (n) { return at[n]; }); }, deleteSheet: function () {}, insertSheet: function (n) { const none = function () { return this; }; return at[n] = { rows: [], getName: function () { return n; }, clear: none, setColumnWidth: none, setFrozenRows: none, getRange: function () { const sh = this; return { setValues: function (v) { sh.rows = v; }, setNumberFormat: none, setFontWeight: none }; } }; } }; };
+  const was = g.box.SpreadsheetApp, mine = {}, theirs = {}, main = book(mine); g.box.SpreadsheetApp = { getActive: function () { return { getSheetByName: function (n) { return mine[n] || g.tabs[n] || null; }, insertSheet: main.insertSheet }; }, openById: function () { return book(theirs); } };
+  g.box.PropertiesService = { getScriptProperties: function () { return { getProperty: function (k) { return k === "coachBook" ? "BOOK" : null; }, setProperty: function () {} }; } }; g.box.DriveApp = { Access: { PRIVATE: "p" }, getFileById: function () { return { isTrashed: function () { return false; }, getSharingAccess: function () { return "link"; } }; } };
+  g.draw(); g.box.SpreadsheetApp = was;
+  assert.deepStrictEqual(Object.keys(theirs), ["Semua Group", "Contoh", "Cabaran", "Semua check-in"]);
+  const names = function (rows) { return rows.map(function (r) { return r[1]; }).filter(function (n) { return n === "Citra"; }).length; };
+  assert.strictEqual(names(theirs.Cabaran.rows), 1); assert.strictEqual(names(theirs["Semua Group"].rows), 2, "once this month, once last month"); assert(!/60139999999/.test(JSON.stringify(theirs)), "a phone number in the open coach Sheet");
+  assert.strictEqual(theirs["Semua check-in"].rows.filter(function (r) { return r[2] === "Citra"; }).length, 1);
 
   // ---- the Sheet itself is too busy: the phone hears "busy" and nobody gets an email. A real fault still sends one email, not ten
   g.full = function () { return true; };

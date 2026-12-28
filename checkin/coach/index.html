@@ -35,12 +35,13 @@
     table.mt,.mt tbody{display:block}.mt tr:first-child{display:none}
     .mt tr{display:grid;grid-template-columns:22px 1fr 1fr minmax(84px,auto);gap:10px 8px;padding:14px 0;border-top:1px solid var(--line)}
     table.mt.nw td{display:block;padding:0;border:0;white-space:normal;min-width:0;font-size:14px}
-    table.mt.nw .c-p{font-size:20px;line-height:1.2}.mt .c-n{grid-column:2/4}.mt .c-n a{display:inline-block;font-size:16px;font-weight:700;line-height:1.3;padding:12px 0;margin:-12px 0}.mt .c-w{text-align:right}
+    table.mt.nw .c-p{font-size:20px;line-height:1.2}.mt .c-n{grid-column:2/4}.mt .c-n a{position:relative;z-index:1;display:inline-block;font-size:16px;font-weight:700;line-height:1.3;padding:12px 0;margin:-12px 0}.mt .c-w{text-align:right}
     .mt .c-u,.mt .c-a{grid-column:2/5}.mt .c-u select{width:100%;min-height:44px;font-size:16px}.mt .c-s{grid-column:2}.mt .c-c{text-align:right}
     .mt .c-s::before,.mt .c-t::before,.mt .c-c::before{content:attr(data-l);display:block;color:var(--mut);font-size:13px}.mt .c-s div,.mt .c-t div{display:none}.mt .c-s b,.mt .c-t b{display:block}
     table.mt.nw .c-a{display:flex;gap:8px}.mt .c-a .pill{flex:1;min-height:44px;font-size:14px}
   }
   .msgs{margin-top:10px;display:grid;grid-template-columns:minmax(0,1fr);gap:6px}@media(max-width:359px){.msgs .gseg button{padding:0 5px;font-size:13px}.mt tr{column-gap:6px}.mt .c-s b,.mt .c-t b{font-size:15px!important;letter-spacing:-.3px}.mt .c-s::before,.mt .c-t::before,.mt .c-c::before{letter-spacing:-.3px}.mt .c-a .pill{padding:6px 4px}}
+  .pick{max-height:340px;overflow:auto;margin-top:10px;border:1px solid var(--line);border-radius:12px}.pick label{display:flex;align-items:center;gap:12px;min-height:52px;padding:8px 12px;border-top:1px solid var(--line);cursor:pointer}.pick label:first-child{border-top:0}.pick input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--red)}.pick b{font-size:15.5px}.pick small{display:block;font-size:14px;color:var(--mut)}
   .linkbox{background:var(--card2);border:1px dashed #555;border-radius:10px;padding:10px;word-break:break-all;font-size:14px;margin-top:8px}
   #coachF button{flex:0 0 auto;padding:11px 14px}
   .grid2>*{min-width:0}   /* many coaches: the buttons wrap instead of pushing the page wider than the phone */
@@ -404,8 +405,8 @@
   function nameRow(c, why, btns) {
     return '<div class="row-act"><div><b>' + W.esc(c.name) + '</b> <span class="mut sm">· ' + W.esc(c.coach || "") + '</span><div class="why">' + W.esc(why) + '</div></div><div style="display:flex;gap:6px">' + btns + "</div></div>";
   }
-  function groupName(c) { const g = (db.groups || []).filter(function (x) { return x.code === c.group; })[0]; return g ? g.name : ""; }
-  function groupOnly(c) { return !!c.group && !c.coach && !c.start; }   // joined by a group link: shown on the Group page, not mixed with personal clients
+  function groupName(c) { const g = (db.groups || []).filter(function (x) { return x.code === c.group; })[0]; return g ? g.name : c.challenge ? (window.WDTBoard.raceOf(c, db.groups || [], W.iso()) || {}).name || "" : ""; }
+  function groupOnly(c) { return !!(c.group || c.challenge) && !c.coach && !c.start; }   // joined by a group link: shown on the Group page, not mixed with personal clients
   function noOwn() { return !db.clients.some(function (c) { return !groupOnly(c); }); }
   function visible() { return db.clients.filter(function (c) { return (!coachF || c.coach === coachF) && !groupOnly(c); }); }
   function attnWhy(x) {

@@ -63,6 +63,31 @@ async function joins(p, l, w) {   // someone new: the steps to save the app come
   check(!(await p.$(".htile.fig")), "Home shows a slimmer body to someone with one check-in");
   check(await top(p, "#installCard"), "Home has no steps to save the app");
 }
+// the 6-day challenge: someone who has the app joins with one tap and stays in their group, someone new fills in the form, the coach adds people
+async function race(p, l, w) {
+  await p.goto(BASE + "?demo=1&k=GRUP2343&lang=" + l); await p.waitForSelector("#homeBox .hero"); await screen(p, [w, l, "race-home"].join("-"));
+  check(/6 \(Final\)/.test(await p.textContent(".hact")), "Home does not ask for the Final weigh-in"); await p.click(".hact"); await p.waitForSelector("#rView");
+  check(await p.isVisible("#r_weight"), "the button on Home does not open the Final form"); await screen(p, [w, l, "race"].join("-"));
+  await tab(p, "tHome"); await p.reload(); await p.waitForSelector("#homeBox .hero"); await tab(p, "tRank"); await p.waitForTimeout(300);
+  if (w === 390) { const y = await p.evaluate(function () { return [document.querySelectorAll(".rks>li")[2].getBoundingClientRect().bottom, document.getElementById("tabs").getBoundingClientRect().top]; }); check(y[0] <= y[1], "the Top 3 of the challenge is under the bottom menu (" + y.map(Math.round).join(" / ") + ")"); }
+  await p.click("#fillBox summary"); await p.fill("#r_weight", "66.2"); await p.click("#rBtn"); await p.waitForSelector(".doneline"); await p.waitForTimeout(300); await screen(p, [w, l, "race-done"].join("-"));
+  await p.click('#rView [data-v="g"]'); check(/Hybrid Coaching A/.test(await p.textContent("#rankBox .card h2")), "the switch does not show their own group"); await screen(p, [w, l, "race-own-group"].join("-"));
+  await tab(p, "tProg"); await screen(p, [w, l, "race-progress"].join("-"));
+  await p.goto(BASE + "?demo=1&k=LINDA234&lang=" + l); await p.waitForSelector("#homeBox .hero"); await p.goto(BASE + "?demo=1&g=CABARAN&lang=" + l); await p.waitForSelector("#jAs"); await screen(p, [w, l, "race-join-member"].join("-"));
+  await p.click("#jAs"); await p.waitForSelector("#rView"); check(/Senior Eat Clean/i.test(await p.textContent("#rankBox .card h2")), "joining does not open the challenge"); check(await p.locator("#rView button").count() === 2, "joining the challenge took them out of their group"); await screen(p, [w, l, "race-joined-member"].join("-"));
+  await p.evaluate(function () { localStorage.removeItem("wdtci-demo-key"); }); await p.goto(BASE + "?demo=1&g=CABARAN&lang=" + l); await p.waitForSelector("#jName"); await screen(p, [w, l, "race-join-new"].join("-"));
+  await p.fill("#jName", "Aminah Contoh"); await p.fill("#jUnder", "Coach Contoh"); await p.fill("#jPhone", "0128887776"); await p.click('#jSex [data-v="f"]'); await p.fill("#jHeight", "160"); await p.fill("#j_weight", "70"); await p.check("#jAgree"); await p.click("#jBtn");
+  await p.waitForSelector("#rankHi .win"); await screen(p, [w, l, "race-joined-new"].join("-")); check(!(await p.$("#rView")), "someone without a group gets an empty switch");
+}
+async function raceCoach(p, l, w) {
+  await p.goto(BASE + "coach/?demo=1"); await p.evaluate(function (x) { localStorage.setItem("wdtci-coach-lang", x); }, l); await p.reload();
+  await p.fill("#pinIn", "8888"); await p.click("#pinBtn"); await p.waitForSelector("#gAll .rks"); await p.click("#cNew summary"); await screen(p, [w, l, "coach-race-new"].join("-"));
+  await p.click("#cMake"); await p.waitForSelector("#cList"); await screen(p, [w, l, "coach-race-empty"].join("-"));
+  await p.click("#cList label >> nth=0"); await p.click("#cList label >> nth=3"); await p.click("#cGo"); await p.waitForSelector("table.mt"); check(await p.locator("table.mt [data-rm]").count() === 2, "adding 2 people did not add 2");
+  await p.click("#gBack"); await p.click('[data-g="CABARAN"]'); await p.waitForSelector("table.mt"); await screen(p, [w, l, "coach-race"].join("-"));
+  const n = await p.locator("table.mt [data-rm]").count(); await p.click("[data-rm] >> nth=0"); await p.click("[data-rm] >> nth=0"); await p.waitForFunction(function (n) { return document.querySelectorAll("table.mt [data-rm]").length === n - 1; }, n);
+  await p.click("#gBack"); check(await p.locator(".grow").count() === 6, "the list does not show 4 groups and 2 challenges");
+}
 // movement on: a check-in is saved, the row slides to its new place, the graphs draw, and nothing stays half way
 async function moves(p, l) {
   where = l + "-moves"; await p.goto(BASE + "?demo=1&k=LINDA234&lang=" + l); await p.waitForSelector("#homeBox .hero"); await tab(p, "tRank"); await p.waitForTimeout(900);
@@ -120,10 +145,12 @@ async function coach(p, l, w) {
 }
 
 (async function () {
-  fs.rmSync(SHOTS, { recursive: true, force: true }); fs.mkdirSync(SHOTS);
+  if (!process.argv[2]) fs.rmSync(SHOTS, { recursive: true, force: true }); fs.mkdirSync(SHOTS, { recursive: true });
   await new Promise(function (ok) { server.listen(0, "127.0.0.1", ok); }); BASE = "http://127.0.0.1:" + server.address().port + "/";
   const b = await chromium.launch();
+  const only = process.argv[2];   // node app.test.js race = only the checks with "race" in their name, while fixing something
   const run = async function (w, h, fn, motion) {   // a fresh phone every time
+    if (only && !new RegExp(only).test(String(fn))) return;
     const c = await b.newContext({ viewport: { width: w, height: h }, timezoneId: "Asia/Kuala_Lumpur", reducedMotion: motion ? "no-preference" : "reduce", serviceWorkers: "block" }), p = await c.newPage(); p.setDefaultTimeout(15000);
     p.on("pageerror", function (e) { fail("page error: " + e.message); });
     await p.clock.setFixedTime(NOW);
@@ -134,6 +161,8 @@ async function coach(p, l, w) {
     await run(s[0], s[1], function (p) { return member(p, l, s[0], "GRUP2341", ["tHome", "tRank", "tProg"]); });
     await run(s[0], s[1], function (p) { return joins(p, l, s[0]); });
     await run(s[0], s[1], function (p) { return coach(p, l, s[0]); });
+    await run(s[0], s[1], function (p) { return race(p, l, s[0]); });
+    await run(s[0], s[1], function (p) { return raceCoach(p, l, s[0]); });
     if (s[0] === 390) await run(390, 844, function (p) { return member(p, l, 390, "SURIA184", ["tHome", "tDaily", "tWeekly", "tProg"]); });
   }
   for (const l of ["ms", "en"]) await run(390, 844, function (p) { return moves(p, l); }, true);

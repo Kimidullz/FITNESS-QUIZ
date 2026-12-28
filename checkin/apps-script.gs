@@ -41,11 +41,11 @@ const COACH_STYLE = "Warm, short, practical. Like a coach texting on WhatsApp.";
 
 const TABS = {
   Coaches: ["name", "pin", "role", "active", "created"],
-  Clients: ["key", "name", "coach", "start", "sex", "age", "height", "goal", "goalWeight", "kcal", "protein", "water", "steps", "active", "created", "note", "phone", "end", "group", "under", "wipe", "startWeight", "startMonth"],
+  Clients: ["key", "name", "coach", "start", "sex", "age", "height", "goal", "goalWeight", "kcal", "protein", "water", "steps", "active", "created", "note", "phone", "end", "group", "under", "wipe", "startWeight", "startMonth", "challenge"],
   Daily: ["ts", "key", "date", "shakes", "breakfast", "lunch", "dinner", "snacks", "water", "steps", "workout", "workoutNote", "sleep", "energy", "hunger", "notes", "weight"],
   Weekly: ["ts", "key", "date", "weight", "height", "age", "waist", "hip", "chest", "arm", "thigh", "bodyfat", "muscle", "visceral", "photo", "wins", "struggles", "rating", "coachNote", "nsv", "lang", "aiDraft", "name", "group"],
   Meals: ["ts", "key", "date", "text", "kcal", "protein", "items", "tip", "by"],
-  Groups: ["code", "name", "coach", "start", "every", "show", "active", "created", "days"]
+  Groups: ["code", "name", "coach", "start", "every", "show", "active", "created", "days", "kind"]
 };
 
 function setup() {
@@ -112,16 +112,16 @@ function route_(r) {
   if (a === "groupInfo") {
     const g = findGroup_(r.g);
     if (!g) return { ok: false, error: "nogroup" };
-    return { ok: true, group: { code: g.code, name: g.name, every: g.every, days: WDTBoard.cleanDays(g.days), show: g.show }, coaches: coachNames_(), season: WDTBoard.season(g, today_()) };
+    return { ok: true, group: WDTBoard.info(g), coaches: coachNames_(), season: WDTBoard.season(g, today_()) };
   }
   if (a === "join") return join_(r);
   // ---- client actions (need the client's secret key) ----
   if (["me", "daily", "weekly", "board", "wipeAsk", "startWeight"].indexOf(a) >= 0) {
     const c = findClient_(r.key);
     if (!c || String(c.active) === "no") return { ok: false, error: "nokey" };
-    if (a === "me") return { ok: true, client: publicClient_(c), daily: rows_("Daily", c.key), weekly: rows_("Weekly", c.key).map(function (w) { delete w.aiDraft; return w; }), smart: !!apiKey_(), board: boardFor_(c) };
+    if (a === "me") return { ok: true, client: publicClient_(c), daily: rows_("Daily", c.key), weekly: rows_("Weekly", c.key).map(function (w) { delete w.aiDraft; return w; }), smart: !!apiKey_(), board: boardFor_(c), ch: raceFor_(c) };
     if (a === "board" && r.all) return c.group && findGroup_(c.group) ? { ok: true, all: WDTBoard.allView(WDTBoard.all(fulls_(month_(r.month), true)), c.key) } : { ok: false, error: "nogroup" };
-    if (a === "board") return { ok: true, board: boardFor_(c, r.month) };
+    if (a === "board") return { ok: true, board: boardFor_(c, r.month), ch: r.month ? undefined : raceFor_(c) };
     if (a === "startWeight") { const s = startWeight_(r.data); if (!s) return { ok: false, error: "weight" }; ["startWeight", "startMonth"].forEach(function (k) { sheet_("Clients").getRange(c._row, TABS.Clients.indexOf(k) + 1).setValue(s[k]); }); return { ok: true }; }
     if (a === "wipeAsk") return wipeAsk_(c, !!r.on);
     if (a === "daily") { upsert_("Daily", c.key, r.data); return { ok: true }; }
@@ -143,7 +143,7 @@ function route_(r) {
   if (!me) return { ok: false, error: "pin" };
   const admin = me.role === "admin";
   // group members who joined by the group link belong to no single coach: every coach PIN sees them. Personal clients stay with their coach.
-  const mine = function (c) { return c && (admin || String(c.coach) === me.name || (!!c.group && !c.coach)); };
+  const mine = function (c) { return c && (admin || String(c.coach) === me.name || (!!(c.group || c.challenge) && !c.coach)); };
   if (a === "list") {
     const clients = table_("Clients").filter(mine);
     const keys = {}; clients.forEach(function (c) { keys[c.key] = 1; });
@@ -166,7 +166,7 @@ function route_(r) {
     if (!admin) delete d.coach;
     Object.keys(d).forEach(function (k) {
       const col = head.indexOf(k);
-      if (col >= 0 && ["key", "created", "wipe"].indexOf(k) < 0) sh.getRange(c._row, col + 1).setValue((k === "start" || k === "end") && d[k] ? "'" + String(d[k]).slice(0, 10) : k === "phone" ? (d[k] ? "'" + phone_(d[k]) : "") : clean_(d[k]));
+      if (col >= 0 && ["key", "created", "wipe", "challenge"].indexOf(k) < 0) sh.getRange(c._row, col + 1).setValue((k === "start" || k === "end") && d[k] ? "'" + String(d[k]).slice(0, 10) : k === "phone" ? (d[k] ? "'" + phone_(d[k]) : "") : clean_(d[k]));
     });
     return { ok: true };
   }
@@ -181,8 +181,17 @@ function route_(r) {
     if (!d.name) return { ok: false, error: "name" };
     const used = {}; groups_().forEach(function (g) { used[g.code] = 1; });
     let code; do { code = randCode_(7); } while (used[code]);
+    if ((r.data || {}).kind === "challenge") { d.kind = "challenge"; d.days = d.days || "1,3,6"; }
     appendObj_("Groups", Object.assign({ start: today_(), every: 5, show: "kg" }, d, { coach: me.name, code: code, active: "yes", created: new Date() }));
     return { ok: true, code: code };
+  }
+  if (a === "challenge") {   // a coach puts members in a challenge (on) or takes them out. Their own group stays the same.
+    const g = groups_().filter(function (x) { return x.code === String(r.g || "").toUpperCase() && WDTBoard.isCh(x); })[0], keys = Array.isArray(r.keys) ? r.keys.slice(0, 150).map(String) : [];
+    if (!g) return { ok: false, error: "nogroup" };
+    const all = table_("Clients"), hit = all.filter(function (c) { return keys.indexOf(String(c.key)) >= 0 && String(c.active) !== "no" && (mine(c) || !!c.group || !!c.challenge) && WDTBoard.inCh(c, g.code) !== !!r.on; });
+    if (r.on && all.filter(function (c) { return WDTBoard.inCh(c, g.code); }).length + hit.length > 150) return { ok: false, error: "full" };
+    hit.forEach(function (c) { race_(c, g.code, !!r.on); });
+    return { ok: true, n: hit.length };
   }
   if (a === "allBoard") return { ok: true, all: WDTBoard.all(fulls_(month_(r.month), true)) };
   if (a === "editGroup" || a === "groupBoard") {
@@ -263,15 +272,27 @@ function groupData_(raw) {
 }
 // the leaderboard one member may see (null = not in a group)
 function boardFor_(c, month) {
-  const g = c.group ? findGroup_(c.group) : null;
+  const g = (c.group && findGroup_(c.group)) || raceOf_(c);   // only in a challenge: that is their board
   if (!g) return null;
   const v = WDTBoard.view(WDTBoard.compute({ group: g, today: today_(), month: month_(month), clients: table_("Clients"), weekly: table_("Weekly") }), c.key);
-  v.many = groups_().filter(function (x) { return String(x.active) !== "no"; }).length > 1;   // more than one group: show the "all groups" ranking too
+  v.many = !WDTBoard.isCh(g) && groups_().filter(function (x) { return String(x.active) !== "no" && !WDTBoard.isCh(x); }).length > 1;   // more than one group: show the "all groups" ranking too
   return v;
 }
-// a challenge check-in goes into the Weekly tab, so the graphs and body shape use it too
+// the challenge someone is in now, and its ranking for a member who has a group too
+function raceOf_(c) { return c.challenge ? WDTBoard.raceOf(c, groups_(), today_()) : null; }
+function raceFor_(c) {
+  const g = c.group && findGroup_(c.group) ? raceOf_(c) : null;
+  return g ? WDTBoard.view(WDTBoard.compute({ group: g, today: today_(), clients: table_("Clients"), weekly: table_("Weekly") }), c.key) : null;
+}
+function race_(c, code, on) {   // add or take away one challenge in the Clients tab
+  const l = String(c.challenge || "").split(",").filter(function (x) { return x && x !== code; });
+  if (on) l.push(code);
+  sheet_("Clients").getRange(c._row, TABS.Clients.indexOf("challenge") + 1).setValue(l.length ? "'" + l.join(",") : "");
+  changed_("Clients");
+}
+// a check-in goes into the Weekly tab, so the graphs and body shape use it too
 function saveRound_(c, raw, lang) {
-  const key = c.key, g = groups_().filter(function (x) { return x.code === c.group; })[0];
+  const key = c.key, g = groups_().filter(function (x) { return x.code === c.group; })[0] || raceOf_(c);
   const d = { date: String((raw || {}).date || "") }, ok = function (v, lo, hi) { const n = parseFloat(v); return n >= lo && n <= hi ? n : ""; };
   if (d.date > today_()) throw new Error("bad date");
   d.weight = ok(raw.weight, 25, 300);
@@ -300,7 +321,9 @@ function join_(r) {
     const c = findClient_(r.key);
     if (!c || String(c.active) === "no") return { ok: false, error: "nokey" };
     key = c.key;
-    if (c.group !== g.code) { sheet_("Clients").getRange(c._row, TABS.Clients.indexOf("group") + 1).setValue(g.code); changed_("Clients"); }
+    if (WDTBoard.isCh(g)) {   // their own group stays the same
+      if (!WDTBoard.inCh(c, g.code)) { if (table_("Clients").filter(function (x) { return WDTBoard.inCh(x, g.code); }).length >= 150) return { ok: false, error: "full" }; race_(c, g.code, true); }
+    } else if (c.group !== g.code) { sheet_("Clients").getRange(c._row, TABS.Clients.indexOf("group") + 1).setValue(g.code); changed_("Clients"); }
   } else {
     const cache = CacheService.getScriptCache(), n = Number(cache.get("joins") || 0), rid = /^[a-z0-9]{20,40}$/.test(String(r.rid || "")) ? "join-" + r.rid : "";
     key = rid && cache.get(rid);
@@ -313,11 +336,11 @@ function join_(r) {
     if (name.length < 2) return { ok: false, error: "name" };
     if (phone.length < 9) return { ok: false, error: "phone" };
     if (all.some(function (c) { return c.phone && phone_(c.phone) === phone; })) return { ok: false, error: "dup" };   // never hand out a code by phone number
-    if (all.filter(function (c) { return c.group === g.code; }).length >= 150) return { ok: false, error: "full" };
+    if (all.filter(function (c) { return WDTBoard.isCh(g) ? WDTBoard.inCh(c, g.code) : c.group === g.code; }).length >= 150) return { ok: false, error: "full" };
     cache.put("joins", String(n + 1), 600);
     key = newKey_();
     const h = parseFloat(d.height);
-    appendObj_("Clients", Object.assign({ key: key, name: name, coach: "", sex: d.sex === "m" ? "m" : "f", height: h > 100 && h < 230 ? h : "", phone: phone, group: g.code, under: String(d.under || "").trim().slice(0, 40), active: "yes", created: new Date() }, startWeight_(d.start0)));
+    appendObj_("Clients", Object.assign({ key: key, name: name, coach: "", sex: d.sex === "m" ? "m" : "f", height: h > 100 && h < 230 ? h : "", phone: phone, group: WDTBoard.isCh(g) ? "" : g.code, challenge: WDTBoard.isCh(g) ? g.code : "", under: String(d.under || "").trim().slice(0, 40), active: "yes", created: new Date() }, startWeight_(d.start0)));
     if (rid) cache.put(rid, key, 3600);
   }
   if (r.week) saveRound_(findClient_(key), r.week, r.lang);
@@ -327,9 +350,10 @@ function join_(r) {
 // ---------- leaderboard tabs in this Sheet: one per group + "Semua Group" (everyone together). Drawn by the timer, don't type in them ----------
 const ALL_TAB = "Semua Group";
 function tabName_(name) { return TABS[name] || name === ALL_TAB ? name + " (group)" : name; }
-function fulls_(period, whole) {   // whole = count the month, not the intake: fair when groups have different days
+function fulls_(period, whole, race) {   // race = the challenges only. They are never in "all groups": the same people would count twice
+   // whole = count the month, not the intake: fair when groups have different days
   const clients = table_("Clients"), weekly = table_("Weekly");
-  return groups_().filter(function (g) { return String(g.active) !== "no"; }).map(function (g) { return WDTBoard.compute({ group: g, today: today_(), month: typeof period === "function" ? period(g) : period, whole: whole, clients: clients, weekly: weekly }); });
+  return groups_().filter(function (g) { return String(g.active) !== "no" && WDTBoard.isCh(g) === !!race; }).map(function (g) { return WDTBoard.compute({ group: g, today: today_(), month: typeof period === "function" ? period(g) : period, whole: whole, clients: clients, weekly: weekly }); });
 }
 // the Sheet for coaches: made once, redrawn together with the tabs here. Anyone with the link can look, nobody else can edit (Kimi, 24 Dec).
 function coachBookId_() {
@@ -351,7 +375,8 @@ function refreshBoards_() {
   if (props.getProperty("boardsDay") === day) return;   // nothing new since last time
   props.setProperty("boardsDay", day);
   const ss = SpreadsheetApp.getActive(), prev = WDTBoard.monthBefore(day.slice(0, 7)), now = fulls_();
-  if (!now.length) return;
+  const races = fulls_(undefined, false, true);
+  if (!now.length && !races.length) return;
   const old = fulls_(function (g) { return WDTBoard.season(g, day).before; }), wide = 15, blank = function (l) { while (l.length < wide) l.push(""); return l; };
   const HEAD = ["No", "Nama", "Turun berat %", "Berat mula (kg)", "Berat sekarang (kg)", "Beza (kg)", "Turun ukuran %", "Beza 5 ukuran (cm)", "Check-in", "Isi terakhir", "WhatsApp", "Group", "Coach", "Berat asal program (kg)", "Jumlah turun naik (kg)"];
   const label = function (s) { return (s.part ? "Season " + s.part + ", " : "") + "bulan " + s.month; };
@@ -377,10 +402,11 @@ function refreshBoards_() {
   const sum = [blank(["Purata setiap group, bulan " + day.slice(0, 7)]), blank(["", "Group", "Turun berat %", "Turun ukuran %", "Ahli"])].concat(A.groups.map(function (g, i) { return blank([i + 1, clean_(g.name), g.avgW == null ? "" : g.avgW / 100, g.avgS == null ? "" : String(g.avgS) + "%", g.total]); }), [blank([""])]);
   draw(ALL_TAB, [blank([note])].concat(sum, block("Semua group, bulan " + day.slice(0, 7), A.members, A.boards), block("Bulan lepas, " + prev, B.members, B.boards)), 0);
   now.forEach(function (f, i) { draw(tabName_(f.group.name), [blank([note])].concat(block(f.group.name + ", " + label(f.season), f.members, f.boards), block("Sebelum ni, " + label(old[i].season), old[i].members, old[i].boards)), i + 1); });
+  races.forEach(function (f, i) { draw(tabName_(f.group.name), [blank([note])].concat(block(f.group.name + ", Day 1 = " + f.group.start + ", Pre / Day 3 / Final", f.members, f.boards)), now.length + 1 + i); });
   try {
     const book = SpreadsheetApp.openById(coachBookId_()), tel = HEAD.indexOf("WhatsApp"), keep = {};
     drawn.forEach(function (d) { keep[d[0]] = 1; draw(d[0], phones === "yes" ? d[1] : d[1].map(function (r) { const x = r.slice(); x[tel] = ""; return x; }), d[2], book); });
-    keep[LOG_TAB] = 1; drawLog_(book, now, drawn.length);
+    keep[LOG_TAB] = 1; drawLog_(book, races.concat(now), drawn.length);
     book.getSheets().forEach(function (sh) { if (!keep[sh.getName()]) book.deleteSheet(sh); });   // the empty first tab, and groups that were renamed or closed
   } catch (e) { props.setProperty("boardsDay", ""); throw new Error("coach Sheet: " + (e && e.message || e)); }
 }
@@ -403,6 +429,7 @@ function drawLog_(book, now, index) {
 // >>> board.js (exactly the same code as checkin/board.js)
 /* TPFM group challenge: rounds + ranking. Used by the app AND pasted as-is inside apps-script.gs (keep both the same).
    A group has its own weigh-in days with 1 or more intakes a month (Kimi, 25 Dec), or checks in on Day 1, 5, 10, 15, 20, 25 and 30. Every month it starts again.
+   A challenge (group.kind = "challenge") is one short race on top of the groups: its days count from its own start date, "1,3,6" = the start, 2 days later, 5 days later. It never starts again by itself.
    Ranking = % lost from the member's first check-in of the intake (or month) to their latest one, so big and small bodies compete fairly. */
 var WDTBoard = (function () {
   var PARTS = ["waist", "hip", "chest", "arm", "thigh"];
@@ -430,14 +457,33 @@ var WDTBoard = (function () {
     else for (var e = Math.max(2, Math.min(15, num(g.every) || 5)), d = 1; d <= n; d = d < e ? e : d + e) l.push({ day: d, part: 0 });
     return l;
   }
+  function isCh(g) { return !!g && g.kind === "challenge"; }
+  // the challenges someone is in, next to their own group: "ABC2345,DEF6789"
+  function inCh(c, code) { return String(c.challenge || "").split(",").indexOf(String(code)) >= 0; }
+  // Day 1 (Pre), Day 3, Day 6 (Final). A check-in is open until the next one starts, the last one stays open one day longer.
+  function race(g, today) {
+    var gs = String(g.start || today).slice(0, 10), ds = (plan(g.days) || [[1, 3, 6]])[0], z = ds.length - 1;
+    var out = { month: gs.slice(0, 7), part: 0, key: gs, before: "", start: gs, end: add(gs, ds[z]), cur: -1, prev: false, prevM: false, next: 0,
+      rounds: ds.map(function (d, i) { return { from: add(gs, d - 1), to: add(gs, i < z ? ds[i + 1] - 2 : d), day: d, tag: i === 0 ? "Pre" : i === z ? "Final" : "" }; }) };
+    out.rounds.forEach(function (r, i) { if (today >= r.from) out.cur = i; });
+    out.over = today > out.end;
+    return out;
+  }
+  // the challenge to show someone: the one running today, else the newest one they are in. null = none
+  function raceOf(c, groups, today) {
+    var on = function (g) { var x = race(g, today); return x.cur >= 0 && !x.over ? 1 : 0; };
+    return !c.challenge ? null : groups.filter(function (g) { return isCh(g) && String(g.active) !== "no" && inCh(c, g.code); }).sort(function (a, b) { return on(b) - on(a) || (a.start < b.start ? 1 : -1); })[0] || null;
+  }
   // which check-in day a date belongs to: every 5 -> 1, 5, 10, 15, 20, 25, 30. g = the group
   function dayOf(date, g) {
-    var d = +String(date).slice(8, 10), l = marks(g, String(date)).filter(function (x, i) { return !i || x.day <= d; });
-    return l[l.length - 1].day;
+    if (isCh(g)) { var n = gap(g.start, date) + 1; return race(g, date).rounds.reduce(function (a, r) { return r.day <= n ? r.day : a; }, 1); }
+    var d = +String(date).slice(8, 10), l = marks(g, String(date)).filter(function (x) { return x.day <= d; });
+    return l.length ? l[l.length - 1].day : d;   // before the first day of the month (a challenge weigh-in on the 1st): that day itself
   }
   function monthBefore(m) { return iso(Date.UTC(+m.slice(0, 4), +m.slice(5, 7) - 1, 0)).slice(0, 7); }
   // the check-in rounds of one period: "2027-01" = that whole month, "2027-01-2" = its intake 2. Default: the one running at `today`.
   function season(group, today, period) {
+    if (isCh(group)) return race(group, today);
     var gs = String(group.start || today).slice(0, 10), now = gs > today ? gs : today, p = plan(group.days);
     var m = (period || now).slice(0, 7), first = m + "-", end = iso(Date.UTC(+m.slice(0, 4), +m.slice(5, 7), 0)), part = p && period ? +period.slice(8) : 0;
     var l = marks(group, m).map(function (x, i, a) { return { from: first + p2(x.day), to: a[i + 1] ? first + p2(a[i + 1].day - 1) : end, day: x.day, part: x.part }; });
@@ -466,7 +512,7 @@ var WDTBoard = (function () {
   // every member with their numbers. For coaches and the server only: this has real names and kg.
   function compute(o) {
     var g = o.group, se = season(g, o.today, o.month || (o.whole && plan(g.days) ? String(o.today).slice(0, 7) : undefined));   // whole = the month, not the intake (all groups together)
-    var members = o.clients.filter(function (c) { return String(c.group || "") === String(g.code) && String(c.active) !== "no" && !c.wipe; });   // wipe = asked us to delete their data: out of the ranking at once
+    var members = o.clients.filter(function (c) { return (isCh(g) ? inCh(c, g.code) : String(c.group || "") === String(g.code)) && String(c.active) !== "no" && !c.wipe; });   // wipe = asked us to delete their data: out of the ranking at once
     var rows = {}, ever = {};
     o.weekly.forEach(function (w) { (ever[w.key] = ever[w.key] || []).push(w); if (w.date >= se.start && w.date <= se.end) (rows[w.key] = rows[w.key] || []).push(w); });
     var inRound = function (d) { for (var i = se.rounds.length - 1; i >= 0; i--) if (d >= se.rounds[i].from) return i; return -1; };
@@ -526,6 +572,12 @@ var WDTBoard = (function () {
     return { groups: groups, members: ms, boards: { w: rank(ms, "w"), s: rank(ms, "s") } };
   }
 
+  // what a phone may know about a group
+  function info(g) {
+    var o = { code: g.code, name: g.name, show: g.show === "pct" ? "pct" : "kg", every: num(g.every) || 5, days: cleanDays(g.days) };
+    if (isCh(g)) { o.kind = "challenge"; o.start = String(g.start).slice(0, 10); }
+    return o;
+  }
   // what a member may see (Kimi, 23 Dec): short real name, weight and %. Never anyone's key, phone, height or single tape measurements.
   // group.show = "pct" hides everyone's weight and cm, only % is left.
   function view(full, meKey) {
@@ -542,7 +594,7 @@ var WDTBoard = (function () {
       });
       return { rows: rows, mine: mine, ranked: l.length };
     };
-    return { group: { code: g.code, name: g.name, show: g.show === "pct" ? "pct" : "kg", every: num(g.every) || 5, days: cleanDays(g.days) }, season: full.season, total: full.members.length, filled: full.filled,
+    return { group: info(g), season: full.season, total: full.members.length, filled: full.filled,
       me: me ? { done: me.done, why: me.why, w: me.w, s: me.s } : null, boards: { w: board("w"), s: board("s") } };
   }
   // the same combined ranking as members see it (Kimi, 23 Dec: customers may see it too)
@@ -561,7 +613,7 @@ var WDTBoard = (function () {
     var me = by[meKey];
     return { groups: a.groups.map(function (g) { return { name: g.name, avgW: g.avgW, avgS: g.avgS }; }), me: me ? { why: me.why, w: me.w, s: me.s } : null, boards: { w: board("w"), s: board("s") } };
   }
-  return { PARTS: PARTS, plan: plan, cleanDays: cleanDays, monthBefore: monthBefore, dayOf: dayOf, total: total, season: season, compute: compute, view: view, all: all, allView: allView };
+  return { PARTS: PARTS, isCh: isCh, inCh: inCh, raceOf: raceOf, info: info, plan: plan, cleanDays: cleanDays, monthBefore: monthBefore, dayOf: dayOf, total: total, season: season, compute: compute, view: view, all: all, allView: allView };
 })();
 // <<< board.js
 
@@ -609,13 +661,13 @@ function findClient_(key) {
 }
 function publicClient_(c) {
   const o = {};
-  ["key", "name", "coach", "start", "sex", "age", "height", "goal", "goalWeight", "kcal", "protein", "water", "steps", "group", "wipe", "startWeight", "startMonth"].forEach(function (k) { o[k] = c[k]; });
+  ["key", "name", "coach", "start", "sex", "age", "height", "goal", "goalWeight", "kcal", "protein", "water", "steps", "group", "wipe", "startWeight", "startMonth", "challenge"].forEach(function (k) { o[k] = c[k]; });
   return o;
 }
 function appendObj_(name, obj) {
   sheet_(name).appendRow(TABS[name].map(function (h) {
     if ((h === "date" || h === "start" || h === "end") && obj[h]) return "'" + String(obj[h]).slice(0, 10);   // keep dates as text
-    if (h === "days") return obj[h] ? "'" + obj[h] : "";
+    if (h === "days" || h === "challenge") return obj[h] ? "'" + obj[h] : "";
     if (h === "phone") return obj[h] ? "'" + phone_(obj[h]) : "";
     return clean_(obj[h]);
   }));
