@@ -13,7 +13,7 @@
       dup: "Nombor ini sudah ada dalam app. Buka link lama anda, atau minta coach menghantarnya semula.", nogroup: "Link group ini tidak berfungsi. Sila minta link baharu daripada coach.", nokey: "Kod tidak dijumpai. Sila semak semula atau tanya coach anda.", busy: "Ramai sedang mengisi sekarang. Sila cuba lagi dalam 10 minit.", full: "Group ini sudah penuh. Sila tanya coach anda.", net: "Tiada internet. Sila cuba sebentar lagi.",
       inH: "Pendaftaran anda berjaya.", inN: "Seterusnya, timbang pada Day {d}. Ranking memerlukan dua check-in.", inP: "Kod anda: {k}. Simpan screenshot ini untuk kegunaan jika anda menukar telefon.",
       next: "Seterusnya: Day {d}, {n}", inD: "{n} hari lagi", in1: "esok", final: "Yang terakhir bulan ini", starts: "Bermula {d}",
-      fillH: "Isi Day {d}", fillP: "Isi sebelum Day {d}. Seminit sahaja.", fillE: "Isi sebelum bulan ini tamat. Seminit sahaja.", fillL: "Hari ini hari terakhir. Seminit sahaja.", doneH: "Day {d} sudah diisi", waitQ: "Nombor anda disimpan dalam telefon. Ia akan dihantar sendiri apabila ada internet.", edit: "Betulkan nombor", save: "Simpan", sure: "Betul, simpan", diff: "{p} jauh berbeza dari check-in lalu ({a} kepada {b}). Jika betul, tekan sekali lagi.", wt: "Berat",
+      fillH: "Isi Day {d}", fillP: "Isi sebelum Day {d}. Seminit sahaja.", fillE: "Isi sebelum bulan ini tamat. Seminit sahaja.", fillL: "Hari ini hari terakhir. Seminit sahaja.", doneH: "Day {d} sudah diisi", waitQ: "Nombor anda disimpan dalam telefon. Ia akan dihantar sendiri.", edit: "Betulkan nombor", save: "Simpan", sure: "Betul, simpan", diff: "{p} jauh berbeza dari check-in lalu ({a} kepada {b}). Jika betul, tekan sekali lagi.", wt: "Berat",
       rank: "Ranking", bw: "Berat", bs: "Ukuran", now: "Bulan ini", prev: "Bulan lalu", mineG: "Group ini", allG: "Semua group", by: "Kedudukan mengikut % turun", chg: "Tukar", avgG: "Purata setiap group", you: "anda", nth: "Anda nombor {a} daripada {b}", grats: "Tahniah, {n}", down: "Turun {v} {m}.", cm5: "jumlah 5 ukuran",
       soon: "Ranking dipaparkan selepas check-in kedua, mulai Day {d}.", empty: "Belum ada nombor untuk ranking ini.", emptyS: "Belum ada lagi. Isi semua 5 ukuran dalam dua check-in.",
       one: "Satu lagi check-in untuk menyertai ranking: Day {d}.", oneEnd: "Bulan ini hanya ada satu nombor anda. Anda boleh menyertai ranking bulan depan.", oneEnd_i: "Season ini hanya ada satu nombor anda. Anda boleh menyertai ranking Season seterusnya.",
@@ -34,7 +34,7 @@
       dup: "This number is already in the app. Open your old link, or ask your coach to send it again.", nogroup: "This group link doesn't work. Ask your coach for a new one.", nokey: "Code not found. Check it, or ask your coach.", busy: "A lot of people are joining right now. Try again in 10 minutes.", full: "This group is full. Ask your coach.", net: "No internet. Try again in a minute.",
       inH: "You're in.", inN: "Next, weigh in on Day {d}. The ranking needs two check-ins.", inP: "Your code: {k}. Take a screenshot, it helps if you change phones.",
       next: "Next: Day {d}, {n}", inD: "in {n} days", in1: "tomorrow", final: "The last one this month", starts: "Starts {d}",
-      fillH: "Fill in Day {d}", fillP: "Fill it in before Day {d}. It takes a minute.", fillE: "Fill it in before the month ends. It takes a minute.", fillL: "Today is the last day. It takes a minute.", doneH: "Day {d} is done", waitQ: "Your number is saved on your phone. It sends by itself when you're back online.", edit: "Wrong number? Fix it", save: "Save", sure: "It's right, save", diff: "{p} is very different from last time ({a} to {b}). If it's right, tap again.", wt: "Weight",
+      fillH: "Fill in Day {d}", fillP: "Fill it in before Day {d}. It takes a minute.", fillE: "Fill it in before the month ends. It takes a minute.", fillL: "Today is the last day. It takes a minute.", doneH: "Day {d} is done", waitQ: "Your number is saved on your phone. It will send by itself.", edit: "Wrong number? Fix it", save: "Save", sure: "It's right, save", diff: "{p} is very different from last time ({a} to {b}). If it's right, tap again.", wt: "Weight",
       rank: "Ranking", bw: "Weight", bs: "Size", now: "This month", prev: "Last month", mineG: "This group", allG: "All groups", by: "Places go by % lost", chg: "Change", avgG: "Average per group", you: "you", nth: "You're number {a} of {b}", grats: "Well done, {n}", down: "Down {v} {m}.", cm5: "5 measurements added up",
       soon: "The ranking starts after the second check-in, from Day {d}.", empty: "No numbers for this ranking yet.", emptyS: "Nothing yet. It needs all 5 measurements in two check-ins.",
       one: "One more check-in to join the ranking: Day {d}.", oneEnd: "You have only one number this month. You can join next month's ranking.", oneEnd_i: "You have only one number this season. You can join the next season's ranking.",
@@ -138,7 +138,8 @@
       if (phone.length < 9 || phone.length > 14) return bad(t("ePhone"), "jPhone");
       if (!sexV) return bad(t("eSex"));
       if (h == null || h < 120 || h > 220) return bad(t("eHeight"), "jHeight");
-      const body = { action: "join", g: g.code, lang: ctx.lang(), data: { name: name, phone: phone, sex: sexV, height: h, under: under } };
+      if (tryId.phone !== phone) tryId = { phone: phone, id: W.newId() };   // asked twice (slow internet), joined once
+      const body = { action: "join", g: g.code, rid: tryId.id, lang: ctx.lang(), data: { name: name, phone: phone, sex: sexV, height: h, under: under } };
       if (open) { const n = readNums("j_"); if (n.err) return bad(n.err, n.id); body.week = Object.assign({ date: W.iso() }, n.d); }
       const own = readOwn("j0"); if (own && own.err) { $("j0box").open = true; return bad(own.err, own.id); }
       if (own) body.data.start0 = own;
@@ -154,6 +155,7 @@
   // ---------- ranking tab ----------
   let kind = "w", month = "", old = null, scope = "g", allB = {}, fresh = false, editing = false, fillOpen = false, sure = "", justDay = 0, follow = false;   // just saved: that Day's bar fills (justDay), and the screen goes to their own row if it moves (follow)
   const monthBefore = B.monthBefore;
+  let tryId = {};
   function refresh() {
     return W.api({ action: "board", key: ctx.key() }).then(function (r) { if (r && r.ok) { ctx.data().board = r.board; ctx.save(); soft(); allB = {}; if (scope === "a") loadAll(); } }).catch(function () {});
   }

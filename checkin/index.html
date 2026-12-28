@@ -507,13 +507,19 @@
     saveCache(); W.enqueue(body); updateSync();
     out.textContent = "…"; dirty = false;
     return W.flush().then(function (left) {
+      if (left) tryLater();
       if (left) out.textContent = t("savedQ"); else out.innerHTML = window.WDTUI.tick(true) + " " + W.esc(t("savedOk"));
       if (!left && body.photo) { row.photo = row.photo === "pending" ? "sent" : row.photo; saveCache(); }
       updateSync(); renderGuarantee(); renderWkAvg(); if (body.action === "daily") $("dSub").textContent = W.fmt(day, lang) + " · " + t("logged");
     });
   }
   function sendWaiting() {
-    if (W.queue().length) W.flush().then(function (left) { updateSync(); if (!left && data && data.board) return G.refresh(); });
+    clearTimeout(later);
+    if (W.queue().length) W.flush().then(function (left) { updateSync(); if (left) tryLater(); else if (data && data.board) return G.refresh(); });
+  }
+  let later = 0;
+  function tryLater() {   // online but Google is full: ask again in half a minute, as long as the app is open
+    clearTimeout(later); if (navigator.onLine) later = setTimeout(sendWaiting, 20000 + Math.random() * 20000);
   }
   window.addEventListener("online", sendWaiting);
 
