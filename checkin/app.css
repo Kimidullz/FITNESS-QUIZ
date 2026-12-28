@@ -114,6 +114,10 @@ table.t{width:100%;border-collapse:collapse;font-size:13px}table.t th,table.t td
 .rounds .cur:not(.on) i,.rounds .miss i{box-shadow:inset 0 0 0 1.5px var(--yel)}
 .rounds s{display:flex;align-items:center;justify-content:center;gap:4px;margin-top:7px;height:18px;font:600 14.5px/1 Inter,sans-serif;font-variant-numeric:tabular-nums;text-decoration:none;color:var(--mut)}.rounds .on s{color:var(--tx)}.rounds .cur s{color:#fff;font-weight:800}.rounds .miss s{color:var(--yel);text-decoration:underline;text-underline-offset:3px}
 .rounds s svg{width:14px;height:14px;padding:2px;border-radius:50%;background:rgba(225,29,42,.24);color:var(--yel);stroke-width:3.5}.go .rounds s svg{animation:pop .4s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(var(--i)*110ms + 420ms)}@keyframes pop{from{transform:scale(0)}}
+/* saved: a green tick that draws itself, and the bar of that Day fills */
+.tk{flex:none;width:28px;height:28px;vertical-align:-8px;stroke:var(--ok);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.tk circle{fill:rgba(34,197,94,.14);stroke-width:2;stroke-dasharray:63;transform:rotate(-90deg);transform-origin:50% 50%}.tk path{stroke-dasharray:14}
+.tk.draw circle{animation:tkc .5s cubic-bezier(.5,0,.3,1) both}.tk.draw path{animation:tkp .3s .42s cubic-bezier(.2,.8,.3,1) both}@keyframes tkc{from{stroke-dashoffset:63}}@keyframes tkp{from{stroke-dashoffset:14;opacity:0}}
+.rounds .just i::before{animation:fill .7s .5s cubic-bezier(.2,.8,.2,1) both}.rounds .just s svg{animation:pop .4s 1.05s cubic-bezier(.3,1.6,.5,1) both}.doneline{align-items:center}.dn{display:inline-flex;align-items:center;gap:8px}
 .doneline{margin-top:8px;font-size:15px;font-variant-numeric:tabular-nums}.fix{border:0;background:none;color:var(--tx);font:600 14px/1 Inter,sans-serif;text-decoration:underline;text-underline-offset:3px;padding:10px 0;margin:-8px 0;cursor:pointer}
 details.fill{padding:0;border-color:rgba(225,29,42,.55);overflow:hidden}details.fill>summary{margin:0;padding:11px 14px;background:var(--red);color:#fff}details.fill>summary b{display:block;font-size:16px;font-weight:800}details.fill>summary small{display:block;font-size:13px;color:#fff}details.fill>summary::after{background:#fff}details.fill>form{padding:2px 14px 14px}
 details.past{margin:12px -14px -14px;padding:0 14px;border-top:1px solid var(--line)}details.past>summary{padding:13px 0;font-weight:600}details.past[open]{padding-bottom:14px}
@@ -147,7 +151,7 @@ summary::after{content:"";flex:none;margin-left:auto;width:20px;height:20px;back
 .grats .g1{background:linear-gradient(135deg,#F5B700,#D99B00);color:#141008}.grats .g2{background:linear-gradient(135deg,#E9ECF1,#A9B0BB);color:#141008}.grats .g3{background:linear-gradient(135deg,#E5A46C,#B06C31);color:#141008}.grats .t10{background:var(--red);color:#fff}
 .rk.g1.long .nm>b{font-size:17px}
 .vbox:empty+.btn{margin-top:14px}
-@media(prefers-reduced-motion:reduce){summary::after,.tabs button svg{transition:none}.rk,.rk.g1::after,.rk.g1::before{animation:none}.rk.g1::after{display:none}}
+@media(prefers-reduced-motion:reduce){summary::after,.tabs button svg{transition:none}.rk,.rk.g1::after,.rk.g1::before,.tk *,.rounds .just i::before,.rounds .just s svg{animation:none!important}.rk.g1::after{display:none}}
 .tagme{font:700 12px Inter,sans-serif;background:var(--red);color:#fff;border-radius:99px;padding:1px 7px;vertical-align:1px}
 .gapdots{text-align:center;color:var(--mut);letter-spacing:4px;padding:2px 0 6px}
 .card.lite{display:none}
