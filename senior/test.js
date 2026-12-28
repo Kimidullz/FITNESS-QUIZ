@@ -1,5 +1,5 @@
 // Senior Eat Clean Challenge: the rules, the Google script with a pretend Sheet, then every screen in BM and English on two phone sizes.
-// Run: cd checkin/tests && npm ci && cd ../../senior && node test.js      Nothing here reaches the real Sheet. Pictures land in checkin/tests/shots/.
+// Run: cd checkin/tests && npm ci && cd ../../senior && node test.js      Nothing here reaches the real Sheet. One phone size only: node test.js 390. Pictures land in checkin/tests/shots/.
 const fs = require("fs"), path = require("path"), vm = require("vm"), assert = require("assert"), http = require("http"), M = path.join(__dirname, "../checkin/tests/node_modules");
 const { chromium } = require(path.join(M, "playwright")), AXE = fs.readFileSync(path.join(M, "axe-core/axe.min.js"), "utf8"), SHOTS = path.join(__dirname, "../checkin/tests/shots");
 const read = function (f) { return fs.readFileSync(path.join(__dirname, f), "utf8"); }, S = require("./core.js");
@@ -11,7 +11,7 @@ function google() {
   const tabs = {}, cache = {}, g = { tabs: tabs, reads: 0 }; let n = 0;
   const sheet = function () {
     const rows = [], cell = function (v) { return typeof v === "string" ? v.replace(/^'/, "") : v; };
-    return { rows: rows, getLastRow: function () { return rows.length; }, setFrozenRows() {}, hideColumns() {}, setColumnWidth() {},
+    return { rows: rows, getLastRow: function () { return rows.length; }, setFrozenRows() {}, hideColumns() {}, showColumns() {}, setColumnWidth() {},
       getRange: function (r, c, h, w) { return {
         getValues: function () { g.reads++; return Array.from({ length: h }, function (_, i) { return Array.from({ length: w }, function (_, j) { const x = (rows[r - 1 + i] || [])[c - 1 + j]; return x === undefined ? "" : x; }); }); },
         setValues: function (v) { v.forEach(function (l, i) { const row = rows[r - 1 + i] = rows[r - 1 + i] || []; l.forEach(function (x, j) { assert(!/^=/.test(String(x)), "a formula went into the Sheet"); row[c - 1 + j] = cell(x); }); }); return this; }, setValue: function (v) { return this.setValues([[v]]); }, setFontWeight: function () { return this; } }; } };
@@ -29,30 +29,36 @@ function google() {
 (function () {
   const g = google(); g.setup(); const s = g.tabs.Tetapan.rows, G = s[2][1], C = s[3][1]; g.setup(); assert.equal(g.tabs.Tetapan.rows[2][1], G, "running setup again changed the link");
   assert(/^[A-Z2-9]{7}$/.test(G) && /^[A-Z2-9]{14}$/.test(C)); assert(s[5][1].endsWith("?g=" + G + "&c=" + C));
-  const q = function (o) { return g.post(Object.assign({ g: G }, o)); }, join = function (n, p, w, x) { return q(Object.assign({ action: "join", data: { name: n, phone: p, coach: "Lina Contoh", pre: w } }, x)); };
+  const q = function (o) { return g.post(Object.assign({ g: G }, o)); }, join = function (n, p, w, x) { return q(Object.assign({ action: "join", data: { name: n, phone: p, coach: "Lina Contoh", batch: 1, pre: w } }, x)); };
   assert.equal(g.post({ action: "view", g: "WRONG" }).error, "nolink");
   assert.equal(join("Aminah Contoh", "012-888 7776", 80).error, "closed", "a Pre weight before Day 1");
-  const a = join("Aminah Contoh", "012-888 7776"); assert(a.ok && a.me.id && a.day === -1);
-  assert.equal(join("aminah  contoh", "+60128887776").me.id, a.me.id, "asking twice made a second person"); assert.equal(g.tabs.Ahli.rows.length, 2); assert.equal(g.tabs.Ahli.rows[1][2], "60128887776");
+  const a = join("Aminah Contoh", "012-888 7776"); assert(a.ok && a.me.id && a.batches[0].day === -1 && a.me.batch === 1);
+  assert.equal(join("aminah  contoh", "+60128887776").me.id, a.me.id, "asking twice made a second person"); assert.equal(g.tabs.Ahli.rows.length, 2); assert.equal(g.tabs.Ahli.rows[1][3], "60128887776");
   const b = join("=Osman Contoh", "0128887776"); assert.notEqual(b.me.id, a.me.id); assert.equal(q({ action: "find", phone: "0128887776" }).people.length, 2, "two people on one phone");
-  assert.equal(join("X", "0128887776").error, "name"); assert.equal(join("Ali", "12").error, "phone");
+  assert.deepEqual(a.batches.map(function (x) { return x.start; }), ["2027-01-02", "2027-01-04", "2027-01-06"]);
+  assert.equal(q({ action: "join", data: { name: "Tiada Batch", phone: "0128887775", coach: "Lina" } }).error, "batch"); assert.equal(q({ action: "join", data: { name: "Tiada Batch", phone: "0128887775", coach: "Lina", batch: 4 } }).error, "batch"); assert.equal(join("X", "0128887776").error, "name"); assert.equal(join("Ali", "12").error, "phone");
   TODAY = "2027-01-02"; const save = function (id, st, w) { return q({ action: "save", k: id, stage: st, weight: w }); };
   assert.equal(save(a.me.id, "d3", 79).error, "closed"); assert.equal(save(a.me.id, "pre", 8).error, "weight"); assert(save(a.me.id, "pre", "80,4").ok); assert(save(a.me.id, "pre", 80).ok, "no correction on the same day");
   assert.equal(save("nobody", "pre", 80).error, "nome"); assert.equal(q({ action: "view" }).board.length, 0);
   TODAY = "2027-01-04"; g.fresh(); assert.equal(save(a.me.id, "pre", 90).error, "closed", "Pre can be made bigger later"); assert.equal(save(b.me.id, "d3", 89).error, "closed", "Day 3 without Pre"); assert(save(b.me.id, "pre", 100).ok);
   save(a.me.id, "d3", 78.4); const r = save(b.me.id, "d3", 98); assert.deepEqual(r.board.map(function (x) { return [x.pos, x.kg, x.pct, !!x.me]; }), [[1, -1.6, 2, false], [1, -2, 2, true]].sort(function (x, y) { return x[1] - y[1]; }), "same % is not the same place");
-  assert.equal(g.tabs.Ahli.rows[1][6], -1.6); assert.equal(g.tabs.Ahli.rows[1][7], 2);
+  assert.equal(g.tabs.Ahli.rows[1][7], -1.6); assert.equal(g.tabs.Ahli.rows[1][8], 2);
   const open = JSON.stringify(q({ action: "view" })); assert(!/60128887776/.test(open) && !open.includes(a.me.id) && !open.includes(C), "a member's phone sees numbers or codes of others");
   ["edit"].forEach(function (x) { assert.equal(q({ action: x, id: a.me.id, data: { pre: 99 } }).error, "coachonly"); assert.equal(q({ action: x, c: "WRONG", id: a.me.id, data: { off: true } }).error, "coachonly"); });
   const v = q({ action: "view", c: C }); assert(v.boss && v.people.length === 2 && v.people[0].phone);
   assert(q({ action: "edit", c: C, id: b.me.id, data: { off: true } }).ok); assert.equal(q({ action: "view" }).total, 1); assert.equal(q({ action: "view", k: b.me.id }).me, undefined); assert.equal(join("=Osman Contoh", "0128887776").error, "off");
   assert(q({ action: "edit", c: C, id: b.me.id, data: { off: false, d3: "" } }).ok); assert.equal(q({ action: "view" }).board.length, 1);
-  assert.equal(q({ action: "join", c: C, data: { name: "Tanpa Telefon", coach: "Lina", phone: "", pre: 70, d3: 69 } }).total, 3); assert.equal(g.tabs.Ahli.rows.length, 4);
+  assert.equal(q({ action: "join", c: C, data: { name: "Tanpa Telefon", coach: "Lina", phone: "", batch: 1, pre: 70, d3: 69 } }).total, 3); assert.equal(g.tabs.Ahli.rows.length, 4);
   assert.equal(join("Tanpa Nombor", "").error, "phone");
-  TODAY = "2027-01-06"; assert(save(a.me.id, "fin", 77.6).ok); assert.equal(q({ action: "view" }).board[0].at, "fin"); TODAY = "2027-01-08"; assert.equal(save(a.me.id, "fin", 70).error, "closed"); assert.equal(join("Lambat", "0127776665", 80).error, "over");
+  TODAY = "2027-01-06"; assert.equal(save(a.me.id, "fin", 77.6).error, "closed", "Final opens before Day 6"); TODAY = "2027-01-07"; assert(save(a.me.id, "fin", 77.6).ok); assert.equal(q({ action: "view" }).board[0].at, "fin"); TODAY = "2027-01-09"; assert.equal(save(a.me.id, "fin", 70).error, "closed"); assert.equal(join("Lambat", "0127776665", 80).error, "over");
+  // the batch of 4 January: its own days and its own places
+  TODAY = "2027-01-03"; const j2 = function (n, p, w) { return q({ action: "join", data: { name: n, phone: p, coach: "Lina", batch: 2, pre: w } }); }; assert.equal(j2("Batch Dua", "0121110001", 90).error, "closed"); const c2 = j2("Batch Dua", "0121110001"); assert.equal(c2.me.batch, 2); assert.equal(save(c2.me.id, "pre", 90).error, "closed");
+  TODAY = "2027-01-04"; assert(save(c2.me.id, "pre", 90).ok); TODAY = "2027-01-06"; const m2 = save(c2.me.id, "d3", 89.5); assert.equal(m2.me.d3, 89.5); assert.equal(m2.batches[1].done.d3, 1); assert.equal(m2.batches[1].total, 1);
+  assert.equal(S.only(m2.board, 2)[0].pos, 1); assert.equal(S.only(m2.board, 0).length, m2.board.length); assert(m2.board.filter(function (x) { return x.batch === 2; })[0].pos > 1);
+  TODAY = "2027-01-09"; assert(save(c2.me.id, "fin", 88).ok); assert.equal(q({ action: "edit", c: C, id: c2.me.id, data: { batch: 9 } }).error, "batch"); assert(q({ action: "edit", c: C, id: c2.me.id, data: { batch: 3 } }).ok); assert.equal(g.tabs.Ahli.rows.filter(function (x) { return x[12] === c2.me.id; })[0][2], 3);
   g.fresh(); g.reads = 0; for (let i = 0; i < 50; i++) q({ action: "view" }); assert(g.reads <= 2, "50 phones read the Sheet " + g.reads + " times");
   g.locked = true; assert.equal(save(a.me.id, "fin", 70).error, "busy"); assert(q({ action: "view" }).ok); g.locked = false;
-  TODAY = "2027-01-02"; g.fresh(); for (let i = 0; i < 50; i++) assert(join("Orang " + i, "01290000" + (10 + i), 70 + i).me.pre === 70 + i); assert.equal(g.tabs.Ahli.rows.length, 54);
+  TODAY = "2027-01-02"; g.fresh(); for (let i = 0; i < 50; i++) assert(join("Orang " + i, "01290000" + (10 + i), 70 + i).me.pre === 70 + i); assert.equal(g.tabs.Ahli.rows.length, 55);
   console.log("senior script ok");
 })();
 
@@ -63,7 +69,7 @@ const server = http.createServer(function (q, r) { let f = path.join(__dirname, 
   fs.mkdirSync(SHOTS, { recursive: true }); await new Promise(function (ok) { server.listen(0, "127.0.0.1", ok); }); const base = "http://127.0.0.1:" + server.address().port + "/";
   const br = await chromium.launch(); let count = 0, where = "";
   const no = function (ok, m) { if (!ok) bad.push(where + ": " + m); };
-  for (const w of [390, 320]) for (const l of ["ms", "en"]) {
+  for (const w of [390, 320].filter(function (x) { return !process.argv[2] || +process.argv[2] === x; })) for (const l of ["ms", "en"]) {
     const ctx = await br.newContext({ viewport: { width: w, height: w === 390 ? 844 : 568 }, deviceScaleFactor: 2 }), p = await ctx.newPage(); p.on("pageerror", function (e) { bad.push(where + ": " + e.message); });
     await ctx.route(/fonts\.g/, function (r) { return r.abort(); });
     const go = async function (q) { await p.clock.setFixedTime(new Date(Date.UTC(2027, 0, 1 + +q.match(/day=(-?\d+)/)[1])));   // the real dates: Pre is 2 January
@@ -74,16 +80,19 @@ const server = http.createServer(function (q, r) { let f = path.join(__dirname, 
       no(r.wide <= 0, "wider than the phone by " + r.wide + "px"); no(!r.small.length, "too small for a finger: " + r.small.join(", ")); no(!r.cut, r.cut + " boxes with words cut off"); no(!/undefined|NaN|\[object|\{[a-z]\}|e_x/.test(r.text), "broken text");
       await p.evaluate(AXE); const v = await p.evaluate(function () { return axe.run().then(function (x) { return x.violations.filter(function (y) { return /serious|critical/.test(y.impact); }).map(function (y) { return y.id + " " + y.nodes[0].target; }); }); }); no(!v.length, v.join("; "));
     };
-    await go("as=new&day=-1"); await shot("before"); no(/2.Jan.*4.Jan.*6.Jan/.test(await p.textContent("#days")), "wrong weigh-in dates: " + await p.textContent("#days")); no(!(await p.$("#kg")), "asks for a weight before Day 1");
-    await go("as=new&day=1"); await p.click(".btn"); no((await p.textContent("#err")).length > 5, "no message for an empty phone number"); await p.fill("#ph", "012-888 7776"); await p.click(".btn"); await p.waitForSelector("#nm"); await shot("join");
+    await go("as=new&day=-1"); await shot("before"); no(/Day 1.*Pre.*Day 3.*Day 6.*Final/.test(await p.textContent("#days")), "wrong weigh-in days: " + await p.textContent("#days")); no(/2.Jan.*4.Jan.*6.Jan/.test(await p.textContent("#mine")), "the batches are not named"); no(!(await p.$("#kg")), "asks for a weight before Day 1");
+    await go("as=new&day=1"); await p.click(".btn"); no((await p.textContent("#err")).length > 5, "no message for an empty phone number"); await p.fill("#ph", "012-888 7776"); await p.click(".btn"); await p.waitForSelector('[data-do="batch"]'); await shot("batch"); no(/2.Jan.*4.Jan.*7.Jan.*4.Jan.*6.Jan.*9.Jan.*6.Jan.*8.Jan.*11.Jan/s.test(await p.textContent("#mine")), "wrong batch dates: " + await p.textContent("#mine"));
+    await p.click('[data-b="3"]'); no(!(await p.$("#kg")), "asks batch 3 for a weight before its Day 1"); no(/6.Jan.*8.Jan.*11.Jan/.test(await p.textContent("#days")), "wrong days for batch 3"); await shot("join-later"); await p.click('[data-do="new"]'); await p.click('[data-b="1"]'); await p.waitForSelector("#kg"); await shot("join");
     await p.fill("#nm", "Aminah Contoh"); await p.fill("#co", "Lina Contoh"); await p.fill("#kg", "72,5"); await p.click("form .btn"); await p.waitForSelector(".savedline"); await shot("joined"); no(/72\.5/.test(await p.textContent("#mine")), "the weight is not shown after joining");
     await go("as=new&day=3"); await p.fill("#ph", "60120001003"); await p.click(".btn"); await p.waitForSelector('[data-do="iam"]'); await shot("who"); await p.click('[data-do="iam"]'); await p.waitForSelector("#kg"); await shot("day3");
     await p.fill("#kg", "37"); await p.click("form .btn"); no(/37\.0/.test(await p.textContent("#err")), "a typing slip is saved without asking"); await p.fill("#kg", "72.8"); await p.click("form .btn"); await p.waitForSelector(".res"); await shot("day3-saved"); no(/1\.2/.test(await p.textContent(".res")), "wrong kg");
     await p.click('[data-do="fix"]'); await p.fill("#kg", "72.6"); await p.click("form .btn"); await p.waitForSelector(".res"); no(/1\.4/.test(await p.textContent(".res")), "a correction does not count");
-    await go("day=5"); await shot("final-todo"); await go("day=5&filled=1"); await shot("final");
+    await go("day=5"); await shot("day5"); no(/7.Jan/.test(await p.textContent("#mine")), "Final is not on Day 6");
+    await go("day=6"); await shot("final-todo"); await go("day=6&filled=1"); await shot("final"); const mineRows = await p.$$eval(".rk", function (e) { return e.length; });
     if (w === 390) { const y = await p.evaluate(function () { const e = document.querySelectorAll(".rk")[2].getBoundingClientRect(); return e.bottom; }); no(y <= 844, "the Top 3 needs scrolling (" + Math.round(y) + ")"); }
-    await p.click('[data-do="notme"]'); no(await p.$("#ph"), "no way back to the phone number"); await go("day=8"); await shot("over");
-    await go("as=coach&day=3"); await shot("coach"); no((await p.$$('a[href^="https://wa.me/"]')).length === 6, "WhatsApp buttons are not the people who are missing");
+    await p.click('.seg [data-b="0"]'); await shot("final-all"); no((await p.$$eval(".rk", function (e) { return e.length; })) > mineRows, "All does not show the other batches");
+    await p.click('[data-do="notme"]'); no(await p.$("#ph"), "no way back to the phone number"); await go("day=8"); await shot("over"); await go("as=new&day=12"); await shot("over-new");
+    await go("as=coach&day=3"); await shot("coach"); await p.click('.seg [data-b="2"]'); await shot("coach-batch2"); await p.click('.seg [data-b="0"]'); no((await p.$$('a[href^="https://wa.me/"]')).length === 6, "WhatsApp buttons are not the people who are missing");
     await p.click('[data-do="edit"]'); await shot("coach-edit"); await p.fill("#f_d3", "7"); await p.click('form[data-form="edit"] .btn'); no((await p.textContent("#ferr")).length > 5, "a wrong weight goes through"); await p.click('[data-do="out"]'); await p.click('[data-do="out"]'); await p.waitForSelector('[data-do="in"]', { state: "attached" }); await p.click("summary"); await p.click('[data-do="in"]'); await p.waitForSelector('[data-do="in"]', { state: "detached" });
     await p.click('[data-do="add"]'); await p.fill("#f_name", "Orang Baru"); await p.fill("#f_coach", "Lina"); await p.fill("#f_pre", "70"); await p.click('form[data-form="add"] .btn'); await p.waitForFunction(function () { return /Orang Baru/.test(document.body.innerText); });
     await p.click("#lang"); no(await p.evaluate(function () { return document.documentElement.lang; }) !== l, "the language button does nothing"); await ctx.close();

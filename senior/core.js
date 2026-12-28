@@ -1,7 +1,8 @@
 /* Senior Eat Clean Challenge: the rules and the ranking. The page uses it AND it is pasted as-is inside apps-script.gs (keep both the same, senior/test.js checks).
-   3 weigh-ins, every second morning: Pre, Day 3, Final (2, 4 and 6 January 2027; Kimi, 28 Dec). Each one stays open the day after too. Places go by % lost from Pre to the newest weight. */
+   Batches start on 2, 4 and 6 January 2027 (Kimi, 29 Dec). Every batch has its own 3 weigh-ins: Pre on Day 1, then Day 3, then Final on Day 6. Each one stays open the day after too.
+   Places go by % lost from Pre to the newest weight. A person's batch is 1, 2 or 3: its place in the list of start dates. */
 var Senior = (function () {
-  var STAGES = [{ k: "pre", day: 1, last: 2 }, { k: "d3", day: 3, last: 4 }, { k: "fin", day: 5, last: 6 }], END = 6, MAX = 200;
+  var STAGES = [{ k: "pre", day: 1, last: 2 }, { k: "d3", day: 3, last: 4 }, { k: "fin", day: 6, last: 7 }], END = 7, MAX = 200;
   function utc(s) { var p = String(s).slice(0, 10).split("-"); return Date.UTC(+p[0], +p[1] - 1, +p[2]); }
   function dayNo(start, today) { return Math.round((utc(today) - utc(start)) / 864e5) + 1; }   // 1 = the day of Pre, 0 or less = not started
   function num(v) { var n = parseFloat(String(v === null || v === undefined ? "" : v).replace(",", ".")); return isNaN(n) ? null : n; }
@@ -36,17 +37,28 @@ var Senior = (function () {
       .map(function (x, i) { if (x.r.pct !== prev) { pos = i + 1; prev = x.r.pct; } return { id: x.p.id, pos: pos, from: x.r.from, to: x.r.to, at: x.r.at, kg: x.r.kg, pct: x.r.pct }; });
   }
 
-  // One request. db = { title, start, code, coach, people }. Answers { res, save } where save = the person to write in the Sheet.
+  // the ranking of one batch (0 = everyone), with its own places
+  function only(board, b) {
+    var pos = 0, prev = null;
+    return board.filter(function (x) { return !b || x.batch === b; }).map(function (x, i) { var o = {}; Object.keys(x).forEach(function (k) { o[k] = x[k]; }); if (x.pct !== prev) { pos = i + 1; prev = x.pct; } o.pos = pos; return o; });
+  }
+
+  // One request. db = { title, starts, code, coach, people }. Answers { res, save } where save = the person to write in the Sheet.
   function route(db, r, today, newId) {
     var no = function (e) { return { res: { ok: false, error: e } }; };
     if (!db.code || String(r.g || "").toUpperCase() !== db.code) return no("nolink");
-    var boss = !!r.c && !!db.coach && String(r.c) === db.coach, day = dayNo(db.start, today), all = db.people, on = all.filter(function (p) { return !p.off; });
+    var boss = !!r.c && !!db.coach && String(r.c) === db.coach, all = db.people, on = all.filter(function (p) { return !p.off; });
+    var bat = function (v) { var n = parseInt(v, 10); return db.starts[n - 1] ? n : 0; }, day = function (b) { return dayNo(db.starts[b - 1], today); };
+    all.forEach(function (p) { p.batch = bat(p.batch) || 1; });
     var by = function (id) { return id ? all.filter(function (p) { return p.id === id; })[0] : null; }, me = by(r.k);
     var show = function (id, save) {
-      var names = short(on), who = by(id), board = rank(on).map(function (x) { var o = { name: names[x.id], pos: x.pos, from: x.from, to: x.to, at: x.at, kg: x.kg, pct: x.pct }; if (x.id === id) o.me = true; if (boss) o.id = x.id; return o; });
-      var done = {}; STAGES.forEach(function (s) { done[s.k] = on.filter(function (p) { return num(p[s.k]); }).length; });
-      var res = { ok: true, title: db.title, start: db.start, day: day, total: on.length, done: done, board: board };
-      if (who && !who.off) res.me = { id: who.id, name: who.name, pre: who.pre, d3: who.d3, fin: who.fin };
+      var names = short(on), who = by(id), board = rank(on).map(function (x) { var o = { name: names[x.id], batch: by(x.id).batch, pos: x.pos, from: x.from, to: x.to, at: x.at, kg: x.kg, pct: x.pct }; if (x.id === id) o.me = true; if (boss) o.id = x.id; return o; });
+      var batches = db.starts.map(function (d, i) {
+        var l = on.filter(function (p) { return p.batch === i + 1; }), done = {}; STAGES.forEach(function (s) { done[s.k] = l.filter(function (p) { return num(p[s.k]); }).length; });
+        return { b: i + 1, start: d, day: day(i + 1), total: l.length, done: done };
+      });
+      var res = { ok: true, title: db.title, batches: batches, total: on.length, board: board };
+      if (who && !who.off) res.me = { id: who.id, name: who.name, batch: who.batch, pre: who.pre, d3: who.d3, fin: who.fin };
       if (boss) { res.boss = true; res.people = all; }
       return { res: res, save: save || null };
     };
@@ -57,23 +69,24 @@ var Senior = (function () {
       return { res: { ok: true, people: on.filter(function (p) { return p.phone === ph; }).map(function (p) { return { id: p.id, name: p.name }; }) } };
     }
     if (a === "join") {
-      if (day > END && !boss) return no("over");
       var name = String(d.name || "").replace(/\s+/g, " ").trim().slice(0, 60), tel = phone(d.phone);
       if (name.length < 2) return no("name");
       if (tel.length < 10 && !(boss && !d.phone)) return no("phone");
       if (!String(d.coach || "").trim()) return no("coach");
       var same = all.filter(function (p) { return p.phone === tel && p.name.toLowerCase() === name.toLowerCase(); })[0];
       if (same) return same.off ? no("off") : show(boss ? r.k : same.id);   // the same person asks twice (slow internet): no second row
+      var b = db.starts.length === 1 ? 1 : bat(d.batch); if (!b) return no("batch");
+      if (day(b) > END && !boss) return no("over");
       if (on.length >= MAX) return no("full");
-      var p = { id: newId(), name: name, coach: String(d.coach).trim().slice(0, 40), phone: tel, pre: "", d3: "", fin: "", off: "" };
-      if (d.pre !== undefined && d.pre !== "") { w = kg(d.pre); if (w === null) return no("weight"); if (day < 1 && !boss) return no("closed"); p.pre = w; }
+      var p = { id: newId(), name: name, batch: b, coach: String(d.coach).trim().slice(0, 40), phone: tel, pre: "", d3: "", fin: "", off: "" };
+      if (d.pre !== undefined && d.pre !== "") { w = kg(d.pre); if (w === null) return no("weight"); if (day(b) < 1 && !boss) return no("closed"); p.pre = w; }
       if (boss) for (var i = 1; i < 3; i++) { var k = STAGES[i].k; if (d[k]) { w = kg(d[k]); if (w === null) return no("weight"); p[k] = w; } }
       all.push(p); on.push(p);
       return show(boss ? r.k : p.id, p);
     }
     if (a === "save") {
       if (!me || me.off) return no("nome");
-      if (!may(me, r.stage, day)) return no("closed");
+      if (!may(me, r.stage, day(me.batch))) return no("closed");
       w = kg(r.weight); if (w === null) return no("weight");
       me[r.stage] = w; return show(me.id, me);
     }
@@ -85,6 +98,7 @@ var Senior = (function () {
       if (d.name !== undefined) { next.name = String(d.name).replace(/\s+/g, " ").trim().slice(0, 60); if (next.name.length < 2) bad = "name"; }
       if (d.coach !== undefined) next.coach = String(d.coach).trim().slice(0, 40);
       if (d.phone !== undefined) { next.phone = phone(d.phone); if (next.phone && next.phone.length < 10) bad = "phone"; }
+      if (d.batch !== undefined) { next.batch = bat(d.batch); if (!next.batch) bad = "batch"; }
       if (d.off !== undefined) next.off = d.off ? "ya" : "";
       if (bad) return no(bad);
       Object.keys(next).forEach(function (k) { t[k] = next[k]; });
@@ -93,6 +107,6 @@ var Senior = (function () {
     }
     return no("action");
   }
-  return { STAGES: STAGES, END: END, dayNo: dayNo, open: open, todo: todo, may: may, result: result, rank: rank, short: short, num: num, kg: kg, phone: phone, route: route };
+  return { STAGES: STAGES, END: END, dayNo: dayNo, open: open, todo: todo, may: may, result: result, rank: rank, only: only, short: short, num: num, kg: kg, phone: phone, route: route };
 })();
 if (typeof module !== "undefined") module.exports = Senior;
