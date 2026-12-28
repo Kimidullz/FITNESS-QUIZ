@@ -339,12 +339,23 @@
   }
   function load() {
     try { data = JSON.parse(localStorage.getItem(cacheKey())); } catch (e) {}
-    if (data) showApp();
+    const shown = !!data; if (shown) showApp();
+    loadedAt = Date.now(); loadedOn = W.iso(); dirty = false;
     W.flush().then(function () { return W.api({ action: "me", key: key }); }).then(function (r) {
-      if (r && r.ok) { data = pack(r); mergeQueue(); saveCache(); localStorage.setItem(W.K.key, key); showApp(); }
+      if (r && r.ok) { data = pack(r); mergeQueue(); saveCache(); localStorage.setItem(W.K.key, key); if (shown && dirty) { updateSync(); G.soft(); } else showApp(); }   // the answer can take seconds: what they typed meanwhile stays
       else if (r && r.error === "nokey") { localStorage.removeItem(W.K.key); localStorage.removeItem(cacheKey()); key = ""; data = null; showLogin(t("badCode")); }
     }).catch(function () { if (!data) showLogin(t("netErr")); updateSync(); });
   }
+  // phones keep an app open for days: coming back to it shows today's Day and the newest ranking, without closing it first
+  let loadedAt = 0, loadedOn = "", dirty = false;
+  document.addEventListener("input", function () { dirty = true; });
+  document.addEventListener("click", function (e) { if (e.target.closest("form")) dirty = true; });   // the + and - buttons, and going out to the camera
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden || !key || !data) return;
+    const newDay = W.iso() !== loadedOn;
+    if (newDay) { day = W.iso(); G.newDay(); }
+    if (newDay || (!dirty && Date.now() - loadedAt > 5 * 60000)) load(); else sendWaiting();   // never wipe a number they are still typing
+  });
   function mergeQueue() {   // show unsent entries on top of server data
     W.queue().forEach(function (q) {
       if (q.key !== key) return;
@@ -384,9 +395,10 @@
     if (!$("tHome").classList.contains("hide")) renderHome();
     if (!$("tProg").classList.contains("hide")) renderProgress();
   }
+  const CLOCK = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>';
   function updateSync() {
     const n = W.queue().filter(function (q) { return q.key === key; }).length;
-    $("sync").textContent = n ? "⏳ " + n : ""; $("sync").className = "sync" + (n ? " wait" : "");
+    $("sync").innerHTML = n ? CLOCK + n : ""; $("sync").className = "sync" + (n ? " wait" : "");
   }
 
   // ---------- home: weight now, total change, what to do next ----------
@@ -493,14 +505,17 @@
     const row = Object.assign({}, i >= 0 ? list[i] : { key: key }, body.data, body.photo ? { photo: "pending" } : {});
     if (i >= 0) list[i] = row; else list.push(row);
     saveCache(); W.enqueue(body); updateSync();
-    out.textContent = "…";
+    out.textContent = "…"; dirty = false;
     return W.flush().then(function (left) {
       if (left) out.textContent = t("savedQ"); else out.innerHTML = window.WDTUI.tick(true) + " " + W.esc(t("savedOk"));
       if (!left && body.photo) { row.photo = row.photo === "pending" ? "sent" : row.photo; saveCache(); }
       updateSync(); renderGuarantee(); renderWkAvg(); if (body.action === "daily") $("dSub").textContent = W.fmt(day, lang) + " · " + t("logged");
     });
   }
-  window.addEventListener("online", function () { W.flush().then(updateSync); });
+  function sendWaiting() {
+    if (W.queue().length) W.flush().then(function (left) { updateSync(); if (!left && data && data.board) return G.refresh(); });
+  }
+  window.addEventListener("online", sendWaiting);
 
   // ---------- guarantee ----------
   function renderGuarantee() {

@@ -80,6 +80,26 @@ async function moves(p, l) {
   await p.waitForTimeout(1800);
   const still = await p.evaluate(function () { return [...document.querySelectorAll("#tProg svg.chart *")].filter(function (e) { return e.getClientRects().length && e.getAnimations().length; }).length; }); check(!still, still + " parts of a graph never finished");
 }
+// the phone keeps the app open for days, and the internet comes and goes
+async function comesBack(p, l) {
+  where = l + "-comes-back"; const back = function () { return p.evaluate(function () { document.dispatchEvent(new Event("visibilitychange")); }); };
+  await p.goto(BASE + "?demo=1&k=LINDA234&lang=" + l); await p.waitForSelector("#homeBox .hero"); await tab(p, "tRank"); await p.click("#fillBox summary");
+  // no internet: they are told the number is waiting, and it goes by itself
+  await p.context().setOffline(true); await p.fill("#r_weight", "66,9"); await p.click("#rBtn"); await p.waitForSelector(".waitq"); await screen(p, "390-" + l + "-waiting");
+  await p.context().setOffline(false); await p.waitForFunction(function () { return !document.querySelector(".waitq") && !document.getElementById("sync").textContent; }, null, { timeout: 4000 }).catch(function () { fail("the waiting number did not go when the internet came back"); });
+  // left open until Day 30
+  await p.clock.setFixedTime(new Date("2026-12-30T08:00:00+08:00")); await back(); await p.waitForTimeout(400);
+  check(/Day 30/.test(await p.textContent("#fillBox summary").catch(function () { return ""; })), "an app left open still shows the old Day");
+  await screen(p, "390-" + l + "-next-day");
+  // a number half typed is never wiped, not by a short look at another app and not by a slow answer
+  if (!(await p.isVisible("#r_weight"))) await p.click("#fillBox summary"); await p.fill("#r_weight", "66.1");
+  await p.clock.setFixedTime(new Date("2026-12-30T08:20:00+08:00")); await back(); await p.waitForTimeout(400);
+  check(await p.inputValue("#r_weight") === "66.1", "coming back wiped the number being typed");
+  await p.evaluate(function () { const api = WDT.api; WDT.api = function (b) { return new Promise(function (ok) { setTimeout(ok, 1200); }).then(function () { return api(b); }); }; });
+  await p.fill("#r_weight", ""); await p.clock.setFixedTime(new Date("2026-12-31T08:00:00+08:00")); await back(); await p.waitForTimeout(200);
+  if (!(await p.isVisible("#r_weight"))) await p.click("#fillBox summary"); await p.fill("#r_weight", "66.2"); await p.waitForTimeout(1800);
+  check(await p.inputValue("#r_weight") === "66.2", "a slow answer wiped the number being typed");
+}
 async function coach(p, l, w) {
   await p.goto(BASE + "coach/?demo=1"); await p.evaluate(function (x) { localStorage.setItem("wdtci-coach-lang", x); }, l); await p.reload();
   await screen(p, [w, l, "coach-pin"].join("-"));
@@ -110,6 +130,7 @@ async function coach(p, l, w) {
     if (s[0] === 390) await run(390, 844, function (p) { return member(p, l, 390, "SURIA184", ["tHome", "tDaily", "tWeekly", "tProg"]); });
   }
   for (const l of ["ms", "en"]) await run(390, 844, function (p) { return moves(p, l); }, true);
+  for (const l of ["ms", "en"]) await run(390, 844, function (p) { return comesBack(p, l); });
   await b.close(); server.close();
   if (bad.length) { console.error("\n" + bad.length + " problem(s):\n- " + bad.join("\n- ")); process.exit(1); }
   console.log("ok, " + fs.readdirSync(SHOTS).length + " screens");
