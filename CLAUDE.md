@@ -29,7 +29,6 @@ They live at the top of `checkin/app.css`. Use the variable, never a new hex val
 - Small text is at least 13px (tags 12px) and uses `--mut` (`#C4C4CD`), nothing fainter.
 - The body picture with something gone only shows after a real drop on the tape.
 - Someone new sees, in this order: the next weigh-in Day, how to put the app on the phone, then the ranking.
-- 6-day challenge (Kimi, 28 Dec): a row in Groups with `kind` = "challenge", days counted from its own Day 1: Pre (Day 1), Day 3, Final (Day 6). It sits on top of the Hybrid groups: joining never takes anyone out of their group, it is never counted in "Semua group", and one weigh-in counts in both. Someone in both gets one extra switch at the top of Ranking.
 - Numbers on one screen must add up. Season rows get a "between seasons" row when weight changed in between.
 
 ## How it is built
@@ -48,3 +47,9 @@ They live at the top of `checkin/app.css`. Use the variable, never a new hex val
 - 3D body: slate `#3E3E4A`, what is gone in red `#EF4444` with an amber `#FFC53D` line, 40° to start (the button says "Serong" / "Angled"), never turns by itself. Labels at least 14px.
 - Ranking maths lives in `checkin/board.js` and is copied in `checkin/apps-script.gs`. Look changes never touch them. Check: `node checkin/board.test.js`.
 - This repository is public: made-up names only, no PINs, keys or phone numbers.
+
+## Senior Eat Clean Challenge (`senior/`)
+- Its own page, Google Sheet and script. **Not part of the check-in app** (Kimi, 28 Dec 2026): nothing in `checkin/` links to it or reads it.
+- 6 days: Pre (morning of Day 1), Day 3, Final (morning of Day 6). Places go by % lost, kg is the biggest number. Same look and language rules as above.
+- Rules and ranking are in `senior/core.js`, copied as-is at the end of `senior/apps-script.gs`. Check: `node senior/test.js`. After a change raise `?v=` in `senior/index.html`.
+- Members open `?g=CODE`, coaches `?g=CODE&c=CODE`. The real codes are only in the Sheet, never here. Demo: `?demo=1&day=3&as=new|member|coach`.

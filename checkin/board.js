@@ -1,6 +1,5 @@
 /* TPFM group challenge: rounds + ranking. Used by the app AND pasted as-is inside apps-script.gs (keep both the same).
    A group has its own weigh-in days with 1 or more intakes a month (Kimi, 25 Dec), or checks in on Day 1, 5, 10, 15, 20, 25 and 30. Every month it starts again.
-   A challenge (group.kind = "challenge") is one short race on top of the groups: its days count from its own start date, "1,3,6" = the start, 2 days later, 5 days later. It never starts again by itself.
    Ranking = % lost from the member's first check-in of the intake (or month) to their latest one, so big and small bodies compete fairly. */
 var WDTBoard = (function () {
   var PARTS = ["waist", "hip", "chest", "arm", "thigh"];
@@ -28,33 +27,14 @@ var WDTBoard = (function () {
     else for (var e = Math.max(2, Math.min(15, num(g.every) || 5)), d = 1; d <= n; d = d < e ? e : d + e) l.push({ day: d, part: 0 });
     return l;
   }
-  function isCh(g) { return !!g && g.kind === "challenge"; }
-  // the challenges someone is in, next to their own group: "ABC2345,DEF6789"
-  function inCh(c, code) { return String(c.challenge || "").split(",").indexOf(String(code)) >= 0; }
-  // Day 1 (Pre), Day 3, Day 6 (Final). A check-in is open until the next one starts, the last one stays open one day longer.
-  function race(g, today) {
-    var gs = String(g.start || today).slice(0, 10), ds = (plan(g.days) || [[1, 3, 6]])[0], z = ds.length - 1;
-    var out = { month: gs.slice(0, 7), part: 0, key: gs, before: "", start: gs, end: add(gs, ds[z]), cur: -1, prev: false, prevM: false, next: 0,
-      rounds: ds.map(function (d, i) { return { from: add(gs, d - 1), to: add(gs, i < z ? ds[i + 1] - 2 : d), day: d, tag: i === 0 ? "Pre" : i === z ? "Final" : "" }; }) };
-    out.rounds.forEach(function (r, i) { if (today >= r.from) out.cur = i; });
-    out.over = today > out.end;
-    return out;
-  }
-  // the challenge to show someone: the one running today, else the newest one they are in. null = none
-  function raceOf(c, groups, today) {
-    var on = function (g) { var x = race(g, today); return x.cur >= 0 && !x.over ? 1 : 0; };
-    return !c.challenge ? null : groups.filter(function (g) { return isCh(g) && String(g.active) !== "no" && inCh(c, g.code); }).sort(function (a, b) { return on(b) - on(a) || (a.start < b.start ? 1 : -1); })[0] || null;
-  }
   // which check-in day a date belongs to: every 5 -> 1, 5, 10, 15, 20, 25, 30. g = the group
   function dayOf(date, g) {
-    if (isCh(g)) { var n = gap(g.start, date) + 1; return race(g, date).rounds.reduce(function (a, r) { return r.day <= n ? r.day : a; }, 1); }
-    var d = +String(date).slice(8, 10), l = marks(g, String(date)).filter(function (x) { return x.day <= d; });
-    return l.length ? l[l.length - 1].day : d;   // before the first day of the month (a challenge weigh-in on the 1st): that day itself
+    var d = +String(date).slice(8, 10), l = marks(g, String(date)).filter(function (x, i) { return !i || x.day <= d; });
+    return l[l.length - 1].day;
   }
   function monthBefore(m) { return iso(Date.UTC(+m.slice(0, 4), +m.slice(5, 7) - 1, 0)).slice(0, 7); }
   // the check-in rounds of one period: "2027-01" = that whole month, "2027-01-2" = its intake 2. Default: the one running at `today`.
   function season(group, today, period) {
-    if (isCh(group)) return race(group, today);
     var gs = String(group.start || today).slice(0, 10), now = gs > today ? gs : today, p = plan(group.days);
     var m = (period || now).slice(0, 7), first = m + "-", end = iso(Date.UTC(+m.slice(0, 4), +m.slice(5, 7), 0)), part = p && period ? +period.slice(8) : 0;
     var l = marks(group, m).map(function (x, i, a) { return { from: first + p2(x.day), to: a[i + 1] ? first + p2(a[i + 1].day - 1) : end, day: x.day, part: x.part }; });
@@ -83,7 +63,7 @@ var WDTBoard = (function () {
   // every member with their numbers. For coaches and the server only: this has real names and kg.
   function compute(o) {
     var g = o.group, se = season(g, o.today, o.month || (o.whole && plan(g.days) ? String(o.today).slice(0, 7) : undefined));   // whole = the month, not the intake (all groups together)
-    var members = o.clients.filter(function (c) { return (isCh(g) ? inCh(c, g.code) : String(c.group || "") === String(g.code)) && String(c.active) !== "no" && !c.wipe; });   // wipe = asked us to delete their data: out of the ranking at once
+    var members = o.clients.filter(function (c) { return String(c.group || "") === String(g.code) && String(c.active) !== "no" && !c.wipe; });   // wipe = asked us to delete their data: out of the ranking at once
     var rows = {}, ever = {};
     o.weekly.forEach(function (w) { (ever[w.key] = ever[w.key] || []).push(w); if (w.date >= se.start && w.date <= se.end) (rows[w.key] = rows[w.key] || []).push(w); });
     var inRound = function (d) { for (var i = se.rounds.length - 1; i >= 0; i--) if (d >= se.rounds[i].from) return i; return -1; };
@@ -143,12 +123,6 @@ var WDTBoard = (function () {
     return { groups: groups, members: ms, boards: { w: rank(ms, "w"), s: rank(ms, "s") } };
   }
 
-  // what a phone may know about a group
-  function info(g) {
-    var o = { code: g.code, name: g.name, show: g.show === "pct" ? "pct" : "kg", every: num(g.every) || 5, days: cleanDays(g.days) };
-    if (isCh(g)) { o.kind = "challenge"; o.start = String(g.start).slice(0, 10); }
-    return o;
-  }
   // what a member may see (Kimi, 23 Dec): short real name, weight and %. Never anyone's key, phone, height or single tape measurements.
   // group.show = "pct" hides everyone's weight and cm, only % is left.
   function view(full, meKey) {
@@ -165,7 +139,7 @@ var WDTBoard = (function () {
       });
       return { rows: rows, mine: mine, ranked: l.length };
     };
-    return { group: info(g), season: full.season, total: full.members.length, filled: full.filled,
+    return { group: { code: g.code, name: g.name, show: g.show === "pct" ? "pct" : "kg", every: num(g.every) || 5, days: cleanDays(g.days) }, season: full.season, total: full.members.length, filled: full.filled,
       me: me ? { done: me.done, why: me.why, w: me.w, s: me.s } : null, boards: { w: board("w"), s: board("s") } };
   }
   // the same combined ranking as members see it (Kimi, 23 Dec: customers may see it too)
@@ -184,5 +158,5 @@ var WDTBoard = (function () {
     var me = by[meKey];
     return { groups: a.groups.map(function (g) { return { name: g.name, avgW: g.avgW, avgS: g.avgS }; }), me: me ? { why: me.why, w: me.w, s: me.s } : null, boards: { w: board("w"), s: board("s") } };
   }
-  return { PARTS: PARTS, isCh: isCh, inCh: inCh, raceOf: raceOf, info: info, plan: plan, cleanDays: cleanDays, monthBefore: monthBefore, dayOf: dayOf, total: total, season: season, compute: compute, view: view, all: all, allView: allView };
+  return { PARTS: PARTS, plan: plan, cleanDays: cleanDays, monthBefore: monthBefore, dayOf: dayOf, total: total, season: season, compute: compute, view: view, all: all, allView: allView };
 })();

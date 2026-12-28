@@ -19,17 +19,13 @@
     return W.parse(s).toLocaleDateString(lang === "en" ? "en-GB" : "ms-MY", { day: "numeric", month: "short" });
   };
   W.month = function (s, lang, len) { return W.parse(String(s).slice(0, 7) + "-01").toLocaleDateString(lang === "en" ? "en-GB" : "ms-MY", { month: len || "long" }); };
-  // someone in a group AND in a challenge weighs in on days that are not their group's days: those show the day itself ("Day 6"), not the group's last one ("Day 3")
-  W.exact = null;   // { from, to } of that challenge
-  W.dayFmt = function (s, group, lang) { const x = W.exact && !window.WDTBoard.isCh(group) && s >= W.exact.from && s <= W.exact.to; return "Day " + (x ? +String(s).slice(8, 10) : window.WDTBoard.dayOf(s, group)) + " (" + W.month(s, lang, "short") + ")"; };
+  W.dayFmt = function (s, group, lang) { return "Day " + window.WDTBoard.dayOf(s, group) + " (" + W.month(s, lang, "short") + ")"; };
   // a group's weigh-in days in words: "Day 3, 7, 11 dan 15 (Season 1) dan Day 18, 22, 26 dan 30 (Season 2)"
   W.dayList = function (g, lang) {
     const and = lang === "en" ? " and " : " dan ", say = function (l) { return "Day " + l.slice(0, -1).join(", ") + and + l[l.length - 1]; }, p = window.WDTBoard.plan(g.days);
-    if (window.WDTBoard.isCh(g)) return say(window.WDTBoard.season(g, g.start).rounds.map(W.dayName));
     if (p) return p.map(function (l, i) { return say(l) + (p.length > 1 ? " (Season " + (i + 1) + ")" : ""); }).join(p.length > 2 ? ", " : and);
     return say(window.WDTBoard.season({ start: "2027-01-01", every: g.every }, "2027-01-01").rounds.map(function (r) { return r.day; }));
   };
-  W.dayName = function (r) { return r.day + (r.tag ? " (" + r.tag + ")" : ""); };   // "1 (Pre)", "3", "6 (Final)" in a challenge, "18" in a group
   W.monthYear = function (m, lang) { return W.month(m, lang) + " " + String(m).slice(0, 4); };
   W.period = function (se, lang) { return (se.part ? "Season " + se.part + ", " : "") + W.monthYear(se.month, lang); };   // "Season 2, Disember 2026"
   W.seasonDays = function (days, part, lang) { const l = window.WDTBoard.plan(days)[part - 1]; return "Day " + l[0] + (lang === "en" ? " to " : " hingga ") + l[l.length - 1]; };   // "Day 18 hingga 30"
@@ -52,7 +48,7 @@
   // ---------- API ----------
   // Google answers about 30 phones at the same moment. When a whole group opens the app together some get turned away,
   // so the phone waits a little (every phone a different time) and asks again. Only for requests that are safe to repeat.
-  const AGAIN = ["me", "board", "groupInfo", "list", "groupBoard", "allBoard", "challenge", "daily", "weekly", "join", "startWeight"], WAITS = [1500, 3000, 5000, 8000, 12000];
+  const AGAIN = ["me", "board", "groupInfo", "list", "groupBoard", "allBoard", "daily", "weekly", "join", "startWeight"], WAITS = [1500, 3000, 5000, 8000, 12000];
   let waiting = 0;
   function waitbar(n) {   // a quiet line at the bottom while a phone is waiting its turn
     waiting += n; let el = document.getElementById("waitbar");
@@ -148,7 +144,7 @@
   // who needs a reminder: no daily check-in for 3+ days, or weekly check-in overdue (8+ days)
   W.chase = function (client, daily, weekly) {
     if (String(client.active) === "no") return null;
-    if ((client.group || client.challenge) && !client.start) return null;   // joined by the group link only: the Group page chases them, not this list
+    if (client.group && !client.start) return null;   // joined by the group link only: the Group page chases them, not this list
     const today = W.iso();
     const since = String(client.start || client.created || today).slice(0, 10);
     if (since > today) return null;
@@ -682,7 +678,7 @@
   };
 
   // ---------- demo backend (localStorage) ----------
-  const DK = "wdtci-demo-db15";
+  const DK = "wdtci-demo-db14";
   function db() {
     let d; try { d = JSON.parse(localStorage.getItem(DK)); } catch (e) {}
     if (d && d.seeded && W.daysBetween(d.seeded, W.iso()) > 3) d = null;   // sample dates follow today, so refresh old ones
@@ -758,36 +754,25 @@
       });
     });
     const a = d.Clients.filter(function (c) { return c.key === "DEMO2026"; })[0]; if (a) a.group = g.code;
-    // sample 6-day challenge, today = Day 6: long-time members of three Hybrid groups in one ranking. [person, % lost by Day 6]
-    const day1 = W.addDays(today, -5), race = { code: "CABARAN", name: "Senior Eat Clean Challenge", coach: "Kimi", start: day1, every: 5, days: "1,3,6", show: "kg", active: "yes", created: day1, kind: "challenge" }; d.Groups.push(race);
-    [[3, 1.7], [2, 2.1], [5, 1.4], [4, 1.1], [8, 1.5], [12, 1.9], [13, 1.2], [15, .9], [17, 1.6], [18, 2.3], [20, .7]].forEach(function (x) {
-      const c = d.Clients.filter(function (y) { return y.key === "GRUP" + (2340 + x[0]); })[0], mine = d.Weekly.filter(function (y) { return y.key === c.key && y.date <= day1; }).sort(function (p, q) { return p.date < q.date ? 1 : -1; })[0], w0 = mine ? mine.weight : P[x[0]][3];
-      c.challenge = race.code; if (x[0] === 3 || x[0] === 15) d.Weekly = d.Weekly.filter(function (y) { return y.key !== c.key || y.date !== today; });
-      [1, 3, 6].forEach(function (n) { if (n < 6 || (x[0] !== 3 && x[0] !== 15)) upsert(d.Weekly, c.key, { date: W.addDays(day1, n - 1), weight: r1(w0 * (1 - x[1] / 100 * (n - 1) / 5)), aiDraft: "-" }); });   // Kavitha (the sample phone) still has to do the Final
-      d.Weekly.forEach(function (y) { const n = W.daysBetween(day1, y.date); if (y.key === c.key && n > 0 && n !== 2 && n < 5) y.weight = r1(w0 * (1 - x[1] / 100 * n / 5)); });   // their own group's weigh-in in the same week
-    });
   }
   function demoGroup(d, code) { return (d.Groups || []).filter(function (g) { return g.code === String(code || "").toUpperCase().trim(); })[0] || null; }
-  function demoRace(d, c) { return window.WDTBoard.raceOf(c, d.Groups || [], W.iso()); }
-  function demoCh(d, c) { const g = c.group && demoGroup(d, c.group) ? demoRace(d, c) : null; return g ? window.WDTBoard.view(demoFull(d, g), c.key) : null; }
   function demoFull(d, g, month, whole) { return window.WDTBoard.compute({ group: g, today: W.iso(), month: month, whole: whole, clients: d.Clients, weekly: d.Weekly }); }
-  function demoBoard(d, c, month) { const own = c.group && demoGroup(d, c.group), g = own && own.active !== "no" ? own : demoRace(d, c); if (!g) return null; const v = window.WDTBoard.view(demoFull(d, g, month), c.key); v.many = !window.WDTBoard.isCh(g) && d.Groups.length > 1; return v; }
-  function demoAll(d, month) { return window.WDTBoard.all((d.Groups || []).filter(function (g) { return g.active !== "no" && !window.WDTBoard.isCh(g); }).map(function (g) { return demoFull(d, g, month, true); })); }
+  function demoBoard(d, c, month) { const g = c.group ? demoGroup(d, c.group) : null; if (!g || g.active === "no") return null; const v = window.WDTBoard.view(demoFull(d, g, month), c.key); v.many = d.Groups.length > 1; return v; }
+  function demoAll(d, month) { return window.WDTBoard.all((d.Groups || []).filter(function (g) { return g.active !== "no"; }).map(function (g) { return demoFull(d, g, month, true); })); }
   function demoRound(d, key, raw) {
     const row = { date: raw.date, weight: raw.weight }; window.WDTBoard.PARTS.forEach(function (k) { row[k] = raw[k]; });
     if (!d.Weekly.some(function (x) { return x.key === key && x.date === raw.date; })) row.aiDraft = "-";
     upsert(d.Weekly, key, row);
   }
   function demoKey(n) { const abc = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"; let k = ""; for (let i = 0; i < n; i++) k += abc[Math.floor(Math.random() * abc.length)]; return k; }
-  function demoIn(c, code, on) { const l = String(c.challenge || "").split(",").filter(function (x) { return x && x !== code; }); if (on) l.push(code); c.challenge = l.join(","); }
   function demoJoin(d, r) {
     const g = demoGroup(d, r.g); if (!g || g.active === "no") return { ok: false, error: "nogroup" };
     let c;
-    if (r.key) { c = d.Clients.filter(function (x) { return x.key === r.key; })[0]; if (!c) return { ok: false, error: "nokey" }; if (window.WDTBoard.isCh(g)) demoIn(c, g.code, true); else c.group = g.code; }
+    if (r.key) { c = d.Clients.filter(function (x) { return x.key === r.key; })[0]; if (!c) return { ok: false, error: "nokey" }; c.group = g.code; }
     else {
       const x = r.data || {}, ph = function (v) { v = String(v || "").replace(/\D/g, ""); return v.charAt(0) === "0" ? "6" + v : v; };
       if (d.Clients.some(function (y) { return y.phone && ph(y.phone) === ph(x.phone); })) return { ok: false, error: "dup" };
-      c = { key: demoKey(8), name: x.name, coach: "", sex: x.sex, height: x.height, phone: ph(x.phone), group: window.WDTBoard.isCh(g) ? "" : g.code, challenge: window.WDTBoard.isCh(g) ? g.code : "", under: x.under || "", active: "yes", created: W.iso() };
+      c = { key: demoKey(8), name: x.name, coach: "", sex: x.sex, height: x.height, phone: ph(x.phone), group: g.code, under: x.under || "", active: "yes", created: W.iso() };
       if (x.start0) { c.startWeight = x.start0.weight; c.startMonth = x.start0.month; }
       d.Clients.push(c);
     }
@@ -842,16 +827,16 @@
     const c = d.Clients.filter(function (x) { return x.key === String(r.key || "").toUpperCase().trim(); })[0];
     if (r.action === "photos" && !r.pin) return c ? demoPhotos(c, d, r) : { ok: false, error: "nokey" };
     if (r.action === "readSteps") return c ? { ok: true, steps: 8432 } : { ok: false, error: "nokey" };   // demo: pretend we read the screenshot
-    if (r.action === "groupInfo") { const g = demoGroup(d, r.g); return g && g.active !== "no" ? { ok: true, group: window.WDTBoard.info(g), coaches: ["Kimi"].concat(d.Coaches.filter(function (x) { return x.active !== "no" && !/^(semua|all)\b/i.test(x.name); }).map(function (x) { return x.name; })), season: window.WDTBoard.season(g, W.iso()) } : { ok: false, error: "nogroup" }; }
+    if (r.action === "groupInfo") { const g = demoGroup(d, r.g); return g && g.active !== "no" ? { ok: true, group: g, coaches: ["Kimi"].concat(d.Coaches.filter(function (x) { return x.active !== "no" && !/^(semua|all)\b/i.test(x.name); }).map(function (x) { return x.name; })), season: window.WDTBoard.season(g, W.iso()) } : { ok: false, error: "nogroup" }; }
     if (r.action === "join") return demoJoin(d, r);
     if (["me", "daily", "weekly", "board", "wipeAsk", "startWeight"].indexOf(r.action) >= 0) {
       if (!c) return { ok: false, error: "nokey" };
       if (r.action === "startWeight") { c.startWeight = r.data.weight; c.startMonth = r.data.month; save(d); return { ok: true }; }
       if (r.action === "wipeAsk") { c.wipe = r.on ? W.iso() : ""; save(d); return { ok: true, wipe: c.wipe }; }
       if (r.action === "board" && r.all) return { ok: true, all: window.WDTBoard.allView(demoAll(d, r.month), c.key) };
-      if (r.action === "board") return { ok: true, board: demoBoard(d, c, r.month), ch: r.month ? undefined : demoCh(d, c) };
+      if (r.action === "board") return { ok: true, board: demoBoard(d, c, r.month) };
       if (r.action === "weekly" && r.round) { demoRound(d, c.key, r.data); save(d); return { ok: true }; }
-      if (r.action === "me") return { ok: true, smart: true, board: demoBoard(d, c), ch: demoCh(d, c), client: Object.assign({}, c, { phone: undefined, note: undefined }), daily: d.Daily.filter(function (x) { return x.key === c.key; }), weekly: d.Weekly.filter(function (x) { return x.key === c.key; }).map(function (x) { return Object.assign({}, x, { aiDraft: undefined }); }) };
+      if (r.action === "me") return { ok: true, smart: true, board: demoBoard(d, c), client: Object.assign({}, c, { phone: undefined, note: undefined }), daily: d.Daily.filter(function (x) { return x.key === c.key; }), weekly: d.Weekly.filter(function (x) { return x.key === c.key; }).map(function (x) { return Object.assign({}, x, { aiDraft: undefined }); }) };
       const data = Object.assign({}, r.data); delete data.coachNote;
       if (r.action === "weekly") data.aiDraft = demoDraft(c, data, r.lang);
       if (r.action === "weekly") data.photo = r.photo ? "demo" : (d.Weekly.filter(function (x) { return x.key === c.key && x.date === data.date; })[0] || {}).photo || "";
@@ -863,19 +848,15 @@
     const me = pin === "1234" ? { name: "Kimi", role: "admin" } : co ? { name: co.name, role: co.role } : null;
     if (!me) return { ok: false, error: "pin" };
     const admin = me.role === "admin";
-    const mine = function (x) { return x && (admin || x.coach === me.name || (!!(x.group || x.challenge) && !x.coach)); };
+    const mine = function (x) { return x && (admin || x.coach === me.name || (!!x.group && !x.coach)); };
     if (r.action === "list") {
       const cl = d.Clients.filter(mine), keys = {}; cl.forEach(function (x) { keys[x.key] = 1; });
       return { ok: true, smart: true, me: me, groups: d.Groups || [], coaches: d.Coaches.map(function (x) { return admin ? x : { name: x.name, role: x.role, active: x.active }; }), clients: cl,
         daily: d.Daily.filter(function (x) { return keys[x.key]; }), weekly: d.Weekly.filter(function (x) { return keys[x.key]; }), meals: (d.Meals || []).filter(function (x) { return keys[x.key]; }) };
     }
     if (r.action === "addGroup") {
-      const g = Object.assign({ start: W.iso(), every: 5, show: "kg", coach: me.name }, r.data, (r.data || {}).kind === "challenge" ? { days: "1,3,6" } : {}, { code: demoKey(7), active: "yes", created: W.iso() }); if (!g.name) return { ok: false, error: "name" };
+      const g = Object.assign({ start: W.iso(), every: 5, show: "kg", coach: me.name }, r.data, { code: demoKey(7), active: "yes", created: W.iso() }); if (!g.name) return { ok: false, error: "name" };
       (d.Groups = d.Groups || []).push(g); save(d); return { ok: true, code: g.code };
-    }
-    if (r.action === "challenge") {
-      const g = demoGroup(d, r.g); if (!g) return { ok: false, error: "nogroup" };
-      d.Clients.forEach(function (x) { if (r.keys.indexOf(x.key) >= 0) demoIn(x, g.code, r.on); }); save(d); return { ok: true };
     }
     if (r.action === "allBoard") return { ok: true, all: demoAll(d, r.month) };
     if (r.action === "editGroup" || r.action === "groupBoard") {
