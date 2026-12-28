@@ -85,7 +85,7 @@ function doPost(e) {
   }
   if (READS.indexOf(req.action) >= 0) {   // only reading: no queue, so a whole group can open the app at the same time
     TABLES = {};
-    try { return out_(route_(req)); } catch (err) { failed_(req.action, err); return out_({ ok: false, error: String(err && err.message || err) }); }
+    try { return out_(route_(req)); } catch (err) { failed_(req.action, err); return out_({ ok: false, error: crowd_(err) ? "busy" : String(err && err.message || err) }); }
   }
   const lock = LockService.getScriptLock();
   if (!lock.tryLock(10000)) { console.log(req.action + ": many people are saving, the phone tries again"); return out_({ ok: false, error: "busy" }); }
@@ -93,14 +93,18 @@ function doPost(e) {
     if (req.action === "join" || (req.action === "weekly" && req.round)) TABLES = {};
     const res = out_(route_(req));
     if (req.action !== "daily") PropertiesService.getScriptProperties().setProperty("boardsDay", "");   // leaderboard tabs get redrawn by the 5-minute timer
+    SpreadsheetApp.flush();   // only say "saved" when it really is in the Sheet
     return res;
   } catch (err) {
     failed_(req.action, err);
-    return out_({ ok: false, error: String(err && err.message || err) });
+    return out_({ ok: false, error: crowd_(err) ? "busy" : String(err && err.message || err) });
   } finally {
-    try { SpreadsheetApp.flush(); } finally { lock.releaseLock(); }   // the next person in line must see this number
+    try { SpreadsheetApp.flush(); } catch (err) { console.log("flush: " + err); } finally { lock.releaseLock(); }   // the next person in line must see this number
   }
 }
+
+// Google turned the script away from the Sheet because too many phones are reading it right now. Not a fault: the answer is "busy" and the phone asks again.
+function crowd_(err) { return /too many simultaneous|too many times in a short time/i.test(String(err && err.message || err)); }
 
 function route_(r) {
   const a = r.action;
@@ -300,7 +304,7 @@ function join_(r) {
   } else {
     const cache = CacheService.getScriptCache(), n = Number(cache.get("joins") || 0), rid = /^[a-z0-9]{20,40}$/.test(String(r.rid || "")) ? "join-" + r.rid : "";
     key = rid && cache.get(rid);
-    if (key) {   // the same phone asks again because our first answer never reached it: same person, same code, no second row
+    if (key && findClient_(key)) {   // the same phone asks again because our first answer never reached it: same person, same code, no second row
       if (r.week) saveRound_(findClient_(key), r.week, r.lang);
       return { ok: true, key: key };
     }
@@ -703,7 +707,8 @@ function alert_(kind, text, err) {
   console.log(kind + ": " + text + " " + (err || ""));
   const cache = CacheService.getScriptCache();
   if (cache.get("alert-" + kind)) return;
-  if (mail_("something is wrong", text + (err ? "\n\nError: " + String(err && err.message || err).slice(0, 300) : "") + "\n\nSend this email to Claude in your project to get it fixed.")) cache.put("alert-" + kind, "1", 21600);
+  cache.put("alert-" + kind, "1", 21600);   // before the email goes out: ten errors in the same second are still one email
+  if (!mail_("something is wrong", text + (err ? "\n\nError: " + String(err && err.message || err).slice(0, 300) : "") + "\n\nSend this email to Claude in your project to get it fixed.")) cache.remove("alert-" + kind);
 }
 // An error while someone used the app. Google sometimes has a hiccup, so the email goes out at the second error within an hour. Wrong numbers typed by a member are not errors.
 function failed_(action, err) {
@@ -711,6 +716,7 @@ function failed_(action, err) {
     const msg = String(err && err.message || err);
     if (/^(bad date|weight)$/.test(msg)) return;
     console.log(action + ": " + msg);
+    if (crowd_(err)) return;   // the phone tries again by itself, nothing for the coach to do
     const cache = CacheService.getScriptCache(), n = Number(cache.get("failed") || 0) + 1;
     cache.put("failed", String(n), 3600);
     if (n >= 2) alert_("app", "People using the app got an error (" + n + " times in the last hour).", String(action).slice(0, 20) + ": " + msg);

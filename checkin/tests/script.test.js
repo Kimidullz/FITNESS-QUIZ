@@ -17,16 +17,19 @@ function clean(v) { return typeof v === "string" ? v.replace(/^'/, "") : v; }   
 function google() {
   const tabs = {}, cache = {}, code = read("apps-script.gs");
   const box = { console: { log: function () {} },
-    SpreadsheetApp: { flush: function () {}, getActive: function () { return { getSheetByName: function (n) { return tabs[n] || null; } }; } },
-    CacheService: { getScriptCache: function () { return { get: function (k) { return k in cache ? cache[k] : null; }, put: function (k, v) { cache[k] = String(v); } }; } },
+    SpreadsheetApp: { flush: function () {}, getActive: function () {
+      if (g.full && g.full()) { g.sheetFull++; throw new Error("Too many simultaneous invocations: Spreadsheets"); }   // Google's second limit: too many phones reading the Sheet itself
+      return { getSheetByName: function (n) { return tabs[n] || null; }, getOwner: function () { return { getEmail: function () { return "coach@example.test"; } }; }, getUrl: function () { return ""; } }; } },
+    MailApp: { sendEmail: function (to, subject) { g.mails.push(subject); } },
+    CacheService: { getScriptCache: function () { return { get: function (k) { return k in cache ? cache[k] : null; }, put: function (k, v) { cache[k] = String(v); }, remove: function (k) { delete cache[k]; } }; } },
     PropertiesService: { getScriptProperties: function () { return { getProperty: function () { return null; }, setProperty: function () {} }; } },
     Utilities: { formatDate: function (d) { return new Date(+d + 8 * 36e5).toISOString().slice(0, 10); } },
     ContentService: { MimeType: {}, createTextOutput: function (t) { return { text: t, setMimeType: function () { return this; } }; } },
     LockService: { getScriptLock: function () { return { tryLock: function () { return true; }, releaseLock: function () {} }; } } };
   const script = new vm.Script(code + "\n;({ TABS: TABS, doPost: doPost })"), run = function () { return script.runInNewContext(Object.assign({}, box)); };   // like Google: every request starts fresh
-  const T = run().TABS; Object.keys(T).forEach(function (n) { tabs[n] = sheet(); tabs[n].rows.push(T[n]); });
-  const g = { tabs: tabs, T: T, now: 0, most: 0, refused: 0, busy: 0, queue: Promise.resolve(), waiting: 0,
+  const g = { tabs: tabs, now: 0, most: 0, refused: 0, busy: 0, queue: Promise.resolve(), waiting: 0, full: null, sheetFull: 0, mails: [],
     post: function (body) { return JSON.parse(run().doPost({ postData: { contents: JSON.stringify(body) } }).text); } };
+  const T = g.T = run().TABS; Object.keys(T).forEach(function (n) { tabs[n] = sheet(); tabs[n].rows.push(T[n]); });
   g.add = function (name, o) { tabs[name].rows.push(T[name].map(function (h) { return o[h] == null ? "" : o[h]; })); };
   g.all = function (name) { return tabs[name].rows.slice(1).map(function (r) { const o = {}; T[name].forEach(function (h, i) { o[h] = r[i]; }); return o; }); };
   // one request over the internet: refused when 30 are already running; saves go one by one and give up after 10 seconds
@@ -71,10 +74,18 @@ const today = new Date(Date.now() + 8 * 36e5).toISOString().slice(0, 10);
   const k1 = g.post(join), k2 = g.post(join); assert(k1.ok && k1.key === k2.key, "asked twice, two answers"); assert.strictEqual(g.all("Clients").length, 2); assert.strictEqual(g.all("Weekly").length, 2);
   assert.strictEqual(g.post(Object.assign({}, join, { rid: "b".repeat(32) })).error, "dup", "someone else must never get a code by phone number");
 
+  // ---- the Sheet itself is too busy: the phone hears "busy" and nobody gets an email. A real fault still sends one email, not ten
+  g.full = function () { return true; };
+  for (let i = 0; i < 5; i++) { assert.strictEqual(g.post({ action: "me", key: "AAAA2222" }).error, "busy"); assert.strictEqual(g.post({ action: "weekly", round: true, key: "AAAA2222", data: { date: today, weight: 69 } }).error, "busy"); }
+  assert.strictEqual(g.mails.length, 0, "an email about a busy moment"); g.full = null;
+  const kept = g.tabs.Clients; delete g.tabs.Clients; for (let i = 0; i < 10; i++) assert.strictEqual(g.post({ action: "me", key: "AAAA2222" }).error, "Run setup first"); g.tabs.Clients = kept;
+  assert.strictEqual(g.mails.length, 1, g.mails.length + " emails about one fault");
+
   // ---- crowds
   for (const n of [50, 120]) {
     g = google(); g.add("Groups", { code: "CONTOH1", name: "Contoh", start: "2026-12-01", every: 5, active: "yes" });
     for (let i = 0; i < n; i++) g.add("Clients", { key: "MEMB" + (1000 + i), name: "Ahli " + i, group: "CONTOH1", active: "yes" });
+    g.full = function () { return g.now > 10 && Math.random() < .1; };
     const all = Array.from({ length: n }, function () { return phone(g); }), secs = function (t) { return Math.round((Date.now() - t) * SPEED / 1000); };
     let t = Date.now(); const opened = await Promise.all(all.map(function (W, i) { return W.api({ action: "me", key: "MEMB" + (1000 + i) }).catch(function () { return {}; }); })), a = secs(t);
     assert.strictEqual(opened.filter(function (r) { return r.ok; }).length, n, "not everyone could open the app");
@@ -83,12 +94,13 @@ const today = new Date(Date.now() + 8 * 36e5).toISOString().slice(0, 10);
     t = Date.now(); let slow = 0;
     await Promise.all(all.map(async function (W, i) { W.enqueue({ action: "weekly", round: true, key: "MEMB" + (1000 + i), data: { date: today, weight: 60 + i / 10 } }); let left = await W.flush(), k = 0; if (left) slow++; while (left && k++ < 20) { await zz(20000 + Math.random() * 20000); left = await W.flush(); } assert.strictEqual(left, 0); }));
     const w = g.all("Weekly"); assert.strictEqual(w.length, n, w.length + " numbers saved, not " + n); assert.strictEqual(new Set(w.map(function (x) { return x.key; })).size, n);
-    console.log(n + " phones at once: all open in " + a + " s, all saved in " + secs(t) + " s (" + g.refused + " turned away, " + g.busy + " told to wait, " + slow + " saw \"saved on your phone\")");
+    console.log(n + " phones at once: all open in " + a + " s, all saved in " + secs(t) + " s (" + g.refused + " turned away, " + g.sheetFull + " times the Sheet was full, " + g.busy + " told to wait, " + slow + " saw \"saved on your phone\")");
   }
   // ---- 50 join together, and one in five answers gets lost on the way
   g = google(); g.add("Groups", { code: "CONTOH1", name: "Contoh", start: "2026-12-01", every: 5, active: "yes" });
+  g.full = function () { return g.now > 10 && Math.random() < .1; };
   const got = await Promise.all(Array.from({ length: 50 }, function (_, i) { let k = 0; const W = phone(g, function () { return k++ === 0 && i % 5 === 0; }), body = { action: "join", g: "CONTOH1", rid: W.newId(), data: { name: "Ahli " + i, phone: "01255500" + (10 + i), sex: "f", height: 160 }, week: { date: today, weight: 70 } };
     return (async function () { for (let n = 0; n < 4; n++) { const r = await W.api(body).catch(function () { return {}; }); if (r.ok) return r.key; assert(!r.error || r.error === "busy", "joining stopped: " + r.error); } })(); }));
-  assert.strictEqual(new Set(got.filter(Boolean)).size, 50, "not all 50 could join"); assert.strictEqual(g.all("Clients").length, 50); assert.strictEqual(g.all("Weekly").length, 50);
+  assert.strictEqual(new Set(got.filter(Boolean)).size, 50, "not all 50 could join"); assert.strictEqual(g.all("Clients").length, 50); assert.strictEqual(g.all("Weekly").length, 50); assert.strictEqual(g.mails.length, 0);
   console.log("50 join at once: ok");
 })().catch(function (e) { console.error(e); process.exit(1); });
