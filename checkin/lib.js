@@ -59,15 +59,23 @@
     const q = W.queue().filter(function (x) { return !(x.action === body.action && x.key === body.key && !x.round === !body.round && x.data && body.data && x.data.date === body.data.date); });
     q.push(body); localStorage.setItem(QK, JSON.stringify(q));
   };
+  let sending = null;   // one send at a time, so a number is never sent twice
   W.flush = function () {
+    if (sending) return sending.then(W.flush);
+    sending = push().then(function (n) { sending = null; return n; });
+    return sending;
+  };
+  function push() {
     const q = W.queue();
     if (!q.length || !navigator.onLine) return Promise.resolve(q.length);
-    const next = q[0];
-    return W.api(next).then(function (r) {
-      if (r && r.ok) { localStorage.setItem(QK, JSON.stringify(W.queue().slice(1))); return W.flush(); }
-      return W.queue().length;
+    const next = JSON.stringify(q[0]);
+    return W.api(q[0]).then(function (r) {
+      if (!r || !r.ok) return W.queue().length;
+      // only take out what was sent: a number corrected in the meantime stays in line
+      localStorage.setItem(QK, JSON.stringify(W.queue().filter(function (x) { return JSON.stringify(x) !== next; })));
+      return push();
     }).catch(function () { return W.queue().length; });
-  };
+  }
 
   // ---------- weekly summary from daily logs ----------
   W.weeks = function (daily, weekly) {
