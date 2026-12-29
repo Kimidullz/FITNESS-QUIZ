@@ -65,8 +65,9 @@
   W.FAIR = { weight: [25, 300], goalWeight: [25, 300], height: [100, 230], age: [10, 110], waist: [10, 250], hip: [10, 250], chest: [10, 250], arm: [10, 250], thigh: [10, 250], bodyfat: [1, 80], muscle: [1, 150], visceral: [0, 60], shakes: [0, 10], water: [0, 15], steps: [0, 100000], sleep: [0, 24], kcal: [500, 6000], protein: [10, 400] };
   W.read = function (el) { const v = String(el.value).trim().replace(",", "."); return v === "" ? null : /^-?\d*\.?\d+$|^-?\d+\.$/.test(v) ? parseFloat(v) : NaN; };   // "70,5" is 70.5, "abc" is NaN, empty is null
   W.unfair = function (k, v) { return v != null && !(v >= W.FAIR[k][0] && v <= W.FAIR[k][1]); };
-  W.unpack = function (r) {   // the coach's list comes with the column names only once: { c: [names], r: [[values]] }. Empty is "" like everywhere
-    ["clients", "daily", "weekly", "meals"].forEach(function (k) { const t = r[k]; if (t && t.r) r[k] = t.r.map(function (v) { const o = {}; t.c.forEach(function (c, i) { o[c] = v[i] === null ? "" : v[i]; }); return o; }); });
+  W.unpack = function (r) {   // the coach's list comes in parts, with the column names only once: { c: [names], r: [[values]] }. Empty is "" like everywhere
+    const rows = function (t) { return t.r.map(function (v) { const o = {}; t.c.forEach(function (c, i) { o[c] = v[i] === null ? "" : v[i]; }); return o; }); };
+    if (r.parts) { r.clients = rows(r.clients); ["daily", "weekly", "meals"].forEach(function (k) { r[k] = [].concat.apply([], r.parts.map(function (p) { return rows(p[k]); })); }); delete r.parts; }
     ["groups", "coaches"].forEach(function (k) { (r[k] || []).forEach(function (x) { Object.keys(x).forEach(function (c) { if (x[c] === null) x[c] = ""; }); }); });
     return r;
   };

@@ -51,7 +51,7 @@ async function rpc(name: string, args: Any = {}, raw = false): Promise<Any> {
   if (r.ok) return raw ? await r.text() : r.status === 204 ? null : await r.json();
   const e = await r.json().catch(() => ({})), code = String(e.code || r.status);
   // the database is full, restarting or slow: the phone hears "busy" and asks again by itself
-  if (/^(PGRST00\d|53\d\d\d|57\d\d\d|08\d\d\d|40\d\d\d|55P03|429|502|503|504)$/.test(code)) { if (code !== "55P03") console.log(name + ": busy " + code); throw new Say("busy"); }
+  if (/^(PGRST00\d|53\d\d\d|57\d\d\d|08\d\d\d|40\d\d\d|55P03|429|502|503|504)$/.test(code)) { console.log(name + ": busy " + code); throw new Say("busy"); }
   if (/^2200[78]$/.test(code)) throw new Say("bad date");
   if (code === "23503") throw new Say("nokey");   // deleted in the meantime
   throw new Error(name + " " + code + ": " + String(e.message || "").slice(0, 200));
@@ -76,14 +76,16 @@ async function add(table: string, make: () => [string, Any]) {   // a new random
   throw new Error("no free code for " + table);
 }
 
-// the coach's whole list. The database makes two at a time, the others wait here for their turn (about 10 seconds at most, then the phone asks again)
-async function whole(ask: Any, raw = false) {
-  for (let i = 0; ; i++) try { return await rpc("wdt_everyone", ask, raw); } catch (e) { if (i > 19 || !(e instanceof Say) || e.message !== "busy") throw e; await new Promise((ok) => setTimeout(ok, 300 + crypto.getRandomValues(new Uint16Array(1))[0] % 400)); }
+// all clients with everything they filled in: { clients, groups, coaches, parts: [text] }. Tables come with the column names only once: { c: [names], r: [[values]] }
+async function everyClient(ask: Any) {
+  const l = await rpc("wdt_everyone", ask), at = l.clients.c.indexOf("key"), keys = l.clients.r.map((r: Any[]) => r[at]), parts: string[] = [];
+  for (let i = 0; i < keys.length; i += 100) parts.push(await rpc("wdt_part", { p_keys: keys.slice(i, i + 100) }, true));
+  return { ...l, parts };
 }
-// all clients with everything they filled in. It comes with the column names only once (wdt.packed), here it becomes rows again
-async function everybody(ask: Any) {
-  const l = await whole(ask);
-  for (const k in l) if (l[k].r) l[k] = l[k].r.map((v: Any[]) => { const o: Any = {}; l[k].c.forEach((c: string, i: number) => o[c] = v[i]); return o; });
+async function everybody(ask: Any) {   // the same as rows
+  const { parts, ...l } = await everyClient(ask), rows = (t: Any) => t.r.map((v: Any[]) => { const o: Any = {}; t.c.forEach((c: string, i: number) => o[c] = v[i]); return o; });
+  l.clients = rows(l.clients); ["daily", "weekly", "meals"].forEach((k) => l[k] = []);
+  for (const t of parts) { const p = JSON.parse(t); for (const k in p) for (const x of rows(p[k])) l[k].push(x); }
   return l;
 }
 
@@ -282,7 +284,7 @@ async function route(r: Any): Promise<Any> {
   if (a === "meal") return await meal(me, r);
   if (a === "list") {
     const head = { ok: true, me, smart: smart() }, ask = { p_name: me.name, p_admin: admin };
-    if (r.packed) return JSON.stringify({ ...head, packed: true }).slice(0, -1) + "," + (await whole(ask, true)).trim().slice(1);   // straight through: with many members this is megabytes
+    if (r.packed) { const { parts, ...l } = await everyClient(ask); return JSON.stringify({ ...head, ...l }).slice(0, -1) + ',"parts":[' + parts.join(",") + "]}"; }   // straight through: with many members this is megabytes
     const l = await everybody(ask), o: Any = head;   // a coach page from before 30 Dec 2026
     for (const k in l) o[k] = plain(l[k]);
     return o;
