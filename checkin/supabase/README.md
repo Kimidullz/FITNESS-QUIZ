@@ -32,3 +32,19 @@ Kimi, 29 Dec 2026: about 200 people will use the app, so it moves from Google Sh
 - old script and new server give the same answers to about 500 questions, before and after changes
 - copy, compare, move, copy back, emails, way back
 - 60, 200 and 400 phones at the same second join, open, save and see the ranking, with half a year of check-ins each. This computer is not Supabase: it proves nobody is turned away by our own code, not how fast the real one is.
+- numbers, dates and double taps that can't be right are refused, and nobody reaches somebody else's records
+
+`checkin/tests/states.test.js` (part of `npm test`) opens the real pages against a pretend server that is empty, slow, broken or gone.
+
+## Load test
+`checkin/tests/load.k6.js` (Grafana k6, https://k6.io): 100 people at once for 2 minutes, 90 members and 10 coaches. Sign in, open the dashboard, filter, make a record, change it, and the main workflow (weigh in, see it back, ranking; coach's note arrives at the client). It uses up about 11,000 of the 500,000 free requests a month, and stops by itself if the address is the live app.
+1. An empty Supabase project, set up like above (`schema.sql`, bucket `photos`, function `checkin`). Never the live one.
+2. In its SQL editor: an admin PIN and 1,000 made-up members, see `../tests/load.sql`.
+3. `k6 run -e API=https://<test project>.supabase.co/functions/v1/checkin -e PIN=<that PIN> checkin/tests/load.k6.js`
+4. Pause or delete the test project afterwards.
+
+Measured 29 Dec 2026 on a free project with 1,000 made-up members: 97 members and 3 coaches for 2 minutes, 8,950 requests, 0 failed, 95% under 0.57 s. 90 members and 10 coaches for 1.5 minutes, 5,982 requests, 0 failed, 95% under 0.77 s. Before the coach list came in pieces of 100 clients, the second one broke: the small database ran out of memory.
+
+The search box itself works on the coach's phone, in the list it already has; the server only sees the group and month filters.
+
+What a person can really weigh, eat or measure is written in two places: `FAIR` in `index.ts` and `W.FAIR` in `../lib.js`. Change both.

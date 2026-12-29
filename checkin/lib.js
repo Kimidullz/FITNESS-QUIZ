@@ -55,6 +55,22 @@
     if (!el) { if (!waiting) return; el = document.createElement("div"); el.id = "waitbar"; el.setAttribute("role", "status"); document.body.appendChild(el); }
     el.textContent = waiting ? (document.documentElement.lang === "en" ? "Still loading. One moment." : "App sedang dimuatkan. Sebentar.") : "";
   }
+  let sayT = 0;
+  W.say = function (text) {   // something on this screen didn't work: say so for a few seconds, wherever they are
+    let el = document.getElementById("saybar");
+    if (!el) { el = document.createElement("div"); el.id = "saybar"; el.setAttribute("role", "alert"); document.body.appendChild(el); }
+    el.textContent = text; clearTimeout(sayT); sayT = setTimeout(function () { el.textContent = ""; }, 7000);
+  };
+  // what a person can really weigh, eat, walk or measure. The server has the same limits (supabase/index.ts)
+  W.FAIR = { weight: [25, 300], goalWeight: [25, 300], height: [100, 230], age: [10, 110], waist: [10, 250], hip: [10, 250], chest: [10, 250], arm: [10, 250], thigh: [10, 250], bodyfat: [1, 80], muscle: [1, 150], visceral: [0, 60], shakes: [0, 10], water: [0, 15], steps: [0, 100000], sleep: [0, 24], kcal: [500, 6000], protein: [10, 400] };
+  W.read = function (el) { const v = String(el.value).trim().replace(",", "."); return v === "" ? null : /^-?\d*\.?\d+$|^-?\d+\.$/.test(v) ? parseFloat(v) : NaN; };   // "70,5" is 70.5, "abc" is NaN, empty is null
+  W.unfair = function (k, v) { return v != null && !(v >= W.FAIR[k][0] && v <= W.FAIR[k][1]); };
+  W.unpack = function (r) {   // the coach's list comes in parts, with the column names only once: { c: [names], r: [[values]] }. Empty is "" like everywhere
+    const rows = function (t) { return t.r.map(function (v) { const o = {}; t.c.forEach(function (c, i) { o[c] = v[i] === null ? "" : v[i]; }); return o; }); };
+    if (r.parts) { r.clients = rows(r.clients); ["daily", "weekly", "meals"].forEach(function (k) { r[k] = [].concat.apply([], r.parts.map(function (p) { return rows(p[k]); })); }); delete r.parts; }
+    ["groups", "coaches"].forEach(function (k) { (r[k] || []).forEach(function (x) { Object.keys(x).forEach(function (c) { if (x[c] === null) x[c] = ""; }); }); });
+    return r;
+  };
   W.newId = function () { return Array.from(crypto.getRandomValues(new Uint8Array(16)), function (x) { return x.toString(16).padStart(2, "0"); }).join(""); };
   function ask(body) {
     return fetch(window.CHECKIN_API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(body) })
@@ -64,6 +80,7 @@
     if (DEMO) return Promise.resolve(demo(body));
     let turn = 0, shown = false;
     const done = function () { if (shown) { shown = false; waitbar(-1); } };
+    const slow = setTimeout(function () { if (!shown) { shown = true; waitbar(1); } }, 1200);   // no blank screen: after a moment, say it is still loading
     const go = function () {
       return ask(body).then(function (r) { if (r && r.error === "busy") throw r; return r; }).catch(function (e) {
         if (AGAIN.indexOf(body.action) < 0 || turn >= WAITS.length || !navigator.onLine) { if (e && e.error) return e; throw e; }
@@ -72,7 +89,7 @@
         return new Promise(function (ok) { setTimeout(ok, w * (.4 + Math.random() * 1.2)); }).then(go);
       });
     };
-    return go().then(function (r) { done(); return r; }, function (e) { done(); throw e; });
+    return go().then(function (r) { clearTimeout(slow); done(); return r; }, function (e) { clearTimeout(slow); done(); throw e; });
   };
 
   // ---------- offline queue (client saves) ----------
@@ -88,15 +105,18 @@
     sending = push().then(function (n) { sending = null; return n; });
     return sending;
   };
-  function push() {
-    const q = W.queue();
-    if (!q.length || !navigator.onLine) return Promise.resolve(q.length);
-    const next = JSON.stringify(q[0]);
-    return W.api(q[0]).then(function (r) {
-      if (!r || !r.ok) return W.queue().length;
+  function push(skip) {   // skip = how many the server doesn't take now. They wait, and don't hold up the ones behind them
+    const n = skip || 0, q = W.queue();
+    if (q.length <= n || !navigator.onLine) return Promise.resolve(q.length);
+    const next = JSON.stringify(q[n]);
+    return W.api(q[n]).then(function (r) {
+      if (!r || r.error === "busy") return W.queue().length;
+      const never = r.error === "nokey" || r.error === "weight";   // deleted member, or a number that can't be right: asking again won't help
+      if (never) W.refused = r.error;
+      if (!r.ok && !never) return push(n + 1);
       // only take out what was sent: a number corrected in the meantime stays in line
       localStorage.setItem(QK, JSON.stringify(W.queue().filter(function (x) { return JSON.stringify(x) !== next; })));
-      return push();
+      return push(n);
     }).catch(function () { return W.queue().length; });
   }
 

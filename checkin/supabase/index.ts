@@ -33,6 +33,11 @@ function clean(table: string, raw: Any) {
   });
   return o;
 }
+// what a person can really weigh, eat, walk or measure. The phone and the coach page check the same limits first and say which one is wrong
+const FAIR: Record<string, [number, number]> = { weight: [25, 300], startWeight: [25, 300], goalWeight: [25, 300], height: [100, 230], age: [10, 110], waist: [10, 250], hip: [10, 250], chest: [10, 250], arm: [10, 250], thigh: [10, 250], bodyfat: [1, 80], muscle: [1, 150], visceral: [0, 60], rating: [1, 5],
+  shakes: [0, 10], water: [0, 15], steps: [0, 100000], sleep: [0, 24], energy: [1, 5], hunger: [1, 5], kcal: [500, 6000], protein: [10, 400] };
+const numb = (v: Any) => typeof v === "number" ? v : parseFloat(String(v).replace(",", "."));
+const unfair = (d: Any) => Object.keys(FAIR).filter((k) => d[k] !== "" && d[k] != null && !(numb(d[k]) >= FAIR[k][0] && numb(d[k]) <= FAIR[k][1]));
 // what comes out: the phones expect "" for empty, like the Sheet gave
 function plain(v: Any): Any {
   if (Array.isArray(v)) return v.map(plain);
@@ -55,7 +60,9 @@ async function rpc(name: string, args: Any = {}, raw = false): Promise<Any> {
 const today = () => new Date(Date.now() + 8 * 36e5).toISOString().slice(0, 10);   // Malaysia
 const month = (m: Any) => /^\d{4}-(0[1-9]|1[0-2])(-[1-9])?$/.test(String(m || "")) ? String(m) : undefined;
 const isDate = (d: Any) => /^\d{4}-\d{2}-\d{2}$/.test(String(d || ""));
-const day = (d: Any) => { if (!isDate(d)) throw new Say("bad date"); return String(d); };
+const real = (d: Any) => { const t = isDate(d) ? Date.parse(d + "T00:00:00Z") : NaN; return !isNaN(t) && new Date(t).toISOString().slice(0, 10) === d; };   // 31 February is not a day
+const day = (d: Any) => { if (!real(d)) throw new Say("bad date"); return String(d); };
+const past = (d: Any) => { if (day(d) > today() || d < "2000") throw new Say("bad date"); return String(d); };   // a check-in is never in the future
 const smart = () => !!env("ANTHROPIC_API_KEY");
 function code(n: number) {   // secure random: a member's code opens their page. 31 letters, none that look alike
   const abc = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"; let k = "";
@@ -67,6 +74,19 @@ function phone(v: Any) { let p = String(v || "").replace(/\D/g, "").slice(0, 15)
 async function add(table: string, make: () => [string, Any]) {   // a new random code; taken already = another one
   for (let i = 0; i < 6; i++) { const [id, d] = make(), r = await rpc("wdt_add", { p_table: table, p_id: id, p_data: clean(table, d) }); if (r) return { id, d }; }
   throw new Error("no free code for " + table);
+}
+
+// all clients with everything they filled in: { clients, groups, coaches, parts: [text] }. Tables come with the column names only once: { c: [names], r: [[values]] }
+async function everyClient(ask: Any) {
+  const l = await rpc("wdt_everyone", ask), at = l.clients.c.indexOf("key"), keys = l.clients.r.map((r: Any[]) => r[at]), parts: string[] = [];
+  for (let i = 0; i < keys.length; i += 100) parts.push(await rpc("wdt_part", { p_keys: keys.slice(i, i + 100) }, true));
+  return { ...l, parts };
+}
+async function everybody(ask: Any) {   // the same as rows
+  const { parts, ...l } = await everyClient(ask), rows = (t: Any) => t.r.map((v: Any[]) => { const o: Any = {}; t.c.forEach((c: string, i: number) => o[c] = v[i]); return o; });
+  l.clients = rows(l.clients); ["daily", "weekly", "meals"].forEach((k) => l[k] = []);
+  for (const t of parts) { const p = JSON.parse(t); for (const k in p) for (const x of rows(p[k])) l[k].push(x); }
+  return l;
 }
 
 // ---------- rankings ----------
@@ -96,8 +116,7 @@ function everyoneKept(m?: string) {
 // ---------- check-ins ----------
 function round(raw: Any) {
   const r = raw || {}, d: Any = {}, ok = (v: Any, lo: number, hi: number) => { const n = parseFloat(v); return n >= lo && n <= hi ? n : ""; };
-  const date = day(r.date);
-  if (date > today()) throw new Say("bad date");
+  const date = past(r.date);
   d.weight = ok(r.weight, 25, 300);
   if (d.weight === "") throw new Say("weight");
   WDTBoard.PARTS.forEach((k: string) => d[k] = ok(r[k], 10, 250));
@@ -183,12 +202,23 @@ async function photos(r: Any) {   // first and latest check-in photo, or the two
 }
 
 // ---------- coaches ----------
+// a client form with something wrong: say what, save nothing
+async function checkClient(d: Any, had?: Any) {
+  ["start", "end"].forEach((k) => { if (d[k] && !real(d[k])) throw new Say("check " + k); });
+  const start = "start" in d ? d.start : had?.start, end = "end" in d ? d.end : had?.end;
+  if (("start" in d || "end" in d) && start && end && end < start) throw new Say("check end");
+  const odd = unfair(d).find((k) => !had || String(d[k]) !== String(had[k]));
+  if (odd) throw new Say("check " + odd);
+  if (d.phone && (d.phone.length < 9)) throw new Say("check phone");
+  if (had && d.phone && d.phone !== had.phone && await rpc("wdt_taken", { p_table: "clients", p_value: d.phone, p_not: had.key })) throw new Say("dup");   // a new client: wdt_client_new looks, so the same form sent again gets its client back
+  if (d.group && d.group !== had?.group && !await rpc("wdt_group", { p_code: String(d.group) })) throw new Say("nogroup");
+}
 // group members who joined by the group link belong to no single coach: every coach PIN sees them. Personal clients stay with their coach.
 const mine = (me: Any, c: Any) => !!c && (me.role === "admin" || c.coach === me.name || (!!c.group && !c.coach));
 function groupData(raw: Any) {
   const r = raw || {}, d: Any = {};
   if (r.name != null) d.name = String(r.name).trim().slice(0, 40);
-  if (isDate(r.start)) d.start = r.start;
+  if (real(r.start)) d.start = r.start;
   if (r.every != null) d.every = Math.max(2, Math.min(15, Math.round(Number(r.every)) || 5));
   if (r.days != null) d.days = WDTBoard.cleanDays(r.days);
   if (r.show != null) d.show = r.show === "pct" ? "pct" : "kg";
@@ -209,9 +239,13 @@ async function route(r: Any): Promise<Any> {
   if (a === "photos") return await photos(r);
   // ---- members: need their own secret code ----
   if (a === "me" || a === "board") {
+    if (a === "board" && r.all) {
+      const c = await client(r.key); if (!c) throw new Say("nokey");
+      const all = await everyoneKept(month(r.month)); if (!all.groups.some((g: Any) => g.code === c.group)) throw new Say("nogroup");
+      return { ok: true, all: WDTBoard.allView(all, c.key) };
+    }
     const m = month(r.month), me = String(r.key || "").length < 6 ? null : await rpc("wdt_me", { p_key: String(r.key), p_today: today(), p_month: m ? m.slice(0, 7) : null, p_all: a === "me" });
     if (!me) throw new Say("nokey");
-    if (a === "board" && r.all) { if (!me.board) throw new Say("nogroup"); return { ok: true, all: WDTBoard.allView(await everyoneKept(m), me.client.key) }; }
     if (a === "board") return { ok: true, board: boardFor(me, m) };
     const c = plain(me.client), o: Any = {}; PUBLIC.forEach((k) => o[k] = c[k]);
     return { ok: true, client: o, daily: plain(me.daily), weekly: plain(me.weekly), smart: smart(), board: boardFor(me) };
@@ -228,7 +262,9 @@ async function route(r: Any): Promise<Any> {
       return { ok: true, wipe: on ? today() : "" };
     }
     if (a === "weekly" && r.round) { await saveRound(c.key, c.name, c.groupName || "", r.data, r.lang); return { ok: true }; }
-    const date = day((r.data || {}).date), d = { ...r.data };
+    const date = past((r.data || {}).date), d = { ...r.data };
+    if (a === "weekly" && !(numb(d.weight) >= 25 && numb(d.weight) <= 300)) throw new Say("weight");
+    unfair(d).forEach((k) => d[k] = "");
     if (a === "daily") { await rpc("wdt_save", { p_table: "daily", p_key: c.key, p_date: date, p_data: clean("daily", d), p_new: {} }); return { ok: true }; }
     delete d.coachNote; delete d.photo;
     d.aiDraft = "";   // a changed check-in gets a fresh reply draft
@@ -240,14 +276,16 @@ async function route(r: Any): Promise<Any> {
   // ---- the Google copy ----
   if (a === "pair") return { ok: await rpc("wdt_pair", { p_token: String(r.token || "") }) };
   if (a === "import") return await rpc("wdt_import", { p_token: String(r.token || ""), p_tables: Object.fromEntries(Object.entries(r.tables || {}).map(([k, l]) => [k.toLowerCase(), (l as Any[]).map((x) => ({ ...clean(k.toLowerCase(), x), ...(x.created ? { created: x.created } : {}), ...(x.ts ? { ts: x.ts } : {}) }))])), p_admin_name: ADMIN, p_admin_pin: String(r.adminPin || ""), p_live: r.live === true }) || { ok: false, error: "token" };
-  if (a === "drafts") { if (await rpc("wdt_pull", { p_token: String(r.token || ""), p_rev: 0, p_seen: 9e15 }) === null) throw new Say("token"); return { ok: true, made: await drafts() }; }
+  if (a === "drafts") { if (await rpc("wdt_copy", { p_token: String(r.token || ""), p_rev: 0, p_seen: 9e15 }) === null) throw new Say("token"); return { ok: true, made: await drafts() }; }
   // ---- coaches: need a PIN ----
   const me = await rpc("wdt_coach", { p_pin: String(r.pin || "") });
   if (!me) throw new Say("pin");
   const admin = me.role === "admin";
   if (a === "meal") return await meal(me, r);
   if (a === "list") {
-    const l = await rpc("wdt_list", { p_name: me.name, p_admin: admin }), o: Any = { ok: true, me, smart: smart() };
+    const head = { ok: true, me, smart: smart() }, ask = { p_name: me.name, p_admin: admin };
+    if (r.packed) { const { parts, ...l } = await everyClient(ask); return JSON.stringify({ ...head, ...l }).slice(0, -1) + ',"parts":[' + parts.join(",") + "]}"; }   // straight through: with many members this is megabytes
+    const l = await everybody(ask), o: Any = head;   // a coach page from before 30 Dec 2026
     for (const k in l) o[k] = plain(l[k]);
     return o;
   }
@@ -256,7 +294,15 @@ async function route(r: Any): Promise<Any> {
     if (!admin || !d.coach) d.coach = me.name;
     if (!String(d.name || "").trim()) throw new Say("name");
     ["key", "wipe"].forEach((k) => delete d[k]);
-    return { ok: true, key: (await add("clients", () => [code(8), d])).id };
+    await checkClient(d);
+    const rid = /^[a-z0-9]{20,40}$/.test(String(r.rid || "")) ? r.rid : null;
+    for (let i = 0; i < 6; i++) {   // the same rid = the same form, sent twice on slow internet: still one client
+      const n = await rpc("wdt_client_new", { p_rid: rid, p_key: code(8), p_client: clean("clients", d) });
+      if (n.error === "again") continue;
+      if (n.error) throw new Say(n.error);
+      return { ok: true, key: n.key };
+    }
+    throw new Error("no free code");
   }
   if (a === "editClient") {
     const c = plain(await rpc("wdt_client", { p_key: String(r.key || "") })), d = { ...r.data };
@@ -267,18 +313,21 @@ async function route(r: Any): Promise<Any> {
     if ("name" in d && !String(d.name).trim()) delete d.name;
     if ("active" in d) d.active = d.active === "no" ? "no" : "yes";
     if ("phone" in d) d.phone = phone(d.phone);
+    await checkClient(d, c);
     await rpc("wdt_set", { p_table: "clients", p_id: c.key, p_data: clean("clients", d) });
     return { ok: true };
   }
   if (a === "note") {
     const c = plain(await rpc("wdt_client", { p_key: String(r.key || "") }));
     if (!mine(me, c)) throw new Say("nokey");
+    if (!(await rpc("wdt_of", { p_table: "weekly", p_key: c.key })).some((w: Any) => w.date === r.date)) throw new Say("nocheck");   // a note belongs to a check-in
     await rpc("wdt_save", { p_table: "weekly", p_key: c.key, p_date: day(r.date), p_data: clean("weekly", { coachNote: r.note }), p_new: {} });
     return { ok: true };
   }
   if (a === "addGroup") {
     const d = groupData(r.data);
     if (!d.name) throw new Say("name");
+    if (await rpc("wdt_taken", { p_table: "groups", p_value: d.name, p_not: "" })) throw new Say("exists");
     return { ok: true, code: (await add("groups", () => [code(7), { start: today(), every: 5, show: "kg", ...d, coach: me.name, active: "yes" }])).id };
   }
   if (a === "allBoard") { const m = month(r.month); return { ok: true, all: everyone(await boards(null, m), m) }; }
@@ -290,6 +339,7 @@ async function route(r: Any): Promise<Any> {
   if (a === "editGroup") {
     const d = groupData(r.data);
     Object.keys(d).forEach((k) => { if (d[k] === "" && k !== "days") delete d[k]; });
+    if (d.name && await rpc("wdt_taken", { p_table: "groups", p_value: d.name, p_not: String(r.g || "").toUpperCase() })) throw new Say("exists");
     if (!await rpc("wdt_set", { p_table: "groups", p_id: String(r.g || "").toUpperCase(), p_data: clean("groups", d) })) throw new Say("nogroup");
     return { ok: true };
   }
@@ -306,7 +356,7 @@ async function route(r: Any): Promise<Any> {
   if (a === "addCoach") {
     const name = String((r.data || {}).name || "").trim().slice(0, 40);
     if (!name) throw new Say("name");
-    if ((await rpc("wdt_list", { p_name: "", p_admin: true })).coaches.some((c: Any) => c.name.toLowerCase() === name.toLowerCase()) || name.toLowerCase() === ADMIN.toLowerCase()) throw new Say("exists");
+    if (await rpc("wdt_taken", { p_table: "coaches", p_value: name, p_not: "" }) || name.toLowerCase() === ADMIN.toLowerCase()) throw new Say("exists");
     return { ok: true, pin: (await add("coaches", () => [name, { pin: newPin(), role: (r.data || {}).role === "admin" ? "admin" : "coach", active: "yes" }])).d.pin };
   }
   if (a === "editCoach") {
@@ -350,7 +400,7 @@ async function readSteps(c: Any, r: Any) {   // the number of steps in a phone s
 async function meal(me: Any, r: Any) {   // a coach pastes a mealform: calories and protein for that day. Pasting again adds to the day
   const c = plain(await rpc("wdt_client", { p_key: String(r.key || "") }));
   if (!c || (me.role !== "admin" && c.coach !== me.name)) throw new Say("nokey");
-  const date = day(r.date);
+  const date = past(r.date);
   if (!smart()) throw new Say("off");
   const old = (await rpc("wdt_of", { p_table: "meals", p_key: c.key })).find((x: Any) => x.date === date);
   let text = String(r.text || "").trim().slice(0, 4000);
@@ -375,7 +425,7 @@ async function meal(me: Any, r: Any) {   // a coach pastes a mealform: calories 
 // a reply draft for each new weekly check-in of a personal client. The coach reads, edits and sends it; clients never see a draft. Asked for every 5 minutes by the Google script
 async function drafts() {
   if (!smart()) return 0;
-  const l = await rpc("wdt_list", { p_name: "", p_admin: true }), ago = (d: string, n: number) => new Date(Date.parse(d) - n * 864e5).toISOString().slice(0, 10), since = ago(today(), 10);
+  const l = await everybody({ p_name: "", p_admin: true }), ago = (d: string, n: number) => new Date(Date.parse(d) - n * 864e5).toISOString().slice(0, 10), since = ago(today(), 10);
   const todo = l.weekly.filter((w: Any) => w.date >= since && !w.aiDraft && !w.coachNote).slice(0, 5);
   const pick = (o: Any, keys: string[]) => Object.fromEntries(keys.filter((k) => o[k] !== "" && o[k] != null).map((k) => [k, o[k]]));
   for (const w of todo) {
@@ -405,7 +455,7 @@ export async function handle(req: Request): Promise<Response> {
   let r: Any;
   try { const t = await req.text(); if (t.length > 6e6) return out({ ok: false, error: "photo" }); r = JSON.parse(t); if (!r || typeof r !== "object") throw 0; } catch { return out({ ok: false, error: "bad request" }); }
   try {
-    if (r.action === "pull") { const t = await rpc("wdt_pull", { p_token: String(r.token || ""), p_rev: Number(r.rev) || 0, p_seen: Number(r.seen) || 0 }, true); return out(t === "null" ? { ok: false, error: "token" } : t); }   // straight through: this one is big
+    if (r.action === "pull") { const t = await rpc("wdt_copy", { p_token: String(r.token || ""), p_rev: Number(r.rev) || 0, p_seen: Number(r.seen) || 0 }, true); return out(t === "null" ? { ok: false, error: "token" } : t); }   // straight through: this one is big
     return out(await route(r));
   } catch (e) {
     if (e instanceof Say) return out({ ok: false, error: e.message });
