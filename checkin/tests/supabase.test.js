@@ -39,7 +39,7 @@ function google() {
     UrlFetchApp: { fetch: function (u, o) { const t = cp.execFileSync("curl", ["-sS", "--noproxy", "127.0.0.1", "-X", "POST", "-H", "Content-Type: text/plain", "--data-binary", "@-", u], { input: o.payload, encoding: "utf8", maxBuffer: 1e8 }); return { getResponseCode: function () { return 200; }, getContentText: function () { return t; } }; } },
     ContentService: { MimeType: {}, createTextOutput: function (t) { return { text: t, setMimeType: function () { return this; } }; } },
     LockService: { getScriptLock: function () { return { tryLock: function () { return true; }, waitLock: function () {}, releaseLock: function () {} }; } } };
-  const code = read("apps-script.gs").replace('const NEW_API = ""', 'const NEW_API = "' + API + '"') + "\n;({ TABS: TABS, doPost: doPost, copyTest: copyTest, moveNow: moveNow, moveBack: moveBack, pull: pull_, moved: moved_ })", script = new vm.Script(code);
+  const code = read("apps-script.gs").replace(/const NEW_API = "[^"]*"/, 'const NEW_API = "' + API + '"') + "\n;({ TABS: TABS, doPost: doPost, copyTest: copyTest, moveNow: moveNow, moveBack: moveBack, pull: pull_, moved: moved_ })", script = new vm.Script(code);
   const run = function () { return script.runInNewContext(Object.assign({}, box)); }, T = run().TABS;
   Object.keys(T).forEach(function (n) { tabs[n] = tab(); tabs[n].rows.push(T[n].slice()); });
   return { tabs: tabs, mails: mails, props: props, cache: cache, run: run, post: function (b) { return JSON.parse(run().doPost({ postData: { contents: JSON.stringify(b) } }).text); } };

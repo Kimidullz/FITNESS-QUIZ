@@ -38,7 +38,7 @@ const CLAUDE_MODEL = "claude-opus-5-5";   // cheaper option: "claude-haiku-5-5"
 // What "shake" means in a mealform (used for the calorie estimate). Change it if your recipe is different.
 const SHAKE_INFO = "A 'shake' = Herbalife Formula 1, 2 scoops with 250 ml low-fat milk (~210 kcal, ~18 g protein). With water instead of milk: ~90 kcal, ~9 g protein. Protein drink mix (PDM) or protein powder adds ~5 g protein per scoop. Aloe, tea (Teamix) and fibre drinks are ~0-15 kcal.";
 const COACH_STYLE = "Warm, short, practical. Like a coach texting on WhatsApp.";   // how the reply drafts should sound
-const NEW_API = "";   // the app's address on Supabase (see supabase/README.md). Empty = everything still runs on this Sheet
+const NEW_API = "https://ghthlkyoowjmwfcxwqgv.supabase.co/functions/v1/checkin";   // the app's address on Supabase (see supabase/README.md). Until moveNow has run, everything still runs on this Sheet
 
 const TABS = {
   Coaches: ["name", "pin", "role", "active", "created"],

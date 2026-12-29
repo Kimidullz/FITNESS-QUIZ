@@ -25,7 +25,7 @@ Kimi, 29 Dec 2026: about 200 people will use the app, so it moves from Google Sh
 3. Run `moveNow`: the same once more while nobody can save, then the Google script passes every question on to the new server. Phones that still have the old address keep working.
 4. Put the address in `../config.js`, update `privasi.html` ("where it is kept"), raise the cache name in `sw.js`.
 
-**Way back:** put the Google address back in `config.js`, wait until the phones have it, then run `moveBack` (takes the last numbers into the Sheet first).
+**Way back:** put the Google address back in `config.js` (`git show e43af566:checkin/config.js`), wait until the phones have it, then run `moveBack` (takes the last numbers into the Sheet first).
 
 ## Checking
 `checkin/tests/supabase.sh` (about a minute; needs Postgres 16, fetches PostgREST and Deno). It uses made-up people on this computer only:
