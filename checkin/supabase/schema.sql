@@ -101,11 +101,12 @@ create or replace function public.wdt_coach(p_pin text) returns jsonb language p
   if r is null then delete from wdt.hits h where h.at < now() - interval '1 day'; insert into wdt.hits (kind) values ('pin'); end if;
   return r;
 end $$;
+-- empty boxes are left out here: half the size, so the coach page opens faster with many members
 create or replace function public.wdt_list(p_name text, p_admin boolean) returns jsonb language plpgsql stable security definer set search_path = '' as $$ declare k text[]; begin
   select coalesce(array_agg(c.key), '{}') into k from wdt.clients c where p_admin or c.coach = p_name or (coalesce(c."group", '') <> '' and coalesce(c.coach, '') = '');
   return jsonb_build_object('clients', (select coalesce(jsonb_agg(to_jsonb(c) - 'n' order by c.n), '[]') from wdt.clients c where c.key = any (k)),
     'coaches', (select coalesce(jsonb_agg(case when p_admin then to_jsonb(c) - 'n' else jsonb_build_object('name', c.name, 'role', c.role, 'active', c.active) end order by c.n), '[]') from wdt.coaches c), 'groups', wdt.rows_of('groups'),
-    'daily', (select coalesce(jsonb_agg(to_jsonb(d) - 'n' order by d.n), '[]') from wdt.daily d where d.key = any (k)), 'weekly', (select coalesce(jsonb_agg(to_jsonb(w) - 'n' order by w.n), '[]') from wdt.weekly w where w.key = any (k)), 'meals', (select coalesce(jsonb_agg(to_jsonb(m) - 'n' order by m.n), '[]') from wdt.meals m where m.key = any (k)));
+    'daily', (select coalesce(jsonb_agg(jsonb_strip_nulls(to_jsonb(d) - 'n') order by d.n), '[]') from wdt.daily d where d.key = any (k)), 'weekly', (select coalesce(jsonb_agg(jsonb_strip_nulls(to_jsonb(w) - 'n') order by w.n), '[]') from wdt.weekly w where w.key = any (k)), 'meals', (select coalesce(jsonb_agg(jsonb_strip_nulls(to_jsonb(m) - 'n') order by m.n), '[]') from wdt.meals m where m.key = any (k)));
 end $$;
 
 create or replace function public.wdt_save(p_table text, p_key text, p_date date, p_data jsonb, p_new jsonb) returns void language plpgsql security definer set search_path = '' as $$ begin
@@ -140,6 +141,22 @@ create or replace function public.wdt_join(p_group text, p_rid text, p_key text,
   if k is null then return '{"error": "again"}'; end if;
   delete from wdt.joins j where j.at < now() - interval '1 day';
   insert into wdt.joins (rid, key) values (coalesce(p_rid, k), k);
+  return jsonb_build_object('key', k);
+end $$;
+-- is this phone number (clients) or name (groups, coaches) already used by someone else?
+create or replace function public.wdt_taken(p_table text, p_value text, p_not text) returns boolean language sql stable security definer set search_path = '' as $$
+  select case p_table when 'clients' then exists (select 1 from wdt.clients c where c.phone = p_value and c.key <> p_not)
+    when 'groups' then exists (select 1 from wdt.groups g where lower(g.name) = lower(trim(p_value)) and g.code <> p_not)
+    when 'coaches' then exists (select 1 from wdt.coaches c where lower(c.name) = lower(trim(p_value)) and c.name <> p_not) end
+$$;
+-- a coach adds a client. Same lock as joining, so one form sent twice, or one phone number, never becomes two people
+create or replace function public.wdt_client_new(p_rid text, p_key text, p_client jsonb) returns jsonb language plpgsql security definer set search_path = '' as $$ declare k text; begin
+  perform pg_advisory_xact_lock(8125);
+  if p_rid is not null then select j.key into k from wdt.joins j join wdt.clients c on c.key = j.key where j.rid = p_rid; if k is not null then return jsonb_build_object('key', k); end if; end if;
+  if coalesce(p_client ->> 'phone', '') <> '' and exists (select 1 from wdt.clients c where c.phone = p_client ->> 'phone') then return '{"error": "dup"}'; end if;
+  k := public.wdt_add('clients', p_key, p_client);
+  if k is null then return '{"error": "again"}'; end if;
+  if p_rid is not null then insert into wdt.joins (rid, key) values (p_rid, k); end if;
   return jsonb_build_object('key', k);
 end $$;
 create or replace function public.wdt_wipe(p_key text) returns boolean language plpgsql security definer set search_path = '' as $$ begin delete from wdt.clients c where c.key = upper(trim(p_key)); return found; end $$;   -- daily, weekly and meals go with it

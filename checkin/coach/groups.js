@@ -4,7 +4,7 @@ window.WDTGroups = function (ctx) {
   const T = {
     ms: {
       h: "Group coaching", allH: "Semua group bersama", allP: "Ahli pun nampak yang ni, dengan nama pendek. Ada juga dalam Google Sheet, tab Semua Group.", avg: "Purata setiap group", thG: "Group", top: "Paling banyak turun", noAll: "Ranking keluar bila ahli dah isi 2 check-in.", p: "Satu link untuk satu group WhatsApp. Ahli isi sendiri, ranking kira sendiri ikut % setiap bulan.", none: "Belum ada group. Buat satu kat bawah.", members: "{n} ahli", closed: "tutup", newH: "Buat group baru",
-      name: "Nama group", namePh: "Contoh: Hybrid Coaching E", start: "Kira mula dari bulan", startP: "Nombor lama ahli dari bulan ni ke atas masuk ranking.", every: "Check-in setiap", days: "{n} hari", own: "Hari sendiri", ownP: "Tulis hari bulan, contoh 3, 7, 11, 15. Setiap Season ada ranking sendiri. Season 2 boleh kosong.", eDays: "Semak hari timbang. Kena ada 2 hari ke atas, dan Season 2 mula lepas Season 1 habis.", thT: "Dari mula", show: "Ahli lain nampak", showkg: "Berat dan %", showpct: "% je", make: "Buat group, dapatkan link", save: "Simpan", saved: "Dah simpan", err: "Tak dapat simpan. Cuba lagi.", old: "Sheet script belum update. Paste script baru dulu.",
+      name: "Nama group", namePh: "Contoh: Hybrid Coaching E", start: "Kira mula dari bulan", startP: "Nombor lama ahli dari bulan ni ke atas masuk ranking.", every: "Check-in setiap", days: "{n} hari", own: "Hari sendiri", ownP: "Tulis hari bulan, contoh 3, 7, 11, 15. Setiap Season ada ranking sendiri. Season 2 boleh kosong.", eDays: "Semak hari timbang. Kena ada 2 hari ke atas, dan Season 2 mula lepas Season 1 habis.", thT: "Dari mula", show: "Ahli lain nampak", showkg: "Berat dan %", showpct: "% je", make: "Buat group, dapatkan link", save: "Simpan", saved: "Dah simpan", err: "Tak dapat simpan. Cuba lagi.", exists: "Dah ada group nama tu.", old: "Sheet script belum update. Paste script baru dulu.",
       back: "‹ Semua group", backC: "‹ Semua klien", link: "Link untuk group WhatsApp", invite: "Mesej jemputan", remind: "Mesej peringatan", copy: "Salin", copied: "Dah salin", wa: "WhatsApp", settings: "Tukar setting group", close: "Tutup group ni", open: "Buka semula",
       round: "Day {d}", starts: "Mula {d}", over: "Bulan ni dah habis", filled: "{a} daripada {b} dah isi", missH: "Belum isi Day {d} ({n})", allIn: "Semua dah isi.", now: "Bulan ni", prev: "Bulan lepas",
       tblH: "Semua ahli (coach je nampak)", thName: "Ahli", thU: "Coach", noU: "Belum pilih", thW: "Berat", thS: "5 ukuran", thR: "Isi", thF: "", fast: "Turun laju, semak nombor atau tanya dia", low: "Berat dah rendah, tak masuk ranking", gain: "Program naik berat, tak masuk ranking", remove: "Keluarkan", sure: "Betul?", noM: "Belum ada ahli. Hantar link dalam group WhatsApp.",
@@ -14,7 +14,7 @@ window.WDTGroups = function (ctx) {
     },
     en: {
       h: "Group coaching", allH: "All groups together", allP: "Members see this too, with short names. It's also in the Google Sheet, tab Semua Group.", avg: "Average per group", thG: "Group", top: "Lost the most", noAll: "The ranking shows up once members have done 2 check-ins.", p: "One link for one WhatsApp group. Members fill it in themselves, and the ranking works out the % each month.", none: "No groups yet. Make one below.", members: "{n} members", closed: "closed", newH: "Make a new group",
-      name: "Group name", namePh: "Example: Hybrid Coaching E", start: "Count from month", startP: "Members' older numbers from this month on count in the ranking.", every: "Check in every", days: "{n} days", own: "Own days", ownP: "Type days of the month, for example 3, 7, 11, 15. Each season gets its own ranking. Season 2 can stay empty.", eDays: "Check the weigh-in days. Each season needs at least 2 days, and Season 2 starts after Season 1 ends.", thT: "Since start", show: "Other members see", showkg: "Weight and %", showpct: "% only", make: "Make the group, get the link", save: "Save", saved: "Saved", err: "Couldn't save. Try again.", old: "The Sheet script isn't updated yet. Paste the new script first.",
+      name: "Group name", namePh: "Example: Hybrid Coaching E", start: "Count from month", startP: "Members' older numbers from this month on count in the ranking.", every: "Check in every", days: "{n} days", own: "Own days", ownP: "Type days of the month, for example 3, 7, 11, 15. Each season gets its own ranking. Season 2 can stay empty.", eDays: "Check the weigh-in days. Each season needs at least 2 days, and Season 2 starts after Season 1 ends.", thT: "Since start", show: "Other members see", showkg: "Weight and %", showpct: "% only", make: "Make the group, get the link", save: "Save", saved: "Saved", err: "Couldn't save. Try again.", exists: "There is already a group with that name.", old: "The Sheet script isn't updated yet. Paste the new script first.",
       back: "‹ All groups", backC: "‹ All clients", link: "Link for the WhatsApp group", invite: "Invite message", remind: "Reminder message", copy: "Copy", copied: "Copied", wa: "WhatsApp", settings: "Change group settings", close: "Close this group", open: "Open it again",
       round: "Day {d}", starts: "Starts {d}", over: "This month is finished", filled: "{a} of {b} done", missH: "Day {d} not filled in yet ({n})", allIn: "Everyone has filled it in.", now: "This month", prev: "Last month",
       tblH: "All members (coaches only)", thName: "Member", thU: "Coach", noU: "Not chosen", thW: "Weight", thS: "5 sizes", thR: "Done", thF: "", fast: "Dropping fast, check the number or ask them", low: "Weight is already low, not ranked", gain: "Weight gain program, not ranked", remove: "Remove", sure: "Sure?", noM: "No members yet. Send the link in the WhatsApp group.",
@@ -26,6 +26,8 @@ window.WDTGroups = function (ctx) {
   const L = function () { return ctx.lang(); };
   const t = function (k, v, l) { let s = T[l || L()][k]; if (v) Object.keys(v).forEach(function (x) { s = s.split("{" + x + "}").join(v[x]); }); return s; };
   const sg = function (v, u) { return (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(1) + (u || ""); };
+  let lostA = false, lostG = false;   // the last try didn't work: say so, with a button to try again
+  const again = function (id) { return '<div class="empty" role="alert">' + ctx.t("netErr") + '<button class="btn ghost" type="button" id="' + id + '">' + ctx.t("again") + "</button></div>"; };
   let allB = {}, allM = "now", allK = "w", cur = null, full = {}, month = "now", msgL = null, msgK = "invite", imgK = "w", f = {};
   function base(p) { return location.origin + location.pathname.replace(/coach\/[^/]*$/, "") + p + W.demoQ; }
   function link(l) { return base("?g=" + cur.code) + (l === "en" ? "&lang=en" : ""); }
@@ -59,14 +61,14 @@ window.WDTGroups = function (ctx) {
   function prevMonth() { return B.monthBefore(W.iso().slice(0, 7)); }
   // ---------- everyone together ----------
   function loadAll() {
-    const want = allM; if (!groups().length) return;
-    W.api({ action: "allBoard", pin: ctx.pin(), month: want === "prev" ? prevMonth() : undefined }).then(function (r) { if (r && r.ok) { allB[want] = r.all; paintAll(); } }).catch(function () {});
+    const want = allM; if (!groups().length) return; lostA = false;
+    W.api({ action: "allBoard", pin: ctx.pin(), month: want === "prev" ? prevMonth() : undefined }).then(function (r) { if (!r || !r.ok) throw 0; allB[want] = r.all; paintAll(); }).catch(function () { lostA = true; paintAll(); });
   }
   function paintAll() {
     const el = $("gAll"); if (!el) return;
     const a = allB[allM], pc = function (v) { return v == null ? "–" : sg(-v, "%"); };
     let h = '<div class="wkrow" style="align-items:center"><h2>' + t("allH") + '</h2><div class="mini" style="min-width:200px">' + seg("aMonth", [["now", t("now")], ["prev", t("prev")]], allM) + '</div></div><p class="sm mut">' + t("allP") + "</p>";
-    if (!a) h += '<div class="empty">…</div>';
+    if (!a) h += lostA ? again("aAgain") : '<div class="empty">…</div>';
     else {
       const by = {}; a.members.forEach(function (m) { by[m.key] = m; });
       h += "<h3>" + t("avg") + '</h3><table class="t"><tr><th>' + [t("thG"), t("thW"), t("thS")].join("</th><th>") + "</th></tr>" + a.groups.map(function (g) { return "<tr><td>" + esc(g.name) + "</td><td><b>" + pc(g.avgW) + "</b></td><td>" + pc(g.avgS) + "</td></tr>"; }).join("") + "</table>" +
@@ -77,6 +79,7 @@ window.WDTGroups = function (ctx) {
     }
     el.innerHTML = h;
     onSeg("aMonth", function (v) { allM = v; paintAll(); if (!allB[v]) loadAll(); });
+    if ($("aAgain")) $("aAgain").onclick = function () { loadAll(); paintAll(); };
     if ($("aKind")) onSeg("aKind", function (v) { allK = v; paintAll(); });
     if ($("aVid")) videoBox($("aVid"), function (l) {
       const by = {}; a.members.forEach(function (m) { by[m.key] = m; });
@@ -133,7 +136,7 @@ window.WDTGroups = function (ctx) {
       $("gMake").disabled = true; $("gOut").textContent = "";
       const fail = function (m) { $("gMake").disabled = false; $("gOut").textContent = m; };
       W.api({ action: "addGroup", pin: ctx.pin(), data: v }).then(function (r) {
-        if (!r || !r.ok) return fail(t(r && (r.error === "admin" || r.error === "unknown action" || /setup/.test(r.error)) ? "old" : "err"));
+        if (!r || !r.ok) return fail(t(r && (r.error === "admin" || r.error === "unknown action" || /setup/.test(r.error)) ? "old" : r && r.error === "exists" ? "exists" : "err"));
         return ctx.reload().then(function () { openG(r.code); });
       }).catch(function () { fail(t("err")); });
     };
@@ -147,13 +150,13 @@ window.WDTGroups = function (ctx) {
     full = {}; month = "now"; msgL = L(); msgK = "invite"; render(); ctx.show("grpView"); fetchB();
   }
   function fetchB() {
-    const c = cur, want = month, body = { action: "groupBoard", pin: ctx.pin(), g: c.code };
+    lostG = false; const c = cur, want = month, body = { action: "groupBoard", pin: ctx.pin(), g: c.code };
     if (want === "prev") body.month = B.season(c, W.iso()).before;
-    return W.api(body).then(function (r) { if (r && r.ok && cur === c) { full[want] = r.full; if (month === want) render(); } }).catch(function () {});
+    return W.api(body).then(function (r) { if (!r || !r.ok) throw 0; if (cur === c) { full[want] = r.full; if (month === want) render(); } }).catch(function () { if (cur === c) { lostG = true; if (full[want]) W.say(ctx.t("netErr")); else render(); } });
   }
   function msg() {
     const v = { g: cur.name, l: link(msgL), n: W.dayList(cur, msgL), e: B.plan(cur.days) ? "Season" : msgL === "en" ? "month" : "bulan", s: t(cur.show === "pct" ? "mP" : "mS", null, msgL) };
-    if (msgK === "remind" && full.now && full.now.season.cur >= 0) { const s = full.now.season, r = s.rounds[s.cur]; nx = s.rounds[s.cur + 1]; v.a = r.day; v.d = nx || s.next ? "Day " + (nx ? nx.day : s.next) : t("mEnd", null, msgL); return t("mRemind", v, msgL); }
+    if (msgK === "remind" && full.now && full.now.season.cur >= 0) { const s = full.now.season, r = s.rounds[s.cur], nx = s.rounds[s.cur + 1]; v.a = r.day; v.d = nx || s.next ? "Day " + (nx ? nx.day : s.next) : t("mEnd", null, msgL); return t("mRemind", v, msgL); }
     return t("mInvite", v, msgL);
   }
   // which coach a member is under: they type it when they join, any coach can fix it here
@@ -173,7 +176,7 @@ window.WDTGroups = function (ctx) {
     h += '<h3 style="margin-top:16px">' + t("link") + '</h3><div class="linkbox">' + esc(link(msgL)) + '</div><div class="msgs">' + seg("gMsgK", [["invite", t("invite")], ["remind", t("remind")]], msgK) + seg("gMsgL", [["ms", "BM"], ["en", "English"]], msgL) + '</div><div class="prep" id="gMsg"></div><div class="grid2"><button class="btn y" type="button" id="gCopy">' + t("copy") + '</button><a class="btn" style="text-align:center;text-decoration:none" id="gWa" target="_blank" rel="noopener">' + t("wa") + "</a></div>" +
       '<details id="gSet" style="margin-top:16px"><summary style="cursor:pointer;font-weight:700">' + t("settings") + '</summary><form id="gEdit" autocomplete="off">' + fields(cur) + '<div class="grid2"><button class="btn ghost" type="button" id="gClose">' + t(off ? "open" : "close") + '</button><button class="btn" type="submit">' + t("save") + '</button></div><div class="saved" id="gOut"></div></form></details></div>';
     const own = !!B.plan(cur.days), tog = '<div class="mini" style="max-width:240px">' + seg("gMonth", own ? W.seasonTabs(B.season(cur, W.iso()), L()) : [["now", t("now")], ["prev", t("prev")]], month) + "</div>";
-    if (!b) h += '<div class="card">' + tog + '<div class="empty">…</div></div>';
+    if (!b) h += '<div class="card">' + tog + (lostG ? again("gAgain") : '<div class="empty">…</div>') + "</div>";
     else {
       const miss = month === "now" && s.cur >= 0 && !off ? b.members.filter(function (m) { return !m.done[s.cur]; }) : null;
       if (miss && b.members.length) h += '<div class="card"><h3>' + (miss.length ? t("missH", { n: miss.length, d: rd.day }) : t("allIn")) + "</h3>" + miss.map(function (m) { return '<div class="row-act"><div><b>' + esc(m.name) + "</b></div>" + ctx.waBtn(m, t("mOne", { n: m.short, g: cur.name, d: rd.day, l: base("?k=" + m.key) })) + "</div>"; }).join("") + "</div>";
@@ -189,11 +192,12 @@ window.WDTGroups = function (ctx) {
     }
     $("grpBox").innerHTML = h;
     $("gBack").onclick = list;
+    if ($("gAgain")) $("gAgain").onclick = function () { fetchB(); render(); };
     paintMsg();
     onSeg("gMsgK", function (v) { msgK = v; paintMsg(); }); onSeg("gMsgL", function (v) { msgL = v; document.querySelector("#grpBox .linkbox").textContent = link(msgL); paintMsg(); if ($("gCv")) draw(); });
     $("gCopy").onclick = function () { const x = this; navigator.clipboard.writeText(msg()).then(function () { x.textContent = t("copied"); setTimeout(function () { x.textContent = t("copy"); }, 1500); }); };
     bindFields();
-    const save = function (d) { return W.api({ action: "editGroup", pin: ctx.pin(), g: cur.code, data: d }).then(function (r) { if (!r || !r.ok) throw 0; return ctx.reload(); }).then(function () { document.activeElement.blur(); openG(cur.code); }).catch(function () { $("gOut").textContent = t("err"); }); };
+    const save = function (d) { return W.api({ action: "editGroup", pin: ctx.pin(), g: cur.code, data: d }).then(function (r) { if (!r || !r.ok) throw r && r.error; return ctx.reload(); }).then(function () { document.activeElement.blur(); openG(cur.code); }).catch(function (e) { $("gOut").textContent = t(e === "exists" ? "exists" : "err"); }); };
     $("gEdit").onsubmit = function (e) { e.preventDefault(); const v = values(); if (v) save(v); else $("gOut").textContent = t("eDays"); };
     $("gClose").onclick = function () { save({ active: off ? "yes" : "no" }); };
     onSeg("gMonth", function (v) { month = v; render(); if (!full[v]) fetchB(); });
@@ -205,7 +209,7 @@ window.WDTGroups = function (ctx) {
     }; });
     $("grpBox").querySelectorAll("[data-rm]").forEach(function (x) { x.onclick = function () {
       if (x.dataset.ok !== "1") { x.dataset.ok = "1"; x.textContent = t("sure"); setTimeout(function () { x.dataset.ok = ""; x.textContent = t("remove"); }, 4000); return; }
-      x.disabled = true; W.api({ action: "editClient", pin: ctx.pin(), key: x.dataset.rm, data: { group: "" } }).then(ctx.reload).then(function () { full = {}; fetchB(); });
+      x.disabled = true; W.api({ action: "editClient", pin: ctx.pin(), key: x.dataset.rm, data: { group: "" } }).then(function (r) { if (!r || !r.ok) throw 0; return ctx.reload(); }).then(function () { full = {}; fetchB(); }).catch(function () { x.disabled = false; x.dataset.ok = ""; x.textContent = t("remove"); W.say(ctx.t("netErr")); });
     }; });
     if ($("gVid")) videoBox($("gVid"), function () {
       const by = {}; b.members.forEach(function (m) { by[m.key] = m; });

@@ -10,7 +10,7 @@
       agreekg: "Saya berumur 18 tahun ke atas. Saya bersetuju ahli semua group coaching TPFM dapat melihat nama pendek, berat, jumlah ukuran dan % saya.", agreepct: "Saya berumur 18 tahun ke atas. Saya bersetuju ahli semua group coaching TPFM dapat melihat nama pendek dan % saya.", priv: "Data yang kami simpan dan cara memadamnya", preg: "Mengandung atau baru bersalin? Sila tanya coach anda sebelum menyertai.",
       join: "Hantar", joinWait: "Sedang dihantar…", have: "Sudah ada app ini? Masuk dengan kod anda", code: "Kod 8 huruf", go: "Masuk", as: "Teruskan sebagai {n}", asNo: "Bukan {n}? Isi borang di bawah.",
       eName: "Sila isi nama anda.", ePhone: "Sila semak nombor telefon anda.", eSex: "Sila pilih jantina.", eHeight: "Sila semak tinggi anda, dalam cm.", eWeight: "Sila semak berat anda, dalam kg.", eSize: "Sila semak ukuran {p}, dalam cm.", eAgree: "Sila tekan kotak persetujuan dahulu.",
-      dup: "Nombor ini sudah ada dalam app. Buka link lama anda, atau minta coach menghantarnya semula.", nogroup: "Link group ini tidak berfungsi. Sila minta link baharu daripada coach.", nokey: "Kod tidak dijumpai. Sila semak semula atau tanya coach anda.", busy: "Ramai sedang mengisi sekarang. Sila cuba lagi dalam 10 minit.", full: "Group ini sudah penuh. Sila tanya coach anda.", net: "Tiada internet. Sila cuba sebentar lagi.",
+      dup: "Nombor ini sudah ada dalam app. Buka link lama anda, atau minta coach menghantarnya semula.", nogroup: "Link group ini tidak berfungsi. Sila minta link baharu daripada coach.", nokey: "Kod tidak dijumpai. Sila semak semula atau tanya coach anda.", busy: "Ramai sedang mengisi sekarang. Sila cuba lagi dalam 10 minit.", full: "Group ini sudah penuh. Sila tanya coach anda.", net: "Tiada internet. Sila cuba sebentar lagi.", again: "Cuba lagi",
       inH: "Pendaftaran anda berjaya.", inN: "Seterusnya, timbang pada Day {d}. Ranking memerlukan dua check-in.", inP: "Kod anda: {k}. Simpan screenshot ini untuk kegunaan jika anda menukar telefon.",
       next: "Seterusnya: Day {d}, {n}", inD: "{n} hari lagi", in1: "esok", final: "Yang terakhir bulan ini", starts: "Bermula {d}",
       fillH: "Isi Day {d}", fillP: "Isi sebelum Day {d}. Seminit sahaja.", fillE: "Isi sebelum bulan ini tamat. Seminit sahaja.", fillL: "Hari ini hari terakhir. Seminit sahaja.", doneH: "Day {d} sudah diisi", waitQ: "Nombor anda disimpan dalam telefon. Ia akan dihantar sendiri.", edit: "Betulkan nombor", save: "Simpan", sure: "Betul, simpan", diff: "{p} jauh berbeza dari check-in lalu ({a} kepada {b}). Jika betul, tekan sekali lagi.", wt: "Berat",
@@ -31,7 +31,7 @@
       agreekg: "I'm 18 or older. I agree that members of all TPFM coaching groups can see my short name, weight, total measurements and %.", agreepct: "I'm 18 or older. I agree that members of all TPFM coaching groups can see my short name and %.", priv: "What we keep, and how to delete it", preg: "Pregnant or just had a baby? Ask your coach before you join.",
       join: "Send", joinWait: "Sending…", have: "Already have this app? Use your code", code: "8-letter code", go: "Enter", as: "Continue as {n}", asNo: "Not {n}? Fill in the form below.",
       eName: "Fill in your name.", ePhone: "Check your phone number.", eSex: "Choose your sex.", eHeight: "Check your height, in cm.", eWeight: "Check your weight, in kg.", eSize: "Check your {p} measurement, in cm.", eAgree: "Tick the box to agree first.",
-      dup: "This number is already in the app. Open your old link, or ask your coach to send it again.", nogroup: "This group link doesn't work. Ask your coach for a new one.", nokey: "Code not found. Check it, or ask your coach.", busy: "A lot of people are joining right now. Try again in 10 minutes.", full: "This group is full. Ask your coach.", net: "No internet. Try again in a minute.",
+      dup: "This number is already in the app. Open your old link, or ask your coach to send it again.", nogroup: "This group link doesn't work. Ask your coach for a new one.", nokey: "Code not found. Check it, or ask your coach.", busy: "A lot of people are joining right now. Try again in 10 minutes.", full: "This group is full. Ask your coach.", net: "No internet. Try again in a minute.", again: "Try again",
       inH: "You're in.", inN: "Next, weigh in on Day {d}. The ranking needs two check-ins.", inP: "Your code: {k}. Take a screenshot, it helps if you change phones.",
       next: "Next: Day {d}, {n}", inD: "in {n} days", in1: "tomorrow", final: "The last one this month", starts: "Starts {d}",
       fillH: "Fill in Day {d}", fillP: "Fill it in before Day {d}. It takes a minute.", fillE: "Fill it in before the month ends. It takes a minute.", fillL: "Today is the last day. It takes a minute.", doneH: "Day {d} is done", waitQ: "Your number is saved on your phone. It will send by itself.", edit: "Wrong number? Fix it", save: "Save", sure: "It's right, save", diff: "{p} is very different from last time ({a} to {b}). If it's right, tap again.", wt: "Weight",
@@ -99,7 +99,7 @@
       if (r[1] && r[1].ok && r[1].client.group && r[1].client.group === String(code).toUpperCase()) return ctx.open(r[1].client.key);   // already a member on this phone
       if (!r[0] || !r[0].ok) { $("join").innerHTML = '<div class="card" style="margin-top:28px"><p>' + t("nogroup") + "</p></div>"; return; }
       info = r[0]; mineC = r[1] && r[1].ok ? r[1].client : null; renderJoin();
-    }).catch(function () { $("join").innerHTML = '<div class="card" style="margin-top:28px"><p>' + t("net") + "</p></div>"; });
+    }).catch(function () { $("join").innerHTML = '<div class="card" style="margin-top:28px"><p>' + t("net") + '</p><button class="btn ghost" type="button" id="jAgain">' + t("again") + "</button></div>"; $("jAgain").onclick = function () { join(code); }; });
   }
   function renderJoin() {
     if (!info) return;
@@ -153,7 +153,7 @@
   }
 
   // ---------- ranking tab ----------
-  let kind = "w", month = "", old = null, scope = "g", allB = {}, fresh = false, editing = false, fillOpen = false, sure = "", justDay = 0, follow = false;   // just saved: that Day's bar fills (justDay), and the screen goes to their own row if it moves (follow)
+  let kind = "w", month = "", old = null, scope = "g", allB = {}, fresh = false, editing = false, fillOpen = false, sure = "", justDay = 0, follow = false, lost = false;   // just saved: that Day's bar fills (justDay), and the screen goes to their own row if it moves (follow)
   const monthBefore = B.monthBefore;
   let tryId = {};
   function refresh() {
@@ -161,13 +161,15 @@
   }
   function soft() { if (typing()) renderList(); else render(); }   // new numbers in the list, without wiping what is being typed
   function typing() { return Array.prototype.some.call(document.querySelectorAll("#rForm input,#oForm input"), function (i) { return i.value !== "" && i.value !== i.defaultValue && !(i.dataset.v0 === i.value); }) || !!($("oOut") && $("oOut").textContent); }
+  const noList = function () { lost = true; renderList(); };   // the list couldn't be opened: say so, with a button to try again
   function loadPrev() {
+    lost = false;
     const b = ctx.data().board, m = b.season.before || monthBefore(b.season.month);
-    return W.api({ action: "board", key: ctx.key(), month: m }).then(function (r) { if (r && r.ok) { old = r.board; renderList(); } }).catch(function () {});
+    return W.api({ action: "board", key: ctx.key(), month: m }).then(function (r) { if (!r || !r.ok) throw 0; old = r.board; renderList(); }).catch(noList);
   }
   function loadAll() {
-    const want = month;
-    return W.api({ action: "board", all: true, key: ctx.key(), month: want === "prev" ? monthBefore(ctx.data().board.season.month) : undefined }).then(function (r) { if (r && r.ok && r.all) { allB[want] = r.all; renderList(); } }).catch(function () {});
+    const want = month; lost = false;
+    return W.api({ action: "board", all: true, key: ctx.key(), month: want === "prev" ? monthBefore(ctx.data().board.season.month) : undefined }).then(function (r) { if (!r || !r.ok || !r.all) throw 0; allB[want] = r.all; renderList(); }).catch(noList);
   }
   function roundRow() {   // my saved check-in inside the current round
     const se = ctx.data().board.season, r = se.rounds[se.cur];
@@ -315,7 +317,7 @@
     let h = '<div class="card"><div class="wkrow" style="align-items:center"><h2>' + t("rank") + "</h2>" + ((all && cur.season.part ? cur.season.prevM : cur.season.prev) ? '<div class="mini">' + seg("rMonth", perSeason ? W.seasonTabs(cur.season, ctx.lang()) : [["now", t("now")], ["prev", t("prev")]], month) + "</div>" : "") + "</div>" +
       // what the list shows, in words. The other two switches stay folded, so the first name comes sooner (Kimi, 25 Dec)
       '<details class="rsw" id="rSw"' + (swOpen ? " open" : "") + "><summary><span><b>" + t(kind === "w" ? "bw" : "bs") + (cur.many ? " · " + t(all ? "allG" : "mineG") : "") + "</b><small>" + t("by") + "</small></span><em>" + t("chg") + '</em></summary><div class="gsegs">' + (cur.many ? seg("rScope", [["g", t("mineG")], ["a", t("allG")]], scope) : "") + seg("rKind", [["w", t("bw")], ["s", t("bs")]], kind) + "</div></details>";
-    if (!b) h += '<div class="empty">…</div></div>';
+    if (!b) h += (lost ? '<div class="empty" role="alert">' + t("net") + '<button class="btn ghost" type="button" id="rAgain">' + t("again") + "</button></div>" : '<div class="empty">…</div>') + "</div>";
     else {
       const bd = b.boards[kind], me = b.me || {}, mv = me[kind], why = month === "now" && kind === "w" && bd.rows.length && !bd.mine && !me.why && !mv ? oneMore(cur.season) : "";
       if (why) h += '<div class="note why">' + esc(why) + "</div>";   // why their name isn't there yet, before the names
@@ -333,9 +335,10 @@
       if (!all && month === "now" && b.season.cur >= 0) h += '<p class="sm mut" style="margin:10px 0 0">' + t("part", { a: b.filled, b: b.total, d: b.season.rounds[b.season.cur].day }) + "</p>";
       h += '<p class="sm mut" style="margin:6px 0 0">' + t("foot") + " " + t("safe") + "</p></div>";
     }
-    el.innerHTML = h; UI.segs(el); const ms = b ? UI.slide(el, [scope, kind, b.season.key || b.season.month].join("-"), follow) : 0;
+    el.innerHTML = h; UI.segs(el); const ms = b ? UI.slide(el, [scope, kind, b.season ? b.season.key || b.season.month : month].join("-"), follow) : 0;
     if (b && b.boards[kind].mine && el.offsetParent) cheer([month === "prev" ? (all ? monthBefore(cur.season.month) : cur.season.before || monthBefore(cur.season.month)) : all ? cur.season.month : cur.season.key || cur.season.month, scope, kind].join("-"), b.boards[kind].mine.pos, ms);
     perSeason = false;
+    if ($("rAgain")) $("rAgain").onclick = function () { (all ? loadAll : loadPrev)(); renderList(); };
     $("rSw").ontoggle = function () { swOpen = this.open; };
     $("rKind").onclick = function (e) { const x = e.target.closest("button"); if (x) { kind = x.dataset.v; renderList(); } };
     if ($("rMonth")) $("rMonth").onclick = function (e) { const x = e.target.closest("button"); if (x) { month = x.dataset.v; if (month === "prev" && !old) loadPrev(); if (scope === "a" && !allB[month]) loadAll(); renderList(); } };

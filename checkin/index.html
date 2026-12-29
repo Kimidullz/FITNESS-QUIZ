@@ -207,7 +207,7 @@
       measure: "Ukuran badan (cm)", measureP: "Pinggang: ukur pada paras pusat. Pinggul: bahagian paling besar.", waist: "Pinggang", hip: "Pinggul", chest: "Dada", arm: "Lengan", thigh: "Peha",
       inbody: "Ada nombor InBody? (tidak wajib)", bodyfat: "Lemak %", muscle: "Otot (kg)", visceral: "Lemak viseral",
       photo: "Gambar progress", photoP: "Berdiri menghadap depan, badan penuh kelihatan. Wajib untuk jaminan 30 hari. Hanya coach boleh melihatnya.", photoDone: "Gambar minggu ini sudah dihantar", photoNew: "Gambar sudah dipilih",
-      wins: "Apa yang berjalan baik minggu ini?", struggles: "Apa yang sukar minggu ini?", rating: "Berapa markah untuk minggu ini? (1 hingga 5)", saveWeek: "Simpan", needWW: "Isi berat dan pinggang dahulu.",
+      wins: "Apa yang berjalan baik minggu ini?", struggles: "Apa yang sukar minggu ini?", rating: "Berapa markah untuk minggu ini? (1 hingga 5)", saveWeek: "Simpan", needWW: "Isi berat dan pinggang dahulu.", eNum: "Sila semak {f}. Nombornya antara {a} dan {b}.", eGone: "Tidak disimpan. Kod ini sudah ditutup, sila tanya coach anda.",
       nsvH: "Perubahan selain berat", nsvP: "Tekan yang berkenaan untuk anda minggu ini.", nsv_clothes: "Seluar longgar", nsv_energy: "Lebih bertenaga", nsv_sleep: "Tidur lebih lena", nsv_compliment: "Dipuji orang", nsv_craving: "Kurang craving", nsv_strength: "Senaman lebih kuat", nsv_mood: "Mood lebih baik",
       coachNote: "Nota coach", cWeight: "Berat (kg)", cWaist: "Pinggang (cm)", cShake: "Hari ada shake, setiap minggu", cWater: "Air sehari, purata (L)", cSteps: "Langkah setiap hari, 7 hari lalu", stepsT: "Garis putus-putus: sasaran {n} langkah", cBody: "Ukuran lain (cm)", cWeeks: "Setiap minggu",
       recM: "Cabaran bulanan", recA: "Keseluruhan program", recA2: "{m} hingga sekarang", recFirst: "Berat pertama", recNow: "Berat terkini", recOwn: "Berat asal program", recMt: "Jumlah penurunan bulan ini", recMt2: "Jumlah penurunan bulan itu", recAt: "Jumlah penurunan sepanjang program", recUp: "Perubahan berat", recOne: "Jumlah dipaparkan selepas check-in seterusnya bulan ini.", recSe: "Season {n}, {d}", recSe1: "Selepas check-in seterusnya", recSe2: "1 check-in sahaja", recBtw: "Antara Season 1 dan Season 2", rsM: "Bulan ini", rsA: "Sejak mula", recNone: "Jumlah dipaparkan selepas check-in kedua.", recNote: "Berat asal kekal sama dan tidak bermula semula setiap bulan.", recGap: "Garis putus-putus: tiada timbangan dalam tempoh itu.", recAdd: "Isi berat asal program", recFix: "Tukar berat asal program", recSave: "Simpan", recErr: "Tidak dapat disimpan. Sila cuba sebentar lagi.",
@@ -236,7 +236,7 @@
       measure: "Body measurements (cm)", measureP: "Waist: at your belly button. Hips: the widest part.", waist: "Waist", hip: "Hips", chest: "Chest", arm: "Arm", thigh: "Thigh",
       inbody: "Got InBody numbers? (optional)", bodyfat: "Body fat %", muscle: "Muscle (kg)", visceral: "Visceral fat",
       photo: "Progress photo", photoP: "Stand facing the camera, full body in the photo. You need it for the 30-day guarantee. Only your coach sees it.", photoDone: "This week's photo is sent", photoNew: "Photo picked",
-      wins: "What went well this week?", struggles: "What was hard this week?", rating: "Score your week (1 to 5)", saveWeek: "Save", needWW: "Fill in your weight and waist first.",
+      wins: "What went well this week?", struggles: "What was hard this week?", rating: "Score your week (1 to 5)", saveWeek: "Save", needWW: "Fill in your weight and waist first.", eNum: "Check {f}. It should be between {a} and {b}.", eGone: "Not saved. This code is closed, please ask your coach.",
       nsvH: "Changes besides your weight", nsvP: "Tap the ones that are true for you this week.", nsv_clothes: "Pants feel looser", nsv_energy: "More energy", nsv_sleep: "Sleeping better", nsv_compliment: "Got a compliment", nsv_craving: "Fewer cravings", nsv_strength: "Stronger workouts", nsv_mood: "Better mood",
       coachNote: "Coach's note", cWeight: "Weight (kg)", cWaist: "Waist (cm)", cShake: "Days with a shake, each week", cWater: "Water a day, average (L)", cSteps: "Steps each day, last 7 days", stepsT: "Dotted line: target {n} steps", cBody: "Other measurements (cm)", cWeeks: "Each week",
       recM: "Monthly challenge", recA: "Whole program", recA2: "{m} until now", recFirst: "First weight", recNow: "Latest weight", recOwn: "Program starting weight", recMt: "Total lost this month", recMt2: "Total lost that month", recAt: "Total lost since the program started", recUp: "Weight change", recOne: "The total shows after your next check-in this month.", recSe: "Season {n}, {d}", recSe1: "After the next check-in", recSe2: "Only 1 check-in", recBtw: "Between Season 1 and Season 2", rsM: "This month", rsA: "Since the start", recNone: "The total shows after your second check-in.", recNote: "Your starting weight stays the same. It doesn't start again each month.", recGap: "Dotted line: no weigh-ins during that time.", recAdd: "Add your program starting weight", recFix: "Change your program starting weight", recSave: "Save", recErr: "Couldn't save. Try again in a moment.",
@@ -344,7 +344,7 @@
     W.flush().then(function () { return W.api({ action: "me", key: key }); }).then(function (r) {
       if (r && r.ok) { data = pack(r); mergeQueue(); saveCache(); localStorage.setItem(W.K.key, key); if (shown && dirty) { updateSync(); G.soft(); } else showApp(); }   // the answer can take seconds: what they typed meanwhile stays
       else if (r && r.error === "nokey") { localStorage.removeItem(W.K.key); localStorage.removeItem(cacheKey()); key = ""; data = null; showLogin(t("badCode")); }
-    }).catch(function () { if (!data) showLogin(t("netErr")); updateSync(); });
+    }).catch(function () { if (!data) { showLogin(t("netErr")); $("codeIn").value = key; } updateSync(); });
   }
   // phones keep an app open for days: coming back to it shows today's Day and the newest ranking, without closing it first
   let loadedAt = 0, loadedOn = "", dirty = false;
@@ -470,8 +470,7 @@
     e.preventDefault();
     const d = { date: day, shakes: segVal.shakes || "", workout: segVal.workout || "", energy: segVal.energy || "", hunger: segVal.hunger || "" };
     ["breakfast", "lunch", "dinner", "snacks", "workoutNote", "notes"].forEach(function (k) { d[k] = $(k).value.trim(); });
-    ["water", "steps", "sleep"].forEach(function (k) { const n = W.num($(k).value); d[k] = n == null ? "" : n; });
-    const wv = W.num(String($("dWeight").value).replace(",", ".")); d.weight = wv != null && wv > 25 && wv < 300 ? wv : "";
+    if (!readBoxes({ water: "water", weight: "dWeight", sleep: "sleep", steps: "steps" }, d, $("dSaved"))) return;
     const before = W.thisWeekDays(data.daily);
     send({ action: "daily", key: key, data: d }, $("dSaved"));
     const after = W.thisWeekDays(data.daily);
@@ -499,14 +498,23 @@
       msg.textContent = t(r && r.error === "nosteps" ? "stepsNo" : r && r.error === "limit" ? "stepsLimit" : "stepsErr");
     }).catch(function () { btn.disabled = false; msg.className = "sm bad"; msg.textContent = t("stepsErr"); });
   };
+  // reads number boxes. The first one that can't be right gets a message and nothing is saved
+  function readBoxes(boxes, d, out) {   // boxes: { weight: "dWeight" } = name on the server: id on the page
+    const bad = Object.keys(boxes).filter(function (k) { const v = W.read($(boxes[k])); d[k] = v == null ? "" : v; return W.unfair(k, v); })[0];
+    if (!bad) return true;
+    const el = $(boxes[bad]), lab = document.querySelector('label[for="' + boxes[bad] + '"]'), name = ((lab && (lab.querySelector("span") || lab).textContent) || "").replace(/\s*\(.*?\)/, "").trim(), box = el.closest("details"); if (box) box.open = true;
+    out.textContent = t("eNum", { f: name.toLowerCase(), a: W.FAIR[bad][0], b: W.FAIR[bad][1].toLocaleString("en-US") }); el.focus();
+    return false;
+  }
   function send(body, out) {
     const list = body.action === "daily" ? data.daily : data.weekly;
     const i = list.findIndex(function (x) { return x.date === body.data.date; });
     const row = Object.assign({}, i >= 0 ? list[i] : { key: key }, body.data, body.photo ? { photo: "pending" } : {});
     if (i >= 0) list[i] = row; else list.push(row);
     saveCache(); W.enqueue(body); updateSync();
-    out.textContent = "…"; dirty = false;
+    out.textContent = "…"; dirty = false; W.refused = "";
     return W.flush().then(function (left) {
+      if (W.refused === "nokey" && !left) { out.textContent = t("eGone"); return updateSync(); }
       if (left) tryLater();
       if (left) out.textContent = t("savedQ"); else out.innerHTML = window.WDTUI.tick(true) + " " + W.esc(t("savedOk"));
       if (!left && body.photo) { row.photo = row.photo === "pending" ? "sent" : row.photo; saveCache(); }
@@ -584,9 +592,10 @@
   };
   $("wForm").onsubmit = function (e) {
     e.preventDefault();
-    if (W.num($("weight").value) == null || W.num($("waist").value) == null) { $("wSaved").textContent = t("needWW"); return; }
+    if (!$("weight").value.trim() || !$("waist").value.trim()) { $("wSaved").textContent = t("needWW"); return; }
     const d = { date: $("wDate").value || W.iso(), rating: segVal.rating || "", nsv: W.NSV.filter(function (k) { return nsvSel[k]; }).join(",") };
-    ["weight", "height", "age", "waist", "hip", "chest", "arm", "thigh", "bodyfat", "muscle", "visceral"].forEach(function (k) { const n = W.num($(k).value); d[k] = n == null ? "" : n; });
+    const nums = {}; ["weight", "height", "age", "waist", "hip", "chest", "arm", "thigh", "bodyfat", "muscle", "visceral"].forEach(function (k) { nums[k] = k; });
+    if (!readBoxes(nums, d, $("wSaved"))) return;
     ["wins", "struggles"].forEach(function (k) { d[k] = $(k).value.trim(); });
     const body = { action: "weekly", key: key, data: d, lang: lang };
     if (photoData) body.photo = photoData;

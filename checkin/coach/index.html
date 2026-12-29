@@ -171,7 +171,7 @@
       lastWt: "Berat terkini", avgWk: "purata minggu ni", todayIn: "Hari ni: dah isi", todayNo: "Hari ni: belum isi", thKg: "Berat",
       wkAvgH: "Berat purata minggu ni", wkAvgLast: "minggu lepas", wkAvgDown: "Turun {v} kg dari minggu lepas", wkAvgUp: "Naik {v} kg dari minggu lepas", wkAvgSame: "Sama macam minggu lepas", wkAvgN: "{n} kali timbang minggu ni", wkAvgNone: "Belum timbang minggu ni.",
       trendKey: "Titik kelabu: setiap kali timbang. Garis: purata 7 hari.", phH: "Gambar: mula vs terkini", phBtn: "Tunjuk gambar", phWait: "Tengah ambil gambar…", phNone: "Belum ada gambar. Klien tambah gambar masa check-in mingguan.", phOne: "Baru ada 1 gambar. Gambar minggu depan keluar sebelah ni.", phErr: "Tak dapat buka gambar sekarang. Cuba lagi.", phStart: "Mula", phNow: "Terkini", phWipe: "Geser", phSide: "Sebelah-menyebelah", phPickA: "Gambar kiri", phPickB: "Banding dengan",
-      sub: "Progress klien", pinH: "Untuk coach je", pin: "PIN coach", enter: "Masuk", badPin: "PIN salah.", netErr: "Tak dapat sambung. Cuba lagi.",
+      sub: "Progress klien", pinH: "Untuk coach je", pin: "PIN coach", enter: "Masuk", badPin: "PIN salah.", netErr: "Tak dapat sambung. Cuba lagi.", again: "Cuba lagi", noHit: "Takde klien nama tu.", eChk: "Semak {f}.", eBet: "Semak {f}. Nombor dia antara {a} dan {b}.", eEnd: "Tarikh habis kena lepas tarikh mula.", eDup: "Nombor WhatsApp ni dah ada pada klien lain.",
       search: "Cari nama klien", all: "Semua", add: "+ Klien baru", addH: "Klien baru", editH: "Edit klien",
       name: "Nama", coach: "Coach", start: "Tarikh mula program", sex: "Jantina", m: "Lelaki", f: "Perempuan", age: "Umur", height: "Tinggi (cm)", goalWeight: "Berat sasaran (kg)", kcal: "Kalori sasaran", protein: "Protein sasaran (g)", waterT: "Air sasaran (L)", stepsT: "Langkah sasaran", active: "Aktif", yes: "Ya", no: "Tak",
       goal: "Matlamat", goalPh: "Contoh: turun 5kg, pinggang kurang 6cm", pnote: "Nota peribadi (klien tak nampak)", pnotePh: "Produk, alahan, waktu kerja", cancel: "Batal", save: "Simpan",
@@ -211,7 +211,7 @@
       lastWt: "Latest weight", avgWk: "this week's average", todayIn: "Today: filled in", todayNo: "Today: not yet", thKg: "Weight",
       wkAvgH: "Average weight this week", wkAvgLast: "last week", wkAvgDown: "Down {v} kg from last week", wkAvgUp: "Up {v} kg from last week", wkAvgSame: "Same as last week", wkAvgN: "{n} weigh-ins this week", wkAvgNone: "No weigh-ins this week yet.",
       trendKey: "Grey dots: each weigh-in. Line: 7-day average.", phH: "Photos: start vs now", phBtn: "Show photos", phWait: "Getting the photos…", phNone: "No photos yet. The client adds one at the weekly check-in.", phOne: "Only 1 photo so far. Next week's photo will show next to it.", phErr: "Can't open the photos right now. Try again.", phStart: "Start", phNow: "Now", phWipe: "Slide", phSide: "Side by side", phPickA: "Left photo", phPickB: "Compare with",
-      sub: "Client progress", pinH: "Coaches only", pin: "Coach PIN", enter: "Enter", badPin: "Wrong PIN.", netErr: "Can't connect. Try again.",
+      sub: "Client progress", pinH: "Coaches only", pin: "Coach PIN", enter: "Enter", badPin: "Wrong PIN.", netErr: "Can't connect. Try again.", again: "Try again", noHit: "No client with that name.", eChk: "Check {f}.", eBet: "Check {f}. It should be between {a} and {b}.", eEnd: "The end date must be after the start date.", eDup: "Another client already has this WhatsApp number.",
       search: "Search client name", all: "All", add: "+ New client", addH: "New client", editH: "Edit client",
       name: "Name", coach: "Coach", start: "Program start date", sex: "Sex", m: "Male", f: "Female", age: "Age", height: "Height (cm)", goalWeight: "Goal weight (kg)", kcal: "Calorie target", protein: "Protein target (g)", waterT: "Water target (L)", stepsT: "Step target", active: "Active", yes: "Yes", no: "No",
       goal: "Goal", goalPh: "Example: lose 5kg, waist down 6cm", pnote: "Private note (client can't see it)", pnotePh: "Products, allergies, work hours", cancel: "Cancel", save: "Save",
@@ -303,10 +303,10 @@
   // ---------- load ----------
   function load() {
     if (!pin) { show("pinView"); return Promise.resolve(); }
-    $("refresh").disabled = true;
+    $("refresh").disabled = $("pinBtn").disabled = true;
     return W.api({ action: "list", pin: pin }).then(function (r) {
-      $("refresh").disabled = false;
-      if (!r || !r.ok) { if (r && r.error === "pin") { pin = ""; localStorage.removeItem(W.K.pin); $("pinErr").textContent = t("badPin"); show("pinView"); } return; }
+      $("refresh").disabled = $("pinBtn").disabled = false;
+      if (!r || !r.ok) { if (r && r.error === "pin") { pin = ""; localStorage.removeItem(W.K.pin); db = null; segs(); $("pinErr").textContent = t("badPin"); show("pinView"); } else throw 0; return; }
       const first = !db;   // just signed in, not a refresh
       db = r;
       segs();
@@ -315,7 +315,7 @@
       else if (!$("teamView").classList.contains("hide")) renderTeam();
       else if (!$("grpView").classList.contains("hide")) return;
       else if ($("addView").classList.contains("hide")) { renderList(); if (first && noOwn() && (db.groups || []).length) groups.open(); else show("listView"); }   // coaches with only group members start on Group
-    }).catch(function () { $("refresh").disabled = false; $("pinErr").textContent = t("netErr"); if (!db) show("pinView"); });
+    }).catch(function () { $("refresh").disabled = $("pinBtn").disabled = false; if (db) return W.say(t("netErr")); $("pinErr").textContent = t("netErr"); $("pinIn").value = pin; show("pinView"); });
   }
   $("pinBtn").onclick = function () { pin = $("pinIn").value.trim(); if (!pin) return; localStorage.setItem(W.K.pin, pin); $("pinErr").textContent = ""; load(); };
   $("pinIn").onkeydown = function (e) { if (e.key === "Enter") $("pinBtn").click(); };
@@ -364,7 +364,7 @@
     const b = e.target.closest("button[data-act]"); if (!b) return;
     const name = b.closest("[data-n]").dataset.n, act = b.dataset.act;
     b.disabled = true;
-    W.api({ action: "editCoach", pin: pin, name: name, data: act === "pin" ? { newPin: true } : { active: act === "on" ? "yes" : "no" } }).then(function () { return load(); }).then(renderTeam).catch(function () { b.disabled = false; });
+    W.api({ action: "editCoach", pin: pin, name: name, data: act === "pin" ? { newPin: true } : { active: act === "on" ? "yes" : "no" } }).then(function (r) { if (!r || !r.ok) throw 0; return load(); }).then(renderTeam).catch(function () { b.disabled = false; W.say(t("netErr")); });
   };
   $("coachForm").onsubmit = function (e) {
     e.preventDefault();
@@ -380,7 +380,12 @@
     }).catch(function () { if (btn) btn.disabled = false; $("coachOut").textContent = t("netErr"); });
   };
 
-  function of(list, key) { return list.filter(function (x) { return x.key === key; }); }
+  const byKey = new WeakMap();   // each list sorted by member once, not for every member again: with 1,000 members the search took seconds on a phone
+  function of(list, key) {
+    let m = byKey.get(list);
+    if (!m || m.n !== list.length) { m = { n: list.length, by: new Map() }; list.forEach(function (x) { const l = m.by.get(x.key); if (l) l.push(x); else m.by.set(x.key, [x]); }); byKey.set(list, m); }
+    return (m.by.get(key) || []).slice();
+  }
   function sorted(list) { return list.slice().sort(function (a, b) { return a.date < b.date ? -1 : 1; }); }
   function delta(a, b) { if (W.num(a) == null || W.num(b) == null) return null; return Math.round((b - a) * 10) / 10; }
   function sgn(v, u) { return v == null ? "–" : (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v) + (u || ""); }
@@ -445,8 +450,8 @@
     $("todo").innerHTML = h;
   }
   $("todo").onclick = function (e) { const b = e.target.closest("[data-open]"); if (!b) return; cur = db.clients.filter(function (c) { return c.key === b.dataset.open; })[0]; weekSel = null; renderDetail(); show("detView"); };
-  function renderList() {
-    renderTodo();
+  function renderList() { renderTodo(); paintList(); }
+  function paintList() {
     const q = $("q").value.toLowerCase();
     const cs = db.clients.filter(function (c) { return (!coachF || c.coach === coachF) && (q || !groupOnly(c)) && (!q || String(c.name).toLowerCase().indexOf(q) >= 0); })
       .map(function (c) { return { c: c, s: summary(c) }; })
@@ -460,16 +465,22 @@
         '<div class="sm" style="margin-top:' + (s.lastWt ? 4 : 10) + 'px">' + t("wt") + " <b>" + arrow(s.dW, "kg") + "</b> &nbsp;·&nbsp; " + t("waist") + " <b>" + arrow(s.dWa, "cm") + "</b></div>" +
         '<div class="sm" style="margin-top:6px;' + (late ? "color:#ff8a8a" : "color:var(--mut)") + '">' + t("lastIn") + ": " + agoTxt(s) + ' &nbsp;·&nbsp; <span style="color:' + (s.todayIn ? "var(--ok)" : "var(--mut)") + '">' + t(s.todayIn ? "todayIn" : "todayNo") + "</span></div>" +
         '<div class="sm mut" style="margin-top:4px">' + t("wkMin", { n: s.tw ? s.tw.days : 0, m: W.MIN_DAYS }) + (g && !g.done && g.day > 0 ? " &nbsp;·&nbsp; " + t("day", { d: g.day }) + (g.onTrack ? "" : ", " + t("offTrack").toLowerCase()) : "") + "</div></button>";
-    }).join("") : '<div class="empty">' + t(!q && noOwn() && (db.groups || []).length ? "noneOwn" : "none") + "</div>";
+    }).join("") : '<div class="empty">' + t(q ? "noHit" : noOwn() && (db.groups || []).length ? "noneOwn" : "none") + "</div>";
   }
-  $("q").oninput = renderList;
+  let typing = 0;
+  $("q").oninput = function () { clearTimeout(typing); typing = setTimeout(paintList, 150); };
   $("list").onclick = function (e) { const b = e.target.closest(".cl"); if (!b) return; cur = db.clients.filter(function (c) { return c.key === b.dataset.k; })[0]; weekSel = null; renderDetail(); show("detView"); };
   $("backBtn").onclick = function () { cur = null; renderList(); show("listView"); };
 
   // ---------- add / edit ----------
+  let formId = "";   // one form = one client, also when it is sent twice on slow internet
+  function formErr(e) {   // what the server didn't accept, in words
+    const k = (/^check (\w+)$/.exec(e) || [])[1], lab = k && document.querySelector('label[for="a_' + k + '"]'), f = lab ? lab.textContent.replace(/\s*\(.*?\)/, "").toLowerCase() : k;
+    return k === "end" ? t("eEnd") : k && W.FAIR[k] ? t("eBet", { f: f, a: W.FAIR[k][0], b: W.FAIR[k][1].toLocaleString("en-US") }) : k ? t("eChk", { f: f }) : e === "dup" ? t("eDup") : t("netErr");
+  }
   const F = ["name", "start", "end", "age", "height", "goalWeight", "kcal", "protein", "water", "steps", "goal", "note", "phone"];
   function openForm(c) {
-    editing = c || null;
+    editing = c || null; formId = W.newId();
     $("addH").textContent = c ? t("editH") : t("addH");
     F.forEach(function (k) { $("a_" + k).value = c && c[k] != null ? c[k] : ""; });
     if (!c) $("a_start").value = W.iso();
@@ -482,16 +493,18 @@
     e.preventDefault();
     const d = { coach: isAdmin() ? (sv.a_coach || (editing ? editing.coach || "" : db.me.name)) : db.me.name, sex: sv.a_sex || "" };
     F.forEach(function (k) { d[k] = $("a_" + k).value.trim(); });
+    const odd = ["age", "height", "goalWeight", "kcal", "protein", "water", "steps"].filter(function (k) { return W.unfair(k, W.read($("a_" + k))); })[0], err = odd ? "check " + odd : d.start && d.end && d.end < d.start ? "check end" : "";
+    if (err) { $("addOut").textContent = formErr(err); $("a_" + err.slice(6)).focus(); return; }
     const btn = e.submitter; if (btn) btn.disabled = true;
-    const body = editing ? { action: "editClient", pin: pin, key: editing.key, data: Object.assign(d, { active: sv.a_active || "yes" }) } : { action: "addClient", pin: pin, data: d };
+    const body = editing ? { action: "editClient", pin: pin, key: editing.key, data: Object.assign(d, { active: sv.a_active || "yes" }) } : { action: "addClient", pin: pin, rid: formId, data: d };
     W.api(body).then(function (r) {
       if (btn) btn.disabled = false;
-      if (!r || !r.ok) { $("addOut").textContent = t("netErr"); return; }
+      if (!r || !r.ok) { $("addOut").textContent = formErr(r && r.error); return; }
       const key = editing ? editing.key : r.key;
       return load().then(function () {
         cur = db.clients.filter(function (c) { return c.key === key; })[0];
         if (editing) { renderDetail(); show("detView"); }
-        else { $("addOut").innerHTML = '<p style="color:var(--tx);font-weight:600">' + t("created") + "</p>" + linkBlock(cur); bindLink(cur); show("addView"); }
+        else { formId = W.newId(); $("addOut").innerHTML = '<p style="color:var(--tx);font-weight:600">' + t("created") + "</p>" + linkBlock(cur); bindLink(cur); show("addView"); }
       });
     }).catch(function () { if (btn) btn.disabled = false; $("addOut").textContent = t("netErr"); });
   };

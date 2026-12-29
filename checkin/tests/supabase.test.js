@@ -46,9 +46,9 @@ function google() {
 }
 
 const today = new Date(Date.now() + 8 * 36e5).toISOString().slice(0, 10), back = function (n) { return new Date(Date.parse(today) - n * 864e5).toISOString().slice(0, 10); };
-// the same answer, apart from the things that are random or a clock
+// the same answer, apart from the things that are random or a clock, and boxes that are empty (the new server leaves those out of the coach's list)
 function same(a, b, what) {
-  const tidy = function (v) { if (Array.isArray(v)) return v.map(tidy); if (v && typeof v === "object") { const o = {}; Object.keys(v).sort().forEach(function (k) { if (["ts", "created", "_row", "aiDraft"].indexOf(k) < 0) o[k] = tidy(v[k]); }); return o; } return typeof v === "string" && /^-?\d+(\.\d+)?$/.test(v) ? Number(v) : v; };
+  const tidy = function (v) { if (Array.isArray(v)) return v.map(tidy); if (v && typeof v === "object") { const o = {}; Object.keys(v).sort().forEach(function (k) { if (["ts", "created", "_row", "aiDraft"].indexOf(k) < 0 && v[k] !== "" && v[k] != null) o[k] = tidy(v[k]); }); return o; } return typeof v === "string" && /^-?\d+(\.\d+)?$/.test(v) ? Number(v) : v; };
   assert.deepStrictEqual(tidy(b), tidy(a), what);
 }
 
@@ -114,6 +114,23 @@ function same(a, b, what) {
   assert.deepStrictEqual(await post({ action: "wipe", pin: P, key: pc }), { ok: true, left: 0 }); assert.strictEqual(Object.keys(files).length, 0); assert.strictEqual(sql("select count(*) from wdt.daily"), "0");
   // ---- 40 wrong PINs: pause
   sql("delete from wdt.hits"); for (let i = 0; i < 40; i++) await post({ action: "list", pin: "99999" + i }); assert.strictEqual((await post({ action: "list", pin: P })).error, "pin"); sql("delete from wdt.hits");
+
+  // ---- numbers and dates that can't be right are refused or left out, and nothing is made twice (tests before the launch, 29 Dec 2026)
+  const own = (await post({ action: "addClient", pin: ca, data: { name: "Ujian Had", phone: "0198880001", start: back(40), end: back(-60) } })).key, sub = (await post({ action: "addClient", pin: p2, data: { name: "Klien Lain" } })).key, no = async function (q, e, what) { const r = await post(q); assert(r.ok === false && r.error !== "server" && (!e || r.error === e), (what || JSON.stringify(q)) + " -> " + JSON.stringify(r)); }, cell = function (t, c, d) { return sql("select coalesce(" + c + "::text, '') from wdt." + t + " where key = '" + own + "' and date = '" + d + "'"); };
+  for (const d of [back(-1), back(-365), "2026-02-31", "1900-01-01", "esok"]) for (const a of ["daily", "weekly"]) await no({ action: a, key: own, data: { date: d, weight: 70, waist: 80 } });
+  for (const w of [-70, 0, 9999, "abc", ""]) await no({ action: "weekly", key: own, data: { date: today, weight: w, waist: 80 } }, "weight");
+  assert((await post({ action: "weekly", key: own, data: { date: today, weight: 70, waist: -80, hip: 9999, coachNote: "hack" } })).ok); assert.strictEqual(cell("weekly", 'waist', today) + cell("weekly", "hip", today) + cell("weekly", '"coachNote"', today), "");
+  assert((await post({ action: "daily", key: own, data: { date: today, shakes: 1, water: -3, steps: 999999, sleep: 40, energy: 99, weight: -80 } })).ok); assert.strictEqual(["water", "steps", "sleep", "energy", "weight"].map(function (c) { return cell("daily", c, today); }).join(""), "");
+  for (const d of [{ name: " " }, { start: today, end: back(30) }, { height: -160 }, { goalWeight: "abc" }, { goalWeight: -50 }, { kcal: -1500 }, { start: "2026-02-31" }, { phone: "60198880001" }]) await no({ action: "addClient", pin: ca, data: Object.assign({ name: "Baru", phone: "0198880002" }, d) });
+  for (const d of [{ end: back(90) }, { height: 16 }, { group: "NOSUCH1" }]) await no({ action: "editClient", pin: ca, key: own, data: d });
+  const twice = { action: "addClient", pin: ca, rid: "c".repeat(24), data: { name: "Dua Kali", phone: "0198880003" } }, tw = await Promise.all([post(twice), post(twice), post(twice)]); assert(tw[0].key && tw.every(function (r) { return r.key === tw[0].key; }), JSON.stringify(tw)); assert.strictEqual(sql("select count(*) from wdt.clients where name = 'Dua Kali'"), "1");
+  await Promise.all([1, 2, 3, 4, 5].map(function () { return post({ action: "weekly", key: own, data: { date: today, weight: 69, waist: 80 } }); })); assert.strictEqual(sql("select count(*) from wdt.weekly where key = '" + own + "'"), "1");
+  await no({ action: "note", pin: ca, key: own, date: back(20), note: "x" }, "nocheck"); await no({ action: "addGroup", pin: ca, data: { name: "contoh baru" } }, "exists");
+  for (const q of [{ action: "editClient", data: { name: "Hacked" } }, { action: "note", date: today, note: "x" }, { action: "photos" }, { action: "meal", date: today, text: "x" }]) await no(Object.assign({ pin: ca, key: sub }, q), "nokey", "a coach reaches another coach's client: " + q.action);
+  for (const q of [{ action: "wipe", key: own }, { action: "addCoach", data: { name: "Z" } }, { action: "editCoach", name: "Contoh Satu", data: { role: "admin" } }]) await no(Object.assign({ pin: ca }, q), "admin");
+  for (const k of [undefined, "", "ABC", "' or 1=1 --", { a: 1 }]) for (const a of ["me", "board", "daily", "weekly", "photos", "wipeAsk", "startWeight"]) await no({ action: a, key: k, data: { date: today, weight: 70 } }); sql("delete from wdt.hits");
+  await post({ action: "wipe", pin: P, key: own }); assert.strictEqual(sql("select (select count(*) from wdt.weekly where key = '" + own + "') + (select count(*) from wdt.daily where key = '" + own + "')"), "0"); await no({ action: "wipe", pin: P, key: own }, "nokey"); await no({ action: "weekly", key: own, data: { date: today, weight: 70 } }, "nokey");
+  console.log("wrong numbers, wrong dates, double taps, other people's records: all refused");
 
   // ---- the move: old phones keep working, the Sheet becomes the copy, emails still go out
   sql("delete from wdt.settings where name = 'live'"); g.run().moveNow(); assert(g.run().moved()); assert.strictEqual((await post({ action: "import", token: g.props.newToken, tables: {} })).error, "live", "a second import would delete everything");
