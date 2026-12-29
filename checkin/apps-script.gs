@@ -239,7 +239,7 @@ function phone_(v) {   // Malaysian numbers: 012-345 6789 -> 60123456789
 function newPin_() {
   const used = {}; table_("Coaches").forEach(function (c) { used[String(c.pin)] = 1; });
   let p;
-  do { p = String(Math.floor(100000 + Math.random() * 900000)); } while (used[p] || p === ADMIN_PIN);
+  do { p = String(100000 + parseInt(Utilities.getUuid().slice(0, 8), 16) % 900000); } while (used[p] || p === ADMIN_PIN);
   return p;
 }
 
@@ -633,8 +633,9 @@ function upsert_(name, key, data) {
   changed_(name);
 }
 function randCode_(n) {
-  const abc = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
-  let k = ""; for (let i = 0; i < n; i++) k += abc.charAt(Math.floor(Math.random() * abc.length));
+  const abc = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";   // 31 letters. From Google's secure random numbers: a member's code opens their page, so nobody may work out the next one
+  let k = "";
+  while (k.length < n) { const h = Utilities.getUuid().replace(/-/g, ""); for (let i = 0; i < 12 && k.length < n; i += 2) { const v = parseInt(h.substr(i, 2), 16); if (v < 248) k += abc.charAt(v % 31); } }
   return k;
 }
 function newKey_() {

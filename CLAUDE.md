@@ -46,10 +46,12 @@ They live at the top of `checkin/app.css`. Use the variable, never a new hex val
 - The body follows the tape, drawn **3 times bigger** so older clients see it on a phone (Kimi, 25 Dec 2026). The cm and kg shown are always the real ones, and the card must keep the line that says the picture is enlarged. No measurement = no ring and no change in shape. The figures stay fully clothed.
 - 3D body: slate `#3E3E4A`, what is gone in red `#EF4444` with an amber `#FFC53D` line, 40° to start (the button says "Serong" / "Angled"), never turns by itself. Labels at least 14px.
 - Ranking maths lives in `checkin/board.js` and is copied in `checkin/apps-script.gs`. Look changes never touch them. Check: `node checkin/board.test.js`.
+- Codes and PINs in the scripts come from `Utilities.getUuid`, never from `Math.random`.
 - This repository is public: made-up names only, no PINs, keys or phone numbers.
 
 ## Senior Eat Clean Challenge (`senior/`)
 - Its own page, Google Sheet and script. **Not part of the check-in app** (Kimi, 28 Dec 2026): nothing in `checkin/` links to it or reads it.
 - 2, 4 and 6 January 2027 are three **batches**, the dates each one starts (Kimi, 29 Dec). Every batch weighs in on Day 1 (Pre), Day 3 and Day 6 (Final). A member picks a batch when joining and sees that batch's ranking first. This page shows the dates too, unlike the app. Places go by % lost, kg is the biggest number. Same look and language rules as above.
 - Rules and ranking are in `senior/core.js`, copied as-is at the end of `senior/apps-script.gs`. Check: `node senior/test.js`. After a change raise `?v=` in `senior/index.html`.
+- Members get back in on another phone with their phone number only. Kimi chose this over a private code (29 Dec): simpler for seniors.
 - Members open `?g=CODE`, coaches `?g=CODE&c=CODE`. The real codes are only in the Sheet, never here. Demo: `?demo=1&day=3&as=new|member|coach`.

@@ -23,12 +23,13 @@ function google() {
     MailApp: { sendEmail: function (to, subject) { g.mails.push(subject); } },
     CacheService: { getScriptCache: function () { return { get: function (k) { return k in cache ? cache[k] : null; }, put: function (k, v) { cache[k] = String(v); }, remove: function (k) { delete cache[k]; } }; } },
     PropertiesService: { getScriptProperties: function () { return { getProperty: function () { return null; }, setProperty: function () {} }; } },
-    Utilities: { formatDate: function (d) { return new Date(+d + 8 * 36e5).toISOString().slice(0, 10); } },
+    Utilities: { formatDate: function (d) { return new Date(+d + 8 * 36e5).toISOString().slice(0, 10); }, getUuid: function () { return webcrypto.randomUUID(); } },
     ContentService: { MimeType: {}, createTextOutput: function (t) { return { text: t, setMimeType: function () { return this; } }; } },
     LockService: { getScriptLock: function () { return { tryLock: function () { return true; }, releaseLock: function () {} }; } } };
-  const script = new vm.Script(code + "\n;({ TABS: TABS, doPost: doPost })"), run = function () { return script.runInNewContext(Object.assign({}, box)); };   // like Google: every request starts fresh
+  const script = new vm.Script(code + "\n;({ TABS: TABS, doPost: doPost, randCode: randCode_, newPin: newPin_ })"), run = function () { return script.runInNewContext(Object.assign({}, box)); };   // like Google: every request starts fresh
   const g = { tabs: tabs, now: 0, most: 0, refused: 0, busy: 0, queue: Promise.resolve(), waiting: 0, full: null, sheetFull: 0, mails: [],
     post: function (body) { return JSON.parse(run().doPost({ postData: { contents: JSON.stringify(body) } }).text); } };
+  g.codes = function () { const s = run(); return { code: s.randCode, pin: s.newPin }; };
   const T = g.T = run().TABS; Object.keys(T).forEach(function (n) { tabs[n] = sheet(); tabs[n].rows.push(T[n]); });
   g.add = function (name, o) { tabs[name].rows.push(T[name].map(function (h) { return o[h] == null ? "" : o[h]; })); };
   g.all = function (name) { return tabs[name].rows.slice(1).map(function (r) { const o = {}; T[name].forEach(function (h, i) { o[h] = r[i]; }); return o; }); };
@@ -80,6 +81,11 @@ const today = new Date(Date.now() + 8 * 36e5).toISOString().slice(0, 10);
   assert.strictEqual(g.mails.length, 0, "an email about a busy moment"); g.full = null;
   const kept = g.tabs.Clients; delete g.tabs.Clients; for (let i = 0; i < 10; i++) assert.strictEqual(g.post({ action: "me", key: "AAAA2222" }).error, "Run setup first"); g.tabs.Clients = kept;
   assert.strictEqual(g.mails.length, 1, g.mails.length + " emails about one fault");
+
+  // ---- member codes and coach PINs: right letters, no repeats, not from the guessable Math.random
+  const c = g.codes(), made = Array.from({ length: 2000 }, function () { return c.code(8); }); assert(made.every(function (k) { return /^[A-HJ-NP-Z2-9]{8}$/.test(k); })); assert.strictEqual(new Set(made).size, 2000);
+  assert.strictEqual(new Set(made.join("")).size, 31, "some letters never come up"); for (let i = 0; i < 200; i++) assert(/^[1-9]\d{5}$/.test(c.pin()));
+  assert(!/Math\.random/.test(read("apps-script.gs")), "a code is made with Math.random");
 
   // ---- crowds
   for (const n of [50, 120]) {
