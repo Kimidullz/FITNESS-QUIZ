@@ -157,6 +157,7 @@ function same(a, b, what) {
     const a = await time("all groups", function (i) { return post({ action: "board", key: j.l[i].key, all: true }); }); assert(a.l.every(function (r) { return r.ok && r.all.groups.length === 4; }), n + JSON.stringify(a.l.find(function (r) { return !r.ok; })));
     console.log(n + " phones at the same second: " + [j.s, o.s, s.s, a.s].join(", ") + ". Nobody turned away");
   }
+  const lists = await Promise.all(Array.from({ length: 12 }, function () { return post({ action: "list", pin: P, packed: true }); })); assert(lists.every(function (r) { return r.ok && r.clients.r.length === 400; }), "12 coaches at the same second"); console.log("12 coaches open the whole list at the same second: ok");
   assert.strictEqual(sql("select count(*) from wdt.events where kind <> 'wipe'"), "0", sql("select string_agg(text, ' | ') from wdt.events"));
   stop(); store.close(); process.exit(0);
 })().catch(function (e) { console.error(e); stop(); process.exit(1); });

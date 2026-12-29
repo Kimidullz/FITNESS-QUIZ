@@ -109,7 +109,8 @@ create or replace function public.wdt_coach(p_pin text) returns jsonb language p
   return r;
 end $$;
 drop function if exists public.wdt_list(text, boolean);   -- until 29 Dec 2026
-create or replace function public.wdt_everyone(p_name text, p_admin boolean) returns json language plpgsql stable security definer set search_path = '' as $$ declare k text[]; begin
+create or replace function public.wdt_everyone(p_name text, p_admin boolean) returns json language plpgsql security definer set search_path = '' as $$ declare k text[]; begin
+  if not pg_try_advisory_xact_lock(8126) and not pg_try_advisory_xact_lock(8127) then raise exception using errcode = '55P03', message = 'two lists at a time'; end if;   -- each one needs a lot of memory: ten coaches together stopped the small database
   select coalesce(array_agg(c.key), '{}') into k from wdt.clients c where p_admin or c.coach = p_name or (coalesce(c."group", '') <> '' and coalesce(c.coach, '') = '');
   return json_build_object('clients', wdt.packed('clients', k), 'daily', wdt.packed('daily', k), 'weekly', wdt.packed('weekly', k), 'meals', wdt.packed('meals', k), 'groups', wdt.rows_of('groups'),
     'coaches', (select coalesce(json_agg(case when p_admin then to_json(c) else json_build_object('name', c.name, 'role', c.role, 'active', c.active) end), '[]') from (select x.name, x.pin, x.role, x.active, x.created from wdt.coaches x order by x.n) c));
