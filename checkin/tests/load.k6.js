@@ -5,7 +5,7 @@ import http from "k6/http";
 import { check, sleep, fail } from "k6";
 import { Trend, Rate, Counter } from "k6/metrics";
 
-const API = __ENV.API || "", LIVE = (open("../config.js").match(/https:\/\/[^"']+/) || [""])[0], USERS = +(__ENV.USERS || 100), COACHES = Math.max(1, Math.round(USERS / 10));   // 1 in 10 is a coach
+const API = __ENV.API || "", LIVE = (open("../config.js").match(/https:\/\/[^"']+/) || [""])[0], USERS = +(__ENV.USERS || 100), COACHES = +(__ENV.COACHES || Math.max(1, Math.round(USERS / 10)));   // 1 in 10 is a coach
 const STEPS = { signin: "1 Sign in", dashboard: "2 Open dashboard", filter: "3 Search and filter", create: "4 Create a record", edit: "5 Edit a record", workflow: "6 Main workflow (all of it)" };
 const time = {}, no = {}; Object.keys(STEPS).forEach(function (s) { time[s] = new Trend("step_" + s, true); no[s] = new Counter("no_" + s); });
 const refused = new Rate("refused"), wrong = new Rate("wrong_answer"), total = new Counter("requests");
@@ -31,13 +31,14 @@ export function setup() {
   const groups = [1, 2, 3, 4].map(function (i) { return one({ action: "addGroup", pin: pin, data: { name: "k6 " + run + " " + i, start: day(-100), days: "3,7,11,15|18,22,26,30" } }).code; });
   return { run: run, groups: groups, pins: Array.from({ length: COACHES }, function (_, i) { return one({ action: "addCoach", pin: pin, data: { name: "k6 " + run + " " + i } }).pin; }) };
 }
-let me = null, turn = 0;
+let me = null, turn = 0, form = "";
 export default function (d) { turn++; if (__VU <= COACHES) coach(d); else member(d); think(); }
 
 function member(d) {
   const g = d.groups[__VU % 4], w = Math.round(600 + Math.random() * 300) / 10; let a;
   if (!me) {   // the first time: the join form makes a new member with a first weight
-    a = ask("create", { action: "join", g: g, rid: hex(), data: { name: "k6 Ahli " + __VU, phone: "0" + (1900000000 + (+d.run % 90000) * 1000 + __VU), sex: "f", height: 160, under: "k6" }, week: { date: day(-90), weight: 95 } });
+    form = form || hex();   // the same form sent again keeps its number, like on a phone
+    a = ask("create", { action: "join", g: g, rid: form, data: { name: "k6 Ahli " + __VU, phone: "0" + (1900000000 + (+d.run % 90000) * 1000 + __VU), sex: "f", height: 160, under: "k6" }, week: { date: day(-90), weight: 95 } });
     if (!a.ok) return; me = a.key; think();
   }
   a = ask("signin", { action: "me", key: me }); right("the right member opens", a.client && a.client.name === "k6 Ahli " + __VU); think();
@@ -53,7 +54,7 @@ function member(d) {
   right("today's weight is saved", +at(day(0)) === x); right("the edited weight is saved, once", +at(old) === Math.round(w * 10 - 10) / 10 && rows.filter(function (r) { return r.date === old; }).length === 1);
 }
 function coach(d) {
-  const pin = d.pins[(__VU - 1) % COACHES], name = "k6 Klien " + __VU + "-" + turn; let a = ask("signin", { action: "list", pin: pin }); const list = a.clients || []; right("the coach list opens", a.ok); think();
+  const pin = d.pins[(__VU - 1) % COACHES], name = "k6 Klien " + __VU + "-" + turn; let a = ask("signin", { action: "list", pin: pin, packed: true }); const list = a.clients ? a.clients.r.map(function (r) { return { key: r[0], name: r[1] }; }) : []; right("the coach list opens", list.length > 0); think();
   a = ask("dashboard", { action: "allBoard", pin: pin }); right("all groups for the coach", a.all && a.all.groups.length >= 4); think();
   // searching a name happens on the coach's phone, in the list it already has. The filters (group, month) ask the server
   const hit = list.filter(function (c) { return String(c.name).toLowerCase().indexOf("a") >= 0; }); right("search finds the same as the list", hit.length <= list.length);

@@ -503,7 +503,7 @@
     const bad = Object.keys(boxes).filter(function (k) { const v = W.read($(boxes[k])); d[k] = v == null ? "" : v; return W.unfair(k, v); })[0];
     if (!bad) return true;
     const el = $(boxes[bad]), lab = document.querySelector('label[for="' + boxes[bad] + '"]'), name = ((lab && (lab.querySelector("span") || lab).textContent) || "").replace(/\s*\(.*?\)/, "").trim(), box = el.closest("details"); if (box) box.open = true;
-    out.textContent = t("eNum", { f: name.toLowerCase(), a: W.FAIR[bad][0], b: W.FAIR[bad][1].toLocaleString("en-US") }); el.focus();
+    out.textContent = t("eNum", { f: name.toLowerCase(), a: W.FAIR[bad][0], b: W.FAIR[bad][1].toLocaleString("en-US") }); out.classList.add("bad"); el.focus();
     return false;
   }
   function send(body, out) {
@@ -512,9 +512,9 @@
     const row = Object.assign({}, i >= 0 ? list[i] : { key: key }, body.data, body.photo ? { photo: "pending" } : {});
     if (i >= 0) list[i] = row; else list.push(row);
     saveCache(); W.enqueue(body); updateSync();
-    out.textContent = "…"; dirty = false; W.refused = "";
+    out.textContent = "…"; out.classList.remove("bad"); dirty = false; W.refused = "";
     return W.flush().then(function (left) {
-      if (W.refused === "nokey" && !left) { out.textContent = t("eGone"); return updateSync(); }
+      if (W.refused === "nokey" && !left) { out.textContent = t("eGone"); out.classList.add("bad"); return updateSync(); }
       if (left) tryLater();
       if (left) out.textContent = t("savedQ"); else out.innerHTML = window.WDTUI.tick(true) + " " + W.esc(t("savedOk"));
       if (!left && body.photo) { row.photo = row.photo === "pending" ? "sent" : row.photo; saveCache(); }
@@ -592,7 +592,7 @@
   };
   $("wForm").onsubmit = function (e) {
     e.preventDefault();
-    if (!$("weight").value.trim() || !$("waist").value.trim()) { $("wSaved").textContent = t("needWW"); return; }
+    if (!$("weight").value.trim() || !$("waist").value.trim()) { $("wSaved").textContent = t("needWW"); $("wSaved").classList.add("bad"); return; }
     const d = { date: $("wDate").value || W.iso(), rating: segVal.rating || "", nsv: W.NSV.filter(function (k) { return nsvSel[k]; }).join(",") };
     const nums = {}; ["weight", "height", "age", "waist", "hip", "chest", "arm", "thigh", "bodyfat", "muscle", "visceral"].forEach(function (k) { nums[k] = k; });
     if (!readBoxes(nums, d, $("wSaved"))) return;

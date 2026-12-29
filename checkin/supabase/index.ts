@@ -76,6 +76,13 @@ async function add(table: string, make: () => [string, Any]) {   // a new random
   throw new Error("no free code for " + table);
 }
 
+// all clients with everything they filled in. It comes with the column names only once (wdt.packed), here it becomes rows again
+async function everybody(ask: Any) {
+  const l = await rpc("wdt_everyone", ask);
+  for (const k in l) if (l[k].r) l[k] = l[k].r.map((v: Any[]) => { const o: Any = {}; l[k].c.forEach((c: string, i: number) => o[c] = v[i]); return o; });
+  return l;
+}
+
 // ---------- rankings ----------
 const boards = async (g: string | null, m?: string) => plainBoards(await rpc("wdt_boards", { p_code: g, p_today: today(), p_month: m ? m.slice(0, 7) : null }));
 const plainBoards = (b: Any) => ({ groups: plain(b.groups), clients: plain(b.clients), weekly: b.weekly.map((l: Any[]) => { const o: Any = {}; ROW.forEach((k, i) => o[k] = l[i] === null ? "" : l[i]); return o; }) });
@@ -266,7 +273,9 @@ async function route(r: Any): Promise<Any> {
   const admin = me.role === "admin";
   if (a === "meal") return await meal(me, r);
   if (a === "list") {
-    const l = await rpc("wdt_list", { p_name: me.name, p_admin: admin }), o: Any = { ok: true, me, smart: smart() };
+    const head = { ok: true, me, smart: smart() }, ask = { p_name: me.name, p_admin: admin };
+    if (r.packed) return JSON.stringify({ ...head, packed: true }).slice(0, -1) + "," + (await rpc("wdt_everyone", ask, true)).trim().slice(1);   // straight through: with many members this is megabytes
+    const l = await everybody(ask), o: Any = head;   // a coach page from before 30 Dec 2026
     for (const k in l) o[k] = plain(l[k]);
     return o;
   }
@@ -406,7 +415,7 @@ async function meal(me: Any, r: Any) {   // a coach pastes a mealform: calories 
 // a reply draft for each new weekly check-in of a personal client. The coach reads, edits and sends it; clients never see a draft. Asked for every 5 minutes by the Google script
 async function drafts() {
   if (!smart()) return 0;
-  const l = await rpc("wdt_list", { p_name: "", p_admin: true }), ago = (d: string, n: number) => new Date(Date.parse(d) - n * 864e5).toISOString().slice(0, 10), since = ago(today(), 10);
+  const l = await everybody({ p_name: "", p_admin: true }), ago = (d: string, n: number) => new Date(Date.parse(d) - n * 864e5).toISOString().slice(0, 10), since = ago(today(), 10);
   const todo = l.weekly.filter((w: Any) => w.date >= since && !w.aiDraft && !w.coachNote).slice(0, 5);
   const pick = (o: Any, keys: string[]) => Object.fromEntries(keys.filter((k) => o[k] !== "" && o[k] != null).map((k) => [k, o[k]]));
   for (const w of todo) {

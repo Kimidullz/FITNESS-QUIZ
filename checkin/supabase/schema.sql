@@ -44,8 +44,15 @@ end $$;
 create or replace function wdt.cols(p_table text, p_data jsonb) returns text[] language sql stable set search_path = '' as $$   -- only columns that exist and may be changed
   select coalesce(array_agg(c.column_name::text), '{}') from information_schema.columns c where c.table_schema = 'wdt' and c.table_name = p_table and p_data ? c.column_name::text and c.column_name not in ('n', 'key', 'code', 'ts', 'date', 'created')
 $$;
-create or replace function wdt.rows_of(p_table text) returns jsonb language plpgsql stable set search_path = '' as $$ declare r jsonb; begin
-  execute format('select coalesce(jsonb_agg(to_jsonb(t) - ''n'' order by t.n), ''[]'') from wdt.%I t', p_table) into r; return r;
+-- big answers are written straight as text (json, not jsonb): building them as jsonb needs so much memory that the small free database stood still for 15 seconds
+drop function if exists wdt.rows_of(text);
+create or replace function wdt.rows_of(p_table text) returns json language plpgsql stable set search_path = '' as $$ declare r json; begin
+  execute (select format('select coalesce(json_agg(x), ''[]'') from (select %s from wdt.%I t order by t.n) x', string_agg(format('t.%I', c.column_name), ', ' order by c.ordinal_position), p_table) from information_schema.columns c where c.table_schema = 'wdt' and c.table_name = p_table and c.column_name <> 'n') into r; return r;
+end $$;
+-- the same, but the column names only once: {"c": [names], "r": [[values], ...]}. For the coach page
+create or replace function wdt.packed(p_table text, p_keys text[]) returns json language plpgsql stable set search_path = '' as $$ declare r json; begin
+  execute (select format('select json_build_object(''c'', %L::json, ''r'', coalesce(json_agg(json_build_array(%s)), ''[]'')) from (select * from wdt.%I w where w.key = any ($1) order by w.n) t', json_agg(c.column_name order by c.ordinal_position), string_agg(format('t.%I', c.column_name), ', ' order by c.ordinal_position), p_table)
+    from information_schema.columns c where c.table_schema = 'wdt' and c.table_name = p_table and c.column_name not in ('n', 'ts')) into r using p_keys; return r;
 end $$;
 -- one check-in per person per day. p_new = only for a day that has no row yet
 create or replace function wdt.save(p_table text, p_key text, p_date date, p_data jsonb, p_new jsonb) returns void language plpgsql set search_path = '' as $$
@@ -101,12 +108,11 @@ create or replace function public.wdt_coach(p_pin text) returns jsonb language p
   if r is null then delete from wdt.hits h where h.at < now() - interval '1 day'; insert into wdt.hits (kind) values ('pin'); end if;
   return r;
 end $$;
--- empty boxes are left out here: half the size, so the coach page opens faster with many members
-create or replace function public.wdt_list(p_name text, p_admin boolean) returns jsonb language plpgsql stable security definer set search_path = '' as $$ declare k text[]; begin
+drop function if exists public.wdt_list(text, boolean);   -- until 29 Dec 2026
+create or replace function public.wdt_everyone(p_name text, p_admin boolean) returns json language plpgsql stable security definer set search_path = '' as $$ declare k text[]; begin
   select coalesce(array_agg(c.key), '{}') into k from wdt.clients c where p_admin or c.coach = p_name or (coalesce(c."group", '') <> '' and coalesce(c.coach, '') = '');
-  return jsonb_build_object('clients', (select coalesce(jsonb_agg(to_jsonb(c) - 'n' order by c.n), '[]') from wdt.clients c where c.key = any (k)),
-    'coaches', (select coalesce(jsonb_agg(case when p_admin then to_jsonb(c) - 'n' else jsonb_build_object('name', c.name, 'role', c.role, 'active', c.active) end order by c.n), '[]') from wdt.coaches c), 'groups', wdt.rows_of('groups'),
-    'daily', (select coalesce(jsonb_agg(jsonb_strip_nulls(to_jsonb(d) - 'n') order by d.n), '[]') from wdt.daily d where d.key = any (k)), 'weekly', (select coalesce(jsonb_agg(jsonb_strip_nulls(to_jsonb(w) - 'n') order by w.n), '[]') from wdt.weekly w where w.key = any (k)), 'meals', (select coalesce(jsonb_agg(jsonb_strip_nulls(to_jsonb(m) - 'n') order by m.n), '[]') from wdt.meals m where m.key = any (k)));
+  return json_build_object('clients', wdt.packed('clients', k), 'daily', wdt.packed('daily', k), 'weekly', wdt.packed('weekly', k), 'meals', wdt.packed('meals', k), 'groups', wdt.rows_of('groups'),
+    'coaches', (select coalesce(json_agg(case when p_admin then to_json(c) else json_build_object('name', c.name, 'role', c.role, 'active', c.active) end), '[]') from (select x.name, x.pin, x.role, x.active, x.created from wdt.coaches x order by x.n) c));
 end $$;
 
 create or replace function public.wdt_save(p_table text, p_key text, p_date date, p_data jsonb, p_new jsonb) returns void language plpgsql security definer set search_path = '' as $$ begin
@@ -174,14 +180,15 @@ create or replace function public.wdt_pair(p_token text) returns boolean languag
   insert into wdt.settings values ('google', encode(sha256(convert_to(p_token, 'UTF8')), 'hex')) on conflict do nothing;
   return wdt.is_google(p_token);
 end $$;
-create or replace function public.wdt_pull(p_token text, p_rev bigint, p_seen bigint) returns jsonb language plpgsql security definer set search_path = '' as $$ declare v bigint; r jsonb; begin
+drop function if exists public.wdt_pull(text, bigint, bigint);
+create or replace function public.wdt_pull(p_token text, p_rev bigint, p_seen bigint) returns json language plpgsql security definer set search_path = '' as $$ declare v bigint; e json; begin
   if not wdt.is_google(p_token) then return null; end if;
   perform pg_advisory_xact_lock(8124);   -- wait for savers that are not finished yet: the copy never misses a number
   select last_value into v from wdt.rev;
-  r := jsonb_build_object('ok', true, 'rev', v, 'events', (select coalesce(jsonb_agg(to_jsonb(e) order by e.id), '[]') from (select * from wdt.events x where x.id > p_seen order by x.id limit 50) e));
-  delete from wdt.events e where e.at < now() - interval '14 days';
-  if v is distinct from p_rev then r := r || jsonb_build_object('tables', jsonb_build_object('Coaches', wdt.rows_of('coaches'), 'Clients', wdt.rows_of('clients'), 'Daily', wdt.rows_of('daily'), 'Weekly', wdt.rows_of('weekly'), 'Meals', wdt.rows_of('meals'), 'Groups', wdt.rows_of('groups'))); end if;
-  return r;
+  select coalesce(json_agg(x), '[]') into e from (select * from wdt.events y where y.id > p_seen order by y.id limit 50) x;
+  delete from wdt.events y where y.at < now() - interval '14 days';
+  if v is not distinct from p_rev then return json_build_object('ok', true, 'rev', v, 'events', e); end if;
+  return json_build_object('ok', true, 'rev', v, 'events', e, 'tables', json_build_object('Coaches', wdt.rows_of('coaches'), 'Clients', wdt.rows_of('clients'), 'Daily', wdt.rows_of('daily'), 'Weekly', wdt.rows_of('weekly'), 'Meals', wdt.rows_of('meals'), 'Groups', wdt.rows_of('groups')));
 end $$;
 -- everything from the Sheet into an empty start. Refused once the app runs on this database
 create or replace function public.wdt_import(p_token text, p_tables jsonb, p_admin_name text, p_admin_pin text, p_live boolean) returns jsonb language plpgsql security definer set search_path = '' as $$ declare t text; c text[]; r jsonb := '{}'; k int; begin

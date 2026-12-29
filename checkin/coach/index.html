@@ -304,11 +304,11 @@
   function load() {
     if (!pin) { show("pinView"); return Promise.resolve(); }
     $("refresh").disabled = $("pinBtn").disabled = true;
-    return W.api({ action: "list", pin: pin }).then(function (r) {
+    return W.api({ action: "list", pin: pin, packed: true }).then(function (r) {
       $("refresh").disabled = $("pinBtn").disabled = false;
       if (!r || !r.ok) { if (r && r.error === "pin") { pin = ""; localStorage.removeItem(W.K.pin); db = null; segs(); $("pinErr").textContent = t("badPin"); show("pinView"); } else throw 0; return; }
       const first = !db;   // just signed in, not a refresh
-      db = r;
+      db = W.unpack(r);
       segs();
       if (cur) { cur = db.clients.filter(function (c) { return c.key === cur.key; })[0] || null; }
       if (cur && !$("detView").classList.contains("hide")) renderDetail();
@@ -485,7 +485,7 @@
     F.forEach(function (k) { $("a_" + k).value = c && c[k] != null ? c[k] : ""; });
     if (!c) $("a_start").value = W.iso();
     setSv("a_coach", c ? c.coach : (coachF || db.me.name)); setSv("a_sex", c ? c.sex : ""); setSv("a_active", c ? (String(c.active) === "no" ? "no" : "yes") : "yes");
-    $("addOut").innerHTML = ""; show("addView");
+    $("addOut").innerHTML = ""; $("addOut").classList.add("bad"); show("addView");
   }
   $("addBtn").onclick = function () { openForm(null); };
   $("addCancel").onclick = function () { if (editing) { renderDetail(); show("detView"); } else show("listView"); };
@@ -504,7 +504,7 @@
       return load().then(function () {
         cur = db.clients.filter(function (c) { return c.key === key; })[0];
         if (editing) { renderDetail(); show("detView"); }
-        else { formId = W.newId(); $("addOut").innerHTML = '<p style="color:var(--tx);font-weight:600">' + t("created") + "</p>" + linkBlock(cur); bindLink(cur); show("addView"); }
+        else { formId = W.newId(); $("addOut").classList.remove("bad"); $("addOut").innerHTML = '<p style="color:var(--tx);font-weight:600">' + t("created") + "</p>" + linkBlock(cur); bindLink(cur); show("addView"); }
       });
     }).catch(function () { if (btn) btn.disabled = false; $("addOut").textContent = t("netErr"); });
   };
