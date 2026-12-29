@@ -52,4 +52,6 @@ They live at the top of `checkin/app.css`. Use the variable, never a new hex val
 - Its own page, Google Sheet and script. **Not part of the check-in app** (Kimi, 28 Dec 2026): nothing in `checkin/` links to it or reads it.
 - 2, 4 and 6 January 2027 are three **batches**, the dates each one starts (Kimi, 29 Dec). Every batch weighs in on Day 1 (Pre), Day 3 and Day 6 (Final). A member picks a batch when joining and sees that batch's ranking first. This page shows the dates too, unlike the app. Places go by % lost, kg is the biggest number. Same look and language rules as above.
 - Rules and ranking are in `senior/core.js`, copied as-is at the end of `senior/apps-script.gs`. Check: `node senior/test.js`. After a change raise `?v=` in `senior/index.html`.
+- Getting back in on another phone needs the phone number **and** a private 6-number code (Kimi, 29 Dec). A phone number alone never shows a name. 10 wrong codes = wait 10 minutes. Coaches see each code.
+- Codes, PINs and ids always come from `Utilities.getUuid` or `crypto`, never from `Math.random`.
 - Members open `?g=CODE`, coaches `?g=CODE&c=CODE`. The real codes are only in the Sheet, never here. Demo: `?demo=1&day=3&as=new|member|coach`.

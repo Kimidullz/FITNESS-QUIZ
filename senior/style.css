@@ -26,6 +26,8 @@ select{width:100%;min-height:50px;background:var(--card2);border:1px solid var(-
 .bat{font-size:19px;padding:12px;text-align:left}.bat small{display:block;font-weight:500;font-size:14px;color:var(--mut)}
 .seg{display:flex;margin:4px 0;position:relative;isolation:isolate}.seg::before{content:"";position:absolute;inset:4px 0;background:#181820;border-radius:99px;z-index:-1}
 .seg button{flex:1;min-width:0;min-height:44px;padding:4px 0;border:0;background:none;color:var(--mut);font:600 14px Inter,sans-serif;cursor:pointer}.seg span{display:grid;place-items:center;height:36px;border-radius:99px;white-space:nowrap}.seg [aria-pressed=true] span{background:#fff;color:#0B0B0E}
+.code{font-size:26px;font-weight:700;letter-spacing:.12em;font-variant-numeric:tabular-nums}
+.mycode{border-top:1px solid var(--line);margin-top:12px;padding-top:10px}.mycode b{font-size:17px}.mycode span{font-size:22px;font-variant-numeric:tabular-nums;letter-spacing:.06em}.mycode p{margin:2px 0 0}
 .err{color:#FF9A9F;font-weight:600;margin:10px 0 0}.err:empty{display:none}
 .days{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 0;padding:0}
 .days li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 6px;text-align:center;font-weight:700;font-size:16px;line-height:1.25}.days small{display:block;font-weight:500;color:var(--mut);font-size:13px}
@@ -46,7 +48,7 @@ select{width:100%;min-height:50px;background:var(--card2);border:1px solid var(-
 .gap{grid-column:1/-1;text-align:center;color:var(--mut);line-height:1}
 /* coaches */
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.tiles div{background:var(--card2);border-radius:12px;padding:10px 6px;text-align:center;font-size:14px;color:var(--mut)}.tiles b{display:block;font:var(--num);font-size:30px;color:var(--tx)}
-.row{display:flex;gap:8px;flex-wrap:wrap}.row>.pill{flex:1 1 auto}
+.row{display:flex;gap:8px;flex-wrap:wrap}.btw{justify-content:space-between;align-items:center}.row>.pill{flex:1 1 auto}
 .ppl{list-style:none;margin:8px 0 0;padding:0}.ppl>li{border-top:1px solid var(--line);padding:12px 0}
 .ppl .top{display:flex;gap:10px;align-items:flex-start}.ppl .top>div{flex:1;min-width:0}.ppl .top b{overflow-wrap:anywhere}
 .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}.nums span{background:var(--card2);border-radius:10px;padding:6px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}.nums small{display:block;color:var(--mut);font-weight:500;font-size:13px}.nums .miss{background:none;border:1px dashed var(--edge);color:var(--mut)}
