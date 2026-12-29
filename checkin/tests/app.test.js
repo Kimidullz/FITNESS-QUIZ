@@ -100,10 +100,10 @@ async function comesBack(p, l) {
   if (!(await p.isVisible("#r_weight"))) await p.click("#fillBox summary"); await p.fill("#r_weight", "66.2"); await p.waitForTimeout(1800);
   check(await p.inputValue("#r_weight") === "66.2", "a slow answer wiped the number being typed");
 }
-// a whole group opens the app together and Google turns this phone away twice: it says so, asks again by itself, and opens
+// a whole group opens the app together and the server turns this phone away twice: it says so, asks again by itself, and opens
 async function crowded(p, l) {
   where = l + "-crowded"; let n = 0; const B = require("vm").runInNewContext(fs.readFileSync(path.join(ROOT, "board.js"), "utf8") + ";WDTBoard"), g = { code: "CONTOH1", name: "Hybrid Coaching A", every: 5, days: "3,7,11,15|18,22,26,30", show: "kg" };
-  await p.route("https://script.google.com/**", function (r) { return ++n < 3 ? r.abort() : r.fulfill({ contentType: "application/json", headers: { "access-control-allow-origin": "*" }, body: JSON.stringify({ ok: true, group: g, coaches: [], season: B.season(g, "2026-12-27") }) }); });
+  await p.route("https://*.supabase.co/**", function (r) { return ++n < 3 ? r.abort() : r.fulfill({ contentType: "application/json", headers: { "access-control-allow-origin": "*" }, body: JSON.stringify({ ok: true, group: g, coaches: [], season: B.season(g, "2026-12-27") }) }); });
   await p.goto(BASE + "?g=CONTOH1&lang=" + l); await p.waitForFunction(function () { const e = document.getElementById("waitbar"); return e && e.textContent; }); await screen(p, "390-" + l + "-crowded");
   await p.waitForSelector("#jName"); check(await p.textContent("#waitbar") === "", "the waiting line stays on the screen");
 }

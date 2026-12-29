@@ -46,7 +46,7 @@
   };
 
   // ---------- API ----------
-  // Google answers about 30 phones at the same moment. When a whole group opens the app together some get turned away,
+  // When the server is full (or still on Google, about 30 phones at the same moment) some phones get turned away,
   // so the phone waits a little (every phone a different time) and asks again. Only for requests that are safe to repeat.
   const AGAIN = ["me", "board", "groupInfo", "list", "groupBoard", "allBoard", "daily", "weekly", "join", "startWeight"], WAITS = [1500, 3000, 5000, 8000, 12000];
   let waiting = 0;
