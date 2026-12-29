@@ -15,9 +15,10 @@ export const options = {
   summaryTrendStats: ["med", "avg", "p(95)", "p(99)", "max", "count"]
 };
 const day = function (n) { return new Date(Date.now() + 8 * 36e5 + n * 864e5).toISOString().slice(0, 10); }, hex = function () { let s = ""; while (s.length < 32) s += Math.random().toString(36).slice(2); return s.slice(0, 32); };
+// x-region: the function runs in Singapore, where it runs for people in Malaysia, also when k6 runs somewhere else
 // one question to the server, like the app asks it. No second try here (the app does try again), so every hiccup is counted
 function ask(step, body) {
-  const r = http.post(API, JSON.stringify(body), { headers: { "Content-Type": "text/plain", "Accept-Encoding": "gzip" }, tags: { step: step, name: body.action }, timeout: "60s" });
+  const r = http.post(API, JSON.stringify(body), { headers: { "Content-Type": "text/plain", "Accept-Encoding": "gzip", "x-region": __ENV.REGION || "ap-southeast-1" }, tags: { step: step, name: body.action }, timeout: "60s" });
   let a = {}; try { a = r.json(); } catch (e) {} total.add(1); if (step !== "workflow") time[step].add(r.timings.duration);
   const ok = r.status === 200 && a.ok === true; refused.add(!ok); if (!ok) { no[step].add(1); console.warn(step + " " + body.action + ": " + r.status + " " + (a.error || r.error || "")); } return a;
 }

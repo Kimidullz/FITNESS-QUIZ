@@ -233,9 +233,13 @@ async function route(r: Any): Promise<Any> {
   if (a === "photos") return await photos(r);
   // ---- members: need their own secret code ----
   if (a === "me" || a === "board") {
+    if (a === "board" && r.all) {
+      const c = await client(r.key); if (!c) throw new Say("nokey");
+      const all = await everyoneKept(month(r.month)); if (!all.groups.some((g: Any) => g.code === c.group)) throw new Say("nogroup");
+      return { ok: true, all: WDTBoard.allView(all, c.key) };
+    }
     const m = month(r.month), me = String(r.key || "").length < 6 ? null : await rpc("wdt_me", { p_key: String(r.key), p_today: today(), p_month: m ? m.slice(0, 7) : null, p_all: a === "me" });
     if (!me) throw new Say("nokey");
-    if (a === "board" && r.all) { if (!me.board) throw new Say("nogroup"); return { ok: true, all: WDTBoard.allView(await everyoneKept(m), me.client.key) }; }
     if (a === "board") return { ok: true, board: boardFor(me, m) };
     const c = plain(me.client), o: Any = {}; PUBLIC.forEach((k) => o[k] = c[k]);
     return { ok: true, client: o, daily: plain(me.daily), weekly: plain(me.weekly), smart: smart(), board: boardFor(me) };

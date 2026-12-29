@@ -41,8 +41,8 @@ do $$ declare t text; begin
 end $$;
 
 -- ---------- helpers ----------
-create or replace function wdt.cols(p_table text, p_data jsonb) returns text[] language sql stable set search_path = '' as $$   -- only columns that exist and may be changed
-  select coalesce(array_agg(c.column_name::text), '{}') from information_schema.columns c where c.table_schema = 'wdt' and c.table_name = p_table and p_data ? c.column_name::text and c.column_name not in ('n', 'key', 'code', 'ts', 'date', 'created')
+create or replace function wdt.cols(p_table text, p_data jsonb) returns text[] language sql stable set search_path = '' as $$   -- only columns that exist and may be changed. pg_attribute, because information_schema made every save 4 times slower
+  select coalesce(array_agg(a.attname::text), '{}') from pg_catalog.pg_attribute a where a.attrelid = pg_catalog.to_regclass('wdt.' || quote_ident(p_table)) and a.attnum > 0 and not a.attisdropped and p_data ? a.attname::text and a.attname not in ('n', 'key', 'code', 'ts', 'date', 'created')
 $$;
 -- big answers are written straight as text (json, not jsonb): building them as jsonb needs so much memory that the small free database stood still for 15 seconds
 drop function if exists wdt.rows_of(text);
@@ -65,7 +65,7 @@ drop function if exists wdt.weights(text[], date, date);
 create or replace function wdt.weights(p_keys text[], p_from date, p_to date) returns json language sql stable set search_path = '' as $$   -- short lists, not objects: 20 times faster when everyone opens the app together
   select coalesce(json_agg(json_build_array(w.key, w.date, w.weight, w.height, w.waist, w.hip, w.chest, w.arm, w.thigh) order by w.n), '[]')
   from (select x.key as k, min(x.date) filter (where x.weight > 0) as a, max(x.date) filter (where x.weight > 0) as z from wdt.weekly x where x.key = any (p_keys) group by x.key) e
-    join wdt.weekly w on w.key = e.k and (w.date between p_from and p_to or w.date in (e.a, e.z))
+    join wdt.weekly w on w.key = e.k and w.key = any (p_keys) and (w.date between p_from and p_to or w.date in (e.a, e.z))
 $$;
 create or replace function wdt.members(p_codes text[]) returns jsonb language sql stable set search_path = '' as $$
   select coalesce(jsonb_agg(jsonb_build_object('key', c.key, 'name', c.name, 'coach', c.coach, 'under', c.under, 'phone', c.phone, 'height', c.height, 'goal', c.goal, 'group', c."group", 'active', c.active, 'wipe', c.wipe, 'startWeight', c."startWeight", 'startMonth', c."startMonth") order by c.n), '[]')
