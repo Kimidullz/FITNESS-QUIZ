@@ -9,8 +9,6 @@ var Senior = (function () {
   function r1(v) { return Math.round(v * 10) / 10; }
   function kg(v) { var n = num(v); return n !== null && n >= 25 && n <= 300 ? r1(n) : null; }
   function phone(v) { var d = String(v || "").replace(/\D/g, ""); return d.charAt(0) === "0" ? "6" + d : d.charAt(0) === "1" ? "60" + d : d; }   // 012-345 6789 -> 60123456789
-  // the private 6-number code that brings a member back in on another phone. It comes from their secret id, so it never changes and needs no column in the Sheet.
-  function code(p) { return String(100000 + parseInt(String(p.id).slice(0, 8), 16) % 900000); }
   function open(day) { var s = STAGES.filter(function (x) { return day >= x.day && day <= x.last; })[0]; return s ? s.k : ""; }
   // the weight this person should fill in now. No Pre = Pre first, because nothing can be counted without it.
   function todo(p, day) { if (day < 1 || day > END) return ""; if (!num(p.pre)) return "pre"; var k = open(day); return k && !num(p[k]) ? k : ""; }
@@ -60,19 +58,15 @@ var Senior = (function () {
         return { b: i + 1, start: d, day: day(i + 1), total: l.length, done: done };
       });
       var res = { ok: true, title: db.title, batches: batches, total: on.length, board: board };
-      if (who && !who.off) res.me = { id: who.id, code: code(who), name: who.name, batch: who.batch, pre: who.pre, d3: who.d3, fin: who.fin };
+      if (who && !who.off) res.me = { id: who.id, name: who.name, batch: who.batch, pre: who.pre, d3: who.d3, fin: who.fin };
       if (boss) { res.boss = true; res.people = all; }
       return { res: res, save: save || null };
     };
     var a = r.action, d = r.data || {}, w;
     if (a === "view") return show(r.k);
-    if (a === "find") {   // is this number already in? Never who: anyone can know a phone number
+    if (a === "find") {   // a member on another phone: their number brings them back. Two people can share one number.
       var ph = phone(r.phone); if (ph.length < 10) return no("phone");
-      return { res: { ok: true, known: on.some(function (p) { return p.phone === ph; }) } };
-    }
-    if (a === "enter") {   // a member on another phone: their number and their code. Two people can share one number.
-      var tl = phone(r.phone), who = on.filter(function (p) { return tl && p.phone === tl && code(p) === String(r.code || "").replace(/\D/g, ""); })[0];
-      return who ? show(who.id) : no("code");
+      return { res: { ok: true, people: on.filter(function (p) { return p.phone === ph; }).map(function (p) { return { id: p.id, name: p.name }; }) } };
     }
     if (a === "join") {
       var name = String(d.name || "").replace(/\s+/g, " ").trim().slice(0, 60), tel = phone(d.phone);
@@ -80,13 +74,11 @@ var Senior = (function () {
       if (tel.length < 10 && !(boss && !d.phone)) return no("phone");
       if (!String(d.coach || "").trim()) return no("coach");
       var same = all.filter(function (p) { return p.phone === tel && p.name.toLowerCase() === name.toLowerCase(); })[0];
-      var rid = /^[a-f0-9]{20}$/.test(String(r.rid || "")) ? String(r.rid) : "", again = by(rid);
-      if (again && !again.off) return show(boss ? r.k : again.id);   // the same phone asks twice (slow internet): no second row
-      if (same) return no(same.off ? "off" : "dup");   // already in: only their code opens it
+      if (same) return same.off ? no("off") : show(boss ? r.k : same.id);   // the same person asks twice (slow internet): no second row
       var b = db.starts.length === 1 ? 1 : bat(d.batch); if (!b) return no("batch");
       if (day(b) > END && !boss) return no("over");
       if (on.length >= MAX) return no("full");
-      var p = { id: rid && !again ? rid : newId(), name: name, batch: b, coach: String(d.coach).trim().slice(0, 40), phone: tel, pre: "", d3: "", fin: "", off: "" };
+      var p = { id: newId(), name: name, batch: b, coach: String(d.coach).trim().slice(0, 40), phone: tel, pre: "", d3: "", fin: "", off: "" };
       if (d.pre !== undefined && d.pre !== "") { w = kg(d.pre); if (w === null) return no("weight"); if (day(b) < 1 && !boss) return no("closed"); p.pre = w; }
       if (boss) for (var i = 1; i < 3; i++) { var k = STAGES[i].k; if (d[k]) { w = kg(d[k]); if (w === null) return no("weight"); p[k] = w; } }
       all.push(p); on.push(p);
@@ -115,6 +107,6 @@ var Senior = (function () {
     }
     return no("action");
   }
-  return { STAGES: STAGES, END: END, dayNo: dayNo, open: open, todo: todo, may: may, result: result, rank: rank, only: only, short: short, num: num, kg: kg, phone: phone, code: code, route: route };
+  return { STAGES: STAGES, END: END, dayNo: dayNo, open: open, todo: todo, may: may, result: result, rank: rank, only: only, short: short, num: num, kg: kg, phone: phone, route: route };
 })();
 if (typeof module !== "undefined") module.exports = Senior;
