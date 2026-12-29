@@ -40,3 +40,13 @@ jobs:
           name: screens
           path: checkin/tests/shots
           retention-days: 14
+
+  database:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: checkin/tests/supabase.sh

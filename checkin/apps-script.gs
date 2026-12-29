@@ -38,6 +38,7 @@ const CLAUDE_MODEL = "claude-opus-5-5";   // cheaper option: "claude-haiku-5-5"
 // What "shake" means in a mealform (used for the calorie estimate). Change it if your recipe is different.
 const SHAKE_INFO = "A 'shake' = Herbalife Formula 1, 2 scoops with 250 ml low-fat milk (~210 kcal, ~18 g protein). With water instead of milk: ~90 kcal, ~9 g protein. Protein drink mix (PDM) or protein powder adds ~5 g protein per scoop. Aloe, tea (Teamix) and fibre drinks are ~0-15 kcal.";
 const COACH_STYLE = "Warm, short, practical. Like a coach texting on WhatsApp.";   // how the reply drafts should sound
+const NEW_API = "";   // the app's address on Supabase (see supabase/README.md). Empty = everything still runs on this Sheet
 
 const TABS = {
   Coaches: ["name", "pin", "role", "active", "created"],
@@ -72,6 +73,7 @@ const READS = ["me", "board", "groupInfo", "list", "groupBoard", "allBoard"];
 function doGet() { return out_({ ok: true, app: "wdt-checkin" }); }
 
 function doPost(e) {
+  if (moved_()) return ContentService.createTextOutput(passOn_(e)).setMimeType(ContentService.MimeType.JSON);   // a phone that still has the old address
   let req;
   try { req = JSON.parse(e.postData.contents); } catch (err) { return out_({ ok: false, error: "bad request" }); }
   if (req.action === "photos") {   // reading 2 photos from Drive can take a few seconds: no lock needed, nothing is written
@@ -89,6 +91,7 @@ function doPost(e) {
   }
   const lock = LockService.getScriptLock();
   if (!lock.tryLock(10000)) { console.log(req.action + ": many people are saving, the phone tries again"); return out_({ ok: false, error: "busy" }); }
+  if (moved_()) { lock.releaseLock(); return ContentService.createTextOutput(passOn_(e)).setMimeType(ContentService.MimeType.JSON); }   // moved while this phone stood in line
   try {
     if (req.action === "join" || (req.action === "weekly" && req.round)) TABLES = {};
     const res = out_(route_(req));
@@ -671,6 +674,7 @@ function dailyBackup() {
 }
 // A new file with a copy of every data tab. We open the copy again and compare it with the Sheet, so a broken backup is noticed the same night.
 function backup_() {
+  if (moved_()) pull_();
   const ss = SpreadsheetApp.getActive(), names = Object.keys(TABS).filter(function (n) { return ss.getSheetByName(n); });
   const copy = SpreadsheetApp.create(BACKUP_NAME + today_()), id = copy.getId(), was = {}, first = copy.getSheets()[0];
   DriveApp.getFileById(id).moveTo(backupFolder_());
@@ -732,8 +736,8 @@ function selfCheck_() {
   try {
     const get = function (u, o) { const r = UrlFetchApp.fetch(u, Object.assign({ muteHttpExceptions: true }, o)); if (r.getResponseCode() !== 200) throw new Error("code " + r.getResponseCode() + " from " + u.split("?")[0]); return r.getContentText(); };
     if (get(SITE + "?check=" + Date.now()).indexOf("TPFM Weight Loss Leaderboard") < 0) throw new Error("the website shows the wrong page");
-    const api = /CHECKIN_API = "(https:\/\/script\.google\.com\/[^"]+)"/.exec(get(SITE + "config.js?check=" + Date.now()));
-    if (!api) throw new Error("the website is not connected to the Google Sheet");
+    const api = /CHECKIN_API = "(https:\/\/[^"]+)"/.exec(get(SITE + "config.js?check=" + Date.now()));
+    if (!api) throw new Error("the website is not connected to the app's data");
     const g = groups_().filter(function (x) { return String(x.active) !== "no"; })[0];
     const r = JSON.parse(get(api[1], { method: "post", contentType: "text/plain", payload: JSON.stringify({ action: "groupInfo", g: g ? g.code : "" }) }));
     if (g ? !r.ok : r.error !== "nogroup") throw new Error("the app answered: " + String(r.error).slice(0, 100));
@@ -834,8 +838,10 @@ function readSteps_(r) {
 // Runs every 5 minutes (timer made by setup). First redraws the group leaderboard tabs if something changed. Then writes a reply draft for each new weekly check-in.
 // The coach reads it on the coach page, edits if needed and taps Send. Clients never see a draft.
 function draftReplies() {
+  if (moved_()) { try { pull_(); } catch (e) { alert_("copy", "The Google Sheet could not get the newest numbers from the app. The app itself may still work fine.", e); } }
   try { refreshBoards_(); } catch (e) { failed_("leaderboard tabs", e); }
   try { selfCheck_(); } catch (e) { failed_("self check", e); }
+  if (moved_()) { try { newApi_({ action: "drafts" }); } catch (e) { console.log("drafts: " + e); } return; }
   if (!apiKey_()) return;
   const since = Utilities.formatDate(new Date(Date.now() - 10 * 864e5), "Asia/Kuala_Lumpur", "yyyy-MM-dd");
   const todo = table_("Weekly").filter(function (w) { return w.date >= since && !w.aiDraft && !w.coachNote; }).slice(0, 8);
@@ -944,3 +950,77 @@ function photos_(r) {
   const a = (r.a && at(r.a)) || ws[0], b = (r.b && at(r.b)) || ws[ws.length - 1];
   return { ok: true, list: ws.map(function (w) { return { date: w.date, weight: w.weight, waist: w.waist }; }), first: pick(a), last: a === b ? null : pick(b) };
 }
+
+// ================= MOVED TO SUPABASE =================
+// After the move the app saves in a real database (supabase/README.md) and this Sheet is its copy: new numbers every 5 minutes, the coach Sheet, the nightly backup
+// and the warning emails keep working from here. Don't type in the tabs then: the next copy writes over it.
+// The order: 1. put the address in NEW_API and deploy  2. run copyTest (nothing changes for anyone)  3. run moveNow  4. put the new address in config.js.
+// Way back: old address in config.js first, then run moveBack.
+function moved_() { return !!NEW_API && PropertiesService.getScriptProperties().getProperty("moved") === "yes"; }
+function newApi_(o) {   // the secret word between this script and the new server is made here and never shown
+  const props = PropertiesService.getScriptProperties();
+  let token = props.getProperty("newToken");
+  if (!token) { token = (Utilities.getUuid() + Utilities.getUuid()).replace(/-/g, ""); props.setProperty("newToken", token); }
+  const res = UrlFetchApp.fetch(NEW_API, { method: "post", contentType: "text/plain", payload: JSON.stringify(Object.assign({ token: token }, o)), muteHttpExceptions: true });
+  if (res.getResponseCode() !== 200) throw new Error("code " + res.getResponseCode() + " from the new server");
+  return JSON.parse(res.getContentText());
+}
+function passOn_(e) {
+  try { return UrlFetchApp.fetch(NEW_API, { method: "post", contentType: "text/plain", payload: e.postData.contents }).getContentText(); } catch (err) { console.log("passOn: " + err); return JSON.stringify({ ok: false, error: "busy" }); }
+}
+const AS_TEXT = ["key", "date", "start", "end", "days", "phone", "pin", "startMonth", "group", "code", "wipe"];
+// the newest numbers from the app into the tabs here
+function pull_() {
+  const props = PropertiesService.getScriptProperties(), r = newApi_({ action: "pull", rev: Number(props.getProperty("rev") || 0), seen: Number(props.getProperty("seen") || 0) });
+  if (!r.ok) throw new Error("the new server said " + r.error);
+  if (r.tables) {
+    const lock = LockService.getScriptLock();
+    lock.waitLock(30000);
+    try {
+      Object.keys(TABS).forEach(function (name) {
+        const sh = sheet_(name), head = TABS[name], had = sh.getLastRow() - 1, rows = r.tables[name].map(function (o) {
+          return head.map(function (h) { const v = o[h]; return v === null || v === undefined || v === "" ? "" : h === "ts" || h === "created" ? new Date(v) : AS_TEXT.indexOf(h) >= 0 ? "'" + v : clean_(v); });
+        });
+        if (rows.length) sh.getRange(2, 1, rows.length, head.length).setValues(rows);
+        if (had > rows.length) sh.getRange(2 + rows.length, 1, had - rows.length, head.length).clearContent();
+      });
+      SpreadsheetApp.flush();
+    } finally { lock.releaseLock(); }
+    props.setProperty("rev", String(r.rev)); props.setProperty("boardsDay", "");
+  }
+  r.events.forEach(function (e) {
+    if (e.kind === "wipe") mail_("a member wants their data deleted", e.text + " asked in the app to have their data deleted.\n\nTo do it: open the coach page, tap their name under \"Minta padam data\", then \"Padam semua data\".\n" + SITE + "coach/");
+    else alert_("app", "People using the app got an error.", e.text);
+    props.setProperty("seen", String(e.id));
+  });
+}
+// copy every row across, read it back and compare. live = false: only a test
+function copy_(live) {
+  if (moved_()) throw new Error("already moved");
+  if (!newApi_({ action: "pair" }).ok) throw new Error("the new server does not know this script");
+  const tables = {}; let photos = 0;
+  Object.keys(TABS).forEach(function (n) { tables[n] = SpreadsheetApp.getActive().getSheetByName(n) ? table_(n).filter(function (r) { return r.key || r.code || r.name; }) : []; });
+  tables.Weekly.forEach(function (w) { if (w.photo) photos++; });
+  Object.keys(TABS).forEach(function (n) { tables[n].forEach(function (r) { ["ts", "created"].forEach(function (h) { if (r[h]) { const d = new Date(r[h]); r[h] = isNaN(d) ? "" : d.toISOString(); } }); }); });   // the old tabs hold these as text
+  const send = function (l) { const r = newApi_({ action: "import", tables: tables, adminPin: ADMIN_PIN, live: l }); if (!r.ok) throw new Error("the new server said " + r.error); };
+  send(false);
+  const back = newApi_({ action: "pull", rev: -1, seen: 9e15 }).tables, bad = [];
+  const say = function (h, v) { return v === null || v === undefined || v === "" ? "" : h === "ts" || h === "created" ? String(new Date(v).getTime()) : String(v); };
+  let cells = 0;
+  Object.keys(TABS).forEach(function (n) {
+    if (back[n].length !== tables[n].length) bad.push(n + ": " + tables[n].length + " rows here, " + back[n].length + " there");
+    tables[n].forEach(function (r, i) { TABS[n].forEach(function (h) { cells++; if (say(h, r[h]) !== say(h, (back[n][i] || {})[h])) bad.push(n + " row " + r._row + " " + h); }); });
+  });
+  const text = Object.keys(TABS).map(function (n) { return n + " " + tables[n].length; }).join(", ") + ". Cells compared: " + cells + ", different: " + bad.length + ". Photos in Drive: " + photos + ". Smart help key: " + (apiKey_() ? "yes" : "no") + "." + (bad.length ? "\n" + bad.slice(0, 30).join("\n") : "");
+  console.log(text);
+  if (bad.length) throw new Error("not the same: " + text);
+  if (live) send(true);
+  return text;
+}
+function copyTest() { return copy_(false); }
+function moveNow() {   // nobody can save here while this runs. The phones wait and ask again, and from then on this script passes everything on
+  const lock = LockService.getScriptLock(), props = PropertiesService.getScriptProperties();
+  lock.waitLock(30000);
+  try { copy_(true); props.setProperty("rev", "0"); props.setProperty("moved", "yes"); } finally { lock.releaseLock(); }
+}
+function moveBack() { if (moved_()) pull_(); PropertiesService.getScriptProperties().setProperty("moved", ""); }
