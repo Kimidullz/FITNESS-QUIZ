@@ -45,8 +45,7 @@ create or replace function wdt.cols(p_table text, p_data jsonb) returns text[] l
   select coalesce(array_agg(a.attname::text), '{}') from pg_catalog.pg_attribute a where a.attrelid = pg_catalog.to_regclass('wdt.' || quote_ident(p_table)) and a.attnum > 0 and not a.attisdropped and p_data ? a.attname::text and a.attname not in ('n', 'key', 'code', 'ts', 'date', 'created')
 $$;
 -- big answers are written straight as text (json, not jsonb): building them as jsonb needs so much memory that the small free database stood still for 15 seconds
-drop function if exists wdt.rows_of(text);
-create or replace function wdt.rows_of(p_table text) returns json language plpgsql stable set search_path = '' as $$ declare r json; begin
+create or replace function wdt.rows(p_table text) returns json language plpgsql stable set search_path = '' as $$ declare r json; begin
   execute (select format('select coalesce(json_agg(x), ''[]'') from (select %s from wdt.%I t order by t.n) x', string_agg(format('t.%I', c.column_name), ', ' order by c.ordinal_position), p_table) from information_schema.columns c where c.table_schema = 'wdt' and c.table_name = p_table and c.column_name <> 'n') into r; return r;
 end $$;
 -- the same, but the column names only once: {"c": [names], "r": [[values], ...]}. For the coach page
@@ -108,11 +107,10 @@ create or replace function public.wdt_coach(p_pin text) returns jsonb language p
   if r is null then delete from wdt.hits h where h.at < now() - interval '1 day'; insert into wdt.hits (kind) values ('pin'); end if;
   return r;
 end $$;
-drop function if exists public.wdt_list(text, boolean);   -- until 29 Dec 2026
 -- the coach's list comes in pieces: first the clients, then what they filled in, 100 clients at a time. In one piece, ten coaches with 1,000 members used up the memory of the small database
 create or replace function public.wdt_everyone(p_name text, p_admin boolean) returns json language plpgsql stable security definer set search_path = '' as $$ declare k text[]; begin
   select coalesce(array_agg(c.key), '{}') into k from wdt.clients c where p_admin or c.coach = p_name or (coalesce(c."group", '') <> '' and coalesce(c.coach, '') = '');
-  return json_build_object('clients', wdt.packed('clients', k), 'groups', wdt.rows_of('groups'),
+  return json_build_object('clients', wdt.packed('clients', k), 'groups', wdt.rows('groups'),
     'coaches', (select coalesce(json_agg(case when p_admin then to_json(c) else json_build_object('name', c.name, 'role', c.role, 'active', c.active) end), '[]') from (select x.name, x.pin, x.role, x.active, x.created from wdt.coaches x order by x.n) c));
 end $$;
 create or replace function public.wdt_part(p_keys text[]) returns json language sql stable security definer set search_path = '' as $$ select json_build_object('daily', wdt.packed('daily', p_keys), 'weekly', wdt.packed('weekly', p_keys), 'meals', wdt.packed('meals', p_keys)) $$;
@@ -182,15 +180,14 @@ create or replace function public.wdt_pair(p_token text) returns boolean languag
   insert into wdt.settings values ('google', encode(sha256(convert_to(p_token, 'UTF8')), 'hex')) on conflict do nothing;
   return wdt.is_google(p_token);
 end $$;
-drop function if exists public.wdt_pull(text, bigint, bigint);
-create or replace function public.wdt_pull(p_token text, p_rev bigint, p_seen bigint) returns json language plpgsql security definer set search_path = '' as $$ declare v bigint; e json; begin
+create or replace function public.wdt_copy(p_token text, p_rev bigint, p_seen bigint) returns json language plpgsql security definer set search_path = '' as $$ declare v bigint; e json; begin
   if not wdt.is_google(p_token) then return null; end if;
   perform pg_advisory_xact_lock(8124);   -- wait for savers that are not finished yet: the copy never misses a number
   select last_value into v from wdt.rev;
   select coalesce(json_agg(x), '[]') into e from (select * from wdt.events y where y.id > p_seen order by y.id limit 50) x;
   delete from wdt.events y where y.at < now() - interval '14 days';
   if v is not distinct from p_rev then return json_build_object('ok', true, 'rev', v, 'events', e); end if;
-  return json_build_object('ok', true, 'rev', v, 'events', e, 'tables', json_build_object('Coaches', wdt.rows_of('coaches'), 'Clients', wdt.rows_of('clients'), 'Daily', wdt.rows_of('daily'), 'Weekly', wdt.rows_of('weekly'), 'Meals', wdt.rows_of('meals'), 'Groups', wdt.rows_of('groups')));
+  return json_build_object('ok', true, 'rev', v, 'events', e, 'tables', json_build_object('Coaches', wdt.rows('coaches'), 'Clients', wdt.rows('clients'), 'Daily', wdt.rows('daily'), 'Weekly', wdt.rows('weekly'), 'Meals', wdt.rows('meals'), 'Groups', wdt.rows('groups')));
 end $$;
 -- everything from the Sheet into an empty start. Refused once the app runs on this database
 create or replace function public.wdt_import(p_token text, p_tables jsonb, p_admin_name text, p_admin_pin text, p_live boolean) returns jsonb language plpgsql security definer set search_path = '' as $$ declare t text; c text[]; r jsonb := '{}'; k int; begin
@@ -215,3 +212,8 @@ do $$ declare f text; begin
     if f not like 'wdt.%' then execute 'grant execute on function ' || f || ' to service_role'; end if;
   end loop;
 end $$;
+
+-- names used until 29 Dec 2026. New names went live next to them, so the app never stood still
+drop function if exists public.wdt_list(text, boolean);
+drop function if exists public.wdt_pull(text, bigint, bigint);
+drop function if exists wdt.rows_of(text);

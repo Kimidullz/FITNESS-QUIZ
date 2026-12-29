@@ -276,7 +276,7 @@ async function route(r: Any): Promise<Any> {
   // ---- the Google copy ----
   if (a === "pair") return { ok: await rpc("wdt_pair", { p_token: String(r.token || "") }) };
   if (a === "import") return await rpc("wdt_import", { p_token: String(r.token || ""), p_tables: Object.fromEntries(Object.entries(r.tables || {}).map(([k, l]) => [k.toLowerCase(), (l as Any[]).map((x) => ({ ...clean(k.toLowerCase(), x), ...(x.created ? { created: x.created } : {}), ...(x.ts ? { ts: x.ts } : {}) }))])), p_admin_name: ADMIN, p_admin_pin: String(r.adminPin || ""), p_live: r.live === true }) || { ok: false, error: "token" };
-  if (a === "drafts") { if (await rpc("wdt_pull", { p_token: String(r.token || ""), p_rev: 0, p_seen: 9e15 }) === null) throw new Say("token"); return { ok: true, made: await drafts() }; }
+  if (a === "drafts") { if (await rpc("wdt_copy", { p_token: String(r.token || ""), p_rev: 0, p_seen: 9e15 }) === null) throw new Say("token"); return { ok: true, made: await drafts() }; }
   // ---- coaches: need a PIN ----
   const me = await rpc("wdt_coach", { p_pin: String(r.pin || "") });
   if (!me) throw new Say("pin");
@@ -455,7 +455,7 @@ export async function handle(req: Request): Promise<Response> {
   let r: Any;
   try { const t = await req.text(); if (t.length > 6e6) return out({ ok: false, error: "photo" }); r = JSON.parse(t); if (!r || typeof r !== "object") throw 0; } catch { return out({ ok: false, error: "bad request" }); }
   try {
-    if (r.action === "pull") { const t = await rpc("wdt_pull", { p_token: String(r.token || ""), p_rev: Number(r.rev) || 0, p_seen: Number(r.seen) || 0 }, true); return out(t === "null" ? { ok: false, error: "token" } : t); }   // straight through: this one is big
+    if (r.action === "pull") { const t = await rpc("wdt_copy", { p_token: String(r.token || ""), p_rev: Number(r.rev) || 0, p_seen: Number(r.seen) || 0 }, true); return out(t === "null" ? { ok: false, error: "token" } : t); }   // straight through: this one is big
     return out(await route(r));
   } catch (e) {
     if (e instanceof Say) return out({ ok: false, error: e.message });

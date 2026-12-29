@@ -43,6 +43,8 @@ Kimi, 29 Dec 2026: about 200 people will use the app, so it moves from Google Sh
 3. `k6 run -e API=https://<test project>.supabase.co/functions/v1/checkin -e PIN=<that PIN> checkin/tests/load.k6.js`
 4. Pause or delete the test project afterwards.
 
+Measured 29 Dec 2026 on a free project with 1,000 made-up members: 97 members and 3 coaches for 2 minutes, 8,950 requests, 0 failed, 95% under 0.57 s. 90 members and 10 coaches for 1.5 minutes, 5,982 requests, 0 failed, 95% under 0.77 s. Before the coach list came in pieces of 100 clients, the second one broke: the small database ran out of memory.
+
 The search box itself works on the coach's phone, in the list it already has; the server only sees the group and month filters.
 
 What a person can really weigh, eat or measure is written in two places: `FAIR` in `index.ts` and `W.FAIR` in `../lib.js`. Change both.

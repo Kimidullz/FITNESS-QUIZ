@@ -62,7 +62,7 @@ function same(a, b, what) {
   await up("http://127.0.0.1:55479/"); await up(API);
 
   // ---- the public key gets nowhere
-  for (const f of ["wdt_everyone", "wdt_pull", "wdt_me", "wdt_coach"]) assert((await fetch("http://127.0.0.1:55479/rpc/" + f, { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" })).status >= 400, f);
+  for (const f of ["wdt_everyone", "wdt_copy", "wdt_me", "wdt_coach"]) assert((await fetch("http://127.0.0.1:55479/rpc/" + f, { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" })).status >= 400, f);
   const anon = await fetch("http://127.0.0.1:55479/rpc/wdt_coach", { method: "POST", headers: { "Content-Type": "application/json" }, body: '{"p_pin":"1"}' }); assert.strictEqual(anon.status, 401); assert.strictEqual((await anon.json()).code, "42501");
 
   // ---- fill the old Sheet through the old script, copy it over, then ask both the same things
