@@ -11,6 +11,7 @@
 param([switch]$Check, [switch]$DryRun, [switch]$SkipInstagram, [switch]$SkipFacebook)
 $ErrorActionPreference = 'Stop'
 $cfg = Get-Content (Join-Path $PSScriptRoot 'config.json') -Raw | ConvertFrom-Json
+if ($cfg.skip_facebook) { $SkipFacebook = $true }  # "skip_facebook": true in config.json stops the Facebook Page only (Kimi, 30 Dec 2026).
 $hostUrl = if ($cfg.api_host) { $cfg.api_host } else { 'https://graph.facebook.com' }
 $ver = if ($cfg.api_version) { $cfg.api_version } else { 'v21.0' }
 $api = "$hostUrl/$ver"
@@ -32,7 +33,7 @@ $posted = if (Test-Path $log) { Get-Content $log -Encoding UTF8 } else { @() }
 function Done($kind, $id) { @($posted | Where-Object { $_ -like "*`t$kind OK`t$id`t*" }).Count -gt 0 }
 $due = @($entries | Where-Object {
   $at = [datetime]::ParseExact("$($_.date) $($_.time)", 'yyyy-MM-dd HH:mm', $null)
-  $at -le $now -and $at -gt $now.AddDays(-2) -and (-not (Done 'IG' $_.id) -or -not (Done 'FB' $_.id))
+  $at -le $now -and $at -gt $now.AddDays(-2) -and (-not (Done 'IG' $_.id) -or (-not $SkipFacebook -and -not (Done 'FB' $_.id)))
 })
 function Wait-Ready($id) {
   for ($i = 0; $i -lt 90; $i++) {
