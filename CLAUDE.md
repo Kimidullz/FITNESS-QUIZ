@@ -43,7 +43,7 @@ They live at the top of `checkin/app.css`. Use the variable, never a new hex val
 
 ## Rules
 - Every text exists in BM (`ms`) and English (`en`). Members' BM is formal with "anda". Coaches' BM is casual.
-- Group members see Day numbers, never dates.
+- Group members see Day numbers, never dates. A group's Day 1 can fall on another day of the month: `days` = "3" means Day 1 is the 3rd, Day 5 the 7th (GenZ; Kimi, 31 Dec 2026).
 - The body follows the tape, drawn **3 times bigger** so older clients see it on a phone (Kimi, 25 Dec 2026). The cm and kg shown are always the real ones, and the card must keep the line that says the picture is enlarged. No measurement = no ring and no change in shape. The figures stay fully clothed.
 - 3D body: slate `#3E3E4A`, what is gone in red `#EF4444` with an amber `#FFC53D` line, 40° to start (the button says "Serong" / "Angled"), never turns by itself. Labels at least 14px.
 - Ranking maths lives in `checkin/board.js` and is copied in `checkin/apps-script.gs`. Look changes never touch them. Check: `node checkin/board.test.js`.
