@@ -24,7 +24,7 @@
   W.dayList = function (g, lang) {
     const and = lang === "en" ? " and " : " dan ", say = function (l) { return "Day " + l.slice(0, -1).join(", ") + and + l[l.length - 1]; }, p = window.WDTBoard.plan(g.days);
     if (p) return p.map(function (l, i) { return say(l) + (p.length > 1 ? " (Season " + (i + 1) + ")" : ""); }).join(p.length > 2 ? ", " : and);
-    return say(window.WDTBoard.season({ start: "2027-01-01", every: g.every }, "2027-01-01").rounds.map(function (r) { return r.day; }));
+    return say(window.WDTBoard.season({ start: "2027-01-01", every: g.every, days: g.days }, "2027-01-01").rounds.map(function (r) { return r.day; }));
   };
   W.monthYear = function (m, lang) { return W.month(m, lang) + " " + String(m).slice(0, 4); };
   W.period = function (se, lang) { return (se.part ? "Season " + se.part + ", " : "") + W.monthYear(se.month, lang); };   // "Season 2, Disember 2026"

@@ -26,6 +26,12 @@ s = B.season(A, "2026-11-20"); same([s.key, s.cur], ["2026-12-1", -1], "a group 
   }
 });
 ["", "3", "abc", "7,3|2,5", "3,7|7,9", "0,40"].forEach(function (x) { assert.strictEqual(B.plan(x), null, x); });
+// Day 1 on the 3rd: people see Day 1, 5, 10, the dates are 2 later
+const GZ = { start: "2027-01-01", every: 5, days: "3" };
+same(B.season(GZ, "2027-01-03").rounds.map(function (r) { return r.day + "=" + r.from.slice(5) + ".." + r.to.slice(5); }), ["1=01-03..01-06", "5=01-07..01-11", "10=01-12..01-16", "15=01-17..01-21", "20=01-22..01-26", "25=01-27..01-31"]);
+same(["2026-12-31", "2027-01-02", "2027-01-03", "2027-01-07"].map(function (d) { return B.season(GZ, d).cur; }), [-1, -1, 0, 1]);
+same(["2027-01-01", "2027-01-06", "2027-01-07", "2027-02-28"].map(function (d) { return B.dayOf(d, GZ); }), [1, 1, 5, 25]);
+same([B.cleanDays("3"), B.cleanDays("1"), B.cleanDays(" 3 "), B.cleanDays("25"), B.season(GZ, "2027-01-03").part], ["3", "", "3", "", 0]);
 same(B.cleanDays(" 11, 3,7 ,,15|18,22,26,30|"), "3,7,11,15|18,22,26,30");
 // ranking per intake, whole month for all groups, whole program total
 const cl = [{ key: "K1", name: "Ana", group: "A", startWeight: 78, startMonth: "2025-02" }, { key: "K2", name: "Ben", group: "A" }];

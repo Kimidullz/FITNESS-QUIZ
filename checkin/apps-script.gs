@@ -425,25 +425,27 @@ var WDTBoard = (function () {
     var ok = l.length > 0 && l.every(function (p) { var fine = p.length > 1 && p[0] > last; last = p[p.length - 1]; return fine; });
     return ok ? l : null;
   }
-  function cleanDays(days) { var p = plan(days); return p ? p.map(function (x) { return x.join(","); }).join("|") : ""; }
-  // the check-in days of one month: [{ day, part }]. part = intake 1, 2... or 0. A day the month doesn't have (31 in April) moves to its last day.
+  // one number only, "3": Day 1 falls on the 3rd, so Day 1, 5, 10... are the 3rd, 7th, 12th... (Kimi, 31 Dec: GenZ)
+  function first(days) { var m = /^\s*(\d+)\s*$/.exec(days === null || days === undefined ? "" : days); return m && +m[1] >= 1 && +m[1] <= 20 ? +m[1] : 1; }
+  function cleanDays(days) { var p = plan(days), f = first(days); return p ? p.map(function (x) { return x.join(","); }).join("|") : f > 1 ? String(f) : ""; }
+  // the check-in days of one month: [{ day, at, part }]. day = the Day number people see, at = the day of the month, part = intake 1, 2... or 0. A day the month doesn't have (31 in April) moves to its last day.
   function marks(g, month) {
-    var n = new Date(Date.UTC(+month.slice(0, 4), +month.slice(5, 7), 0)).getUTCDate(), p = plan(g.days), l = [];
-    if (p) p.forEach(function (ds, i) { ds.forEach(function (d) { d = Math.min(d, n); if (!l.length || l[l.length - 1].day < d) l.push({ day: d, part: i + 1 }); }); });
-    else for (var e = Math.max(2, Math.min(15, num(g.every) || 5)), d = 1; d <= n; d = d < e ? e : d + e) l.push({ day: d, part: 0 });
+    var n = new Date(Date.UTC(+month.slice(0, 4), +month.slice(5, 7), 0)).getUTCDate(), p = plan(g.days), f = first(g.days) - 1, l = [];
+    if (p) p.forEach(function (ds, i) { ds.forEach(function (d) { d = Math.min(d, n); if (!l.length || l[l.length - 1].day < d) l.push({ day: d, at: d, part: i + 1 }); }); });
+    else for (var e = Math.max(2, Math.min(15, num(g.every) || 5)), d = 1; d + f <= n; d = d < e ? e : d + e) l.push({ day: d, at: d + f, part: 0 });
     return l;
   }
   // which check-in day a date belongs to: every 5 -> 1, 5, 10, 15, 20, 25, 30. g = the group
   function dayOf(date, g) {
-    var d = +String(date).slice(8, 10), l = marks(g, String(date)).filter(function (x, i) { return !i || x.day <= d; });
+    var d = +String(date).slice(8, 10), l = marks(g, String(date)).filter(function (x, i) { return !i || x.at <= d; });
     return l[l.length - 1].day;
   }
   function monthBefore(m) { return iso(Date.UTC(+m.slice(0, 4), +m.slice(5, 7) - 1, 0)).slice(0, 7); }
   // the check-in rounds of one period: "2027-01" = that whole month, "2027-01-2" = its intake 2. Default: the one running at `today`.
   function season(group, today, period) {
     var gs = String(group.start || today).slice(0, 10), now = gs > today ? gs : today, p = plan(group.days);
-    var m = (period || now).slice(0, 7), first = m + "-", end = iso(Date.UTC(+m.slice(0, 4), +m.slice(5, 7), 0)), part = p && period ? +period.slice(8) : 0;
-    var l = marks(group, m).map(function (x, i, a) { return { from: first + p2(x.day), to: a[i + 1] ? first + p2(a[i + 1].day - 1) : end, day: x.day, part: x.part }; });
+    var m = (period || now).slice(0, 7), head = m + "-", end = iso(Date.UTC(+m.slice(0, 4), +m.slice(5, 7), 0)), part = p && period ? +period.slice(8) : 0;
+    var l = marks(group, m).map(function (x, i, a) { return { from: head + p2(x.at), to: a[i + 1] ? head + p2(a[i + 1].at - 1) : end, day: x.day, part: x.part }; });
     if (p && (!period || part > p.length)) { part = 1; l.forEach(function (x) { if (x.from <= now) part = x.part; }); }
     var after = l.filter(function (x) { return x.part > part; })[0];
     if (part) l = l.filter(function (x) { return x.part === part; });
@@ -451,7 +453,7 @@ var WDTBoard = (function () {
     if (l.length) end = l[l.length - 1].to;
     // key = this period, before = the one before it, prev = was the group running then, prevM = and last month, next = first day of the next intake this month
     var out = { month: m, part: part, key: part ? m + "-" + part : m, before: part > 1 ? m + "-" + (part - 1) : monthBefore(m) + (part ? "-" + p.length : ""), start: start, end: end, rounds: [], cur: -1,
-      prev: gs < (part > 1 ? open : first + "01"), prevM: gs < first + "01", next: part && after ? after.day : 0 };
+      prev: gs < (part > 1 ? open : head + "01"), prevM: gs < head + "01", next: part && after ? after.day : 0 };
     if (start > end) return out;
     l.forEach(function (x) { if (x.to >= start) out.rounds.push({ from: x.from > start ? x.from : start, to: x.to, day: x.day }); });   // a check-in is open until the next one starts
     out.rounds.forEach(function (r, i) { if (today >= r.from) out.cur = i; });
@@ -564,7 +566,7 @@ var WDTBoard = (function () {
     var me = by[meKey];
     return { groups: a.groups.map(function (g) { return { name: g.name, avgW: g.avgW, avgS: g.avgS }; }), me: me ? { why: me.why, w: me.w, s: me.s } : null, boards: { w: board("w"), s: board("s") } };
   }
-  return { PARTS: PARTS, plan: plan, cleanDays: cleanDays, monthBefore: monthBefore, dayOf: dayOf, total: total, season: season, compute: compute, view: view, all: all, allView: allView };
+  return { PARTS: PARTS, plan: plan, first: first, cleanDays: cleanDays, monthBefore: monthBefore, dayOf: dayOf, total: total, season: season, compute: compute, view: view, all: all, allView: allView };
 })();
 // <<< board.js
 
