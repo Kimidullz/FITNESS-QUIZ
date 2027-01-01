@@ -29,9 +29,16 @@
   .back{margin-top:14px}
   .grow{display:flex;align-items:center;gap:10px;width:100%;min-height:64px;padding:10px 0;border:0;border-top:1px solid var(--line);background:none;color:var(--tx);text-align:left;font:inherit;cursor:pointer}
   .grow>span{flex:1;min-width:0}.grow b{font-size:16px}.grow small{display:block;font-size:14px;color:var(--mut);margin-top:2px}.grow svg{flex:none;width:22px;height:22px;color:var(--yel)}
-  .po{background:var(--red);border-color:var(--red);color:#fff}
+  /* red is the one thing a coach comes here to do: add a client. White is filling in a weight, the rest stays quiet (Kimi, 1 Jan 2027: "hard to spot") */
+  .addc{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;font-size:18px}.addc svg{width:24px;height:24px;flex:none}.add2{max-width:360px;margin:4px 0 12px}
+  .pill.fl{background:#fff;border-color:#fff;color:var(--bg)}.pill.rm{background:none;color:var(--mut)}.mt .c-n a{color:var(--tx);text-decoration-color:var(--mut);text-underline-offset:3px}
   /* phones: every member is a small block instead of a table that runs off the screen */
-  @media(max-width:760px){
+  /* PC: one group uses the whole screen, big enough to read from a chair (Kimi, 1 Jan 2027) */
+  @media(min-width:1201px){
+    body:has(#grpView:not(.hide)) .wrap{max-width:1400px}#grpBox>.card:not(:has(.mt)){max-width:760px}
+    table.mt{font-size:16px}table.mt.nw td{padding:14px 8px;vertical-align:middle}table.mt th{font-size:14px}.mt .c-n{white-space:normal!important;max-width:260px;font-size:17px;font-weight:600}.mt .c-n div{font-size:14px;font-weight:400}.mt td b{font-size:20px!important}.mt .und{font-size:15px;padding:10px 12px;max-width:220px}.mt .c-a{text-align:right}.mt .c-a .pill{font-size:15px;padding:10px 14px}
+  }
+  @media(max-width:1200px){
     table.mt,.mt tbody{display:block}.mt tr:first-child{display:none}
     .mt tr{display:grid;grid-template-columns:22px 1fr 1fr minmax(84px,auto);gap:10px 8px;padding:14px 0;border-top:1px solid var(--line)}
     table.mt.nw td{display:block;padding:0;border:0;white-space:normal;min-width:0;font-size:14px}
