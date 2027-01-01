@@ -143,6 +143,29 @@ async function lastDay(p, l) {
   await p.fill("#r_weight", "74"); await p.click("#rBtn"); await p.waitForTimeout(300); if (!(await p.$("#rankBox .doneline"))) await p.click("#rBtn"); await p.waitForSelector("#rankBox .doneline");
   check(!asks.test(await p.textContent("#rankList")), "the last Day is saved and the ranking still asks for it");
 }
+// every ranking since the group began can be opened again, for the group and for all groups together
+async function older(p, l) {
+  where = l + "-older"; await p.clock.setFixedTime(new Date("2027-04-20T09:00:00+08:00")); const en = l === "en", list = function () { return p.textContent("#rankList"); };
+  await p.goto(BASE + "?demo=1&k=GRUP2341&lang=" + l); await p.waitForSelector('[data-tab="tRank"]');
+  await p.evaluate(function () {
+    const k = Object.keys(localStorage).filter(function (x) { return /demo-db/.test(x); })[0], d = JSON.parse(localStorage[k]); d.Groups.forEach(function (g) { g.start = "2026-12-01"; });
+    const put = function (key, l) { l.forEach(function (x) { d.Weekly.push({ key: key, date: x[0], weight: x[1] }); }); };
+    put("GRUP2341", [["2026-12-03", 90], ["2026-12-15", 88.2], ["2027-02-18", 86], ["2027-02-28", 84.9]]); put("GRUP2342", [["2026-12-03", 100], ["2026-12-15", 97], ["2026-12-30", 95]]); put("GRUP2343", [["2026-12-18", 80], ["2026-12-30", 78]]);
+    localStorage[k] = JSON.stringify(d);
+  });
+  await p.reload(); await p.click('[data-tab="tRank"]'); await p.waitForSelector("#rMonth button.on[data-v=prev]"); await p.click("#rSw summary");
+  const o = await p.$$eval("#rOld option", function (e) { return e.map(function (x) { return x.value; }); }); check(o.join() === "now,prev,2027-03-2,2027-03-1,2027-02-2,2027-02-1,2027-01-2,2027-01-1,2026-12-2,2026-12-1", "the list of older Seasons is wrong: " + o.join());
+  const open = async function (v, want, not) { await p.selectOption("#rOld", v); await p.waitForFunction(function (x) { return x.every(function (w) { return document.getElementById("rankList").textContent.indexOf(w) >= 0; }); }, want, { timeout: 4000 }).catch(async function () { fail(v + " doesn't show " + want.join(" and ") + ": " + (await list()).slice(0, 300)); }); for (const w of not || []) check((await list()).indexOf(w) < 0, v + " also shows " + w); };
+  await open("2026-12-1", [en ? "Season 1, December 2026" : "Season 1, Disember 2026", "9088.2 kg", "97 kg"], ["78 kg"]); check(await p.locator("#rMonth button.on[data-v='2026-12-1']").count() === 1, "the switch doesn't name the Season that is open"); await screen(p, "390-" + l + "-older");
+  await open("2026-12-2", ["78 kg"], ["88.2 kg"]); await open("2027-02-2", ["84.9 kg"]);
+  await p.click('#rScope [data-v="a"]'); await p.waitForFunction(function () { return document.getElementById("rOld").value === "2027-02" && document.querySelector("#rankList .rk, #rankList .empty"); }, null, { timeout: 4000 }).catch(function () { fail("all groups: February doesn't stay open"); });
+  await open("2026-12", [en ? "December 2026" : "Disember 2026", "95 kg"], ["78 kg"]);
+  await p.click('#rMonth [data-v="now"]'); await p.waitForSelector("#rMonth button.on[data-v=now]"); await p.click('#rScope [data-v="g"]'); await p.waitForSelector("#rMonth button.on[data-v=now]"); check(await p.inputValue("#rOld") === "now", "no way back to the Season running now");
+  // a group without Seasons: months
+  const z = await p.evaluate(function () { const k = Object.keys(localStorage).filter(function (x) { return /demo-db/.test(x); })[0], d = JSON.parse(localStorage[k]), c = d.Clients.filter(function (x) { return x.group === "CONTOH4"; })[0]; [["2027-01-01", 90], ["2027-01-30", 88.3]].forEach(function (x) { d.Weekly.push({ key: c.key, date: x[0], weight: x[1] }); }); localStorage[k] = JSON.stringify(d); return c.key; });
+  await p.goto(BASE + "?demo=1&k=" + z + "&lang=" + l); await p.click('[data-tab="tRank"]'); await p.waitForSelector("#rMonth"); await p.click("#rSw summary");
+  await open("2027-01", [en ? "January 2027" : "Januari 2027", "88.3 kg"]); await p.click('#rScope [data-v="a"]'); await p.waitForFunction(function () { return document.getElementById("rOld").value === "2027-01" && document.querySelector("#rankList .rk.me"); }, null, { timeout: 4000 }).catch(function () { fail("all groups: January doesn't stay open"); });
+}
 // a whole group opens the app together and the server turns this phone away twice: it says so, asks again by itself, and opens
 async function crowded(p, l) {
   where = l + "-crowded"; let n = 0; const B = require("vm").runInNewContext(fs.readFileSync(path.join(ROOT, "board.js"), "utf8") + ";WDTBoard"), g = { code: "CONTOH1", name: "Hybrid Coaching A", every: 5, days: "3,7,11,15|18,22,26,30", show: "kg" };
@@ -186,6 +209,7 @@ async function coach(p, l, w) {
   for (const l of ["ms", "en"]) await run(390, 844, function (p) { return pastDay(p, l); });
   for (const l of ["ms", "en"]) await run(390, 844, function (p) { return newSeason(p, l); });
   for (const l of ["ms", "en"]) await run(390, 844, function (p) { return lastDay(p, l); });
+  for (const l of ["ms", "en"]) await run(390, 844, function (p) { return older(p, l); });
   await b.close(); server.close();
   if (bad.length) { console.error("\n" + bad.length + " problem(s):\n- " + bad.join("\n- ")); process.exit(1); }
   console.log("ok, " + fs.readdirSync(SHOTS).length + " screens");

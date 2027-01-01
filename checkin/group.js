@@ -14,7 +14,7 @@
       inH: "Pendaftaran anda berjaya.", inN: "Seterusnya, timbang pada Day {d}. Day {a} dan Day {z} wajib diisi untuk menyertai ranking.", inP: "Tukar telefon nanti? Buka link group ini dan masuk dengan nombor telefon anda.",
       next: "Seterusnya: Day {d}, {n}", inD: "{n} hari lagi", in1: "esok", final: "Yang terakhir bulan ini", starts: "Bermula {d}",
       fillH: "Isi Day {d}", fillP: "Isi sebelum Day {d}. Seminit sahaja.", fillE: "Isi sebelum bulan ini tamat. Seminit sahaja.", fillL: "Hari ini hari terakhir. Seminit sahaja.", doneH: "Day {d} sudah diisi", waitQ: "Nombor anda disimpan dalam telefon. Ia akan dihantar sendiri.", edit: "Betulkan nombor", save: "Simpan", sure: "Betul, simpan", diff: "{p} jauh berbeza dari check-in lalu ({a} kepada {b}). Jika betul, tekan sekali lagi.", wt: "Berat",
-      rank: "Ranking", bw: "Berat", bs: "Ukuran", now: "Bulan ini", prev: "Bulan lalu", mineG: "Group ini", allG: "Semua group", by: "Kedudukan mengikut % turun", chg: "Tukar", avgG: "Purata setiap group", you: "anda", nth: "Anda nombor {a} daripada {b}", grats: "Tahniah, {n}", down: "Turun {v} {m}.", cm5: "jumlah 5 ukuran",
+      rank: "Ranking", bw: "Berat", bs: "Ukuran", now: "Bulan ini", prev: "Bulan lalu", mineG: "Group ini", allG: "Semua group", perS: "Pilih Season", perM: "Pilih bulan", by: "Kedudukan mengikut % turun", chg: "Tukar", avgG: "Purata setiap group", you: "anda", nth: "Anda nombor {a} daripada {b}", grats: "Tahniah, {n}", down: "Turun {v} {m}.", cm5: "jumlah 5 ukuran",
       soon: "Ranking dipaparkan selepas check-in kedua, mulai Day {d}.", empty: "Belum ada nombor untuk ranking ini.", emptyZ: "Ranking akhir dipaparkan selepas ahli mengisi Day {z}.", emptyS: "Belum ada lagi. Isi semua 5 ukuran pada Day {a} dan Day {z}.",
       one: "Satu lagi check-in untuk menyertai ranking: Day {d}.", 
       meNone: "Isi Day {a} dan Day {z} untuk menyertai ranking.", need: "Isi Day {d} untuk menyertai ranking. Day {a} dan Day {z} wajib diisi.", must: "Wajib untuk ranking: Day {a} dan Day {z}", fillM: "Wajib untuk ranking.", meNoneS: "Isi semua 5 ukuran pada Day {a} dan Day {z} untuk menyertai ranking ukuran.", meUp: "Bulan ini belum turun lagi. Hanya anda yang melihat mesej ini. Ikut plan coach, dan kita semak semula pada check-in seterusnya.", meOut: "Ranking ini hanya mengira penurunan, jadi anda tidak disenaraikan. Nombor anda tetap direkodkan dan coach menyemaknya seperti biasa.",
@@ -35,7 +35,7 @@
       inH: "You're in.", inN: "Next, weigh in on Day {d}. Day {a} and Day {z} are a must for the ranking.", inP: "Changing phones later? Open this group link and enter with your phone number.",
       next: "Next: Day {d}, {n}", inD: "in {n} days", in1: "tomorrow", final: "The last one this month", starts: "Starts {d}",
       fillH: "Fill in Day {d}", fillP: "Fill it in before Day {d}. It takes a minute.", fillE: "Fill it in before the month ends. It takes a minute.", fillL: "Today is the last day. It takes a minute.", doneH: "Day {d} is done", waitQ: "Your number is saved on your phone. It will send by itself.", edit: "Wrong number? Fix it", save: "Save", sure: "It's right, save", diff: "{p} is very different from last time ({a} to {b}). If it's right, tap again.", wt: "Weight",
-      rank: "Ranking", bw: "Weight", bs: "Size", now: "This month", prev: "Last month", mineG: "This group", allG: "All groups", by: "Places go by % lost", chg: "Change", avgG: "Average per group", you: "you", nth: "You're number {a} of {b}", grats: "Well done, {n}", down: "Down {v} {m}.", cm5: "5 measurements added up",
+      rank: "Ranking", bw: "Weight", bs: "Size", now: "This month", prev: "Last month", mineG: "This group", allG: "All groups", perS: "Choose a Season", perM: "Choose a month", by: "Places go by % lost", chg: "Change", avgG: "Average per group", you: "you", nth: "You're number {a} of {b}", grats: "Well done, {n}", down: "Down {v} {m}.", cm5: "5 measurements added up",
       soon: "The ranking starts after the second check-in, from Day {d}.", empty: "No numbers for this ranking yet.", emptyZ: "The final ranking shows once members have done Day {z}.", emptyS: "Nothing yet. It needs all 5 measurements on Day {a} and Day {z}.",
       one: "One more check-in to join the ranking: Day {d}.", 
       meNone: "Fill in Day {a} and Day {z} to join the ranking.", need: "Fill in Day {d} to join the ranking. Day {a} and Day {z} are a must.", must: "A must for the ranking: Day {a} and Day {z}", fillM: "A must for the ranking.", meNoneS: "Fill in all 5 measurements on Day {a} and Day {z} to join the size ranking.", meUp: "No drop yet this month. Only you see this. Follow your coach's plan and look again at the next check-in.", meOut: "This ranking only counts people losing weight, so you're not listed. Your numbers are still saved, and your coach sees them as usual.",
@@ -155,23 +155,25 @@
   }
 
   // ---------- ranking tab ----------
-  let kind = "w", month = "", picked = "", old = null, scope = "g", allB = {}, fresh = false, editing = false, fillOpen = false, sure = "", justDay = 0, follow = false, lost = false;   // just saved: that Day's bar fills (justDay), and the screen goes to their own row if it moves (follow)
+  let kind = "w", month = "" /* now, prev, or an older one: "2027-01-2" or "2027-01" */, picked = "", old = null, scope = "g", allB = {}, fresh = false, editing = false, fillOpen = false, sure = "", justDay = 0, follow = false, lost = false;   // just saved: that Day's bar fills (justDay), and the screen goes to their own row if it moves (follow)
   const monthBefore = B.monthBefore;
   let tryId = {};
   function refresh() {
-    return W.api({ action: "board", key: ctx.key() }).then(function (r) { if (r && r.ok) { ctx.data().board = r.board; ctx.save(); soft(); allB = {}; if (scope === "a") loadAll(); if (month === "prev") loadPrev(); else old = null; } }).catch(function () {});
+    return W.api({ action: "board", key: ctx.key() }).then(function (r) { if (r && r.ok) { ctx.data().board = r.board; ctx.save(); soft(); allB = {}; if (scope === "a") { old = null; loadAll(); } else if (isOld()) loadPrev(); else old = null; } }).catch(function () {});
   }
   function soft() { if (typing()) renderList(); else render(); }   // new numbers in the list, without wiping what is being typed
   function typing() { return Array.prototype.some.call(document.querySelectorAll("#rForm input,#oForm input"), function (i) { return i.value !== "" && i.value !== i.defaultValue && !(i.dataset.v0 === i.value); }) || !!($("oOut") && $("oOut").textContent); }
   const noList = function () { lost = true; renderList(); };   // the list couldn't be opened: say so, with a button to try again
+  function isOld() { return month === "prev" || month.length > 6; }
+  function wanted() { const se = ctx.data().board.season; return month === "prev" ? se.before || monthBefore(se.month) : month; }   // the season or month on the screen, when it isn't the one running now
   function loadPrev() {
     lost = false;
-    const b = ctx.data().board, m = b.season.before || monthBefore(b.season.month);
-    return W.api({ action: "board", key: ctx.key(), month: m }).then(function (r) { if (!r || !r.ok) throw 0; old = r.board; renderList(); }).catch(noList);
+    const m = wanted();
+    return W.api({ action: "board", key: ctx.key(), month: m }).then(function (r) { if (!r || !r.ok) throw 0; if (m === wanted()) { old = r.board; renderList(); } }).catch(function () { if (m === wanted()) noList(); });   // a slow answer for one they already left is dropped
   }
   function loadAll() {
     const want = month; lost = false;
-    return W.api({ action: "board", all: true, key: ctx.key(), month: want === "prev" ? monthBefore(ctx.data().board.season.month) : undefined }).then(function (r) { if (!r || !r.ok || !r.all) throw 0; allB[want] = r.all; renderList(); }).catch(noList);
+    return W.api({ action: "board", all: true, key: ctx.key(), month: want === "prev" ? monthBefore(ctx.data().board.season.month) : want === "now" ? undefined : want }).then(function (r) { if (!r || !r.ok || !r.all) throw 0; allB[want] = r.all; renderList(); }).catch(function () { if (want === month) noList(); });
   }
   function roundRow() {   // my saved check-in inside the current round
     const se = ctx.data().board.season, r = se.rounds[se.cur];
@@ -191,8 +193,8 @@
     const has = function (r) { return d.weekly.some(function (w) { return w.date >= r.from && w.date <= r.to && W.num(w.weight) != null; }); };
     const miss = se.rounds.filter(function (r, i) { return i < se.cur && !has(r); });   // days this month without a number
     if (picked !== se.key) month = se.cur <= 0 && se.prev ? "prev" : "now";   // the phone first shows its saved copy, so choose again when a new Season comes in, unless they chose themselves
-    if (old && old.season.key !== se.before) old = null;
-    if (month === "prev" && !old) loadPrev();
+    if (old && (!isOld() || old.season.key !== wanted())) old = null;
+    if (isOld() && !old && scope === "g") loadPrev();
     let h = "";
     const next = nx && cur ? t("next", { d: nx.day, n: left === 1 ? t("in1") : t("inD", { n: left }) }) : !cur ? "" : se.next ? t("nextS", { s: se.part + 1, d: se.next }) : t("final", { s: se.part }), done = cur && today <= cur.to && mine && !editing;
     $("rankHi").innerHTML = !fresh ? "" : '<div class="card win"><h3 style="margin:0;font-size:17px">' + t("inH") + "</h3>" + (nx || se.next ? '<p style="margin:6px 0 0;font-size:15.5px">' + esc(t("inN", Object.assign({ d: nx ? nx.day : se.next }, ends(nx ? se : B.season({ start: se.month + "-01", days: group().days }, today, se.month + "-" + (se.part + 1)))))) + "</p>" : "") + '<p class="sm mut" style="margin:6px 0 0">' + esc(t("inP")) + "</p></div>";
@@ -316,15 +318,19 @@
     return r ? t("one", { d: r.day }) : "";
   }
   function renderList() {
-    const cur = ctx.data().board, all = scope === "a", b = all ? allB[month] : month === "prev" ? old : cur, el = $("rankList"); if (!el) return;
+    const cur = ctx.data().board, all = scope === "a", b = all ? allB[month] : !isOld() ? cur : old && old.season.key === wanted() ? old : null, el = $("rankList"); if (!el) return;
     perSeason = !all && !!cur.season.part;   // all groups together is always the whole month
     const seg = function (id, opts, on) { return '<div class="gseg" id="' + id + '">' + opts.map(function (o) { return '<button type="button" data-v="' + o[0] + '" class="' + (o[0] === on ? "on" : "") + '">' + o[1] + "</button>"; }).join("") + "</div>"; };
-    let h = '<div class="card"><div class="wkrow" style="align-items:center"><h2>' + t("rank") + "</h2>" + ((all && cur.season.part ? cur.season.prevM : cur.season.prev) ? '<div class="mini">' + seg("rMonth", perSeason ? W.seasonTabs(cur.season, ctx.lang()) : [["now", t("now")], ["prev", t("prev")]], month) + "</div>" : "") + "</div>" +
+    const list = function (whole) { return B.periods({ start: group().start, every: group().every, days: group().days }, W.iso(), whole); }, ps = list(all), past = month.length > 6, name = function (k) { return W.period({ part: +k.slice(8), month: k.slice(0, 7) }, ctx.lang()); };   // past = picked from the list of older ones
+    const tabs = perSeason ? W.seasonTabs(cur.season, ctx.lang()) : [["now", t("now")], ["prev", t("prev")]];
+    if (past) tabs[perSeason ? 0 : 1] = [month, perSeason ? "Season " + month.slice(8) + " (" + W.month(month, ctx.lang(), "short") + ")" : W.month(month, ctx.lang())];   // it takes the place of the last one in the switch
+    let h = '<div class="card"><div class="wkrow" style="align-items:center"><h2>' + t("rank") + "</h2>" + ((all && cur.season.part ? cur.season.prevM : cur.season.prev) ? '<div class="mini">' + seg("rMonth", tabs, month) + "</div>" : "") + "</div>" +
       // what the list shows, in words. The other two switches stay folded, so the first name comes sooner (Kimi, 25 Dec)
-      '<details class="rsw" id="rSw"' + (swOpen ? " open" : "") + "><summary><span><b>" + t(kind === "w" ? "bw" : "bs") + (cur.many ? " · " + t(all ? "allG" : "mineG") : "") + "</b><small>" + t("by") + "</small></span><em>" + t("chg") + '</em></summary><div class="gsegs">' + (cur.many ? seg("rScope", [["g", t("mineG")], ["a", t("allG")]], scope) : "") + seg("rKind", [["w", t("bw")], ["s", t("bs")]], kind) + "</div></details>";
+      '<details class="rsw" id="rSw"' + (swOpen ? " open" : "") + "><summary><span><b>" + t(kind === "w" ? "bw" : "bs") + (cur.many ? " · " + t(all ? "allG" : "mineG") : "") + "</b><small>" + (past ? esc(name(month)) + ". " : "") + t("by") + "</small></span><em>" + t("chg") + '</em></summary><div class="gsegs">' + (cur.many ? seg("rScope", [["g", t("mineG")], ["a", t("allG")]], scope) : "") + seg("rKind", [["w", t("bw")], ["s", t("bs")]], kind) + "</div>" +
+      (ps.length > 2 ? '<label class="f" for="rOld">' + t(perSeason ? "perS" : "perM") + '</label><select id="rOld">' + ps.map(function (k, i) { const v = i > 1 ? k : i ? "prev" : "now"; return '<option value="' + v + '"' + (v === month ? " selected" : "") + ">" + esc(name(k)) + "</option>"; }).join("") + "</select>" : "") + "</details>";
     if (!b) h += (lost ? '<div class="empty" role="alert">' + t("net") + '<button class="btn ghost" type="button" id="rAgain">' + t("again") + "</button></div>" : '<div class="empty">…</div>') + "</div>";
     else {
-      const bd = b.boards[kind], me = b.me || {}, mv = me[kind], ym = month === "prev" ? monthBefore(cur.season.month) : cur.season.month;
+      const bd = b.boards[kind], me = b.me || {}, mv = me[kind], ym = past ? month.slice(0, 7) : month === "prev" ? monthBefore(cur.season.month) : cur.season.month;
       const se = all ? B.season({ start: ym + "-01", every: group().every, days: group().days }, W.iso(), ym) : b.season, az = ends(se), end = se.rounds.length > 1 && se.cur === se.rounds.length - 1;   // end = the last Day is here
       const own = ctx.data().weekly.filter(function (w) { return w.date >= se.start && w.date <= se.end && (kind === "w" ? ["weight"] : B.PARTS).every(function (k) { return W.num(w[k]) != null; }); }).map(function (w) { return w.date; });
       const gone = bd.mine || me.why || !me.miss ? [] : B.missed(se, own), tried = own.length > 0, soonIn = !gone.length && !!(me.miss && me.miss[kind].length);   // from their own numbers on the phone. soonIn = just filled in, the new ranking is on its way
@@ -336,7 +342,7 @@
       } else h += '<div class="empty">' + (month === "now" && cur.season.cur <= 0 && cur.season.rounds[1] ? t("soon", { d: cur.season.rounds[1].day }) : t(kind === "s" ? "emptyS" : month === "now" && end ? "emptyZ" : "empty", az)) + "</div>";
       if (bd.mine) {   // their own result, right under the list
         const p = bd.mine.pos, k = W.tier(p);
-        h = h.replace("<!--me-->", '<div class="grats">' + (k ? '<i class="' + k + '">' + (p <= 3 ? "No. " + p : "Top " + k.slice(1)) + "</i>" : "") + "<div><b>" + esc(t("grats", { n: bd.mine.name })) + "</b><span>" + esc(t("nth", { a: p, b: bd.ranked }) + ". " + t("down", { v: bd.mine.diff != null ? Math.abs(bd.mine.diff).toFixed(1) + (kind === "w" ? " kg" : " cm") : bd.mine.pct.toFixed(1) + "%", m: perSeason ? (ctx.lang() === "en" ? "in" : "dalam") + " Season " + b.season.part : t(month === "prev" ? "prev" : "now").toLowerCase() })) + "</span></div></div>");
+        h = h.replace("<!--me-->", '<div class="grats">' + (k ? '<i class="' + k + '">' + (p <= 3 ? "No. " + p : "Top " + k.slice(1)) + "</i>" : "") + "<div><b>" + esc(t("grats", { n: bd.mine.name })) + "</b><span>" + esc(t("nth", { a: p, b: bd.ranked }) + ". " + t("down", { v: bd.mine.diff != null ? Math.abs(bd.mine.diff).toFixed(1) + (kind === "w" ? " kg" : " cm") : bd.mine.pct.toFixed(1) + "%", m: past ? (ctx.lang() === "en" ? "in " : "dalam ") + name(month) : perSeason ? (ctx.lang() === "en" ? "in" : "dalam") + " Season " + b.season.part : t(month === "prev" ? "prev" : "now").toLowerCase() })) + "</span></div></div>");
       }
       const note = bd.mine || why || soonIn ? "" : me.why ? t("meOut") : mv ? t("meUp") : bd.rows.length ? t(kind === "w" ? "meNone" : "meNoneS", az) : "";
       if (note) h += '<div class="note">' + esc(note) + "</div>";
@@ -345,13 +351,15 @@
       h += '<p class="sm mut" style="margin:6px 0 0">' + t(all ? "footA" : "foot", az) + " " + t("safe") + "</p></div>";
     }
     el.innerHTML = h; UI.segs(el); const ms = b ? UI.slide(el, [scope, kind, b.season ? b.season.key || b.season.month : month].join("-"), follow) : 0;
-    if (b && b.boards[kind].mine && el.offsetParent) cheer([month === "prev" ? (all ? monthBefore(cur.season.month) : cur.season.before || monthBefore(cur.season.month)) : all ? cur.season.month : cur.season.key || cur.season.month, scope, kind].join("-"), b.boards[kind].mine.pos, ms);
+    if (b && !past && b.boards[kind].mine && el.offsetParent) cheer([month === "prev" ? (all ? monthBefore(cur.season.month) : cur.season.before || monthBefore(cur.season.month)) : all ? cur.season.month : cur.season.key || cur.season.month, scope, kind].join("-"), b.boards[kind].mine.pos, ms);
     perSeason = false;
+    const go = function (m) { month = m; picked = cur.season.key; if (scope === "a") { if (!allB[m]) loadAll(); } else if (isOld() && !(old && old.season.key === wanted())) loadPrev(); renderList(); };
     if ($("rAgain")) $("rAgain").onclick = function () { (all ? loadAll : loadPrev)(); renderList(); };
-    $("rSw").ontoggle = function () { swOpen = this.open; };
+    $("rSw").firstElementChild.onclick = function () { swOpen = !this.parentNode.open; };   // at the tap itself: "toggle" comes later, and a new list in between would shut it again
     $("rKind").onclick = function (e) { const x = e.target.closest("button"); if (x) { kind = x.dataset.v; renderList(); } };
-    if ($("rMonth")) $("rMonth").onclick = function (e) { const x = e.target.closest("button"); if (x) { month = x.dataset.v; picked = cur.season.key; if (month === "prev" && !old) loadPrev(); if (scope === "a" && !allB[month]) loadAll(); renderList(); } };
-    if ($("rScope")) $("rScope").onclick = function (e) { const x = e.target.closest("button"); if (x) { scope = x.dataset.v; if (cur.season.part) month = "now"; picked = cur.season.key; if (scope === "a" && !allB[month]) loadAll(); renderList(); } };
+    if ($("rMonth")) $("rMonth").onclick = function (e) { const x = e.target.closest("button"); if (x) go(x.dataset.v); };
+    if ($("rOld")) $("rOld").onchange = function () { go(this.value); $("rOld").focus(); };
+    if ($("rScope")) $("rScope").onclick = function (e) { const x = e.target.closest("button"); if (x) { const m = past ? month.slice(0, 7) : month !== "prev" ? cur.season.month : all || !cur.season.part ? monthBefore(cur.season.month) : cur.season.before.slice(0, 7), l = list(x.dataset.v === "a"), i = l.findIndex(function (k) { return k.slice(0, 7) === m; }); scope = x.dataset.v; go(i < 1 ? "now" : i < 2 ? "prev" : l[i]); } };   // the same month stays open
   }
   window.WDTGroup = { ownFields: ownFields, readOwn: readOwn, text: t, init: function (c) { ctx = c; }, join: join, renderJoin: renderJoin, render: render, refresh: refresh, status: status, joined: function () { fresh = true; }, soft: soft, newDay: function () { month = ""; old = null; allB = {}; editing = false; }, openFill: function () { fillOpen = true; if ($("fillBox")) $("fillBox").open = true; } };
 })();
