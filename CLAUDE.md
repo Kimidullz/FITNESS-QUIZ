@@ -51,6 +51,7 @@ They live at the top of `checkin/app.css`. Use the variable, never a new hex val
 - Group members open their app on another phone with their phone number (`enter`; Kimi, 1 Jan 2027). Someone with a coach of their own or with progress photos still needs the 8-letter code: a phone number is no secret inside a WhatsApp group.
 - Only Kimi (admin) can close a group, with two taps, and the server refuses it from a coach (1 Jan 2027).
 - Coaches put in clients who find the app hard (`coach/fill.js`, action `fill`; Kimi, 1 Jan 2027): name, phone number and the weight of every Day, and "Isi berat" later. Such a client has no coach of their own in the data, so the phone number alone lets them in. Only the numbers a coach changed are sent. Coaches share one PIN, so they type their own name ("Nama coach") and the phone remembers it.
+- Coach page, one group: red is only "Masukkan client" (at the top and above the members), white is "Isi berat" and sending, the rest is quiet; kg lost is green. From 1201px wide the member list uses the whole PC screen, and no button may be cut off (Kimi, 1 Jan 2027).
 - Codes and PINs in the scripts come from `Utilities.getUuid`, never from `Math.random`.
 - This repository is public: made-up names only, no PINs, keys or phone numbers.
 
