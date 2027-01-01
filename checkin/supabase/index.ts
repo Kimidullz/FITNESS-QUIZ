@@ -149,6 +149,11 @@ async function join(r: Any) {
     if (r.week) await saveRound(c.key, c.name, g.name, r.week, r.lang);
     return { ok: true, key: c.key };
   }
+  const a = await newMember(g, r);
+  if (r.week) await saveRound(a.key, a.name, g.name, r.week, r.lang);
+  return { ok: true, key: a.key };
+}
+async function newMember(g: Any, r: Any) {   // by the group link, or put in by a coach
   const d = r.data || {}, name = String(d.name || "").trim().slice(0, 60), ph = phone(d.phone), h = parseFloat(d.height);
   if (name.length < 2) throw new Say("name");
   if (ph.length < 9) throw new Say("phone");
@@ -158,10 +163,27 @@ async function join(r: Any) {
     const a = await rpc("wdt_join", { p_group: g.code, p_rid: rid, p_key: code(8), p_client: row });
     if (a.error === "again") continue;
     if (a.error) throw new Say(a.error);
-    if (r.week) await saveRound(a.key, name, g.name, r.week, r.lang);
-    return { ok: true, key: a.key };
+    return { key: a.key, name };
   }
   throw new Error("no free code");
+}
+// a coach puts someone in a group, or fills in weights for a client who finds the app hard (Kimi, 1 Jan 2027). No coach of their own, so they get in with their phone number like everyone else.
+async function fill(me: Any, r: Any) {
+  const raw = (Array.isArray(r.rounds) ? r.rounds : []).slice(0, 80), rounds = raw.map((x: Any) => { const o = round(x); WDTBoard.PARTS.forEach((k: string) => { if (!(k in x)) delete o.d[k]; }); return o; });   // all numbers are checked before anything is saved. Measurements that aren't sent stay as they are
+  const s0 = (r.data || {}).start0, own = s0 ? startWeight(s0) : null;
+  if (s0 && !own) throw new Say("weight");
+  let c: Any;
+  if (r.key) {
+    c = plain(await rpc("wdt_client", { p_key: String(r.key) }));
+    if (!mine(me, c)) throw new Say("nokey");
+    if (own) await rpc("wdt_set", { p_table: "clients", p_id: c.key, p_data: clean("clients", own) });
+  } else {
+    const f = await rpc("wdt_group", { p_code: String(r.g || "") });
+    if (!f) throw new Say("nogroup");
+    c = { ...await newMember(f.group, r), groupName: f.group.name };
+  }
+  for (const x of rounds) await rpc("wdt_save", { p_table: "weekly", p_key: c.key, p_date: x.date, p_data: clean("weekly", { ...x.d, name: c.name, group: c.groupName || "" }), p_new: { aiDraft: "-", lang: r.lang === "en" ? "en" : "bm" } });
+  return { ok: true, key: c.key };
 }
 
 // ---------- photos: a private folder per member, only opened by this function ----------
@@ -290,6 +312,7 @@ async function route(r: Any): Promise<Any> {
     for (const k in l) o[k] = plain(l[k]);
     return o;
   }
+  if (a === "fill") return await fill(me, r);
   if (a === "addClient") {
     const d = { ...r.data, active: "yes", phone: phone((r.data || {}).phone) };
     if (!admin || !d.coach) d.coach = me.name;
@@ -338,6 +361,7 @@ async function route(r: Any): Promise<Any> {
     return { ok: true, full: WDTBoard.compute({ group: b.groups[0], today: today(), month: m, clients: b.clients, weekly: b.weekly }) };
   }
   if (a === "editGroup") {
+    if (!admin && (r.data || {}).active != null) throw new Say("admin");   // closing a group is only for Kimi (1 Jan 2027)
     const d = groupData(r.data);
     Object.keys(d).forEach((k) => { if (d[k] === "" && k !== "days") delete d[k]; });
     if (d.name && await rpc("wdt_taken", { p_table: "groups", p_value: d.name, p_not: String(r.g || "").toUpperCase() })) throw new Say("exists");

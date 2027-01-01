@@ -155,6 +155,16 @@ function route_(r) {
     const coaches = table_("Coaches").map(function (c) { return admin ? c : { name: c.name, role: c.role, active: c.active }; });
     return { ok: true, me: me, coaches: coaches, clients: clients, groups: groups_(), daily: table_("Daily").filter(pick), weekly: table_("Weekly").filter(pick), meals: table_("Meals").filter(pick), smart: !!apiKey_() };
   }
+  if (a === "fill") {   // a coach puts someone in a group, or fills in weights for a client who finds the app hard (Kimi, 1 Jan 2027)
+    const l = (Array.isArray(r.rounds) ? r.rounds : []).slice(0, 80), s0 = (r.data || {}).start0;
+    if (l.some(function (x) { const w = parseFloat(x.weight); return !(w >= 25 && w <= 300); }) || (s0 && !startWeight_(s0))) return { ok: false, error: "weight" };
+    if (l.some(function (x) { return !/^\d{4}-\d{2}-\d{2}$/.test(String(x.date)) || x.date > today_(); })) return { ok: false, error: "bad date" };
+    if (r.key && !mine(findClient_(r.key))) return { ok: false, error: "nokey" };
+    const j = r.key ? { ok: true, key: r.key } : join_({ g: r.g, data: r.data, rid: r.rid }); if (!j.ok) return j;
+    const c = findClient_(j.key); l.forEach(function (x) { saveRound_(c, x, r.lang, true); });
+    if (r.key && s0) { const o = startWeight_(s0); Object.keys(o).forEach(function (k) { sheet_("Clients").getRange(c._row, TABS.Clients.indexOf(k) + 1).setValue(o[k]); }); changed_("Clients"); }
+    return { ok: true, key: c.key };
+  }
   if (a === "addClient") {
     const d = r.data || {};
     if (!admin || !d.coach) d.coach = me.name;
@@ -193,6 +203,7 @@ function route_(r) {
     const g = groups_().filter(function (x) { return x.code === String(r.g || "").toUpperCase(); })[0];
     if (!g) return { ok: false, error: "nogroup" };
     if (a === "groupBoard") return { ok: true, full: WDTBoard.compute({ group: g, today: today_(), month: month_(r.month), clients: table_("Clients"), weekly: table_("Weekly") }) };
+    if (!admin && (r.data || {}).active != null) return { ok: false, error: "admin" };   // closing a group is only for Kimi (1 Jan 2027)
     const d = groupData_(r.data), sh = sheet_("Groups");
     if (d.name && d.name !== g.name) { const tab = SpreadsheetApp.getActive().getSheetByName(tabName_(g.name)), clash = SpreadsheetApp.getActive().getSheetByName(tabName_(d.name)); if (tab && !clash) tab.setName(tabName_(d.name)); }
     Object.keys(d).forEach(function (k) { if (d[k] !== "" || k === "days") sh.getRange(g._row, TABS.Groups.indexOf(k) + 1).setValue(d[k] && (k === "start" || k === "days") ? "'" + d[k] : clean_(d[k])); });
@@ -274,13 +285,13 @@ function boardFor_(c, month) {
   return v;
 }
 // a challenge check-in goes into the Weekly tab, so the graphs and body shape use it too
-function saveRound_(c, raw, lang) {
+function saveRound_(c, raw, lang, some) {
   const key = c.key, g = groups_().filter(function (x) { return x.code === c.group; })[0];
   const d = { date: String((raw || {}).date || "") }, ok = function (v, lo, hi) { const n = parseFloat(v); return n >= lo && n <= hi ? n : ""; };
   if (d.date > today_()) throw new Error("bad date");
   d.weight = ok(raw.weight, 25, 300);
   if (d.weight === "") throw new Error("weight");
-  WDTBoard.PARTS.forEach(function (k) { d[k] = ok(raw[k], 10, 250); });
+  WDTBoard.PARTS.forEach(function (k) { if (!some || k in raw) d[k] = ok(raw[k], 10, 250); });   // some = measurements that aren't sent stay as they are
   if (!rows_("Weekly", key).some(function (w) { return w.date === d.date; })) { d.aiDraft = "-"; d.lang = lang === "en" ? "en" : "bm"; }   // "-" = no reply draft needed
   d.name = c.name; d.group = g ? g.name : "";   // so the Weekly tab is easy to read
   upsert_("Weekly", key, d);
