@@ -132,6 +132,17 @@ async function newSeason(p, l) {
   await p.clock.setFixedTime(new Date("2027-01-01T09:00:00+08:00")); await p.reload(); await p.click('[data-tab="tRank"]');
   await p.waitForSelector("#rMonth button.on[data-v=prev]", { timeout: 4000 }).then(function () { return p.waitForSelector("#rankList .rk", { timeout: 4000 }); }).catch(function () { fail("a new Season opens on an empty ranking"); });
 }
+// right after saving the last Day, before the new ranking is in: the app no longer asks for that Day
+async function lastDay(p, l) {
+  where = l + "-last-day"; await p.clock.setFixedTime(new Date("2026-12-30T09:00:00+08:00"));
+  await p.goto(BASE + "?demo=1&k=GRUP2341&lang=" + l); await p.click('[data-tab="tRank"]'); await p.waitForSelector("#rankList .card");
+  await p.evaluate(function () { const k = Object.keys(localStorage).filter(function (x) { return /demo-db/.test(x); })[0], d = JSON.parse(localStorage[k]); d.Weekly = d.Weekly.filter(function (w) { return !(w.key === "GRUP2341" && w.date >= "2026-12-30"); }); localStorage[k] = JSON.stringify(d); });
+  await p.reload(); await p.click('[data-tab="tRank"]'); const asks = l === "en" ? /Fill in Day 30 to join/ : /Isi Day 30 untuk menyertai/;
+  await p.waitForFunction(function (x) { return new RegExp(x).test(document.getElementById("rankList").textContent); }, asks.source, { timeout: 4000 }).catch(function () { fail("the last Day is missing and nothing says so"); });
+  await p.evaluate(function () { const b = window.WDT.api; window.WDT.api = function (r) { return r.action === "board" ? new Promise(function () {}) : b(r); }; document.getElementById("fillBox").open = true; });   // the new ranking never comes
+  await p.fill("#r_weight", "74"); await p.click("#rBtn"); await p.waitForTimeout(300); if (!(await p.$("#rankBox .doneline"))) await p.click("#rBtn"); await p.waitForSelector("#rankBox .doneline");
+  check(!asks.test(await p.textContent("#rankList")), "the last Day is saved and the ranking still asks for it");
+}
 // a whole group opens the app together and the server turns this phone away twice: it says so, asks again by itself, and opens
 async function crowded(p, l) {
   where = l + "-crowded"; let n = 0; const B = require("vm").runInNewContext(fs.readFileSync(path.join(ROOT, "board.js"), "utf8") + ";WDTBoard"), g = { code: "CONTOH1", name: "Hybrid Coaching A", every: 5, days: "3,7,11,15|18,22,26,30", show: "kg" };
@@ -174,6 +185,7 @@ async function coach(p, l, w) {
   for (const l of ["ms", "en"]) await run(390, 844, function (p) { return crowded(p, l); });
   for (const l of ["ms", "en"]) await run(390, 844, function (p) { return pastDay(p, l); });
   for (const l of ["ms", "en"]) await run(390, 844, function (p) { return newSeason(p, l); });
+  for (const l of ["ms", "en"]) await run(390, 844, function (p) { return lastDay(p, l); });
   await b.close(); server.close();
   if (bad.length) { console.error("\n" + bad.length + " problem(s):\n- " + bad.join("\n- ")); process.exit(1); }
   console.log("ok, " + fs.readdirSync(SHOTS).length + " screens");

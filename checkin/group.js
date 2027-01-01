@@ -326,8 +326,9 @@
     else {
       const bd = b.boards[kind], me = b.me || {}, mv = me[kind], ym = month === "prev" ? monthBefore(cur.season.month) : cur.season.month;
       const se = all ? B.season({ start: ym + "-01", every: group().every, days: group().days }, W.iso(), ym) : b.season, az = ends(se), end = se.rounds.length > 1 && se.cur === se.rounds.length - 1;   // end = the last Day is here
-      const gone = bd.mine || me.why || !me.miss ? [] : me.miss[kind], tried = ctx.data().weekly.some(function (w) { return w.date >= se.start && w.date <= se.end && W.num(w[kind === "w" ? "weight" : "waist"]) != null; });
-      const why = gone.length && (kind === "w" ? bd.rows.length || tried : tried) && (se.cur > 0 || bd.rows.length) ? t("need", { d: gone.join(t("and") + "Day "), a: az.a, z: az.z }) : month === "now" && kind === "w" && bd.rows.length && !bd.mine && !me.why && !mv ? oneMore(se) : "";
+      const own = ctx.data().weekly.filter(function (w) { return w.date >= se.start && w.date <= se.end && (kind === "w" ? ["weight"] : B.PARTS).every(function (k) { return W.num(w[k]) != null; }); }).map(function (w) { return w.date; });
+      const gone = bd.mine || me.why || !me.miss ? [] : B.missed(se, own), tried = own.length > 0, soonIn = !gone.length && !!(me.miss && me.miss[kind].length);   // from their own numbers on the phone. soonIn = just filled in, the new ranking is on its way
+      const why = gone.length && (kind === "w" ? bd.rows.length || tried : tried) && (se.cur > 0 || bd.rows.length) ? t("need", { d: gone.join(t("and") + "Day "), a: az.a, z: az.z }) : month === "now" && kind === "w" && bd.rows.length && !bd.mine && !me.why && !mv && !soonIn ? oneMore(se) : "";
       if (why) h += '<div class="note why">' + esc(why) + "</div>";   // why their name isn't there yet, before the names
       if (bd.rows.length) {
         const top = bd.rows.filter(function (x) { return x.pos <= 10; });
@@ -337,7 +338,7 @@
         const p = bd.mine.pos, k = W.tier(p);
         h = h.replace("<!--me-->", '<div class="grats">' + (k ? '<i class="' + k + '">' + (p <= 3 ? "No. " + p : "Top " + k.slice(1)) + "</i>" : "") + "<div><b>" + esc(t("grats", { n: bd.mine.name })) + "</b><span>" + esc(t("nth", { a: p, b: bd.ranked }) + ". " + t("down", { v: bd.mine.diff != null ? Math.abs(bd.mine.diff).toFixed(1) + (kind === "w" ? " kg" : " cm") : bd.mine.pct.toFixed(1) + "%", m: perSeason ? (ctx.lang() === "en" ? "in" : "dalam") + " Season " + b.season.part : t(month === "prev" ? "prev" : "now").toLowerCase() })) + "</span></div></div>");
       }
-      const note = bd.mine || why ? "" : me.why ? t("meOut") : mv ? t("meUp") : bd.rows.length ? t(kind === "w" ? "meNone" : "meNoneS", az) : "";
+      const note = bd.mine || why || soonIn ? "" : me.why ? t("meOut") : mv ? t("meUp") : bd.rows.length ? t(kind === "w" ? "meNone" : "meNoneS", az) : "";
       if (note) h += '<div class="note">' + esc(note) + "</div>";
       if (all && b.groups.some(function (g) { return g.avgW != null; })) h += '<div class="sm" style="margin-top:14px"><b>' + t("avgG") + "</b></div>" + b.groups.map(function (g) { const v = g[kind === "w" ? "avgW" : "avgS"]; return '<div class="wkrow sm" style="padding:6px 0;border-top:1px solid var(--line);margin-top:4px"><span>' + esc(g.name) + "</span><b>" + (v == null ? "–" : minus(-v) + "%") + "</b></div>"; }).join("");
       if (!all && month === "now" && b.season.cur >= 0) h += '<p class="sm mut" style="margin:10px 0 0">' + t("part", { a: b.filled, b: b.total, d: b.season.rounds[b.season.cur].day }) + "</p>";
