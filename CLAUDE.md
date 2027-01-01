@@ -49,6 +49,8 @@ They live at the top of `checkin/app.css`. Use the variable, never a new hex val
 - The first Day and the last Day are a must to be ranked, in the group and in all groups together, by weight and by size (Kimi, 1 Jan 2027). The ranking starts at the second check-in; from the last Day on, only those who did it are in. All groups = the whole month, so a group's Season 1 Day 1 and Season 2 last Day.
 - Ranking maths lives in `checkin/board.js` and is copied in `checkin/apps-script.gs`. Look changes never touch them. Check: `node checkin/board.test.js`.
 - Group members open their app on another phone with their phone number (`enter`; Kimi, 1 Jan 2027). Someone with a coach of their own or with progress photos still needs the 8-letter code: a phone number is no secret inside a WhatsApp group.
+- Only Kimi (admin) can close a group, with two taps, and the server refuses it from a coach (1 Jan 2027).
+- Coaches put in clients who find the app hard (`coach/fill.js`, action `fill`; Kimi, 1 Jan 2027): name, phone number and the weight of every Day, and "Isi berat" later. Such a client has no coach of their own in the data, so the phone number alone lets them in. Only the numbers a coach changed are sent.
 - Codes and PINs in the scripts come from `Utilities.getUuid`, never from `Math.random`.
 - This repository is public: made-up names only, no PINs, keys or phone numbers.
 

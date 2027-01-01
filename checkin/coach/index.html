@@ -45,6 +45,8 @@
   #coachF button{flex:0 0 auto;padding:11px 14px}
   .grid2>*{min-width:0}   /* many coaches: the buttons wrap instead of pushing the page wider than the phone */
   .grid2 .seg button{min-width:max-content}
+  .acts{display:flex;gap:6px;flex:none}
+  .fday{display:grid;grid-template-columns:64px minmax(0,140px) 1fr;gap:4px 10px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}.fday input{font-size:18px;font-weight:700}.fday .szs{grid-column:1/-1;margin-top:6px}.fday .szs input{font-size:16px;font-weight:400}.fday.off .mut{grid-column:2/-1}
   .prep{white-space:pre-wrap;font-size:14px;background:var(--card2);border-radius:10px;padding:12px;margin-top:8px}
 </style>
 <script src="../config.js"></script>
@@ -53,6 +55,7 @@
 <script src="../vendor/motion.js"></script>
 <script src="../ui.js"></script>
 <script src="video.js"></script>
+<script src="fill.js"></script>
 <script src="groups.js"></script>
 <script src="poster.js"></script>
 </head>
@@ -154,6 +157,7 @@
 
   <!-- GROUP CHALLENGE -->
   <div id="grpView" class="hide"><div id="grpBox"></div></div>
+  <div id="fillView" class="hide"><div id="fillBox"></div></div>
 
   <!-- DETAIL -->
   <div id="detView" class="hide">
@@ -252,7 +256,7 @@
   const $ = function (id) { return document.getElementById(id); };
   let pin = localStorage.getItem(W.K.pin) || "";
   let db = null, coachF = localStorage.getItem("wdtci-coachf") || "", cur = null, editing = null, weekSel = null;
-  const views = ["pinView", "listView", "addView", "detView", "teamView", "cardView", "grpView", "posterView"];
+  const views = ["pinView", "listView", "addView", "detView", "teamView", "cardView", "grpView", "posterView", "fillView"];
   function show(v) { views.forEach(function (x) { $(x).classList.toggle("hide", x !== v); }); if (v !== "listView") $("listMsg").textContent = ""; window.scrollTo(0, 0); }
 
   function applyLang() {
@@ -262,7 +266,7 @@
     $("langBtn").textContent = lang === "en" ? "BM" : "EN";
     if (W.DEMO) { $("demoBar").textContent = t("demo"); $("demoBar").classList.remove("hide"); }
     segs();
-    if (db) { renderList(); if (!$("detView").classList.contains("hide")) renderDetail(); if (!$("grpView").classList.contains("hide")) groups.relang(); poster.relang(); }
+    if (db) { renderList(); if (!$("detView").classList.contains("hide")) renderDetail(); if (!$("grpView").classList.contains("hide")) groups.relang(); if (!$("fillView").classList.contains("hide")) groups.fillLang(); poster.relang(); }
   }
   $("langBtn").onclick = function () { lang = lang === "en" ? "ms" : "en"; localStorage.setItem("wdtci-coach-lang", lang); applyLang(); };
 
@@ -313,7 +317,7 @@
       if (cur) { cur = db.clients.filter(function (c) { return c.key === cur.key; })[0] || null; }
       if (cur && !$("detView").classList.contains("hide")) renderDetail();
       else if (!$("teamView").classList.contains("hide")) renderTeam();
-      else if (!$("grpView").classList.contains("hide")) return;
+      else if (!$("grpView").classList.contains("hide") || !$("fillView").classList.contains("hide")) return;
       else if ($("addView").classList.contains("hide")) { renderList(); if (first && noOwn() && (db.groups || []).length) groups.open(); else show("listView"); }   // coaches with only group members start on Group
     }).catch(function () { $("refresh").disabled = $("pinBtn").disabled = false; if (db) return W.say(t("netErr")); $("pinErr").textContent = t("netErr"); $("pinIn").value = pin; show("pinView"); });
   }
@@ -838,7 +842,7 @@
   };
 
   const poster = window.WDTPoster({ $: $, t: t, lang: function () { return lang; }, db: function () { return db; }, show: show, roundRect: roundRect });
-  const groups = window.WDTGroups({ poster: function (k, back) { const c = db.clients.filter(function (x) { return x.key === k; })[0]; if (c) poster.open(c, back); }, $: $, t: t, lang: function () { return lang; }, pin: function () { return pin; }, db: function () { return db; }, show: show, reload: load, waBtn: waBtn, roundRect: roundRect, brand: brand, logoReady: logoReady,
+  const groups = window.WDTGroups({ poster: function (k, back) { const c = db.clients.filter(function (x) { return x.key === k; })[0]; if (c) poster.open(c, back); }, $: $, t: t, lang: function () { return lang; }, pin: function () { return pin; }, db: function () { return db; }, show: show, reload: load, waBtn: waBtn, waLink: waLink, roundRect: roundRect, brand: brand, logoReady: logoReady,
     home: function () { renderList(); show("listView"); }, openClient: function (k) { const c = db.clients.filter(function (x) { return x.key === k; })[0]; if (!c) return; cur = c; weekSel = null; renderDetail(); show("detView"); } });
   $("grpBtn").onclick = function () { groups.open(); };
 

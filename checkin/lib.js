@@ -48,7 +48,7 @@
   // ---------- API ----------
   // When the server is full (or still on Google, about 30 phones at the same moment) some phones get turned away,
   // so the phone waits a little (every phone a different time) and asks again. Only for requests that are safe to repeat.
-  const AGAIN = ["me", "board", "groupInfo", "list", "groupBoard", "allBoard", "daily", "weekly", "join", "enter", "startWeight"], WAITS = [1500, 3000, 5000, 8000, 12000];
+  const AGAIN = ["me", "board", "groupInfo", "list", "groupBoard", "allBoard", "daily", "weekly", "join", "enter", "startWeight", "fill"], WAITS = [1500, 3000, 5000, 8000, 12000];
   let waiting = 0;
   function waitbar(n) {   // a quiet line at the bottom while a phone is waiting its turn
     waiting += n; let el = document.getElementById("waitbar");
@@ -917,7 +917,15 @@
     if (r.action === "editGroup" || r.action === "groupBoard") {
       const g = demoGroup(d, r.g); if (!g) return { ok: false, error: "nogroup" };
       if (r.action === "groupBoard") return { ok: true, full: demoFull(d, g, r.month) };
+      if (!admin && (r.data || {}).active != null) return { ok: false, error: "admin" };
       Object.assign(g, r.data, { code: g.code }); save(d); return { ok: true };
+    }
+    if (r.action === "fill") {
+      if (r.key && !mine(c)) return { ok: false, error: "nokey" };
+      const j = r.key ? { ok: true, key: c.key } : demoJoin(d, { g: r.g, data: r.data }); if (!j.ok) return j;
+      if (r.key && (r.data || {}).start0) { c.startWeight = r.data.start0.weight; c.startMonth = r.data.start0.month; }
+      (r.rounds || []).forEach(function (x) { upsert(d.Weekly, j.key, Object.assign(d.Weekly.some(function (w) { return w.key === j.key && w.date === x.date; }) ? {} : { aiDraft: "-" }, x)); });
+      save(d); return j;
     }
     if (r.action === "addClient") {
       const k = demoKey(8);

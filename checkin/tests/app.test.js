@@ -173,6 +173,26 @@ async function crowded(p, l) {
   await p.goto(BASE + "?g=CONTOH1&lang=" + l); await p.waitForFunction(function () { const e = document.getElementById("waitbar"); return e && e.textContent; }); await screen(p, "390-" + l + "-crowded");
   await p.waitForSelector("#jName"); check(await p.textContent("#waitbar") === "", "the waiting line stays on the screen");
 }
+// a coach puts in someone who can't do it alone, fills in the weights, and that person gets in with only a phone number
+async function fillIn(p, l, w) {
+  where = [w, l, "fill"].join("-"); const en = l === "en", out = function () { return p.textContent("#fOut"); }, dbm = function (name) { return p.evaluate(function (n) { const k = Object.keys(localStorage).filter(function (x) { return /demo-db/.test(x); })[0], d = JSON.parse(localStorage[k]), c = d.Clients.filter(function (x) { return x.name === n; })[0]; return { c: c, w: c && d.Weekly.filter(function (x) { return x.key === c.key; }).sort(function (a, b) { return a.date < b.date ? -1 : 1; }) }; }, name); };
+  await p.goto(BASE + "coach/?demo=1"); await p.evaluate(function (x) { localStorage.setItem("wdtci-coach-lang", x); }, l); await p.reload();
+  await p.fill("#pinIn", "8888"); await p.click("#pinBtn"); await p.waitForSelector("#gAll .rks"); await p.click('[data-g="CONTOH1"]'); await p.click("#gAdd"); await p.waitForSelector("#fForm");
+  await screen(p, [w, l, "fill-new"].join("-"));
+  const tries = async function (want) { await p.click("#fBtn"); check((await out()).indexOf(want) >= 0, "expected '" + want + "', got '" + await out() + "'"); };
+  await tries(en ? "name" : "nama"); await p.fill("#fName", "Mak Cik Contoh"); await tries(en ? "phone" : "telefon"); await p.fill("#fPhone", "011-5550 9988"); await tries(en ? "sex" : "jantina"); await p.click('#fSex [data-v="f"]'); await tries(en ? "height" : "tinggi"); await p.fill("#fHeight", "155");
+  await p.fill("#f_weight0", "6"); await tries("Day 18"); await p.fill("#f_weight0", "70,4"); await p.fill("#f_weight1", "69.5"); await p.click("#fDays details >> nth=0 >> summary"); await p.fill("#f_waist0", "92");
+  await p.selectOption("#fPer", "2026-12-1"); await p.fill("#f_weight0", "73"); await p.selectOption("#fPer", "2026-12-2"); check(await p.inputValue("#f_weight0") === "70,4", "typed weights are lost after looking at another Season");
+  await p.click("#langBtn"); await p.click("#langBtn"); check(await p.inputValue("#fName") === "Mak Cik Contoh" && await p.inputValue("#f_weight0") === "70,4" && await p.locator('#fSex .on[data-v="f"]').count() === 1, "switching the language empties the form");
+  await tries(en ? "tick" : "kotak"); await p.check("#fAgree"); await screen(p, [w, l, "fill-filled"].join("-")); await p.click("#fBtn"); await p.waitForSelector("#fMsg"); await screen(p, [w, l, "fill-done"].join("-"));
+  const a = await dbm("Mak Cik Contoh"); check(a.c && !a.c.coach && a.w.map(function (x) { return x.date + " " + x.weight; }).join() === "2026-12-03 73,2026-12-18 70.4,2026-12-22 69.5" && a.w[1].waist === 92, "saved wrong: " + JSON.stringify(a)); check((await p.textContent("#fMsg")).indexOf("?k=" + a.c.key) > 0, "the message has no link for the client");
+  await p.click("#fMore"); await p.fill("#fName", "Orang Lain"); await p.fill("#fPhone", "01155509988"); await p.click('#fSex [data-v="m"]'); await p.fill("#fHeight", "170"); await p.check("#fAgree"); await p.click("#fBtn"); await p.waitForFunction(function () { return /Mak Cik Contoh/.test(document.getElementById("fOut").textContent); });
+  await p.click("#fBack"); await p.waitForSelector('[data-fl="' + a.c.key + '"]'); check(/69\.5/.test(await p.textContent("table.mt tr:has([data-fl='" + a.c.key + "'])")), "the group list doesn't show the new weight");
+  await p.click('table.mt [data-fl="' + a.c.key + '"]'); check(await p.inputValue("#f_weight0") === "70.4" && await p.inputValue("#f_waist0") === "92", "saved numbers aren't shown"); await p.click("#fBtn"); check(/\S/.test(await out()), "saving nothing says nothing");
+  await p.fill("#f_weight0", "71"); await p.fill("#f_weight2", "68.8"); await p.click("#fBtn"); await p.waitForFunction(function () { return /simpan|Saved/.test(document.getElementById("fOut").textContent); }); await screen(p, [w, l, "fill-again"].join("-"));
+  const c = await dbm("Mak Cik Contoh"); check(c.w.map(function (x) { return x.weight; }).join() === "73,71,69.5,68.8" && c.w[1].waist === 92, "changing one weight changed something else: " + JSON.stringify(c.w));
+  await p.goto(BASE + "?demo=1&g=CONTOH1&lang=" + l); await p.click("#jIn summary"); await p.fill("#jCodeIn", "0115550 9988"); await p.press("#jCodeIn", "Enter"); await p.waitForSelector('[data-tab="tProg"]'); await p.click('[data-tab="tProg"]'); await p.waitForTimeout(600); const txt = await p.textContent("#tProg"); check(/68\.8/.test(txt), "the client doesn't see the weight the coach filled in"); await screen(p, [w, l, "fill-client"].join("-"));
+}
 async function coach(p, l, w) {
   await p.goto(BASE + "coach/?demo=1"); await p.evaluate(function (x) { localStorage.setItem("wdtci-coach-lang", x); }, l); await p.reload();
   await screen(p, [w, l, "coach-pin"].join("-"));
@@ -180,9 +200,11 @@ async function coach(p, l, w) {
   await p.click('[data-g="CONTOH1"]'); await p.waitForSelector("table.mt"); await screen(p, [w, l, "coach-group"].join("-"));
   const cut = await p.evaluate(function () { const s = document.querySelector("table.mt").parentNode; return s.scrollWidth - s.clientWidth; }); check(cut <= 0, "the member list is cut off by " + cut + "px");
   const over = await p.evaluate(function () { return [...document.querySelectorAll(".mt td")].filter(function (e) { return e.scrollWidth > e.clientWidth + 1; }).length; }); check(!over, over + " numbers in the member list run into each other");
+  check(await p.locator("#gClose").count() === 0 && await p.locator("#gEdit [type=submit]").count() === 1, "a coach can close a group");
   await p.click("#refresh"); await p.waitForSelector("table.mt");
   await p.click("#gBack"); await p.click("#gBack"); await screen(p, [w, l, "coach-list"].join("-"));
   await p.click("#outBtn"); await p.fill("#pinIn", "1234"); await p.click("#pinBtn"); await p.waitForSelector("#list .cl"); await screen(p, [w, l, "admin-list"].join("-"));
+  await p.click("#grpBtn"); await p.click('[data-g="CONTOH1"]'); await p.click("#gSet summary"); await p.click("#gClose"); await p.waitForTimeout(200); check(/\?/.test(await p.textContent("#gClose")), "one tap closes a group"); await p.click("#gClose"); await p.waitForFunction(function () { const b = document.getElementById("gClose"); return b && !document.getElementById("gAdd"); });
 }
 
 (async function () {
@@ -200,6 +222,7 @@ async function coach(p, l, w) {
     await run(s[0], s[1], function (p) { return member(p, l, s[0], "GRUP2341", ["tHome", "tRank", "tProg"]); });
     await run(s[0], s[1], function (p) { return joins(p, l, s[0]); });
     await run(s[0], s[1], function (p) { return coach(p, l, s[0]); });
+    await run(s[0], s[1], function (p) { return fillIn(p, l, s[0]); });
     if (s[0] === 390) await run(390, 844, function (p) { return member(p, l, 390, "SURIA184", ["tHome", "tDaily", "tWeekly", "tProg"]); });
   }
   for (const l of ["ms", "en"]) await run(390, 844, function (p) { return byPhone(p, l); });
