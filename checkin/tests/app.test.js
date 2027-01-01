@@ -116,6 +116,15 @@ async function comesBack(p, l) {
   if (!(await p.isVisible("#r_weight"))) await p.click("#fillBox summary"); await p.fill("#r_weight", "66.2"); await p.waitForTimeout(1800);
   check(await p.inputValue("#r_weight") === "66.2", "a slow answer wiped the number being typed");
 }
+// numbers for a Day of the last Season go into the ranking on the screen, without opening the app again
+async function pastDay(p, l) {
+  where = l + "-past-day"; await p.clock.setFixedTime(new Date("2027-01-01T15:00:00+08:00"));
+  await p.goto(BASE + "?demo=1&g=CONTOH1&lang=" + l); await p.waitForSelector("#jForm");
+  await p.fill("#jName", "Zaiton Contoh"); await p.fill("#jUnder", "Coach Contoh"); await p.fill("#jPhone", "0128887775"); await p.click('#jSex [data-v="f"]'); await p.fill("#jHeight", "160"); await p.check("#jAgree"); await p.click("#jBtn");
+  await p.waitForSelector("#rMonth button.on[data-v=prev]"); await p.click("#oldBox summary");
+  for (const x of [["26", "70"], ["30", "66"]]) { await p.locator("#oDays button").filter({ hasText: new RegExp("Day " + x[0] + "$") }).click(); await p.fill("#o_weight", x[1]); await p.click("#oBtn"); await p.waitForFunction(function (d) { return new RegExp("Day " + d).test(document.getElementById("oOut").textContent); }, x[0]); }
+  await p.waitForSelector(".rk.me", { timeout: 4000 }).catch(function () { fail("the ranking of the last Season did not change after filling in its Days"); });
+}
 // a whole group opens the app together and the server turns this phone away twice: it says so, asks again by itself, and opens
 async function crowded(p, l) {
   where = l + "-crowded"; let n = 0; const B = require("vm").runInNewContext(fs.readFileSync(path.join(ROOT, "board.js"), "utf8") + ";WDTBoard"), g = { code: "CONTOH1", name: "Hybrid Coaching A", every: 5, days: "3,7,11,15|18,22,26,30", show: "kg" };
@@ -156,6 +165,7 @@ async function coach(p, l, w) {
   for (const l of ["ms", "en"]) await run(390, 844, function (p) { return moves(p, l); }, true);
   for (const l of ["ms", "en"]) await run(390, 844, function (p) { return comesBack(p, l); });
   for (const l of ["ms", "en"]) await run(390, 844, function (p) { return crowded(p, l); });
+  for (const l of ["ms", "en"]) await run(390, 844, function (p) { return pastDay(p, l); });
   await b.close(); server.close();
   if (bad.length) { console.error("\n" + bad.length + " problem(s):\n- " + bad.join("\n- ")); process.exit(1); }
   console.log("ok, " + fs.readdirSync(SHOTS).length + " screens");

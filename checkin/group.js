@@ -159,7 +159,7 @@
   const monthBefore = B.monthBefore;
   let tryId = {};
   function refresh() {
-    return W.api({ action: "board", key: ctx.key() }).then(function (r) { if (r && r.ok) { ctx.data().board = r.board; ctx.save(); soft(); allB = {}; if (scope === "a") loadAll(); } }).catch(function () {});
+    return W.api({ action: "board", key: ctx.key() }).then(function (r) { if (r && r.ok) { ctx.data().board = r.board; ctx.save(); soft(); allB = {}; if (scope === "a") loadAll(); if (month === "prev") loadPrev(); else old = null; } }).catch(function () {});
   }
   function soft() { if (typing()) renderList(); else render(); }   // new numbers in the list, without wiping what is being typed
   function typing() { return Array.prototype.some.call(document.querySelectorAll("#rForm input,#oForm input"), function (i) { return i.value !== "" && i.value !== i.defaultValue && !(i.dataset.v0 === i.value); }) || !!($("oOut") && $("oOut").textContent); }
