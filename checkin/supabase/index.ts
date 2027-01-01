@@ -109,7 +109,7 @@ function everyoneKept(m?: string) {
   const k = m || "", had = kept.get(k);
   if (had && Date.now() - had.at < 5000) return had.all;
   const all = boards(null, m).then((b) => everyone(b, m));
-  kept.clear(); kept.set(k, { at: Date.now(), all }); all.catch(() => kept.delete(k));
+  kept.forEach((v, x) => { if (Date.now() - v.at >= 5000) kept.delete(x); }); kept.set(k, { at: Date.now(), all }); all.catch(() => kept.delete(k));
   return all;
 }
 

@@ -23,7 +23,7 @@ They live at the top of `checkin/app.css`. Use the variable, never a new hex val
 - Icons are Lucide, as inline SVG. No Unicode triangles, no emoji.
 - Controls: pill switches 36px high (`.gseg`), touch area at least 44px.
 - The Top 3 must show without scrolling on a 390 x 844 phone.
-- Ranking: one switch before the first name (Season or month). The other choices stay folded under "Tukar" / "Change". Kg and % are both shown, because places go by %.
+- Ranking: one switch before the first name (Season or month). The other choices stay folded under "Tukar" / "Change". Every older Season or month is in a list there too (Kimi, 1 Jan 2027). Kg and % are both shown, because places go by %.
 - Progress: the kg result (this month, since the start) stays at the top of the body card, seen without scrolling.
 - One meaning per colour, in boxes and graphs: green = the change we want, light grey = not yet. Red is for buttons, the brand and "what's gone" on the body, never for a weight line.
 - Small text is at least 13px (tags 12px) and uses `--mut` (`#C4C4CD`), nothing fainter.

@@ -472,6 +472,13 @@ var WDTBoard = (function () {
     out.over = today > end;
     return out;
   }
+  // every season or month a group has had so far, newest first: ["2027-03-1", "2027-02-2", ...]. whole = months only, for all groups together
+  function periods(group, today, whole) {
+    var s = season(group, today, whole ? season(group, today).month : undefined), l = [s.key], go = function () { return whole ? s.prevM : s.prev; };
+    if (whole) l = [s.month];
+    while (group.start && go() && l.length < 120) { var k = whole ? monthBefore(s.month) : s.before; s = season(group, today, k); l.push(k); }
+    return l;
+  }
   // the Days someone still has to fill in to be ranked: the first one, and the last one once it's here. dates = their own check-ins
   function missed(se, dates) {
     var r = se.rounds, z = r.length - 1, l = [], has = function (x) { return dates.some(function (d) { return d >= x.from && d <= x.to; }); };
@@ -568,7 +575,7 @@ var WDTBoard = (function () {
       });
       return { rows: rows, mine: mine, ranked: l.length };
     };
-    return { group: { code: g.code, name: g.name, show: g.show === "pct" ? "pct" : "kg", every: num(g.every) || 5, days: cleanDays(g.days) }, season: full.season, total: full.members.length, filled: full.filled,
+    return { group: { code: g.code, name: g.name, show: g.show === "pct" ? "pct" : "kg", every: num(g.every) || 5, days: cleanDays(g.days), start: String(g.start || "").slice(0, 10) }, season: full.season, total: full.members.length, filled: full.filled,
       me: me ? { done: me.done, why: me.why, w: me.w, s: me.s, miss: me.miss } : null, boards: { w: board("w"), s: board("s") } };
   }
   // the same combined ranking as members see it (Kimi, 23 Dec: customers may see it too)
@@ -587,7 +594,7 @@ var WDTBoard = (function () {
     var me = by[meKey];
     return { groups: a.groups.map(function (g) { return { name: g.name, avgW: g.avgW, avgS: g.avgS }; }), me: me ? { why: me.why, w: me.w, s: me.s, miss: me.miss } : null, boards: { w: board("w"), s: board("s") } };
   }
-  return { PARTS: PARTS, plan: plan, first: first, cleanDays: cleanDays, monthBefore: monthBefore, dayOf: dayOf, missed: missed, total: total, season: season, compute: compute, view: view, all: all, allView: allView };
+  return { PARTS: PARTS, plan: plan, first: first, cleanDays: cleanDays, monthBefore: monthBefore, periods: periods, dayOf: dayOf, missed: missed, total: total, season: season, compute: compute, view: view, all: all, allView: allView };
 })();
 // <<< board.js
 

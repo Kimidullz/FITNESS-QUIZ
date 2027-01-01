@@ -8,6 +8,10 @@ const days = function (g, t, m) { return B.season(g, t, m).rounds.map(function (
 assert(fs.readFileSync(path.join(__dirname, "apps-script.gs"), "utf8").indexOf(src.trim()) > 0, "apps-script.gs must hold the same board.js");
 same(days(Z, "2026-12-25"), [1, 5, 10, 15, 20, 25, 30]);
 same(days(A, "2026-12-25"), [18, 22, 26, 30]); same(days(A, "2026-12-17"), [3, 7, 11, 15]); same(days(A, "2026-12-25", "2026-12"), [3, 7, 11, 15, 18, 22, 26, 30]);
+// every season or month since the group began, newest first, for the list of older rankings
+same(B.periods(A, "2027-01-01"), ["2027-01-1", "2026-12-2", "2026-12-1"]); same(B.periods(A, "2027-01-01", true), ["2027-01", "2026-12"]); same(B.periods(Z, "2027-02-10"), ["2027-02", "2027-01", "2026-12"]);
+assert.strictEqual(B.periods(A, "2027-12-31").length, 26); assert.strictEqual(B.periods(A, "2027-12-31", true).length, 13); same(B.periods({ days: A.days }, "2027-03-20"), ["2027-03-2"]);
+same(B.periods({ start: "2027-01-20", days: A.days }, "2027-02-20"), ["2027-02-2", "2027-02-1", "2027-01-2"]);
 same(days(Bb, "2026-12-31"), [18, 22, 27, 31]); same(days(D, "2026-12-17"), [17, 21, 26, 30]);
 same(days(Bb, "2027-04-30"), [18, 22, 27, 30]); same(days(A, "2027-02-28"), [18, 22, 26, 28]); same(days(Bb, "2027-02-28"), [18, 22, 27, 28]); same(days(Bb, "2028-02-29"), [18, 22, 27, 29]);
 let s = B.season(A, "2026-12-25"); same([s.key, s.before, s.start, s.end, s.cur, s.rounds[s.cur].day, s.prev, s.next], ["2026-12-2", "2026-12-1", "2026-12-18", "2026-12-31", 1, 22, true, 0]);
