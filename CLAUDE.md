@@ -46,6 +46,7 @@ They live at the top of `checkin/app.css`. Use the variable, never a new hex val
 - Group members see Day numbers, never dates. A group's Day 1 can fall on another day of the month: `days` = "3" means Day 1 is the 3rd, Day 5 the 7th (GenZ; Kimi, 31 Dec 2026).
 - The body follows the tape, drawn **3 times bigger** so older clients see it on a phone (Kimi, 25 Dec 2026). The cm and kg shown are always the real ones, and the card must keep the line that says the picture is enlarged. No measurement = no ring and no change in shape. The figures stay fully clothed.
 - 3D body: slate `#3E3E4A`, what is gone in red `#EF4444` with an amber `#FFC53D` line, 40° to start (the button says "Serong" / "Angled"), never turns by itself. Labels at least 14px.
+- The first Day and the last Day are a must to be ranked, in the group and in all groups together, by weight and by size (Kimi, 1 Jan 2027). The ranking starts at the second check-in; from the last Day on, only those who did it are in. All groups = the whole month, so a group's Season 1 Day 1 and Season 2 last Day.
 - Ranking maths lives in `checkin/board.js` and is copied in `checkin/apps-script.gs`. Look changes never touch them. Check: `node checkin/board.test.js`.
 - Group members open their app on another phone with their phone number (`enter`; Kimi, 1 Jan 2027). Someone with a coach of their own or with progress photos still needs the 8-letter code: a phone number is no secret inside a WhatsApp group.
 - Codes and PINs in the scripts come from `Utilities.getUuid`, never from `Math.random`.

@@ -39,7 +39,24 @@ const wk = [["K1", "2026-12-03", 72], ["K1", "2026-12-15", 70], ["K1", "2026-12-
 const run = function (o) { return B.compute(Object.assign({ group: A, today: "2026-12-25", clients: cl, weekly: wk }, o)); };
 same(run({}).boards.w.map(function (x) { return x.key; }), ["K2", "K1"]); same(run({}).members[0].w.diff, -1);
 same(run({ month: "2026-12-1" }).boards.w.map(function (x) { return x.key; }), ["K1"]);
-same(run({ whole: true }).boards.w.map(function (x) { return x.key; }), ["K1", "K2"]); same(run({ whole: true }).members[0].w.diff, -3);
+same(run({ whole: true }).boards.w.map(function (x) { return x.key; }), ["K1"]);   // Ben has no Day 3, so he is not in the ranking of the whole month
+ same(run({ whole: true }).members[0].w.diff, -3);
 same([run({}).members[0].t.diff, run({}).members[0].t.from, run({}).members[1].t.diff], [-9, 78, -2]);
 assert(!/startWeight|2025-02|"t":/.test(JSON.stringify(B.view(run({}), "K2"))), "other members never see a starting weight");
+// the first and the last Day are a must (Kimi, 1 Jan 2027)
+const who = function (g, today, l, o) {
+  const r = B.compute(Object.assign({ group: Object.assign({ code: "A", name: "A" }, g), today: today, clients: Object.keys(l).map(function (k) { return { key: k, name: k, group: "A" }; }), weekly: [].concat.apply([], Object.keys(l).map(function (k) { return l[k].map(function (x) { return { key: k, date: x[0], weight: x[1] }; }); })).filter(function (w) { return w.date <= today; }) }, o));
+  return [r.boards.w.map(function (x) { return x.key; }).join(""), r.members.map(function (m) { return m.miss.w.join("+"); }).join(",")];
+};
+const J = { start: "2027-01-01", days: A.days }, S1 = { a: [["2027-01-03", 80], ["2027-01-15", 78]], b: [["2027-01-03", 80], ["2027-01-07", 79]], c: [["2027-01-07", 80], ["2027-01-15", 77]], d: [["2027-01-05", 80], ["2027-01-11", 79], ["2027-01-17", 79]] };
+same(who(J, "2027-01-02", S1), ["", ",,,"]);
+same(who(J, "2027-01-07", S1), ["b", ",,3,"]);             // from the second check-in, with Day 3 done
+same(who(J, "2027-01-14", S1), ["bd", ",,3,"]);
+same(who(J, "2027-01-15", S1), ["a", ",15,3,15"]);         // the last Day is here: only those who did it
+same(who(J, "2027-01-17", S1), ["ad", ",15,3,"]);          // done late, still inside Day 15
+same(who(J, "2027-01-20", S1, { month: "2027-01-1" }), ["ad", ",15,3,"]);   // Season 1, looked at in Season 2
+const S2 = { a: [["2027-02-03", 80], ["2027-02-28", 76]], b: [["2027-02-03", 80], ["2027-02-27", 76]], c: [["2027-02-18", 80], ["2027-02-28", 79]] };
+same(who(J, "2027-02-28", S2, { whole: true }), ["a", ",28,3"]); same(who(J, "2027-02-28", S2), ["c", "18,18+28,"]);   // the whole month for all groups, and a short month
+same(who({ start: "2027-01-01", days: "5" }, "2027-02-28", { a: [["2027-02-05", 80], ["2027-02-24", 79]], b: [["2027-02-05", 80], ["2027-02-19", 78]] }), ["a", ",20"]);   // Hybrid C: no Day 25 in February
+const V = B.view(B.compute({ group: A, today: "2026-12-25", clients: cl, weekly: wk }), "K2"); same(V.me.miss, { w: [], s: [18] });
 console.log("ok");

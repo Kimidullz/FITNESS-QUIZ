@@ -122,8 +122,15 @@ async function pastDay(p, l) {
   await p.goto(BASE + "?demo=1&g=CONTOH1&lang=" + l); await p.waitForSelector("#jForm");
   await p.fill("#jName", "Zaiton Contoh"); await p.fill("#jUnder", "Coach Contoh"); await p.fill("#jPhone", "0128887775"); await p.click('#jSex [data-v="f"]'); await p.fill("#jHeight", "160"); await p.check("#jAgree"); await p.click("#jBtn");
   await p.waitForSelector("#rMonth button.on[data-v=prev]"); await p.click("#oldBox summary");
-  for (const x of [["26", "70"], ["30", "66"]]) { await p.locator("#oDays button").filter({ hasText: new RegExp("Day " + x[0] + "$") }).click(); await p.fill("#o_weight", x[1]); await p.click("#oBtn"); await p.waitForFunction(function (d) { return new RegExp("Day " + d).test(document.getElementById("oOut").textContent); }, x[0]); }
+  for (const x of [["18", "70"], ["30", "66"]]) { await p.locator("#oDays button").filter({ hasText: new RegExp("Day " + x[0] + "$") }).click(); await p.fill("#o_weight", x[1]); await p.click("#oBtn"); await p.waitForFunction(function (d) { return new RegExp("Day " + d).test(document.getElementById("oOut").textContent); }, x[0]); }
   await p.waitForSelector(".rk.me", { timeout: 4000 }).catch(function () { fail("the ranking of the last Season did not change after filling in its Days"); });
+}
+// the phone still holds the last Season's numbers when a new one starts: the app opens on that Season's result, not on an empty list
+async function newSeason(p, l) {
+  where = l + "-new-season"; await p.clock.setFixedTime(new Date("2026-12-30T09:00:00+08:00"));
+  await p.goto(BASE + "?demo=1&k=GRUP2341&lang=" + l); await p.click('[data-tab="tRank"]'); await p.waitForSelector("#rMonth button.on[data-v=now]");
+  await p.clock.setFixedTime(new Date("2027-01-01T09:00:00+08:00")); await p.reload(); await p.click('[data-tab="tRank"]');
+  await p.waitForSelector("#rMonth button.on[data-v=prev]", { timeout: 4000 }).then(function () { return p.waitForSelector("#rankList .rk", { timeout: 4000 }); }).catch(function () { fail("a new Season opens on an empty ranking"); });
 }
 // a whole group opens the app together and the server turns this phone away twice: it says so, asks again by itself, and opens
 async function crowded(p, l) {
@@ -166,6 +173,7 @@ async function coach(p, l, w) {
   for (const l of ["ms", "en"]) await run(390, 844, function (p) { return comesBack(p, l); });
   for (const l of ["ms", "en"]) await run(390, 844, function (p) { return crowded(p, l); });
   for (const l of ["ms", "en"]) await run(390, 844, function (p) { return pastDay(p, l); });
+  for (const l of ["ms", "en"]) await run(390, 844, function (p) { return newSeason(p, l); });
   await b.close(); server.close();
   if (bad.length) { console.error("\n" + bad.length + " problem(s):\n- " + bad.join("\n- ")); process.exit(1); }
   console.log("ok, " + fs.readdirSync(SHOTS).length + " screens");
