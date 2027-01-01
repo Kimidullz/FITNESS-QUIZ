@@ -155,7 +155,7 @@
   }
 
   // ---------- ranking tab ----------
-  let kind = "w", month = "", old = null, scope = "g", allB = {}, fresh = false, editing = false, fillOpen = false, sure = "", justDay = 0, follow = false, lost = false;   // just saved: that Day's bar fills (justDay), and the screen goes to their own row if it moves (follow)
+  let kind = "w", month = "", picked = "", old = null, scope = "g", allB = {}, fresh = false, editing = false, fillOpen = false, sure = "", justDay = 0, follow = false, lost = false;   // just saved: that Day's bar fills (justDay), and the screen goes to their own row if it moves (follow)
   const monthBefore = B.monthBefore;
   let tryId = {};
   function refresh() {
@@ -190,7 +190,8 @@
     perSeason = !!se.part;
     const has = function (r) { return d.weekly.some(function (w) { return w.date >= r.from && w.date <= r.to && W.num(w.weight) != null; }); };
     const miss = se.rounds.filter(function (r, i) { return i < se.cur && !has(r); });   // days this month without a number
-    if (!month) month = se.cur <= 0 && se.prev && !mine ? "prev" : se.cur <= 0 && se.prev ? "prev" : "now";
+    if (picked !== se.key) month = se.cur <= 0 && se.prev ? "prev" : "now";   // the phone first shows its saved copy, so choose again when a new Season comes in, unless they chose themselves
+    if (old && old.season.key !== se.before) old = null;
     if (month === "prev" && !old) loadPrev();
     let h = "";
     const next = nx && cur ? t("next", { d: nx.day, n: left === 1 ? t("in1") : t("inD", { n: left }) }) : !cur ? "" : se.next ? t("nextS", { s: se.part + 1, d: se.next }) : t("final", { s: se.part }), done = cur && today <= cur.to && mine && !editing;
@@ -235,7 +236,7 @@
       sure = ""; $("rBtn").disabled = true; out.className = "saved";
       const day = ctx.data().board.season.rounds[ctx.data().board.season.cur].day;
       ctx.send({ action: "weekly", round: true, key: ctx.key(), lang: ctx.lang(), data: Object.assign({ date: mine ? mine.date : W.iso() }, r.d) }, out).then(function () {
-        editing = false; month = "now"; justDay = day; render(); justDay = 0;
+        editing = false; month = "now"; picked = ctx.data().board.season.key; justDay = day; render(); justDay = 0;
         window.scrollTo({ top: 0, behavior: UI.on() ? "smooth" : "auto" });
         // the tick and the Day bar finish first, then the new ranking comes in and the rows change places
         return new Promise(function (ok) { setTimeout(ok, UI.on() ? 1700 : 0); }).then(function () { follow = scrollY < 60; return refresh(); }).then(function () { follow = false; });
@@ -343,8 +344,8 @@
     if ($("rAgain")) $("rAgain").onclick = function () { (all ? loadAll : loadPrev)(); renderList(); };
     $("rSw").ontoggle = function () { swOpen = this.open; };
     $("rKind").onclick = function (e) { const x = e.target.closest("button"); if (x) { kind = x.dataset.v; renderList(); } };
-    if ($("rMonth")) $("rMonth").onclick = function (e) { const x = e.target.closest("button"); if (x) { month = x.dataset.v; if (month === "prev" && !old) loadPrev(); if (scope === "a" && !allB[month]) loadAll(); renderList(); } };
-    if ($("rScope")) $("rScope").onclick = function (e) { const x = e.target.closest("button"); if (x) { scope = x.dataset.v; if (cur.season.part) month = "now"; if (scope === "a" && !allB[month]) loadAll(); renderList(); } };
+    if ($("rMonth")) $("rMonth").onclick = function (e) { const x = e.target.closest("button"); if (x) { month = x.dataset.v; picked = cur.season.key; if (month === "prev" && !old) loadPrev(); if (scope === "a" && !allB[month]) loadAll(); renderList(); } };
+    if ($("rScope")) $("rScope").onclick = function (e) { const x = e.target.closest("button"); if (x) { scope = x.dataset.v; if (cur.season.part) month = "now"; picked = cur.season.key; if (scope === "a" && !allB[month]) loadAll(); renderList(); } };
   }
   window.WDTGroup = { ownFields: ownFields, readOwn: readOwn, text: t, init: function (c) { ctx = c; }, join: join, renderJoin: renderJoin, render: render, refresh: refresh, status: status, joined: function () { fresh = true; }, soft: soft, newDay: function () { month = ""; old = null; allB = {}; editing = false; }, openFill: function () { fillOpen = true; if ($("fillBox")) $("fillBox").open = true; } };
 })();
