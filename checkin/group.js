@@ -5,13 +5,13 @@
     ms: {
       waist: "Pinggang", hip: "Pinggul", chest: "Dada", arm: "Lengan", thigh: "Peha", yes: "Sudah diisi",
       jP: "Timbang pada {n} setiap bulan. Ranking dikira mengikut peratus, jadi adil untuk semua saiz badan.", jStart: "Bermula {d}. Isi nama dahulu, dan isi berat anda pada tarikh itu.",
-      name: "Nama", nameP: "Hanya nama pendek dipaparkan dalam ranking.", under: "Siapakah coach anda?", underP: "Tulis nama penuh, bukan singkatan.", underPh: "Contoh: Coach Kimi", eUnder: "Sila tulis nama penuh coach anda, contohnya Coach Kimi. Jangan gunakan singkatan.", phone: "Nombor WhatsApp", phoneP: "Hanya coach boleh melihatnya.", sex: "Jantina", f: "Perempuan", m: "Lelaki", height: "Tinggi (cm)",
+      name: "Nama", nameP: "Hanya nama pendek dipaparkan dalam ranking.", under: "Siapakah coach anda?", underP: "Tulis nama penuh, bukan singkatan.", underPh: "Contoh: Coach Kimi", eUnder: "Sila tulis nama penuh coach anda, contohnya Coach Kimi. Jangan gunakan singkatan.", phone: "Nombor WhatsApp", phoneP: "Hanya coach boleh melihatnya. Nombor ini juga untuk masuk jika anda menukar telefon.", sex: "Jantina", f: "Perempuan", m: "Lelaki", height: "Tinggi (cm)",
       weight: "Berat hari ini (kg)", size: "Tambah ukuran badan", opt: "tidak wajib", sizeP: "Dalam cm. Pinggang: ukur pada paras pusat. Pinggul: bahagian paling besar. Anda boleh menghantar tanpa ukuran. Isi semua 5 jika mahu menyertai ranking ukuran.", tip: "Timbang pada waktu pagi, sebelum makan. Gunakan penimbang yang sama setiap kali.",
       agreekg: "Saya berumur 18 tahun ke atas. Saya bersetuju ahli semua group coaching TPFM dapat melihat nama pendek, berat, jumlah ukuran dan % saya.", agreepct: "Saya berumur 18 tahun ke atas. Saya bersetuju ahli semua group coaching TPFM dapat melihat nama pendek dan % saya.", priv: "Data yang kami simpan dan cara memadamnya", preg: "Mengandung atau baru bersalin? Sila tanya coach anda sebelum menyertai.",
-      join: "Hantar", joinWait: "Sedang dihantar…", have: "Sudah ada app ini? Masuk dengan kod anda", code: "Kod 8 huruf", go: "Masuk", as: "Teruskan sebagai {n}", asNo: "Bukan {n}? Isi borang di bawah.",
+      join: "Hantar", joinWait: "Sedang dihantar…", have: "Sudah ada app ini? Masuk di sini", as: "Teruskan sebagai {n}", asNo: "Bukan {n}? Isi borang di bawah.",
       eName: "Sila isi nama anda.", ePhone: "Sila semak nombor telefon anda.", eSex: "Sila pilih jantina.", eHeight: "Sila semak tinggi anda, dalam cm.", eWeight: "Sila semak berat anda, dalam kg.", eSize: "Sila semak ukuran {p}, dalam cm.", eAgree: "Sila tekan kotak persetujuan dahulu.",
-      dup: "Nombor ini sudah ada dalam app. Buka link lama anda, atau minta coach menghantarnya semula.", nogroup: "Link group ini tidak berfungsi. Sila minta link baharu daripada coach.", nokey: "Kod tidak dijumpai. Sila semak semula atau tanya coach anda.", busy: "Ramai sedang mengisi sekarang. Sila cuba lagi dalam 10 minit.", full: "Group ini sudah penuh. Sila tanya coach anda.", net: "Tiada internet. Sila cuba sebentar lagi.", again: "Cuba lagi",
-      inH: "Pendaftaran anda berjaya.", inN: "Seterusnya, timbang pada Day {d}. Ranking memerlukan dua check-in.", inP: "Kod anda: {k}. Simpan screenshot ini untuk kegunaan jika anda menukar telefon.",
+      dup: "Nombor ini sudah ada dalam app. Tekan Masuk di bawah untuk membuka app anda.", nogroup: "Link group ini tidak berfungsi. Sila minta link baharu daripada coach.", nokey: "Kod tidak dijumpai. Sila semak semula atau tanya coach anda.", busy: "Ramai sedang mengisi sekarang. Sila cuba lagi dalam 10 minit.", full: "Group ini sudah penuh. Sila tanya coach anda.", net: "Tiada internet. Sila cuba sebentar lagi.", again: "Cuba lagi",
+      inH: "Pendaftaran anda berjaya.", inN: "Seterusnya, timbang pada Day {d}. Ranking memerlukan dua check-in.", inP: "Tukar telefon nanti? Buka link group ini dan masuk dengan nombor telefon anda.",
       next: "Seterusnya: Day {d}, {n}", inD: "{n} hari lagi", in1: "esok", final: "Yang terakhir bulan ini", starts: "Bermula {d}",
       fillH: "Isi Day {d}", fillP: "Isi sebelum Day {d}. Seminit sahaja.", fillE: "Isi sebelum bulan ini tamat. Seminit sahaja.", fillL: "Hari ini hari terakhir. Seminit sahaja.", doneH: "Day {d} sudah diisi", waitQ: "Nombor anda disimpan dalam telefon. Ia akan dihantar sendiri.", edit: "Betulkan nombor", save: "Simpan", sure: "Betul, simpan", diff: "{p} jauh berbeza dari check-in lalu ({a} kepada {b}). Jika betul, tekan sekali lagi.", wt: "Berat",
       rank: "Ranking", bw: "Berat", bs: "Ukuran", now: "Bulan ini", prev: "Bulan lalu", mineG: "Group ini", allG: "Semua group", by: "Kedudukan mengikut % turun", chg: "Tukar", avgG: "Purata setiap group", you: "anda", nth: "Anda nombor {a} daripada {b}", grats: "Tahniah, {n}", down: "Turun {v} {m}.", cm5: "jumlah 5 ukuran",
@@ -26,13 +26,13 @@
     en: {
       waist: "Waist", hip: "Hips", chest: "Chest", arm: "Arm", thigh: "Thigh", yes: "Done",
       jP: "Weigh in on {n} of every month. The ranking uses percentages, so it's fair for every body size.", jStart: "Starts {d}. Add your name now, and your weight on that day.",
-      name: "Name", nameP: "Only your short name shows in the ranking.", under: "Who is your coach?", underP: "Type the full name, no short forms.", underPh: "Example: Coach Kimi", eUnder: "Type your coach's full name, for example Coach Kimi. No short forms.", phone: "WhatsApp number", phoneP: "Only your coach sees this.", sex: "Sex", f: "Female", m: "Male", height: "Height (cm)",
+      name: "Name", nameP: "Only your short name shows in the ranking.", under: "Who is your coach?", underP: "Type the full name, no short forms.", underPh: "Example: Coach Kimi", eUnder: "Type your coach's full name, for example Coach Kimi. No short forms.", phone: "WhatsApp number", phoneP: "Only your coach sees this. It's also how you get back in if you change phones.", sex: "Sex", f: "Female", m: "Male", height: "Height (cm)",
       weight: "Weight today (kg)", size: "Add body measurements", opt: "optional", sizeP: "In cm. Waist: at your belly button. Hips: the widest part. You can send without these. Fill in all 5 if you want to join the size ranking.", tip: "Weigh in the morning, before you eat. Use the same scale every time.",
       agreekg: "I'm 18 or older. I agree that members of all TPFM coaching groups can see my short name, weight, total measurements and %.", agreepct: "I'm 18 or older. I agree that members of all TPFM coaching groups can see my short name and %.", priv: "What we keep, and how to delete it", preg: "Pregnant or just had a baby? Ask your coach before you join.",
-      join: "Send", joinWait: "Sending…", have: "Already have this app? Use your code", code: "8-letter code", go: "Enter", as: "Continue as {n}", asNo: "Not {n}? Fill in the form below.",
+      join: "Send", joinWait: "Sending…", have: "Already have this app? Enter here", as: "Continue as {n}", asNo: "Not {n}? Fill in the form below.",
       eName: "Fill in your name.", ePhone: "Check your phone number.", eSex: "Choose your sex.", eHeight: "Check your height, in cm.", eWeight: "Check your weight, in kg.", eSize: "Check your {p} measurement, in cm.", eAgree: "Tick the box to agree first.",
-      dup: "This number is already in the app. Open your old link, or ask your coach to send it again.", nogroup: "This group link doesn't work. Ask your coach for a new one.", nokey: "Code not found. Check it, or ask your coach.", busy: "A lot of people are joining right now. Try again in 10 minutes.", full: "This group is full. Ask your coach.", net: "No internet. Try again in a minute.", again: "Try again",
-      inH: "You're in.", inN: "Next, weigh in on Day {d}. The ranking needs two check-ins.", inP: "Your code: {k}. Take a screenshot, it helps if you change phones.",
+      dup: "This number is already in the app. Tap Enter below to open your app.", nogroup: "This group link doesn't work. Ask your coach for a new one.", nokey: "Code not found. Check it, or ask your coach.", busy: "A lot of people are joining right now. Try again in 10 minutes.", full: "This group is full. Ask your coach.", net: "No internet. Try again in a minute.", again: "Try again",
+      inH: "You're in.", inN: "Next, weigh in on Day {d}. The ranking needs two check-ins.", inP: "Changing phones later? Open this group link and enter with your phone number.",
       next: "Next: Day {d}, {n}", inD: "in {n} days", in1: "tomorrow", final: "The last one this month", starts: "Starts {d}",
       fillH: "Fill in Day {d}", fillP: "Fill it in before Day {d}. It takes a minute.", fillE: "Fill it in before the month ends. It takes a minute.", fillL: "Today is the last day. It takes a minute.", doneH: "Day {d} is done", waitQ: "Your number is saved on your phone. It will send by itself.", edit: "Wrong number? Fix it", save: "Save", sure: "It's right, save", diff: "{p} is very different from last time ({a} to {b}). If it's right, tap again.", wt: "Weight",
       rank: "Ranking", bw: "Weight", bs: "Size", now: "This month", prev: "Last month", mineG: "This group", allG: "All groups", by: "Places go by % lost", chg: "Change", avgG: "Average per group", you: "you", nth: "You're number {a} of {b}", grats: "Well done, {n}", down: "Down {v} {m}.", cm5: "5 measurements added up",
@@ -116,7 +116,7 @@
       '<details class="szs" id="j0box"><summary>' + t("ownH") + ' <span class="mut">(' + t("opt") + ')</span></summary><p class="sm mut" style="margin:8px 0 0">' + t("ownP") + "</p>" + ownFields("j0") + "</details>" +
       '<label class="agree"><input type="checkbox" id="jAgree"><span>' + t(g.show === "pct" ? "agreepct" : "agreekg") + '</span></label><p class="sm" style="margin:0"><a class="lk" style="padding-left:0;padding-right:0" href="privasi.html?lang=' + ctx.lang() + W.demoQ + '" target="_blank" rel="noopener">' + t("priv") + '</a></p><p class="sm mut" style="margin:0">' + t("preg") + "</p>" +
       '<button class="btn" type="submit" id="jBtn">' + t("join") + '</button><div class="saved bad" id="jErr"></div></form>' +
-      (mineC ? "" : '<details class="card"><summary style="cursor:pointer;font-weight:700">' + t("have") + '</summary><label class="f" for="jCode">' + t("code") + '</label><input id="jCode" maxlength="12" autocapitalize="characters" autocomplete="off" style="text-transform:uppercase;letter-spacing:3px;font-weight:800"><button class="btn ghost" type="button" id="jCodeBtn">' + t("go") + '</button><div class="saved bad" id="jCodeErr"></div></details>');
+      '<details class="card" id="jIn"><summary style="cursor:pointer;font-weight:700">' + t("have") + '</summary><div id="jInBox"></div></details>';
     Object.keys(keep).forEach(function (id) { const e = $(id); if (e) { if (e.type === "checkbox") e.checked = keep[id]; else e.value = keep[id]; } });
     if (open) openSizes("j_");
     if ($("j0w").value) $("j0box").open = true;
@@ -127,7 +127,8 @@
       W.api({ action: "join", g: g.code, key: k }).then(function (r) { btn.disabled = false; if (r && r.ok) ctx.open(r.key); else if (err) err.textContent = t(T.ms[r && r.error] ? r.error : "net"); }).catch(function () { btn.disabled = false; if (err) err.textContent = t("net"); });
     };
     if ($("jAs")) $("jAs").onclick = function () { byKey(mineC.key, this, $("jErr")); };
-    if ($("jCodeBtn")) $("jCodeBtn").onclick = function () { const c = $("jCode").value.toUpperCase().replace(/[^A-Z0-9]/g, ""); if (c.length >= 6) byKey(c, this, $("jCodeErr")); };
+    const inF = W.enterBox($("jInBox"), "jCode", ctx.lang(), function (k) { return W.api({ action: "join", g: g.code, key: k }).then(function (r) { if (!r || !r.ok) return r || {}; ctx.open(r.key); }); });
+    if (keep.jCodeIn) { $("jIn").open = true; inF.fill(keep.jCodeIn, /[a-z]/i.test(keep.jCodeIn)); }
     $("jForm").onsubmit = function (e) {
       e.preventDefault();
       const bad = function (m, id) { $("jErr").textContent = m; if (id) { $(id).focus(); } };
@@ -147,6 +148,7 @@
       $("jErr").textContent = ""; $("jBtn").disabled = true; $("jBtn").textContent = t("joinWait");
       W.api(body).then(function (r) {
         if (r && r.ok) return ctx.open(r.key, true);
+        if (r && r.error === "dup") { $("jIn").open = true; inF.fill($("jPhone").value); setTimeout(function () { $("jIn").scrollIntoView({ block: "center" }); }, 60); }   // already a member: the same number opens their app
         $("jBtn").disabled = false; $("jBtn").textContent = t("join"); bad(t({ name: "eName", phone: "ePhone", weight: "eWeight" }[r && r.error] || (T.ms[r && r.error] ? r.error : "net")));
       }).catch(function () { $("jBtn").disabled = false; $("jBtn").textContent = t("join"); bad(t("net")); });
     };
@@ -192,7 +194,7 @@
     if (month === "prev" && !old) loadPrev();
     let h = "";
     const next = nx && cur ? t("next", { d: nx.day, n: left === 1 ? t("in1") : t("inD", { n: left }) }) : !cur ? "" : se.next ? t("nextS", { s: se.part + 1, d: se.next }) : t("final", { s: se.part }), done = cur && today <= cur.to && mine && !editing;
-    $("rankHi").innerHTML = !fresh ? "" : '<div class="card win"><h3 style="margin:0;font-size:17px">' + t("inH") + "</h3>" + (nx || se.next ? '<p style="margin:6px 0 0;font-size:15.5px">' + esc(t("inN", { d: nx ? nx.day : se.next })) + "</p>" : "") + '<p class="sm mut" style="margin:6px 0 0">' + esc(t("inP", { k: ctx.key() })) + "</p></div>";
+    $("rankHi").innerHTML = !fresh ? "" : '<div class="card win"><h3 style="margin:0;font-size:17px">' + t("inH") + "</h3>" + (nx || se.next ? '<p style="margin:6px 0 0;font-size:15.5px">' + esc(t("inN", { d: nx ? nx.day : se.next })) + "</p>" : "") + '<p class="sm mut" style="margin:6px 0 0">' + esc(t("inP")) + "</p></div>";
     // where we are this month
     h += '<div class="card" style="margin-top:14px"><h2>' + esc(b.group.name) + "</h2>" + (se.part ? '<p class="sm mut" style="margin:2px 0 0">' + esc(W.period(se, ctx.lang()) + " · " + W.seasonDays(b.group.days, se.part, ctx.lang())) + "</p>" : "") + '<div class="rounds">' + se.rounds.map(function (r, i) {
       const past = i < se.cur, dn = i === se.cur ? !!mine : past && has(r), c = (dn ? "on" : past ? "miss" : "") + (i === se.cur ? " cur" : "") + (dn && r.day === justDay ? " just" : ""), in_ = "<i></i>" + (n <= 11 ? "<s>" + (dn && n <= 8 ? CHECK : "") + r.day + "</s>" : ""), at = '" style="--i:' + i + '"';

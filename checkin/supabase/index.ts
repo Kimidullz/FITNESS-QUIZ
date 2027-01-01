@@ -70,7 +70,7 @@ function code(n: number) {   // secure random: a member's code opens their page.
   return k;
 }
 const newPin = () => { let v; do v = crypto.getRandomValues(new Uint32Array(1))[0]; while (v >= 4294800000); return String(100000 + v % 900000); };
-function phone(v: Any) { let p = String(v || "").replace(/\D/g, "").slice(0, 15); if (p[0] === "0") p = "6" + p; return p; }   // 012-345 6789 -> 60123456789
+function phone(v: Any) { let p = String(v || "").replace(/\D/g, "").replace(/^00/, "").slice(0, 15); if (p[0] === "0") p = "6" + p; else if (/^1\d{8,9}$/.test(p)) p = "60" + p; return p; }   // 012-345 6789, 12-345 6789, +60 12-345 6789 -> 60123456789
 async function add(table: string, make: () => [string, Any]) {   // a new random code; taken already = another one
   for (let i = 0; i < 6; i++) { const [id, d] = make(), r = await rpc("wdt_add", { p_table: table, p_id: id, p_data: clean(table, d) }); if (r) return { id, d }; }
   throw new Error("no free code for " + table);
@@ -236,6 +236,7 @@ async function route(r: Any): Promise<Any> {
     return { ok: true, group: { code: g.code, name: g.name, every: g.every, days: WDTBoard.cleanDays(g.days), show: g.show }, coaches: [ADMIN, ...f.coaches], season: WDTBoard.season(g, today()) };
   }
   if (a === "join") return await join(r);
+  if (a === "enter") { const e = await rpc("wdt_phone", { p_phone: phone(r.phone) }); if (e.error) throw new Say(e.error); return { ok: true, key: e.key }; }   // the phone number instead of the code
   if (a === "photos") return await photos(r);
   // ---- members: need their own secret code ----
   if (a === "me" || a === "board") {

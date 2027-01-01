@@ -87,7 +87,7 @@ function same(a, b, what) {
   months.forEach(function (m) { ask.push({ action: "allBoard", pin: ca, month: m }); });
   [P, ca, cb, "000000", ""].forEach(function (p) { ask.push({ action: "list", pin: p }, { action: "addCoach", pin: p, data: { name: "" } }, { action: "wipe", pin: p, key: "NOSUCH22" }, { action: "nonsense", pin: p }); });
   ask.push({ action: "weekly", round: true, key: keys[0], data: { date: "2099-01-01", weight: 70 } }, { action: "weekly", round: true, key: keys[0], data: { date: "x", weight: 70 } }, { action: "weekly", round: true, key: keys[0], data: { date: today, weight: 5 } }, { action: "daily", key: pc, data: {} }, { action: "startWeight", key: pc, data: { weight: 1 } },
-    { action: "join", g: "NOSUCH1" }, { action: "join", g: g1, data: { name: "A", phone: "0123456789" } }, { action: "join", g: g1, data: { name: "Ada", phone: "12" } }, { action: "join", g: g1, data: { name: "Ada", phone: "60125550100" } }, { action: "join", g: g1, key: "NOSUCH22" }, { action: "join", g: g1, week: { weight: 1 } }, { action: "photos", key: pc }, { action: "photos", key: "NOSUCH22" }, { action: "readSteps", key: pc }, { action: "meal", pin: P, key: pc, date: today, text: "nasi" },
+    { action: "join", g: "NOSUCH1" }, { action: "join", g: g1, data: { name: "A", phone: "0123456789" } }, { action: "join", g: g1, data: { name: "Ada", phone: "12" } }, { action: "join", g: g1, data: { name: "Ada", phone: "60125550100" } }, { action: "join", g: g1, key: "NOSUCH22" }, { action: "join", g: g1, week: { weight: 1 } }, { action: "photos", key: pc }, { action: "photos", key: "NOSUCH22" }, { action: "readSteps", key: pc }, { action: "enter" }, { action: "enter", phone: "0199999999" }, { action: "enter", phone: "012-999 0000" }, { action: "meal", pin: P, key: pc, date: today, text: "nasi" },
     { action: "editGroup", pin: P, g: "NOSUCH1" }, { action: "editCoach", pin: P, name: "Nobody" }, { action: "addCoach", pin: P, data: { name: "contoh satu" } }, { action: "note", pin: ca, key: "NOSUCH22", date: today }, { action: "editClient", pin: ca, key: keys[0], data: { group: g1 } });
   const calm = function () { sql("delete from wdt.hits where kind = 'pin'"); delete g.cache.pinFails; };   // or both would only say "pin"
   const compare = async function (l) { for (const q of l) { const a = old(q); let b = await post(q); same(a, b, "different answer to " + JSON.stringify(q)); } };
@@ -107,6 +107,14 @@ function same(a, b, what) {
   assert.strictEqual(sql("select count(*) from wdt.weekly where key = '" + k1.key + "'"), "1");
   const np = await post({ action: "addCoach", pin: P, data: { name: "Baru" } }); assert(/^[1-9]\d{5}$/.test(np.pin), JSON.stringify(np)); assert((await post({ action: "list", pin: np.pin })).ok); const p2 = (await post({ action: "editCoach", pin: P, name: "Baru", data: { newPin: true } })).pin; assert.strictEqual((await post({ action: "list", pin: np.pin })).error, "pin"); assert((await post({ action: "list", pin: p2 })).ok);
   assert((await post({ action: "addGroup", pin: p2, data: { name: "G" } })).code.length === 7); assert((await post({ action: "addClient", pin: p2, data: { name: "Orang" } })).key.length === 8);
+  // ---- in with the phone number: only group members, and never with photos behind it
+  const way = function (p) { return post({ action: "enter", phone: p }); };
+  for (const p of ["0111222333", "+60 11-122 2333", "111222333", "0060111222333"]) assert.deepStrictEqual(await way(p), { ok: true, key: k1.key }, p);
+  for (const p of [undefined, "", "0", "111", "0111222334", { a: 1 }]) assert.strictEqual((await way(p)).error, "nophone", String(p));
+  sql("update wdt.weekly set photo = 'x' where key = '" + k1.key + "'"); assert.strictEqual((await way("0111222333")).error, "own"); sql("update wdt.weekly set photo = null where key = '" + k1.key + "'");
+  sql("update wdt.clients set active = 'no' where key = '" + k1.key + "'"); assert.strictEqual((await way("0111222333")).error, "nophone"); sql("update wdt.clients set active = 'yes' where key = '" + k1.key + "'");
+  const pk = await post({ action: "addClient", pin: ca, data: { name: "Ada Coach", phone: "0198887770" } }); assert(pk.ok); assert.strictEqual((await way("0198887770")).error, "own");
+  sql("delete from wdt.hits"); for (let i = 0; i < 100; i++) await way("01" + (70000000 + i)); assert.strictEqual((await way("0111222333")).error, "limit"); assert((await post({ action: "me", key: k1.key })).ok); sql("delete from wdt.hits");
   // ---- photos: kept, shown, gone after a wipe
   const pic = "data:image/png;base64," + Buffer.from("made-up picture").toString("base64");
   for (const d of [back(9), back(3)]) assert((await post({ action: "weekly", key: pc, data: { date: d, weight: 72 }, photo: pic })).photo);

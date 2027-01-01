@@ -40,10 +40,7 @@
   <div class="card" style="margin-top:28px">
     <h2 data-t="loginH"></h2>
     <p class="mut" data-t="loginP"></p>
-    <label class="f" for="codeIn" data-t="code"></label>
-    <input id="codeIn" autocomplete="off" autocapitalize="characters" maxlength="12" placeholder="ABCD2345" style="text-transform:uppercase;letter-spacing:3px;font-weight:800">
-    <button class="btn" id="codeBtn" type="button" data-t="enter"></button>
-    <div class="saved bad" id="codeErr"></div>
+    <div id="loginBox"></div>
   </div>
 </main>
 
@@ -193,7 +190,7 @@
   const W = window.WDT;
   const T = {
     ms: {
-      loginH: "Masukkan kod anda", loginP: "Coach anda akan memberikan kod 8 huruf. Masukkan sekali sahaja, kemudian telefon akan mengingatinya.", code: "Kod", enter: "Masuk", badCode: "Kod tidak dijumpai. Sila semak semula atau tanya coach anda.", netErr: "Tiada internet. Sila cuba sebentar lagi.",
+      loginH: "Masuk ke app anda", loginP: "Sekali sahaja. Selepas itu, telefon akan mengingatinya.", badCode: "Kod tidak dijumpai. Sila semak semula atau tanya coach anda.", netErr: "Tiada internet. Sila cuba sebentar lagi.",
       tabHome: "Utama", hEye: "Progress anda", hHi: "Hi, {n}", hNow: "Berat sekarang", hDown: "turun sejak mula", hUp: "naik sejak mula", hSame: "Sama seperti permulaan", hFirst: "Ini nombor pertama anda. Selepas check-in seterusnya, perbezaannya akan dipaparkan di sini.", hNone: "Belum ada berat. Sila isi check-in pertama anda.", hGoal: "{p}% ke sasaran {g} kg", hTot: "Jumlah turun", hTotUp: "Jumlah naik", hSince: "Sejak mula", hSoon: "Selepas check-in kedua", hNoWaist: "Belum diukur", hBmi0: "Permulaan {v}", hBmiN: "Isi tinggi dahulu", hStreak: "Hari berturut", hStreakS: "Check-in harian", hChk: "Check-in", hChkS: "Sudah diisi", hAll: "Lihat semua", hWt: "Berat dari mula", hBody: "Lihat perubahan badan anda", hBodyP: "Model 3D mengikut ukuran pita anda.",
       aDay: "Hari ini belum diisi", aDayP: "20 saat sahaja.", aWk: "Tiba masa check-in mingguan", aWkP: "Berat, pinggang dan gambar.", aGo: "Isi", aOk: "Hari ini sudah diisi", aRd: "Day {d} belum diisi", aRdP: "Seminit sahaja.", aRdOk: "Day {d} sudah diisi", aRdN: "Seterusnya Day {d}.",
       tabDaily: "Harian", tabWeekly: "Mingguan", tabRank: "Ranking", tCheck: "check-in", tabProg: "Progress",
@@ -222,7 +219,7 @@
       demo: "DEMO: nombor disimpan dalam telefon ini sahaja. Kod contoh DEMO2026."
     },
     en: {
-      loginH: "Enter your code", loginP: "Your coach gives you an 8-letter code. You only enter it once. Your phone remembers it.", code: "Code", enter: "Enter", badCode: "Code not found. Check it, or ask your coach.", netErr: "No internet. Try again in a minute.",
+      loginH: "Open your app", loginP: "Just once. After that, your phone remembers it.", badCode: "Code not found. Check it, or ask your coach.", netErr: "No internet. Try again in a minute.",
       tabHome: "Home", hEye: "Your progress", hHi: "Hi, {n}", hNow: "Current weight", hDown: "lost since you started", hUp: "gained since you started", hSame: "Same as when you started", hFirst: "This is your first number. After your next check-in, the change shows here.", hNone: "No weight yet. Fill in your first check-in.", hGoal: "{p}% of the way to {g} kg", hTot: "Total lost", hTotUp: "Total gained", hSince: "Since you started", hSoon: "After check-in 2", hNoWaist: "Not measured yet", hBmi0: "{v} at the start", hBmiN: "Add your height first", hStreak: "Days in a row", hStreakS: "Daily check-ins", hChk: "Check-ins", hChkS: "Done so far", hAll: "See all", hWt: "Weight since the start", hBody: "Watch your body change", hBodyP: "A 3D model that follows your tape measurements.",
       aDay: "Today isn't filled in yet", aDayP: "It takes 20 seconds.", aWk: "Your weekly check-in is due", aWkP: "Weight, waist and a photo.", aGo: "Fill in", aOk: "Today is done", aRd: "Day {d} isn't filled in yet", aRdP: "It takes a minute.", aRdOk: "Day {d} is done", aRdN: "Next is Day {d}.",
       tabDaily: "Daily", tabWeekly: "Weekly", tabRank: "Ranking", tCheck: "check-ins", tabProg: "Progress",
@@ -273,6 +270,7 @@
     buildSegs();
     if (data) { renderAll(); showInstall(); }
     if (!$("join").classList.contains("hide")) G.renderJoin();
+    if (loginF) drawLogin();
   }
   $("langBtn").onclick = function () { lang = lang === "en" ? "ms" : "en"; localStorage.setItem("wdtci-lang", lang); applyLang(); setManifest(); };
 
@@ -344,7 +342,7 @@
     W.flush().then(function () { return W.api({ action: "me", key: key }); }).then(function (r) {
       if (r && r.ok) { data = pack(r); mergeQueue(); saveCache(); localStorage.setItem(W.K.key, key); if (shown && dirty) { updateSync(); G.soft(); } else showApp(); }   // the answer can take seconds: what they typed meanwhile stays
       else if (r && r.error === "nokey") { localStorage.removeItem(W.K.key); localStorage.removeItem(cacheKey()); key = ""; data = null; showLogin(t("badCode")); }
-    }).catch(function () { if (!data) { showLogin(t("netErr")); $("codeIn").value = key; } updateSync(); });
+    }).catch(function () { if (!data) { showLogin(t("netErr")); loginF.fill(key, true); } updateSync(); });
   }
   // phones keep an app open for days: coming back to it shows today's Day and the newest ranking, without closing it first
   let loadedAt = 0, loadedOn = "", dirty = false;
@@ -369,18 +367,14 @@
   function saveCache() { localStorage.setItem(cacheKey(), JSON.stringify(data)); }
   function showLogin(err) {
     $("login").classList.remove("hide"); $("app").classList.add("hide"); $("tabs").classList.add("hide");
-    $("codeErr").textContent = err || ""; $("hName").textContent = APP; $("hSub").textContent = "";
+    if (!loginF) drawLogin(); loginF.say(err || ""); $("hName").textContent = APP; $("hSub").textContent = "";
   }
-  $("codeBtn").onclick = function () {
-    const c = $("codeIn").value.toUpperCase().replace(/[^A-Z0-9]/g, "");
-    if (c.length < 6) return;
-    $("codeBtn").disabled = true;
-    W.api({ action: "me", key: c }).then(function (r) {
-      $("codeBtn").disabled = false;
-      if (r && r.ok) { key = c; data = pack(r); localStorage.setItem(W.K.key, key); saveCache(); history.replaceState(null, "", appUrl(key)); showApp(); }
-      else $("codeErr").textContent = t("badCode");
-    }).catch(function () { $("codeBtn").disabled = false; $("codeErr").textContent = t("netErr"); });
-  };
+  let loginF = null;
+  function drawLogin() {
+    loginF = W.enterBox($("loginBox"), "code", lang, function (k) {
+      return W.api({ action: "me", key: k }).then(function (r) { if (!r || !r.ok) return r || {}; key = k; data = pack(r); localStorage.setItem(W.K.key, key); saveCache(); history.replaceState(null, "", appUrl(key)); showApp(); });
+    });
+  }
   function showApp() {
     $("login").classList.add("hide"); $("app").classList.remove("hide"); $("tabs").classList.remove("hide");
     setManifest(); renderAll(); showInstall();

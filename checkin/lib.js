@@ -48,7 +48,7 @@
   // ---------- API ----------
   // When the server is full (or still on Google, about 30 phones at the same moment) some phones get turned away,
   // so the phone waits a little (every phone a different time) and asks again. Only for requests that are safe to repeat.
-  const AGAIN = ["me", "board", "groupInfo", "list", "groupBoard", "allBoard", "daily", "weekly", "join", "startWeight"], WAITS = [1500, 3000, 5000, 8000, 12000];
+  const AGAIN = ["me", "board", "groupInfo", "list", "groupBoard", "allBoard", "daily", "weekly", "join", "enter", "startWeight"], WAITS = [1500, 3000, 5000, 8000, 12000];
   let waiting = 0;
   function waitbar(n) {   // a quiet line at the bottom while a phone is waiting its turn
     waiting += n; let el = document.getElementById("waitbar");
@@ -90,6 +90,35 @@
       });
     };
     return go().then(function (r) { clearTimeout(slow); done(); return r; }, function (e) { clearTimeout(slow); done(); throw e; });
+  };
+
+  // ---------- getting in on another phone: the phone number they joined with, or the 8-letter code for personal clients (Kimi, 1 Jan 2027) ----------
+  const IN = {
+    ms: { tel: "Nombor telefon", telP: "Nombor yang anda isi semasa mendaftar.", code: "Kod 8 huruf", codeP: "Kod daripada coach anda.", toCode: "Guna kod 8 huruf", toTel: "Guna nombor telefon", go: "Masuk", ePhone: "Sila semak nombor telefon anda.", nokey: "Kod tidak dijumpai. Sila semak semula atau tanya coach anda.",
+      nophone: "Nombor ini tidak dijumpai. Sila semak semula atau tanya coach anda.", own: "Untuk menjaga data peribadi anda, nombor ini perlu masuk dengan kod 8 huruf. Sila minta link atau kod anda daripada coach.", limit: "Terlalu banyak cubaan. Sila cuba lagi dalam 10 minit.", net: "Tiada internet. Sila cuba sebentar lagi." },
+    en: { tel: "Phone number", telP: "The number you joined with.", code: "8-letter code", codeP: "The code your coach gave you.", toCode: "Use an 8-letter code", toTel: "Use my phone number", go: "Enter", ePhone: "Check your phone number.", nokey: "Code not found. Check it, or ask your coach.",
+      nophone: "This number isn't in the app. Check it, or ask your coach.", own: "To protect your personal data, this number needs the 8-letter code. Ask your coach for your link or code.", limit: "Too many tries. Try again in 10 minutes.", net: "No internet. Try again in a minute." }
+  };
+  W.enterBox = function (box, id, lang, open) {   // open(key) -> a promise: the answer of the server, or nothing when the app is open
+    const t = IN[lang], was = document.getElementById(id + "In"), old = was ? was.value : "";
+    let code = was ? was.dataset.code === "1" : false;
+    box.innerHTML = '<label class="f" for="' + id + 'In"></label><input id="' + id + 'In" maxlength="20" autocomplete="off"><div class="ftxt"></div><button class="btn" type="button" id="' + id + 'Btn">' + t.go + '</button><div class="saved bad" id="' + id + 'Err" role="alert"></div><button class="lk" type="button" id="' + id + 'Sw" style="background:none;border:0;color:var(--mut);font:inherit;font-size:14px;text-decoration:underline;padding-left:0"></button>';
+    const inp = document.getElementById(id + "In"), btn = document.getElementById(id + "Btn"), err = document.getElementById(id + "Err"), sw = document.getElementById(id + "Sw");
+    const paint = function () {
+      box.firstChild.textContent = code ? t.code : t.tel; inp.nextSibling.textContent = code ? t.codeP : t.telP; sw.textContent = code ? t.toTel : t.toCode;
+      inp.dataset.code = code ? "1" : ""; inp.inputMode = code ? "text" : "tel"; inp.autocapitalize = code ? "characters" : "off"; inp.placeholder = code ? "ABCD2345" : "012-345 6789"; inp.style.textTransform = code ? "uppercase" : "";
+    };
+    const say = function (e) { btn.disabled = false; err.textContent = e ? t[e] || t.net : ""; };
+    inp.value = old; paint();
+    sw.onclick = function () { code = !code; inp.value = ""; say(""); paint(); inp.focus(); };
+    btn.onclick = function () {
+      const v = inp.value.toUpperCase().replace(/[^A-Z0-9]/g, ""), isCode = code || /[A-Z]/.test(v);
+      if (isCode ? v.length < 6 : v.length < 9 || v.length > 15) return say(isCode ? "nokey" : "ePhone");
+      btn.disabled = true; err.textContent = "";
+      (isCode ? Promise.resolve({ ok: true, key: v }) : W.api({ action: "enter", phone: v })).then(function (r) { return r && r.ok ? open(r.key) : r; }).then(function (r) { say(r && !r.ok ? r.error || "net" : ""); }).catch(function () { say("net"); });
+    };
+    inp.onkeydown = function (e) { if (e.key === "Enter") { e.preventDefault(); btn.click(); } };
+    return { fill: function (v, isCode) { code = !!isCode; inp.value = v; paint(); }, say: function (text) { err.textContent = text; } };
   };
 
   // ---------- offline queue (client saves) ----------
@@ -785,12 +814,17 @@
     upsert(d.Weekly, key, row);
   }
   function demoKey(n) { const abc = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"; let k = ""; for (let i = 0; i < n; i++) k += abc[Math.floor(Math.random() * abc.length)]; return k; }
+  function demoPhone(v) { v = String(v || "").replace(/\D/g, "").replace(/^00/, ""); return v.charAt(0) === "0" ? "6" + v : /^1\d{8,9}$/.test(v) ? "60" + v : v; }
+  function demoEnter(d, r) {
+    const p = demoPhone(r.phone), c = d.Clients.filter(function (x) { return x.phone && demoPhone(x.phone) === p && x.active !== "no"; })[0];
+    return !c ? { ok: false, error: "nophone" } : c.coach || d.Weekly.some(function (w) { return w.key === c.key && w.photo; }) ? { ok: false, error: "own" } : { ok: true, key: c.key };
+  }
   function demoJoin(d, r) {
     const g = demoGroup(d, r.g); if (!g || g.active === "no") return { ok: false, error: "nogroup" };
     let c;
     if (r.key) { c = d.Clients.filter(function (x) { return x.key === r.key; })[0]; if (!c) return { ok: false, error: "nokey" }; c.group = g.code; }
     else {
-      const x = r.data || {}, ph = function (v) { v = String(v || "").replace(/\D/g, ""); return v.charAt(0) === "0" ? "6" + v : v; };
+      const x = r.data || {}, ph = demoPhone;
       if (d.Clients.some(function (y) { return y.phone && ph(y.phone) === ph(x.phone); })) return { ok: false, error: "dup" };
       c = { key: demoKey(8), name: x.name, coach: "", sex: x.sex, height: x.height, phone: ph(x.phone), group: g.code, under: x.under || "", active: "yes", created: W.iso() };
       if (x.start0) { c.startWeight = x.start0.weight; c.startMonth = x.start0.month; }
@@ -849,6 +883,7 @@
     if (r.action === "readSteps") return c ? { ok: true, steps: 8432 } : { ok: false, error: "nokey" };   // demo: pretend we read the screenshot
     if (r.action === "groupInfo") { const g = demoGroup(d, r.g); return g && g.active !== "no" ? { ok: true, group: g, coaches: ["Kimi"].concat(d.Coaches.filter(function (x) { return x.active !== "no" && !/^(semua|all)\b/i.test(x.name); }).map(function (x) { return x.name; })), season: window.WDTBoard.season(g, W.iso()) } : { ok: false, error: "nogroup" }; }
     if (r.action === "join") return demoJoin(d, r);
+    if (r.action === "enter") return demoEnter(d, r);
     if (["me", "daily", "weekly", "board", "wipeAsk", "startWeight"].indexOf(r.action) >= 0) {
       if (!c) return { ok: false, error: "nokey" };
       if (r.action === "startWeight") { c.startWeight = r.data.weight; c.startMonth = r.data.month; save(d); return { ok: true }; }

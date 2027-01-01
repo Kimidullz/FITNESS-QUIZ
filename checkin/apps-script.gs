@@ -69,7 +69,7 @@ function setup() {
 // Google answers about 30 requests at the same moment. A whole group opens the app together, so every request has to be short:
 // inside one request each tab is read from the Sheet once (TABLES), and nobody waits long in the saving queue. The phone tries again by itself.
 let TABLES = null;
-const READS = ["me", "board", "groupInfo", "list", "groupBoard", "allBoard"];
+const READS = ["me", "board", "groupInfo", "enter", "list", "groupBoard", "allBoard"];
 function doGet() { return out_({ ok: true, app: "wdt-checkin" }); }
 
 function doPost(e) {
@@ -118,6 +118,7 @@ function route_(r) {
     return { ok: true, group: { code: g.code, name: g.name, every: g.every, days: WDTBoard.cleanDays(g.days), show: g.show }, coaches: coachNames_(), season: WDTBoard.season(g, today_()) };
   }
   if (a === "join") return join_(r);
+  if (a === "enter") return enter_(r);
   // ---- client actions (need the client's secret key) ----
   if (["me", "daily", "weekly", "board", "wipeAsk", "startWeight"].indexOf(a) >= 0) {
     const c = findClient_(r.key);
@@ -235,8 +236,8 @@ function coachFor_(pin) {
   return { name: String(c.name), role: c.role === "admin" ? "admin" : "coach" };
 }
 function phone_(v) {   // Malaysian numbers: 012-345 6789 -> 60123456789
-  let p = String(v || "").replace(/\D/g, "").slice(0, 15);
-  if (p.charAt(0) === "0") p = "6" + p;
+  let p = String(v || "").replace(/\D/g, "").replace(/^00/, "").slice(0, 15);
+  if (p.charAt(0) === "0") p = "6" + p; else if (/^1\d{8,9}$/.test(p)) p = "60" + p;
   return p;
 }
 function newPin_() {
@@ -315,7 +316,7 @@ function join_(r) {
     const d = r.data || {}, name = String(d.name || "").trim().slice(0, 60), phone = phone_(d.phone), all = table_("Clients");
     if (name.length < 2) return { ok: false, error: "name" };
     if (phone.length < 9) return { ok: false, error: "phone" };
-    if (all.some(function (c) { return c.phone && phone_(c.phone) === phone; })) return { ok: false, error: "dup" };   // never hand out a code by phone number
+    if (all.some(function (c) { return c.phone && phone_(c.phone) === phone; })) return { ok: false, error: "dup" };   // they open their app with enter_
     if (all.filter(function (c) { return c.group === g.code; }).length >= 150) return { ok: false, error: "full" };
     cache.put("joins", String(n + 1), 600);
     key = newKey_();
@@ -325,6 +326,16 @@ function join_(r) {
   }
   if (r.week) saveRound_(findClient_(key), r.week, r.lang);
   return { ok: true, key: key };
+}
+
+// a group member opens their app on another phone with the phone number they joined with (Kimi, 1 Jan 2027).
+// Someone with a coach of their own or body photos needs the code: a phone number is no secret.
+function enter_(r) {
+  const cache = CacheService.getScriptCache(), n = Number(cache.get("phoneFails") || 0), p = phone_(r.phone);
+  if (n >= 100) return { ok: false, error: "limit" };   // too many wrong numbers: pause, stops trying out numbers
+  const c = p.length < 9 ? null : table_("Clients").filter(function (x) { return x.phone && phone_(x.phone) === p && String(x.active) !== "no"; })[0];
+  if (!c) { cache.put("phoneFails", String(n + 1), 600); return { ok: false, error: "nophone" }; }
+  return c.coach || rows_("Weekly", c.key).some(function (w) { return w.photo; }) ? { ok: false, error: "own" } : { ok: true, key: c.key };
 }
 
 // ---------- leaderboard tabs in this Sheet: one per group + "Semua Group" (everyone together). Drawn by the timer, don't type in them ----------

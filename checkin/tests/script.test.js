@@ -73,7 +73,8 @@ const today = new Date(Date.now() + 8 * 36e5).toISOString().slice(0, 10);
   // ---- the answer to "join" gets lost: the phone asks again and is still one person
   const join = { action: "join", g: "CONTOH1", rid: "a".repeat(32), data: { name: "Budi", phone: "0123456789", sex: "m", height: 170 }, week: { date: today, weight: 80 } };
   const k1 = g.post(join), k2 = g.post(join); assert(k1.ok && k1.key === k2.key, "asked twice, two answers"); assert.strictEqual(g.all("Clients").length, 2); assert.strictEqual(g.all("Weekly").length, 2);
-  assert.strictEqual(g.post(Object.assign({}, join, { rid: "b".repeat(32) })).error, "dup", "someone else must never get a code by phone number");
+  assert.strictEqual(g.post(Object.assign({}, join, { rid: "b".repeat(32) })).error, "dup", "one phone number, one member");
+  const way = function (p) { return g.post({ action: "enter", phone: p }); }; assert.strictEqual(way("+60 12-345 6789").key, way("12-3456789").key); assert(way("0123456789").ok); assert.strictEqual(way("0123456780").error, "nophone"); assert.strictEqual(way("").error, "nophone");
 
   // ---- the Sheet itself is too busy: the phone hears "busy" and nobody gets an email. A real fault still sends one email, not ten
   g.full = function () { return true; };
