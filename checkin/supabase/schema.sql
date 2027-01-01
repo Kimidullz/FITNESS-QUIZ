@@ -141,13 +141,21 @@ create or replace function public.wdt_join(p_group text, p_rid text, p_key text,
   perform pg_advisory_xact_lock(8125);
   if p_rid is not null then select j.key into k from wdt.joins j join wdt.clients c on c.key = j.key where j.rid = p_rid; if k is not null then return jsonb_build_object('key', k); end if; end if;   -- our first answer never reached this phone
   if (select count(*) from wdt.joins j where j.at > now() - interval '10 minutes') >= 300 then return '{"error": "busy"}'; end if;
-  if exists (select 1 from wdt.clients c where c.phone = p_client ->> 'phone') then return '{"error": "dup"}'; end if;   -- never hand out a code by phone number
+  if exists (select 1 from wdt.clients c where c.phone = p_client ->> 'phone') then return '{"error": "dup"}'; end if;   -- they open their app with wdt_phone
   if (select count(*) from wdt.clients c where c."group" = p_group) >= 150 then return '{"error": "full"}'; end if;
   k := public.wdt_add('clients', p_key, p_client || jsonb_build_object('group', p_group));
   if k is null then return '{"error": "again"}'; end if;
   delete from wdt.joins j where j.at < now() - interval '1 day';
   insert into wdt.joins (rid, key) values (coalesce(p_rid, k), k);
   return jsonb_build_object('key', k);
+end $$;
+-- a group member opens their app on another phone with the phone number they joined with (Kimi, 1 Jan 2027). Someone with a coach of their own or body photos needs the code: a phone number is no secret.
+create or replace function public.wdt_phone(p_phone text) returns jsonb language plpgsql security definer set search_path = '' as $$ declare c record; begin
+  if (select count(*) from wdt.hits h where h.kind = 'phone' and h.at > now() - interval '10 minutes') >= 100 then return '{"error": "limit"}'; end if;   -- too many wrong numbers: pause, stops trying out numbers
+  select x.key, x.coach into c from wdt.clients x where x.phone = p_phone and length(p_phone) >= 9 and x.active is distinct from 'no' order by x.n limit 1;
+  if c.key is null then insert into wdt.hits (kind) values ('phone'); return '{"error": "nophone"}'; end if;
+  if coalesce(c.coach, '') <> '' or exists (select 1 from wdt.weekly w where w.key = c.key and coalesce(w.photo, '') <> '') then return '{"error": "own"}'; end if;
+  return jsonb_build_object('key', c.key);
 end $$;
 -- is this phone number (clients) or name (groups, coaches) already used by someone else?
 create or replace function public.wdt_taken(p_table text, p_value text, p_not text) returns boolean language sql stable security definer set search_path = '' as $$

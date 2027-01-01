@@ -63,6 +63,22 @@ async function joins(p, l, w) {   // someone new: the steps to save the app come
   check(!(await p.$(".htile.fig")), "Home shows a slimmer body to someone with one check-in");
   check(await top(p, "#installCard"), "Home has no steps to save the app");
 }
+// a new phone: the number they joined with opens their app. Personal clients and wrong numbers are told what to do
+async function byPhone(p, l) {
+  where = l + "-phone"; const forget = function () { return p.evaluate(function () { Object.keys(localStorage).filter(function (k) { return k.indexOf("key") >= 0; }).forEach(function (k) { localStorage.removeItem(k); }); }); };
+  const err = async function (id, re, what) { await p.waitForFunction(function (i) { return document.getElementById(i).textContent; }, id, { timeout: 4000 }).catch(function () {}); const s = await p.textContent("#" + id); check(re.test(s), what + ": " + s); };
+  await p.goto(BASE + "?demo=1&lang=" + l); await p.waitForSelector("#codeIn"); await screen(p, "390-" + l + "-login"); check(await p.getAttribute("#codeIn", "inputmode") === "tel", "no number keys for the phone number");
+  await p.fill("#codeIn", "12"); await p.click("#codeBtn"); await err("codeErr", l === "en" ? /Check your phone/ : /semak nombor telefon/, "a short number");
+  await p.fill("#codeIn", "0199999999"); await p.click("#codeBtn"); await err("codeErr", l === "en" ? /isn't in the app/ : /tidak dijumpai/, "an unknown number"); await screen(p, "390-" + l + "-login-wrong");
+  await p.click("#langBtn"); await p.click("#langBtn"); check(await p.inputValue("#codeIn") === "0199999999", "changing the language wiped the number");
+  await p.click("#codeSw"); await p.fill("#codeIn", "linda234"); await screen(p, "390-" + l + "-login-code"); await p.click("#codeBtn"); await p.waitForSelector("#homeBox .hero"); await forget();
+  await p.goto(BASE + "?demo=1&lang=" + l); await p.fill("#codeIn", "+60 12-000 1003"); await p.click("#codeBtn"); await p.waitForSelector("#homeBox .hero"); const k = new URL(p.url()).searchParams.get("k"); check(/^[A-Z0-9]{8}$/.test(k || ""), "the phone number did not open the app"); await forget();
+  // the same number in the join form again: shown the way in, no second member
+  await p.goto(BASE + "?demo=1&g=CONTOH1&lang=" + l); await p.waitForSelector("#jName");
+  await p.fill("#jName", "Aminah Contoh"); await p.fill("#jUnder", "Coach Contoh"); await p.fill("#jPhone", "012-0001003"); await p.click('#jSex [data-v="f"]'); await p.fill("#jHeight", "160"); await p.fill("#j_weight", "70"); await p.check("#jAgree"); await p.click("#jBtn");
+  await p.waitForSelector("#jIn[open]"); check(await p.inputValue("#jCodeIn") === "012-0001003", "the number is not ready in the box"); await screen(p, "390-" + l + "-join-again");
+  await p.click("#jCodeBtn"); await p.waitForFunction(function (x) { return location.search.indexOf("k=" + x) >= 0; }, k, { timeout: 4000 }).catch(function () { fail("the same number opened someone else"); }); await p.waitForSelector("#rankBox .rks"); await screen(p, "390-" + l + "-in-again");
+}
 // movement on: a check-in is saved, the row slides to its new place, the graphs draw, and nothing stays half way
 async function moves(p, l) {
   where = l + "-moves"; await p.goto(BASE + "?demo=1&k=LINDA234&lang=" + l); await p.waitForSelector("#homeBox .hero"); await tab(p, "tRank"); await p.waitForTimeout(900);
@@ -136,6 +152,7 @@ async function coach(p, l, w) {
     await run(s[0], s[1], function (p) { return coach(p, l, s[0]); });
     if (s[0] === 390) await run(390, 844, function (p) { return member(p, l, 390, "SURIA184", ["tHome", "tDaily", "tWeekly", "tProg"]); });
   }
+  for (const l of ["ms", "en"]) await run(390, 844, function (p) { return byPhone(p, l); });
   for (const l of ["ms", "en"]) await run(390, 844, function (p) { return moves(p, l); }, true);
   for (const l of ["ms", "en"]) await run(390, 844, function (p) { return comesBack(p, l); });
   for (const l of ["ms", "en"]) await run(390, 844, function (p) { return crowded(p, l); });
