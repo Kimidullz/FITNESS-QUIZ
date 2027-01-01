@@ -1,6 +1,7 @@
 /* TPFM group challenge: rounds + ranking. Used by the app AND pasted as-is inside apps-script.gs (keep both the same).
    A group has its own weigh-in days with 1 or more intakes a month (Kimi, 25 Dec), or checks in on Day 1, 5, 10, 15, 20, 25 and 30. Every month it starts again.
-   Ranking = % lost from the member's first check-in of the intake (or month) to their latest one, so big and small bodies compete fairly. */
+   Ranking = % lost from the first Day of the intake (or month) to the member's latest check-in, so big and small bodies compete fairly.
+   The first Day and the last Day are a must (Kimi, 1 Jan 2027): without the first one nobody is ranked, and once the last Day is here only those who filled it in stay. */
 var WDTBoard = (function () {
   var PARTS = ["waist", "hip", "chest", "arm", "thigh"];
   function p2(n) { return (n < 10 ? "0" : "") + n; }
@@ -54,6 +55,13 @@ var WDTBoard = (function () {
     out.over = today > end;
     return out;
   }
+  // the Days someone still has to fill in to be ranked: the first one, and the last one once it's here. dates = their own check-ins
+  function missed(se, dates) {
+    var r = se.rounds, z = r.length - 1, l = [], has = function (x) { return dates.some(function (d) { return d >= x.from && d <= x.to; }); };
+    if (se.cur >= 0 && !has(r[0])) l.push(r[0].day);
+    if (z > 0 && se.cur >= z && !has(r[z])) l.push(r[z].day);
+    return l;
+  }
   // the whole program: the weight a member started with (their own answer, else their first check-in) against their latest one. Never starts again.
   function total(c, weekly) {
     var l = weekly.filter(function (w) { return num(w.weight) > 0; }).sort(function (a, b) { return a.date < b.date ? -1 : 1; }), z = l[l.length - 1], own = num(c.startWeight) > 0;
@@ -87,6 +95,8 @@ var WDTBoard = (function () {
         var x = sum(sz[0]), z = sum(sz[sz.length - 1]);
         m.s = { from: r1(x), to: r1(z), diff: r1(z - x), pct: (x - z) / x * 100 };
       }
+      var dates = function (l) { return l.map(function (w) { return w.date; }); };
+      m.miss = { w: missed(se, dates(wt)), s: missed(se, dates(sz)) };
       m.last = wt.length ? { date: wt[wt.length - 1].date, weight: num(wt[wt.length - 1].weight), day: dayOf(wt[wt.length - 1].date, g) } : null;
       // no weight-loss race for someone who should gain, or who is already light for their height
       var hs = ws.map(function (w) { return num(w.height); }).filter(function (v) { return v; });
@@ -100,7 +110,7 @@ var WDTBoard = (function () {
   }
   // people going down, best first. Same % = same place.
   function rank(list, k) {
-    var l = list.filter(function (m) { return !m.why && m[k] && r1(m[k].pct) > 0; }).sort(function (a, b) { return b[k].pct - a[k].pct || b.count - a.count || a.no - b.no; });
+    var l = list.filter(function (m) { return !m.why && m[k] && !m.miss[k].length && r1(m[k].pct) > 0; }).sort(function (a, b) { return b[k].pct - a[k].pct || b.count - a.count || a.no - b.no; });
     var pos = 0, prev = null;
     return l.map(function (m, i) { var v = r1(m[k].pct); if (v !== prev) { pos = i + 1; prev = v; } return { key: m.key, pos: pos, pct: v }; });
   }
@@ -117,7 +127,7 @@ var WDTBoard = (function () {
   function all(fulls) {
     var ms = [], groups = fulls.map(function (f) {
       f.members.forEach(function (m) { m.pctOnly = f.group.show === "pct"; m.no = ms.length + 1; ms.push(m); });
-      var l = f.members.filter(function (m) { return !m.why && m.w; }), z = f.members.filter(function (m) { return !m.why && m.s; });
+      var l = f.members.filter(function (m) { return !m.why && m.w && !m.miss.w.length; }), z = f.members.filter(function (m) { return !m.why && m.s && !m.miss.s.length; });
       var avg = function (a, k) { return a.length ? r1(a.reduce(function (t, m) { return t + m[k].pct; }, 0) / a.length) : null; };
       return { code: f.group.code, name: f.group.name, total: f.members.length, filled: f.filled, avgW: avg(l, "w"), avgS: avg(z, "s") };
     });
@@ -142,7 +152,7 @@ var WDTBoard = (function () {
       return { rows: rows, mine: mine, ranked: l.length };
     };
     return { group: { code: g.code, name: g.name, show: g.show === "pct" ? "pct" : "kg", every: num(g.every) || 5, days: cleanDays(g.days) }, season: full.season, total: full.members.length, filled: full.filled,
-      me: me ? { done: me.done, why: me.why, w: me.w, s: me.s } : null, boards: { w: board("w"), s: board("s") } };
+      me: me ? { done: me.done, why: me.why, w: me.w, s: me.s, miss: me.miss } : null, boards: { w: board("w"), s: board("s") } };
   }
   // the same combined ranking as members see it (Kimi, 23 Dec: customers may see it too)
   function allView(a, meKey) {
@@ -158,7 +168,7 @@ var WDTBoard = (function () {
       return { rows: rows, mine: mine, ranked: a.boards[k].length };
     };
     var me = by[meKey];
-    return { groups: a.groups.map(function (g) { return { name: g.name, avgW: g.avgW, avgS: g.avgS }; }), me: me ? { why: me.why, w: me.w, s: me.s } : null, boards: { w: board("w"), s: board("s") } };
+    return { groups: a.groups.map(function (g) { return { name: g.name, avgW: g.avgW, avgS: g.avgS }; }), me: me ? { why: me.why, w: me.w, s: me.s, miss: me.miss } : null, boards: { w: board("w"), s: board("s") } };
   }
-  return { PARTS: PARTS, plan: plan, first: first, cleanDays: cleanDays, monthBefore: monthBefore, dayOf: dayOf, total: total, season: season, compute: compute, view: view, all: all, allView: allView };
+  return { PARTS: PARTS, plan: plan, first: first, cleanDays: cleanDays, monthBefore: monthBefore, dayOf: dayOf, missed: missed, total: total, season: season, compute: compute, view: view, all: all, allView: allView };
 })();

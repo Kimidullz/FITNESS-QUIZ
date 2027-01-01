@@ -122,7 +122,7 @@ async function pastDay(p, l) {
   await p.goto(BASE + "?demo=1&g=CONTOH1&lang=" + l); await p.waitForSelector("#jForm");
   await p.fill("#jName", "Zaiton Contoh"); await p.fill("#jUnder", "Coach Contoh"); await p.fill("#jPhone", "0128887775"); await p.click('#jSex [data-v="f"]'); await p.fill("#jHeight", "160"); await p.check("#jAgree"); await p.click("#jBtn");
   await p.waitForSelector("#rMonth button.on[data-v=prev]"); await p.click("#oldBox summary");
-  for (const x of [["26", "70"], ["30", "66"]]) { await p.locator("#oDays button").filter({ hasText: new RegExp("Day " + x[0] + "$") }).click(); await p.fill("#o_weight", x[1]); await p.click("#oBtn"); await p.waitForFunction(function (d) { return new RegExp("Day " + d).test(document.getElementById("oOut").textContent); }, x[0]); }
+  for (const x of [["18", "70"], ["30", "66"]]) { await p.locator("#oDays button").filter({ hasText: new RegExp("Day " + x[0] + "$") }).click(); await p.fill("#o_weight", x[1]); await p.click("#oBtn"); await p.waitForFunction(function (d) { return new RegExp("Day " + d).test(document.getElementById("oOut").textContent); }, x[0]); }
   await p.waitForSelector(".rk.me", { timeout: 4000 }).catch(function () { fail("the ranking of the last Season did not change after filling in its Days"); });
 }
 // the phone still holds the last Season's numbers when a new one starts: the app opens on that Season's result, not on an empty list
