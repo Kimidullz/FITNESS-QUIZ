@@ -62,8 +62,17 @@
     el.textContent = text; clearTimeout(sayT); sayT = setTimeout(function () { el.textContent = ""; }, 7000);
   };
   // what a person can really weigh, eat, walk or measure. The server has the same limits (supabase/index.ts)
-  W.FAIR = { weight: [25, 300], goalWeight: [25, 300], height: [100, 230], age: [10, 110], waist: [10, 250], hip: [10, 250], chest: [10, 250], arm: [10, 250], thigh: [10, 250], bodyfat: [1, 80], muscle: [1, 150], visceral: [0, 60], shakes: [0, 10], water: [0, 15], steps: [0, 100000], sleep: [0, 24], kcal: [500, 6000], protein: [10, 400] };
+  W.FAIR = { weight: [25, 300], goalWeight: [25, 300], height: [100, 230], age: [10, 110], waist: [10, 250], hip: [10, 250], chest: [10, 250], arm: [10, 250], thigh: [10, 250], thighL: [10, 250], thighR: [10, 250], bodyfat: [1, 80], muscle: [1, 150], visceral: [0, 60], shakes: [0, 10], water: [0, 15], steps: [0, 100000], sleep: [0, 24], kcal: [500, 6000], protein: [10, 400] };
   W.read = function (el) { const v = String(el.value).trim().replace(",", "."); return v === "" ? null : /^-?\d*\.?\d+$|^-?\d+\.$/.test(v) ? parseFloat(v) : NaN; };   // "70,5" is 70.5, "abc" is NaN, empty is null
+  // the boxes for the tape: left and right thigh each have their own (Kimi, 2 Jan 2027). "thigh" stays one number, the average of both, for the ranking, the body and check-ins from before. The server works it out the same way
+  W.SIZES = ["waist", "hip", "chest", "arm", "thighL", "thighR"];
+  W.size = function (row, k) { const v = W.num(row[k]); return v != null || (k !== "thighL" && k !== "thighR") || W.num(row.thighL) != null || W.num(row.thighR) != null ? v : W.num(row.thigh); };   // measured before there were two boxes: that one number counts for both
+  W.twoThighs = function (rows) { return rows.some(function (w) { return W.num(w.thighL) != null || W.num(w.thighR) != null; }); };
+  W.thigh = function (d, was) {   // was = the row as it is now: an old number stays when both boxes are left empty
+    const v = [d.thighL, d.thighR].map(W.num).filter(function (x) { return x != null; });
+    d.thigh = v.length ? Math.round(v.reduce(function (a, b) { return a + b; }, 0) / v.length * 10) / 10 : was && !W.twoThighs([was]) && W.num(was.thigh) != null ? W.num(was.thigh) : "";
+    return d;
+  };
   W.unfair = function (k, v) { return v != null && !(v >= W.FAIR[k][0] && v <= W.FAIR[k][1]); };
   W.unpack = function (r) {   // the coach's list comes in parts, with the column names only once: { c: [names], r: [[values]] }. Empty is "" like everywhere
     const rows = function (t) { return t.r.map(function (v) { const o = {}; t.c.forEach(function (c, i) { o[c] = v[i] === null ? "" : v[i]; }); return o; }); };
@@ -797,6 +806,7 @@
           const f = ri / (n - 1), wob = ri ? Math.sin(i * 2 + ri * 1.9) * 0.12 : 0;
           const row = { key: key, date: date, weight: r1(w * (1 - p[5] / 100 * f) + wob), aiDraft: "-" };
           if (i !== 8) B.PARTS.forEach(function (k, j) { row[k] = r1(p[4][j] * z * (1 - p[6] / 100 * f * (j === 0 ? 1.5 : 0.85))); });
+          if (row.thigh && mi) { row.thighL = r1(row.thigh + 0.4); row.thighR = r1(row.thigh - 0.4); }   // last month they measured one thigh
           d.Weekly.push(row);
         });
         w *= 1 - p[5] / 100; z *= 1 - p[6] / 100;
@@ -809,7 +819,7 @@
   function demoBoard(d, c, month) { const g = c.group ? demoGroup(d, c.group) : null; if (!g || g.active === "no") return null; const v = window.WDTBoard.view(demoFull(d, g, month), c.key); v.many = d.Groups.length > 1; return v; }
   function demoAll(d, month) { return window.WDTBoard.all((d.Groups || []).filter(function (g) { return g.active !== "no"; }).map(function (g) { return demoFull(d, g, month, true); })); }
   function demoRound(d, key, raw) {
-    const row = { date: raw.date, weight: raw.weight }; window.WDTBoard.PARTS.forEach(function (k) { row[k] = raw[k]; });
+    const row = { date: raw.date, weight: raw.weight }; W.SIZES.concat("thigh").forEach(function (k) { row[k] = raw[k]; });
     if (!d.Weekly.some(function (x) { return x.key === key && x.date === raw.date; })) row.aiDraft = "-";
     upsert(d.Weekly, key, row);
   }

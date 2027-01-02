@@ -131,7 +131,8 @@
         <div><label class="f" for="hip" data-t="hip"></label><input id="hip" name="hip" inputmode="decimal"></div>
         <div><label class="f" for="chest" data-t="chest"></label><input id="chest" name="chest" inputmode="decimal"></div>
         <div><label class="f" for="arm" data-t="arm"></label><input id="arm" name="arm" inputmode="decimal"></div>
-        <div><label class="f" for="thigh" data-t="thigh"></label><input id="thigh" name="thigh" inputmode="decimal"></div>
+        <div><label class="f" for="thighL" data-t="thighL"></label><input id="thighL" name="thighL" inputmode="decimal"></div>
+        <div><label class="f" for="thighR" data-t="thighR"></label><input id="thighR" name="thighR" inputmode="decimal"></div>
       </div>
       <details style="margin-top:14px"><summary class="sm" style="cursor:pointer" data-t="inbody"></summary>
         <div class="grid3">
@@ -201,7 +202,7 @@
       energy: "Tenaga (1 penat, 5 sangat bertenaga)", hunger: "Lapar (1 kenyang, 5 sangat lapar)", notes: "Nota untuk coach", notesPh: "Ada perkara yang coach patut tahu?", saveDay: "Simpan",
       savedOk: "Sudah disimpan", savedQ: "Sudah disimpan dalam telefon. Apabila ada internet, ia akan dihantar sendiri.",
       wH: "Check-in mingguan", wP: "Isi seminggu sekali, semasa call dengan coach. Ukur pada waktu pagi, sebelum makan. Gunakan pita ukur yang sama.", wDate: "Tarikh", weight: "Berat (kg)", height: "Tinggi (cm)", age: "Umur",
-      measure: "Ukuran badan (cm)", measureP: "Pinggang: ukur pada paras pusat. Pinggul: bahagian paling besar.", waist: "Pinggang", hip: "Pinggul", chest: "Dada", arm: "Lengan", thigh: "Peha",
+      measure: "Ukuran badan (cm)", measureP: "Pinggang: ukur pada paras pusat. Pinggul dan peha: bahagian paling besar.", waist: "Pinggang", hip: "Pinggul", chest: "Dada", arm: "Lengan", thigh: "Peha", thighL: "Peha kiri", thighR: "Peha kanan", thighA: "Peha (purata)", eTwo: "Sila isi kedua-dua peha, kiri dan kanan.",
       inbody: "Ada nombor InBody? (tidak wajib)", bodyfat: "Lemak %", muscle: "Otot (kg)", visceral: "Lemak viseral",
       photo: "Gambar progress", photoP: "Berdiri menghadap depan, badan penuh kelihatan. Wajib untuk jaminan 30 hari. Hanya coach boleh melihatnya.", photoDone: "Gambar minggu ini sudah dihantar", photoNew: "Gambar sudah dipilih",
       wins: "Apa yang berjalan baik minggu ini?", struggles: "Apa yang sukar minggu ini?", rating: "Berapa markah untuk minggu ini? (1 hingga 5)", saveWeek: "Simpan", needWW: "Isi berat dan pinggang dahulu.", eNum: "Sila semak {f}. Nombornya antara {a} dan {b}.", eGone: "Tidak disimpan. Kod ini sudah ditutup, sila tanya coach anda.",
@@ -230,7 +231,7 @@
       energy: "Energy (1 tired, 5 strong)", hunger: "Hunger (1 full, 5 very hungry)", notes: "Note for your coach", notesPh: "Anything your coach should know?", saveDay: "Save",
       savedOk: "Saved", savedQ: "Saved on your phone. It sends by itself when you're back online.",
       wH: "Weekly check-in", wP: "Fill this in once a week, during your call with your coach. Measure in the morning, before you eat. Use the same tape every time.", wDate: "Date", weight: "Weight (kg)", height: "Height (cm)", age: "Age",
-      measure: "Body measurements (cm)", measureP: "Waist: at your belly button. Hips: the widest part.", waist: "Waist", hip: "Hips", chest: "Chest", arm: "Arm", thigh: "Thigh",
+      measure: "Body measurements (cm)", measureP: "Waist: at your belly button. Hips and thighs: the widest part.", waist: "Waist", hip: "Hips", chest: "Chest", arm: "Arm", thigh: "Thigh", thighL: "Left thigh", thighR: "Right thigh", thighA: "Thigh (average)", eTwo: "Fill in both thighs, left and right.",
       inbody: "Got InBody numbers? (optional)", bodyfat: "Body fat %", muscle: "Muscle (kg)", visceral: "Visceral fat",
       photo: "Progress photo", photoP: "Stand facing the camera, full body in the photo. You need it for the 30-day guarantee. Only your coach sees it.", photoDone: "This week's photo is sent", photoNew: "Photo picked",
       wins: "What went well this week?", struggles: "What was hard this week?", rating: "Score your week (1 to 5)", saveWeek: "Save", needWW: "Fill in your weight and waist first.", eNum: "Check {f}. It should be between {a} and {b}.", eGone: "Not saved. This code is closed, please ask your coach.",
@@ -565,10 +566,10 @@
     const thisWeek = last && W.monday(last.date) === W.monday(W.iso()) ? last : null;   // already filled this week: edit it
     const r = thisWeek || {};
     $("wDate").value = r.date || W.iso(); $("wDate").max = W.iso();
-    ["weight", "waist", "hip", "chest", "arm", "thigh", "bodyfat", "muscle", "visceral", "wins", "struggles"].forEach(function (k) {
+    ["weight"].concat(W.SIZES, "bodyfat", "muscle", "visceral", "wins", "struggles").forEach(function (k) {
       $(k).value = r[k] != null ? r[k] : "";
       const prev = (thisWeek ? ws[ws.length - 2] : last) || {};
-      if (["wins", "struggles"].indexOf(k) < 0) $(k).placeholder = prev[k] != null && prev[k] !== "" ? String(prev[k]) : "";
+      if (["wins", "struggles"].indexOf(k) < 0) { const p = W.num(r.thigh) != null && W.size(r, k) !== W.num(r[k]) ? r : prev; $(k).placeholder = W.size(p, k) != null ? String(W.size(p, k)) : ""; }
     });
     $("height").value = r.height || (last && last.height) || c.height || "";
     $("age").value = r.age || (last && last.age) || c.age || "";
@@ -588,8 +589,10 @@
     e.preventDefault();
     if (!$("weight").value.trim() || !$("waist").value.trim()) { $("wSaved").textContent = t("needWW"); $("wSaved").classList.add("bad"); return; }
     const d = { date: $("wDate").value || W.iso(), rating: segVal.rating || "", nsv: W.NSV.filter(function (k) { return nsvSel[k]; }).join(",") };
-    const nums = {}; ["weight", "height", "age", "waist", "hip", "chest", "arm", "thigh", "bodyfat", "muscle", "visceral"].forEach(function (k) { nums[k] = k; });
+    const nums = {}; ["weight", "height", "age"].concat(W.SIZES, "bodyfat", "muscle", "visceral").forEach(function (k) { nums[k] = k; });
     if (!readBoxes(nums, d, $("wSaved"))) return;
+    if ((d.thighL === "") !== (d.thighR === "")) { $("wSaved").textContent = t("eTwo"); $("wSaved").classList.add("bad"); $(d.thighL === "" ? "thighL" : "thighR").focus(); return; }
+    W.thigh(d, data.weekly.filter(function (x) { return x.date === d.date; })[0]);
     ["wins", "struggles"].forEach(function (k) { d[k] = $(k).value.trim(); });
     const body = { action: "weekly", key: key, data: d, lang: lang };
     if (photoData) body.photo = photoData;
@@ -659,7 +662,7 @@
     const gain = /naik|gain|tambah/i.test(data.client.goal || "");
     const cls = function (v) { return v == null || v === 0 ? "" : ((gain ? v > 0 : v < 0) ? "good" : "bad"); };
     $("pTiles").innerHTML = '<div class="tile"><b class="' + cls(dW) + '">' + sign(dW) + "</b><small>" + t("tWeight") + '</small></div><div class="tile"><b class="' + cls(pctW != null ? pctW : dWa) + '">' + (pctW != null ? sign(pctW) + "%" : sign(dWa)) + "</b><small>" + t(pctW != null ? "tPct" : "tWaist") + '</small></div><div class="tile"><b>' + (isLite() ? ws.length : W.streak(data.daily)) + "</b><small>" + t(isLite() ? "tCheck" : "tStreak") + "</small></div>";
-    const pts = function (k) { return ws.map(function (x) { return { x: x.date, y: W.num(x[k]) }; }); };
+    const pts = function (k) { return ws.map(function (x) { return { x: x.date, y: W.size(x, k) }; }); };
     const fw = W.forecast(ws, "weight", { gain: gain, goal: W.num(data.client.goalWeight), cap: gain ? 0.5 : 1 });
     const fwa = gain ? { why: "gain" } : W.forecast(ws, "waist", { cap: 1 });
     const fcTxt = function (f, u) { return f.w8 ? '<span class="ftxt" style="display:block">' + W.esc(t(isLite() ? "gFc" : "fc", { v: f.w8.y + " " + u, d: W.fmt(f.w8.x, lang) })) + "</span>" : f.why === "flat" ? '<span class="ftxt" style="display:block">' + W.esc(t(isLite() ? "gFlat" : gain ? "fcGainFlat" : "fcFlat")) + "</span>" : ""; };
@@ -676,8 +679,8 @@
     $("cWater").innerHTML = W.barChart(recent.map(function (w) { return { x: lab(w), y: w.avgWater }; }), { dp: 1, target: W.num(data.client.water), color: "#3aa0ff", empty: t("noDaily"), label: t("cWater") });
     const sd = W.dayBars(data.daily, W.addDays(W.iso(), -6), 7, "steps", lang);
     $("cSteps").innerHTML = sd.some(function (b) { return b.y != null; }) ? W.barChart(sd, { target: W.num(data.client.steps), label: t("cSteps") }) + (data.client.steps ? '<div class="ftxt">' + t("stepsT", { n: data.client.steps }) + "</div>" : "") : '<div class="empty">' + t("noDaily") + "</div>";
-    const body = [["hip"], ["thigh"], ["arm"], ["chest"]].filter(function (k) { return ws.some(function (x) { return W.num(x[k[0]]) != null; }); });
-    $("cBody").innerHTML = body.length ? body.map(function (k) { return '<div class="sm" style="margin-top:6px"><b>' + t(k[0]) + "</b></div>" + W.lineChart(pts(k[0]), { h: 120, label: t(k[0]), lang: lang, gain: gain }); }).join("") : '<div class="empty">' + t("noData") + "</div>";
+    const body = ["hip"].concat(W.twoThighs(ws) ? ["thighL", "thighR"] : "thigh", "arm", "chest").filter(has);
+    $("cBody").innerHTML = body.length ? body.map(function (k) { return '<div class="sm" style="margin-top:6px"><b>' + t(k) + "</b></div>" + W.lineChart(pts(k), { h: 120, label: t(k), lang: lang, gain: gain }); }).join("") : '<div class="empty">' + t("noData") + "</div>";
     $("pWeeks").innerHTML = weeks.length ? weeks.slice().reverse().map(function (w) {
       const c = w.check || {};
       return '<div class="wk"><b>' + t("wk", { d: W.fmt(w.monday, lang) }) + "</b>" + (c.weight ? ' <span class="mut sm">· ' + c.weight + " kg · " + (c.waist || "–") + " cm</span>" : "") +
@@ -694,7 +697,7 @@
     const est = st.some(function (x) { return Object.keys(x.est).length; });
     const hts = data.weekly.map(function (w) { return W.num(w.height); }).filter(function (v) { return v; });
     W.bodyCard($("pBody"), st, { fromKg: W.num(data.client.startWeight) || 0, H: W.num(data.client.height) || hts.pop(), gain: gain, lang: lang, label: t("bodyH"),
-      names: { chest: t("chest"), waist: t("waist"), hip: t("hip"), thigh: t("thigh"), arm: t("arm") },
+      names: { chest: t("chest"), waist: t("waist"), hip: t("hip"), thigh: t(W.twoThighs(data.weekly) ? "thighA" : "thigh"), arm: t("arm") },
       startL: t("phStart"), lostL: t(gain ? "bodyGain" : "bodyLost"), weekL: t(isLite() ? "gWeek" : "bodyWeek"), waistL: t("waist").toLowerCase(), play: t("bodyPlay"), week: t("bodyWeek", { n: "" }).trim(),
       note: t(isLite() ? "gNote" : "bodyNote") + (est ? " " + t("bodyEst") : ""), one: t(isLite() ? "gOne" : "bodyOne"), plain: t("bodyPlain"), none: t("bodyNone") });
   }

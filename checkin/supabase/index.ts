@@ -16,7 +16,7 @@ type Any = any;
 class Say extends Error {}    // an answer for the phone, not a fault
 const NUM: Record<string, string[]> = {
   daily: ["shakes", "water", "steps", "sleep", "energy", "hunger", "weight"],
-  weekly: ["weight", "height", "age", "waist", "hip", "chest", "arm", "thigh", "bodyfat", "muscle", "visceral", "rating"],
+  weekly: ["weight", "height", "age", "waist", "hip", "chest", "arm", "thigh", "thighL", "thighR", "bodyfat", "muscle", "visceral", "rating"],
   meals: ["kcal", "protein"], clients: ["height", "startWeight"], groups: ["every"], coaches: [],
 };
 const DATES = ["start", "end"];
@@ -34,7 +34,7 @@ function clean(table: string, raw: Any) {
   return o;
 }
 // what a person can really weigh, eat, walk or measure. The phone and the coach page check the same limits first and say which one is wrong
-const FAIR: Record<string, [number, number]> = { weight: [25, 300], startWeight: [25, 300], goalWeight: [25, 300], height: [100, 230], age: [10, 110], waist: [10, 250], hip: [10, 250], chest: [10, 250], arm: [10, 250], thigh: [10, 250], bodyfat: [1, 80], muscle: [1, 150], visceral: [0, 60], rating: [1, 5],
+const FAIR: Record<string, [number, number]> = { weight: [25, 300], startWeight: [25, 300], goalWeight: [25, 300], height: [100, 230], age: [10, 110], waist: [10, 250], hip: [10, 250], chest: [10, 250], arm: [10, 250], thigh: [10, 250], thighL: [10, 250], thighR: [10, 250], bodyfat: [1, 80], muscle: [1, 150], visceral: [0, 60], rating: [1, 5],
   shakes: [0, 10], water: [0, 15], steps: [0, 100000], sleep: [0, 24], energy: [1, 5], hunger: [1, 5], kcal: [500, 6000], protein: [10, 400] };
 const numb = (v: Any) => typeof v === "number" ? v : parseFloat(String(v).replace(",", "."));
 const unfair = (d: Any) => Object.keys(FAIR).filter((k) => d[k] !== "" && d[k] != null && !(numb(d[k]) >= FAIR[k][0] && numb(d[k]) <= FAIR[k][1]));
@@ -114,12 +114,19 @@ function everyoneKept(m?: string) {
 }
 
 // ---------- check-ins ----------
+// left and right thigh (Kimi, 2 Jan 2027). "thigh" is their average: one number for the ranking, the body and check-ins from before. A phone with the older app sends only "thigh", and the two sides stay as they are
+const SIDES = ["thighL", "thighR"];
+function thigh(d: Any) {
+  const v = SIDES.map((k) => numb(d[k])).filter((n) => isFinite(n));
+  if (v.length) d.thigh = Math.round(v.reduce((a, b) => a + b, 0) / v.length * 10) / 10;
+}
 function round(raw: Any) {
   const r = raw || {}, d: Any = {}, ok = (v: Any, lo: number, hi: number) => { const n = parseFloat(v); return n >= lo && n <= hi ? n : ""; };
   const date = past(r.date);
   d.weight = ok(r.weight, 25, 300);
   if (d.weight === "") throw new Say("weight");
-  WDTBoard.PARTS.forEach((k: string) => d[k] = ok(r[k], 10, 250));
+  WDTBoard.PARTS.concat(SIDES.filter((k) => k in r)).forEach((k: string) => d[k] = ok(r[k], 10, 250));
+  thigh(d);
   return { date, d };
 }
 async function saveRound(key: string, name: string, group: string, raw: Any, lang: Any) {
@@ -169,7 +176,7 @@ async function newMember(g: Any, r: Any) {   // by the group link, or put in by 
 }
 // a coach puts someone in a group, or fills in weights for a client who finds the app hard (Kimi, 1 Jan 2027). No coach of their own, so they get in with their phone number like everyone else.
 async function fill(me: Any, r: Any) {
-  const raw = (Array.isArray(r.rounds) ? r.rounds : []).slice(0, 80), rounds = raw.map((x: Any) => { const o = round(x); WDTBoard.PARTS.forEach((k: string) => { if (!(k in x)) delete o.d[k]; }); return o; });   // all numbers are checked before anything is saved. Measurements that aren't sent stay as they are
+  const raw = (Array.isArray(r.rounds) ? r.rounds : []).slice(0, 80), rounds = raw.map((x: Any) => { const o = round(x); WDTBoard.PARTS.forEach((k: string) => { if (!(k in x) && !(k === "thigh" && SIDES.some((s) => s in x))) delete o.d[k]; }); return o; });   // all numbers are checked before anything is saved. Measurements that aren't sent stay as they are
   const s0 = (r.data || {}).start0, own = s0 ? startWeight(s0) : null;
   if (s0 && !own) throw new Say("weight");
   let c: Any;
@@ -288,6 +295,7 @@ async function route(r: Any): Promise<Any> {
     const date = past((r.data || {}).date), d = { ...r.data };
     if (a === "weekly" && !(numb(d.weight) >= 25 && numb(d.weight) <= 300)) throw new Say("weight");
     unfair(d).forEach((k) => d[k] = "");
+    if (a === "weekly") thigh(d);
     if (a === "daily") { await rpc("wdt_save", { p_table: "daily", p_key: c.key, p_date: date, p_data: clean("daily", d), p_new: {} }); return { ok: true }; }
     delete d.coachNote; delete d.photo;
     d.aiDraft = "";   // a changed check-in gets a fresh reply draft

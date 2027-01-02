@@ -44,7 +44,7 @@ const TABS = {
   Coaches: ["name", "pin", "role", "active", "created"],
   Clients: ["key", "name", "coach", "start", "sex", "age", "height", "goal", "goalWeight", "kcal", "protein", "water", "steps", "active", "created", "note", "phone", "end", "group", "under", "wipe", "startWeight", "startMonth"],
   Daily: ["ts", "key", "date", "shakes", "breakfast", "lunch", "dinner", "snacks", "water", "steps", "workout", "workoutNote", "sleep", "energy", "hunger", "notes", "weight"],
-  Weekly: ["ts", "key", "date", "weight", "height", "age", "waist", "hip", "chest", "arm", "thigh", "bodyfat", "muscle", "visceral", "photo", "wins", "struggles", "rating", "coachNote", "nsv", "lang", "aiDraft", "name", "group"],
+  Weekly: ["ts", "key", "date", "weight", "height", "age", "waist", "hip", "chest", "arm", "thigh", "bodyfat", "muscle", "visceral", "photo", "wins", "struggles", "rating", "coachNote", "nsv", "lang", "aiDraft", "name", "group", "thighL", "thighR"],
   Meals: ["ts", "key", "date", "text", "kcal", "protein", "items", "tip", "by"],
   Groups: ["code", "name", "coach", "start", "every", "show", "active", "created", "days"]
 };
@@ -137,7 +137,7 @@ function route_(r) {
       d.lang = r.lang === "en" ? "en" : "bm";
       if (r.photo) d.photo = savePhoto_(c, d.date, r.photo);
       else delete d.photo;
-      d.name = c.name;
+      d.name = c.name; thigh_(d);
       upsert_("Weekly", c.key, d);
       return { ok: true, photo: d.photo || "" };
     }
@@ -284,6 +284,12 @@ function boardFor_(c, month) {
   v.many = groups_().filter(function (x) { return String(x.active) !== "no"; }).length > 1;   // more than one group: show the "all groups" ranking too
   return v;
 }
+// left and right thigh (Kimi, 2 Jan 2027). "thigh" is their average: one number for the ranking, the body and check-ins from before
+const SIDES = ["thighL", "thighR"];
+function thigh_(d) {
+  const v = SIDES.map(function (k) { return parseFloat(d[k]); }).filter(function (n) { return isFinite(n); });
+  if (v.length) d.thigh = Math.round(v.reduce(function (a, b) { return a + b; }, 0) / v.length * 10) / 10;
+}
 // a challenge check-in goes into the Weekly tab, so the graphs and body shape use it too
 function saveRound_(c, raw, lang, some) {
   const key = c.key, g = groups_().filter(function (x) { return x.code === c.group; })[0];
@@ -291,7 +297,9 @@ function saveRound_(c, raw, lang, some) {
   if (d.date > today_()) throw new Error("bad date");
   d.weight = ok(raw.weight, 25, 300);
   if (d.weight === "") throw new Error("weight");
-  WDTBoard.PARTS.forEach(function (k) { if (!some || k in raw) d[k] = ok(raw[k], 10, 250); });   // some = measurements that aren't sent stay as they are
+  const two = SIDES.some(function (k) { return k in raw; });
+  WDTBoard.PARTS.concat(SIDES.filter(function (k) { return k in raw; })).forEach(function (k) { if (!some || k in raw || (k === "thigh" && two)) d[k] = ok(raw[k], 10, 250); });
+  thigh_(d);   // some = measurements that aren't sent stay as they are
   if (!rows_("Weekly", key).some(function (w) { return w.date === d.date; })) { d.aiDraft = "-"; d.lang = lang === "en" ? "en" : "bm"; }   // "-" = no reply draft needed
   d.name = c.name; d.group = g ? g.name : "";   // so the Weekly tab is easy to read
   upsert_("Weekly", key, d);
@@ -412,13 +420,13 @@ function refreshBoards_() {
 // every check-in of the group members, newest first
 const LOG_TAB = "Semua check-in";
 function drawLog_(book, now, index) {
-  const who = {}, cols = ["weight"].concat(WDTBoard.PARTS);
+  const who = {}, cols = ["weight"].concat(WDTBoard.PARTS, SIDES);
   now.forEach(function (f) { f.members.forEach(function (m) { who[m.key] = { m: m, g: f.group }; }); });
   const rows = table_("Weekly").filter(function (w) { return who[w.key]; }).sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; }).slice(0, 3000).map(function (w) {
     const x = who[w.key];
     return ["'" + w.date, "Day " + WDTBoard.dayOf(w.date, x.g), clean_(x.m.name), clean_(x.g.name), clean_(x.m.under || "")].concat(cols.map(function (k) { return w[k]; }));
   });
-  const all = [["Tarikh", "Day", "Nama", "Group", "Coach", "Berat (kg)", "Pinggang", "Pinggul", "Dada", "Lengan", "Peha"]].concat(rows), sh = book.getSheetByName(LOG_TAB) || book.insertSheet(LOG_TAB, index);
+  const all = [["Tarikh", "Day", "Nama", "Group", "Coach", "Berat (kg)", "Pinggang", "Pinggul", "Dada", "Lengan", "Peha (purata)", "Peha kiri", "Peha kanan"]].concat(rows), sh = book.getSheetByName(LOG_TAB) || book.insertSheet(LOG_TAB, index);
   sh.clear();
   sh.getRange(1, 1, all.length, all[0].length).setValues(all);
   sh.getRange(1, 1, 1, all[0].length).setFontWeight("bold");
