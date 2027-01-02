@@ -723,11 +723,12 @@
   // ---------- install (PWA) ----------
   function setManifest() {
     if (!key) return;
+    if (location.search.indexOf("k=") < 0) history.replaceState(null, "", appUrl(key));
+    if (/android/i.test(navigator.userAgent)) return;   // Google builds the Android app from the manifest's address, so it keeps the real file. The phone remembers the key itself.
     const base = location.origin + location.pathname.replace(/[^/]*$/, "");
     const m = { name: APP, short_name: "TPFM", start_url: base + appUrl(key), scope: base, display: "standalone", background_color: "#0B0B0E", theme_color: "#0b0b0b",
       icons: [{ src: base + "icon-192.png", sizes: "192x192", type: "image/png" }, { src: base + "icon-512.png", sizes: "512x512", type: "image/png", purpose: "any maskable" }] };
     $("mf").href = "data:application/manifest+json," + encodeURIComponent(JSON.stringify(m));
-    if (location.search.indexOf("k=") < 0) history.replaceState(null, "", appUrl(key));
   }
   let deferred = null;
   window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); deferred = e; showInstall(); });
