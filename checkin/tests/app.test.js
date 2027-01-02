@@ -212,6 +212,7 @@ async function coach(p, l, w) {
   await p.click('[data-g="CONTOH1"]'); await p.waitForSelector("table.mt"); await screen(p, [w, l, "coach-group"].join("-"));
   const cut = await p.evaluate(function () { const s = document.querySelector("table.mt").parentNode; return s.scrollWidth - s.clientWidth; }); check(cut <= 0, "the member list is cut off by " + cut + "px");
   const over = await p.evaluate(function () { return [...document.querySelectorAll(".mt td")].filter(function (e) { return e.scrollWidth > e.clientWidth + 1; }).length; }); check(!over, over + " numbers in the member list run into each other");
+  check(await p.locator("[data-fl]").count() > 5 && await p.locator('[data-fl="DEMO2026"]').count() === 0, "another coach's client has a Fill in button that opens an empty form");
   check(await p.locator("#gClose").count() === 0 && await p.locator("#gEdit [type=submit]").count() === 1, "a coach can close a group");
   // on a PC and a tablet: every button of every member is on the screen, without scrolling sideways
   if (w === 390) { await p.evaluate(function () { document.querySelector("table.mt .c-n a").textContent = "Nurul Ain Syafiqah Mohamed Zakaria"; document.querySelector("table.mt .und").options[1].textContent = "Coach Nurul Ain Syafiqah"; document.querySelector("table.mt .und").selectedIndex = 1; });
