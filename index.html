@@ -321,6 +321,8 @@
   .olabel{font-size:12px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
   .oprice{font-size:30px;font-weight:800;color:var(--ink);line-height:1.1;margin-bottom:18px}
   .oprice small{display:block;font-size:14px;font-weight:700;color:var(--muted);margin-top:4px}
+  .oguar{margin:-6px 0 16px;padding:10px 12px;border-left:4px solid #FFD200;border-radius:8px;background:rgba(255,210,0,.12);font-size:14px;line-height:1.45}
+  .oguar b{color:#FFD200}
   .slots{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
   .slots span{background:var(--bg);border-radius:8px;padding:6px 10px;font-size:14px;font-weight:700}
   .prices{display:grid;gap:8px;margin-bottom:18px}
@@ -1254,6 +1256,7 @@
           <ul class="checks" data-t="o1List"></ul>
           <div class="olabel" data-t="investLabel"></div>
           <div class="oprice" data-t="o1Price"></div>
+          <p class="oguar" data-t="o1Guar"></p>
           <p class="oterms" data-t="terms"></p>
           <a class="btn assess" target="_blank" rel="noopener" data-t="o1Btn"></a>
         </div></article>
@@ -1479,16 +1482,16 @@ const TXT = {
     o1Tag:"Online · men &amp; women", o1H:"Online coaching",
     o1P:"For busy working adults who want a clear plan and a coach who checks in on them.",
     o1List:"<li>1-to-1 and group coaching</li><li>Meal plan and workout plan built around your lifestyle</li><li>Normal food and eating out, 20-minute workouts at home</li><li>Accountability: a coach who keeps you on track</li><li>Supplements included. Your plan is still built on normal food</li>",
-    investLabel:"Price", o1Price:"From RM259 a month<small>supplements included</small>", o1Btn:"Start with the free body assessment →",
+    investLabel:"Price", o1Price:"From RM259 a month<small>supplements included</small>", o1Btn:"Start with the free body assessment →", o1Guar:"<b>30-day waist guarantee.</b> Follow the plan for 30 days (daily shake, weekly check-in, weekly photo). If your waist hasn\u2019t gone down, your next month of coaching is free (coaching only, supplements not included).",
     o2Tag:"Ladies only · Coach Zara",
     o2P:"A small private workout class for women, max 12 per class, led by Coach Zara.",
     slotLabel:"Usual class times", o2Slots:"<span>Tue · 8.40 PM</span><span>Sat · 10 AM</span><span>Sun · 10 AM</span>",
     pkgLabel:"Packages", pSingle:"1 session", pSilver:"5 + 1 free sessions · use within 60 days", pGold:"10 + 2 free sessions · use within 90 days",
     o2Btn:"Book a class slot →", o2From:"From <b>RM40</b> a session. Silver and Gold packages on the booking page.",
     o2Addr:"Orchids Library Cafe, 53A-1 (upper floor), Plaza KL Traders Square, Jalan Gombak. Dates follow the monthly schedule on the booking page.",
-    investShort:"Programs start from RM259 a month, supplements included. Your coach will help you pick an option that fits your budget.",
+    investShort:"Programs start from RM259 a month, supplements included, with a 30-day waist guarantee. Your coach will help you pick an option that fits your budget.",
     heroBtn:"Start the free quiz →",
-    priceLine:"Programs start from RM259 a month, supplements included.",
+    priceLine:"Programs start from RM259 a month, supplements included. 30-day waist guarantee: follow the plan and if your waist doesn\u2019t go down, your next month of coaching is free.",
     assessNote:"Fill in a free form on the WeDoTransformations website (our team), then Coach Kimi, or Coach Zara for women, contacts you within 1 hour (8am to 10pm) to explain your result. No pressure.",
     assessBtn:"Free Online Body Assessment →", heroZara:"Prefer a female coach? Meet Coach Zara", heroQuizLink:"or try the free 7-Day Starter Kit (quiz + meal plan) ↓",
     waShort:"💬 WhatsApp us",
@@ -1533,6 +1536,7 @@ const TXT = {
       ["I'm really busy. Do I need the gym?","No. The workouts are about 20 minutes and can be done at home."],
       ["Do I have to stop eating rice or eating out?","No. The plans are built around normal Malaysian food and eating out. You'll learn what to pick, not what to give up forever."],
       ["Can I have a female coach?","Yes. Coach Zara coaches women. Pick \"Coach Zara\" on your result page."],
+      ["Is there a guarantee?","Yes. Follow the plan for 30 days: drink your shake every day, do your weekly check-in with your coach and send a weekly photo. If your waist measurement hasn\u2019t gone down after 30 days, your next month of coaching is free. This covers coaching only, not supplements. We measure the waist, not just the scale, because the waist shows fat loss better."],
       ["How much does coaching cost?","Packages start from RM259 for one month. That includes supplements, 1-to-1 coaching, group coaching, accountability (a coach who keeps you on track), and a meal plan and workout plan built around your lifestyle. It's one payment for one month: no contract, no auto-renew, no membership. If you rejoin later you get 25-50% off (T&C apply). There are longer, fuller packages too. On WhatsApp, your coach will help you pick the one that fits your goal and budget."],
       ["I want to gain weight. Can you help?","Yes. Take the <a href='#quiz-zone'>2-minute quiz</a> and pick “Gain weight and look fuller” in question 1 to see what's stopping your weight from going up. Or in the <a href='#kalori'>calculator</a>, pick “Gain weight” for a free meal plan to gain weight without gaining excess fat (1,500-3,000 kcal). Our weight gain coaching uses normal food and strength training. Programs start from RM259 a month, supplements included. For ages 18 and up. Losing weight without trying? See a doctor first."],
       ["Are supplements part of the program?","Yes. Every online coaching package includes supplements at no extra cost. The RM259 package includes a nutrition shake, and bigger packages add more products. Your plan is still built on normal Malaysian food. Pregnant, breastfeeding, on medication or have a health condition? Tell your coach and check with your doctor first. Want to know what's in each package? Ask a coach on WhatsApp."],
@@ -1686,16 +1690,16 @@ const TXT = {
     o1Tag:"Online · lelaki &amp; wanita", o1H:"Coaching online",
     o1P:"Untuk orang bekerja yang sibuk dan nak pelan yang jelas, dengan coach yang follow-up.",
     o1List:"<li>Coaching 1-1 dan berkumpulan</li><li>Meal plan dan workout plan ikut gaya hidup anda</li><li>Makanan biasa dan makan di luar, senaman 20 minit di rumah</li><li>Accountability: coach yang pantau progress anda</li><li>Supplement disertakan. Pelan anda tetap berasaskan makanan biasa</li>",
-    investLabel:"Harga", o1Price:"Dari RM259 sebulan<small>termasuk supplement</small>", o1Btn:"Mula dengan body assessment percuma →",
+    investLabel:"Harga", o1Price:"Dari RM259 sebulan<small>termasuk supplement</small>", o1Btn:"Mula dengan body assessment percuma →", o1Guar:"<b>Jaminan pinggang 30 hari.</b> Ikut pelan 30 hari (shake setiap hari, check-in dan gambar setiap minggu). Kalau pinggang anda tak turun, coaching bulan seterusnya percuma (coaching sahaja, tak termasuk supplement).",
     o2Tag:"Wanita sahaja · Coach Zara",
     o2P:"Kelas senaman private untuk wanita, maksimum 12 orang sekelas, bersama Coach Zara.",
     slotLabel:"Jadual biasa", o2Slots:"<span>Selasa · 8.40 malam</span><span>Sabtu · 10 pagi</span><span>Ahad · 10 pagi</span>",
     pkgLabel:"Pakej", pSingle:"1 sesi", pSilver:"5 + 1 sesi percuma · guna dalam 60 hari", pGold:"10 + 2 sesi percuma · guna dalam 90 hari",
     o2Btn:"Book slot kelas →", o2From:"Dari <b>RM40</b> sesi. Pakej Silver dan Gold di halaman booking.",
     o2Addr:"Orchids Library Cafe, 53A-1 (tingkat atas), Plaza KL Traders Square, Jalan Gombak. Tarikh ikut jadual bulanan di halaman booking.",
-    investShort:"Program bermula dari RM259 sebulan, termasuk supplement. Coach akan bantu pilih pakej ikut bajet anda.",
+    investShort:"Program bermula dari RM259 sebulan, termasuk supplement, dengan jaminan pinggang 30 hari. Coach akan bantu pilih pakej ikut bajet anda.",
     heroBtn:"Mula kuiz percuma →",
-    priceLine:"Program bermula dari RM259 sebulan, termasuk supplement.",
+    priceLine:"Program bermula dari RM259 sebulan, termasuk supplement. Jaminan pinggang 30 hari: ikut pelan, kalau pinggang tak turun, coaching bulan seterusnya percuma.",
     assessNote:"Isi borang percuma di website WeDoTransformations (team kami), lepas tu Coach Kimi, atau Coach Zara untuk wanita, akan hubungi anda dalam masa 1 jam (8 pagi hingga 10 malam) untuk terangkan result. Tiada paksaan.",
     assessBtn:"Online Body Assessment PERCUMA →", heroZara:"Lebih selesa dengan coach perempuan? Kenali Coach Zara", heroQuizLink:"atau cuba Kit Mula 7 Hari percuma (kuiz + meal plan) ↓",
     waShort:"💬 WhatsApp kami",
@@ -1740,6 +1744,7 @@ const TXT = {
       ["Saya sangat sibuk. Kena pergi gym ke?","Tak perlu. Senaman lebih kurang 20 minit dan boleh buat di rumah."],
       ["Kena berhenti makan nasi atau makan di luar ke?","Tak perlu. Pelan dibina ikut makanan Malaysia biasa dan makan di luar. Anda belajar apa nak pilih, bukan apa nak tinggal selama-lamanya."],
       ["Boleh dapat coach perempuan?","Boleh. Coach Zara ialah coach wanita. Pilih \"Coach Zara\" di halaman result."],
+      ["Ada jaminan ke?","Ada. Ikut pelan 30 hari: minum shake setiap hari, buat check-in mingguan dengan coach dan hantar gambar setiap minggu. Kalau ukuran pinggang anda tak turun selepas 30 hari, coaching bulan seterusnya percuma. Ini untuk coaching sahaja, tak termasuk supplement. Kami ukur pinggang, bukan timbang sahaja, sebab pinggang lebih tepat tunjuk lemak turun."],
       ["Berapa kos coaching?","Pakej bermula dari RM259 untuk sebulan. Termasuk supplement, coaching 1-1, coaching berkumpulan, accountability (coach pantau progress anda), dan meal plan serta workout plan ikut gaya hidup anda. Bayar sekali untuk sebulan: tiada kontrak, tiada auto-renew, tiada keahlian. Kalau sambung semula nanti, dapat diskaun 25-50% (tertakluk syarat). Ada juga pakej yang lebih panjang dan lebih lengkap. Di WhatsApp, coach akan bantu pilih pakej yang sesuai dengan matlamat dan bajet anda."],
       ["Saya nak naik berat. Boleh tolong?","Boleh. Jawab <a href='#quiz-zone'>kuiz 2 minit</a> dan pilih “Naik berat dan nampak lebih berisi” di soalan 1 untuk tahu apa yang menghalang berat anda naik. Atau dalam <a href='#kalori'>kalkulator</a>, pilih “Naik berat” untuk meal plan percuma naik berat tanpa naik lemak berlebihan (1,500-3,000 kcal). Coaching naik berat kami guna makanan biasa dan latihan kekuatan. Program bermula dari RM259 sebulan, termasuk supplement. Untuk umur 18 tahun ke atas. Berat turun tanpa sebab? Jumpa doktor dulu."],
       ["Program ni ada supplement ke?","Ada. Harga setiap pakej coaching online dah termasuk supplement, tiada caj tambahan. Pakej RM259 termasuk shake nutrisi, dan pakej lebih besar ada produk tambahan. Pelan anda tetap berasaskan makanan Malaysia biasa. Mengandung, menyusu, ambil ubat atau ada masalah kesihatan? Beritahu coach dan tanya doktor dulu. Nak tahu apa dalam setiap pakej? Tanya coach di WhatsApp."],
