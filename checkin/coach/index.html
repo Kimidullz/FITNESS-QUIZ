@@ -8,6 +8,8 @@
 <title>Coach · TPFM Weight Loss Leaderboard</title>
 <link rel="icon" href="../icon-192.png">
 <link rel="apple-touch-icon" href="../icon-192.png">
+<meta name="apple-mobile-web-app-title" content="TPFM Coach">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:ital,wght@1,800;1,900&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700&display=swap" rel="stylesheet">
@@ -31,7 +33,7 @@
   .grow>span{flex:1;min-width:0}.grow b{font-size:16px}.grow small{display:block;font-size:14px;color:var(--mut);margin-top:2px}.grow svg{flex:none;width:22px;height:22px;color:var(--yel)}
   /* red is the one thing a coach comes here to do: add a client. White is filling in a weight, the rest stays quiet (Kimi, 1 Jan 2027: "hard to spot") */
   .addc{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;font-size:18px}.addc svg{width:24px;height:24px;flex:none}.add2{max-width:360px;margin:4px 0 12px}
-  .pill.fl{background:#fff;border-color:#fff;color:var(--bg)}.pill.rm{background:none;color:var(--mut)}.mt .c-n a{color:var(--tx);text-decoration-color:var(--mut);text-underline-offset:3px}
+  .pill.fl{line-height:1.2;text-align:center;background:#fff;border-color:#fff;color:var(--bg)}.pill.rm{background:none;color:var(--mut)}.mt .c-n a{color:var(--tx);text-decoration-color:var(--mut);text-underline-offset:3px}
   /* phones: every member is a small block instead of a table that runs off the screen */
   /* PC: one group uses the whole screen, big enough to read from a chair (Kimi, 1 Jan 2027) */
   @media(min-width:1201px){
@@ -52,7 +54,7 @@
   #coachF button{flex:0 0 auto;padding:11px 14px}
   .grid2>*{min-width:0}   /* many coaches: the buttons wrap instead of pushing the page wider than the phone */
   .grid2 .seg button{min-width:max-content}
-  .acts{display:flex;gap:6px;flex:none}
+  .acts{display:flex;gap:6px;flex:none}.row-act>div:first-child{min-width:0;overflow-wrap:anywhere}.acts .pill,.mt .c-a .pill{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle}@media(max-width:359px){.row-act:has(.acts){flex-wrap:wrap}.row-act:has(.acts)>div:first-child{flex-basis:100%}}
   .fday{display:grid;grid-template-columns:64px minmax(0,140px) 1fr;gap:4px 10px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}.fday input{font-size:18px;font-weight:700}.fday .szs{grid-column:1/-1;margin-top:6px}.fday .szs input{font-size:16px;font-weight:400}.fday.off .mut{grid-column:2/-1}
   .prep{white-space:pre-wrap;font-size:14px;background:var(--card2);border-radius:10px;padding:12px;margin-top:8px}
 </style>
@@ -193,7 +195,7 @@
       wt: "Berat", waist: "Pinggang", charts: "Graf", weekSel: "Check-in harian, minggu", weeklyH: "Check-in mingguan", noteH: "Nota coach minggu ni (klien nampak)", noteSave: "Simpan nota", noteSaved: "Nota dah simpan",
       prepH: "Ringkasan untuk call", photo: "gambar", none: "Belum ada nombor.", noneOwn: "Belum ada klien peribadi. Ahli group ada dalam Group.", edit: "Edit", link: "Link klien",
       thDate: "Tarikh", thShake: "Shake", thFood: "Makan", thWater: "Air", thSteps: "Langkah", thWo: "Senaman", thSleep: "Tidur", thEn: "Tenaga, lapar", thNote: "Nota",
-      thW: "Berat", thWa: "Pinggang", thigh: "Peha", arm: "Lengan", chest: "Dada", thHip: "Pinggul", thBody: "Dada, lengan, peha", thIb: "Lemak %, otot", thWins: "Menjadi, susah", thRate: "Markah",
+      thW: "Berat", thWa: "Pinggang", thigh: "Peha", thighL: "Peha kiri", thighR: "Peha kanan", thighA: "Peha (purata)", arm: "Lengan", chest: "Dada", thHip: "Pinggul", thBody: "Dada, lengan, peha", thBody2: "Dada / lengan / peha kiri / peha kanan", thIb: "Lemak %, otot", thWins: "Menjadi, susah", thRate: "Markah",
       prep: "{n}, {c}\nMinggu {wk}: isi {d} hari, shake {s} hari, senaman {wo} kali, air ~{wa} L sehari, langkah ~{st} sehari.\nBerat {w0} jadi {w1} kg ({dw}). Pinggang {p0} jadi {p1} cm ({dp}).\nIsi terakhir: {last}.\nTanya: {ask}",
       askHard: "apa yang susah minggu ni", askShake: "kenapa ada hari takde shake", askWater: "macam mana nak tambah air", askCheck: "boleh isi 3 hari seminggu",
       logout: "Keluar", team: "Team coach", teamP: "Setiap PIN nampak semua group coaching, dan klien personal PIN tu je. Nak satu PIN untuk semua coach? Tambah satu nama, contoh \"Semua coach\", dan kongsi PIN dia. Admin nampak semua.", addCoach: "Tambah coach", role: "Peranan", roleCoach: "Coach (klien sendiri je)", roleAdmin: "Admin (nampak semua)", roleP: "Pilih Admin untuk orang yang patut nampak SEMUA klien je, contoh Coach Zara.", addCoachBtn: "Tambah coach, buat PIN",
@@ -233,7 +235,7 @@
       wt: "Weight", waist: "Waist", charts: "Charts", weekSel: "Daily check-ins, week of", weeklyH: "Weekly check-ins", noteH: "Coach note for this week (client sees it)", noteSave: "Save note", noteSaved: "Note saved",
       prepH: "Call summary", photo: "photo", none: "No numbers yet.", noneOwn: "No personal clients yet. Group members are under Group.", edit: "Edit", link: "Client link",
       thDate: "Date", thShake: "Shake", thFood: "Food", thWater: "Water", thSteps: "Steps", thWo: "Workout", thSleep: "Sleep", thEn: "Energy, hunger", thNote: "Note",
-      thW: "Weight", thWa: "Waist", thigh: "Thigh", arm: "Arm", chest: "Chest", thHip: "Hips", thBody: "Chest, arm, thigh", thIb: "Fat %, muscle", thWins: "Went well, hard", thRate: "Score",
+      thW: "Weight", thWa: "Waist", thigh: "Thigh", thighL: "Left thigh", thighR: "Right thigh", thighA: "Thigh (average)", arm: "Arm", chest: "Chest", thHip: "Hips", thBody: "Chest, arm, thigh", thBody2: "Chest / arm / left thigh / right thigh", thIb: "Fat %, muscle", thWins: "Went well, hard", thRate: "Score",
       prep: "{n}, {c}\nWeek of {wk}: filled in {d} days, shake on {s} days, {wo} workouts, ~{wa} L water a day, ~{st} steps a day.\nWeight {w0} to {w1} kg ({dw}). Waist {p0} to {p1} cm ({dp}).\nLast filled in: {last}.\nAsk: {ask}",
       askHard: "what was hard this week", askShake: "why some days had no shake", askWater: "how to drink more water", askCheck: "can you fill it in 3 days a week",
       logout: "Log out", team: "Coach team", teamP: "Every PIN sees all coaching groups, plus only its own personal clients. Want one PIN for all coaches? Add one name, like \"All coaches\", and share its PIN. Admins see everyone.", addCoach: "Add a coach", role: "Role", roleCoach: "Coach (own clients only)", roleAdmin: "Admin (sees everyone)", roleP: "Pick Admin only for someone who should see ALL clients, like Coach Zara.", addCoachBtn: "Add coach, make PIN",
@@ -612,7 +614,7 @@
     const w = weeks.filter(function (x) { return x.monday === weekSel; })[0] || { logs: [], days: 0, shakeDays: 0, workouts: 0, avgWater: null, avgSteps: null };
     const ws = s.weekly;
     const first = ws[0] || {}, last = ws[ws.length - 1] || {};
-    const pts = function (k) { return ws.map(function (x) { return { x: x.date, y: W.num(x[k]) }; }); };
+    const pts = function (k) { return ws.map(function (x) { return { x: x.date, y: W.size(x, k) }; }); };
     const recent = weeks.slice(-8);
     const lab = function (x) { return W.fmt(x.monday, lang); };
     // auto call summary
@@ -630,7 +632,7 @@
     }).join("");
     const weeklyRows = ws.slice().reverse().map(function (x) {
       const ph = x.photo && x.photo !== "demo" && /^https:\/\//.test(x.photo) ? ' <a href="' + W.esc(x.photo) + '" target="_blank" rel="noopener">' + t("photo") + "</a>" : (x.photo ? ' <span class="mut sm">' + t("photo") + "</span>" : "");
-      return "<tr><td><b>" + W.esc(W.fmt(x.date, lang)) + "</b>" + ph + "</td><td>" + W.esc(x.weight) + "</td><td>" + W.esc(x.waist) + "</td><td>" + W.esc(x.hip) + "</td><td>" + [x.chest, x.arm, x.thigh].map(W.esc).join(" / ") + "</td><td>" + W.esc(x.bodyfat || "–") + " / " + W.esc(x.muscle || "–") + "</td><td>" + (x.nsv ? '<div style="color:var(--yel)">' + String(x.nsv).split(",").filter(Boolean).map(function (k) { return W.esc(t("nsv_" + k)); }).join(", ") + "</div>" : "") + W.esc(x.wins || "") + (x.struggles ? '<div class="mut">' + W.esc(x.struggles) + "</div>" : "") + "</td><td>" + W.esc(x.rating || "") + "</td></tr>";
+      return "<tr><td><b>" + W.esc(W.fmt(x.date, lang)) + "</b>" + ph + "</td><td>" + W.esc(x.weight) + "</td><td>" + W.esc(x.waist) + "</td><td>" + W.esc(x.hip) + "</td><td>" + [x.chest, x.arm].concat(W.twoThighs([x]) ? [x.thighL, x.thighR] : [x.thigh]).map(function (v) { return W.esc(v == null || v === "" ? "–" : v); }).join(" / ") + "</td><td>" + W.esc(x.bodyfat || "–") + " / " + W.esc(x.muscle || "–") + "</td><td>" + (x.nsv ? '<div style="color:var(--yel)">' + String(x.nsv).split(",").filter(Boolean).map(function (k) { return W.esc(t("nsv_" + k)); }).join(", ") + "</div>" : "") + W.esc(x.wins || "") + (x.struggles ? '<div class="mut">' + W.esc(x.struggles) + "</div>" : "") + "</td><td>" + W.esc(x.rating || "") + "</td></tr>";
     }).join("");
     const latest = last.date ? last : null;
     const gain = /naik|gain|tambah/i.test(c.goal || "");
@@ -662,12 +664,12 @@
       '<div class="card"><h3>Shake / 7</h3>' + W.barChart(recent.map(function (x) { return { x: lab(x), y: x.shakeDays, label: x.shakeDays + "/7" }; }), { max: 7, target: 7, empty: t("none") }) + "</div>" +
       '<div class="card"><h3>' + t("thWater") + " (L)</h3>" + W.barChart(recent.map(function (x) { return { x: lab(x), y: x.avgWater }; }), { dp: 1, target: W.num(c.water), color: "#3aa0ff", empty: t("none") }) + "</div>" +
       '<div class="card"><h3>' + t("stepsDay", { d: W.fmt(weekSel, lang) }) + "</h3>" + (function () { const sd = W.dayBars(s.daily, weekSel, 7, "steps", lang); const ti = sd.findIndex(function (b) { return b.day === W.iso(); }); return sd.some(function (b) { return b.y != null; }) ? W.barChart(sd, { target: W.num(c.steps), hi: ti >= 0 ? ti : -1 }) : '<div class="empty">' + t("none") + "</div>"; })() + "</div>" +
-      '<div class="card"><h3>' + t("thHip") + " · " + t("thBody") + "</h3>" + ["hip", "thigh", "arm", "chest"].filter(function (k) { return ws.some(function (x) { return W.num(x[k]) != null; }); }).map(function (k) { return '<div class="sm mut">' + t({ hip: "thHip", thigh: "thigh", arm: "arm", chest: "chest" }[k]) + "</div>" + W.lineChart(pts(k), { h: 110, gain: gain, lang: lang }); }).join("") + "</div></div>" +
+      '<div class="card"><h3>' + t("thHip") + " · " + t("thBody") + "</h3>" + ["hip"].concat(W.twoThighs(ws) ? ["thighL", "thighR"] : "thigh", "arm", "chest").filter(function (k) { return ws.some(function (x) { return W.num(x[k]) != null; }); }).map(function (k) { return '<div class="sm mut">' + t(k === "hip" ? "thHip" : k) + "</div>" + W.lineChart(pts(k), { h: 110, gain: gain, lang: lang }); }).join("") + "</div></div>" +
       '<div class="card"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><h3 style="margin:0">' + t("weekSel") + '</h3><select id="weekSel" style="width:auto">' + weekOpts + "</select></div>" +
       '<div class="chips" style="margin:10px 0"><span class="chip">' + t("thisWeek", { n: w.days, s: w.shakeDays }).replace(/^[^:]+: /, "") + '</span><span class="chip">' + t("thWo") + " " + w.workouts + "x</span>" + (w.avgWater != null ? '<span class="chip">' + t("thWater") + " ~" + w.avgWater.toFixed(1) + " L</span>" : "") + (w.avgSteps != null ? '<span class="chip">' + t("thSteps") + " ~" + Math.round(w.avgSteps) + "</span>" : "") + (w.avgSleep != null ? '<span class="chip">' + t("thSleep") + " ~" + w.avgSleep.toFixed(1) + "h</span>" : "") + "</div>" +
       (dailyRows ? '<div class="scroll"><table class="t"><tr><th>' + [t("thDate"), t("thKg"), t("thShake"), t("thFood"), t("thWater"), t("thSteps"), t("thWo"), t("thSleep"), t("thEn"), t("thNote")].join("</th><th>") + "</th></tr>" + dailyRows + "</table></div>" : '<div class="empty">' + t("none") + "</div>") + "</div>" +
       mealCard(c) +
-      '<div class="card"><h3>' + t("weeklyH") + "</h3>" + (weeklyRows ? '<div class="scroll"><table class="t"><tr><th>' + [t("thDate"), t("thW"), t("thWa"), t("thHip"), t("thBody"), t("thIb"), t("thWins"), t("thRate")].join("</th><th>") + "</th></tr>" + weeklyRows + "</table></div>" : '<div class="empty">' + t("none") + "</div>") +
+      '<div class="card"><h3>' + t("weeklyH") + "</h3>" + (weeklyRows ? '<div class="scroll"><table class="t"><tr><th>' + [t("thDate"), t("thW"), t("thWa"), t("thHip"), t(W.twoThighs(ws) ? "thBody2" : "thBody"), t("thIb"), t("thWins"), t("thRate")].join("</th><th>") + "</th></tr>" + weeklyRows + "</table></div>" : '<div class="empty">' + t("none") + "</div>") +
       (latest ? (function () {
         const draft = !latest.coachNote && latest.aiDraft && latest.aiDraft !== "-" ? latest.aiDraft : "";
         const wait = !latest.coachNote && !latest.aiDraft && db.smart && latest.date >= W.addDays(W.iso(), -10);
@@ -681,7 +683,7 @@
       const st = W.bodyStates(ws, c), est = st.some(function (x) { return Object.keys(x.est).length; });
       const hts = ws.map(function (w) { return W.num(w.height); }).filter(function (v) { return v; });
       W.bodyCard($("dBody"), st, { H: W.num(c.height) || hts.pop(), gain: gain, lang: lang, label: t("bodyH"),
-        names: { chest: t("chest"), waist: t("waist"), hip: t("thHip"), thigh: t("thigh"), arm: t("arm") },
+        names: { chest: t("chest"), waist: t("waist"), hip: t("thHip"), thigh: t(W.twoThighs(ws) ? "thighA" : "thigh"), arm: t("arm") },
         startL: t("phStart"), lostL: t(gain ? "bodyGain" : "bodyLost"), weekL: t("bodyWeek"), waistL: t("waist").toLowerCase(), play: t("bodyPlay"), week: t("bodyWeek").replace("{n}", "").trim(),
         note: t("bodyNote") + (est ? " " + t("bodyEst") : ""), one: t("bodyOne"), none: t("bodyNone") });
     })();

@@ -37,6 +37,7 @@ They live at the top of `checkin/app.css`. Use the variable, never a new hex val
 - 3D body: `checkin/viewer/` is React Three Fiber, drei and three. `npm install`, `npm run check` (types), `npm run build`. After a build, raise `body-viewer.js?v=` in `checkin/lib.js`.
 - `W.bodyCard` in `checkin/lib.js` is the body card for members and coaches. Phones without WebGL, or with data saver on, keep the flat drawing.
 - Raise the cache name in `checkin/sw.js` with every release.
+- Install on Android: the member page and the coach page each need a real manifest file (`manifest.webmanifest`, `coach/manifest.webmanifest`), never a made-up `data:` address there. iPhones get the key in the icon's address instead. Check: `checkin/tests/install.test.js`.
 - Google answers about 30 requests at the same moment, and a group is 20 to 50 people. `W.api` in `checkin/lib.js` asks again by itself (only for requests that are safe to repeat), and one request in `checkin/apps-script.gs` reads each tab once. `checkin/tests/script.test.js` checks 50 and 120 phones at once.
 - The app's server is Supabase (Kimi, 29 Dec 2026, about 200 people): `checkin/supabase/` (README there). The Google script is the copy and the way back. A change to an action in `checkin/apps-script.gs` goes into `checkin/supabase/index.ts` too until the Google script is only the copy. Check: `checkin/tests/supabase.sh`. After a change to `board.js`, remake `supabase/board.mjs`.
 - Before every release: `cd checkin/tests && npm ci && npm test` (all screens, BM and English). Never skip a failing check, fix the screen.
@@ -51,7 +52,8 @@ They live at the top of `checkin/app.css`. Use the variable, never a new hex val
 - Group members open their app on another phone with their phone number (`enter`; Kimi, 1 Jan 2027). Someone with a coach of their own or with progress photos still needs the 8-letter code: a phone number is no secret inside a WhatsApp group.
 - Only Kimi (admin) can close a group, with two taps, and the server refuses it from a coach (1 Jan 2027).
 - Coaches put in clients who find the app hard (`coach/fill.js`, action `fill`; Kimi, 1 Jan 2027): name, phone number and the weight of every Day, and "Isi berat" later. Such a client has no coach of their own in the data, so the phone number alone lets them in. Only the numbers a coach changed are sent. Coaches share one PIN, so they type their own name ("Nama coach") and the phone remembers it.
-- Coach page, one group: red is only "Masukkan client" (at the top and above the members), white is "Isi berat" and sending, the rest is quiet; kg lost is green. From 1201px wide the member list uses the whole PC screen, and no button may be cut off (Kimi, 1 Jan 2027).
+- Measurements: waist, hips, chest, arm, left thigh and right thigh (`W.SIZES`; Kimi, 2 Jan 2027). `thighL` and `thighR` are filled in together. `thigh` is their average, worked out by the phone and the server: the ranking and the body use only that, and check-ins from before keep their one number. Members and coaches have the same boxes.
+- Coach page, one group: red is only "Masukkan client" (at the top and above the members), white is "Isi berat + ukuran" and sending, the rest is quiet; kg lost is green. From 1201px wide the member list uses the whole PC screen, and no button may be cut off (Kimi, 1 Jan 2027).
 - Codes and PINs in the scripts come from `Utilities.getUuid`, never from `Math.random`.
 - This repository is public: made-up names only, no PINs, keys or phone numbers.
 

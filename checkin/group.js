@@ -3,42 +3,42 @@
   const W = window.WDT, B = window.WDTBoard, esc = W.esc;
   const T = {
     ms: {
-      waist: "Pinggang", hip: "Pinggul", chest: "Dada", arm: "Lengan", thigh: "Peha", yes: "Sudah diisi",
+      waist: "Pinggang", hip: "Pinggul", chest: "Dada", arm: "Lengan", thighL: "Peha kiri", thighR: "Peha kanan", yes: "Sudah diisi",
       jP: "Timbang pada {n} setiap bulan. Ranking dikira mengikut peratus, jadi adil untuk semua saiz badan.", jStart: "Bermula {d}. Isi nama dahulu, dan isi berat anda pada tarikh itu.", jMust: "Day pertama dan Day terakhir wajib diisi untuk menyertai ranking.", jMust_i: "Day pertama dan Day terakhir setiap Season wajib diisi untuk menyertai ranking.",
       name: "Nama", nameP: "Hanya nama pendek dipaparkan dalam ranking.", under: "Siapakah coach anda?", underP: "Tulis nama penuh, bukan singkatan.", underPh: "Contoh: Coach Kimi", eUnder: "Sila tulis nama penuh coach anda, contohnya Coach Kimi. Jangan gunakan singkatan.", phone: "Nombor WhatsApp", phoneP: "Hanya coach boleh melihatnya. Nombor ini juga untuk masuk jika anda menukar telefon.", sex: "Jantina", f: "Perempuan", m: "Lelaki", height: "Tinggi (cm)",
-      weight: "Berat hari ini (kg)", size: "Tambah ukuran badan", opt: "tidak wajib", sizeP: "Dalam cm. Pinggang: ukur pada paras pusat. Pinggul: bahagian paling besar. Anda boleh menghantar tanpa ukuran. Isi semua 5 jika mahu menyertai ranking ukuran.", tip: "Timbang pada waktu pagi, sebelum makan. Gunakan penimbang yang sama setiap kali.",
+      weight: "Berat hari ini (kg)", size: "Tambah ukuran badan", opt: "tidak wajib", sizeP: "Dalam cm. Pinggang: ukur pada paras pusat. Pinggul dan peha: bahagian paling besar. Anda boleh menghantar tanpa ukuran. Isi semua ukuran jika mahu menyertai ranking ukuran.", tip: "Timbang pada waktu pagi, sebelum makan. Gunakan penimbang yang sama setiap kali.",
       agreekg: "Saya berumur 18 tahun ke atas. Saya bersetuju ahli semua group coaching TPFM dapat melihat nama pendek, berat, jumlah ukuran dan % saya.", agreepct: "Saya berumur 18 tahun ke atas. Saya bersetuju ahli semua group coaching TPFM dapat melihat nama pendek dan % saya.", priv: "Data yang kami simpan dan cara memadamnya", preg: "Mengandung atau baru bersalin? Sila tanya coach anda sebelum menyertai.",
       join: "Hantar", joinWait: "Sedang dihantar…", have: "Sudah ada app ini? Masuk di sini", as: "Teruskan sebagai {n}", asNo: "Bukan {n}? Isi borang di bawah.",
-      eName: "Sila isi nama anda.", ePhone: "Sila semak nombor telefon anda.", eSex: "Sila pilih jantina.", eHeight: "Sila semak tinggi anda, dalam cm.", eWeight: "Sila semak berat anda, dalam kg.", eSize: "Sila semak ukuran {p}, dalam cm.", eAgree: "Sila tekan kotak persetujuan dahulu.",
+      eName: "Sila isi nama anda.", ePhone: "Sila semak nombor telefon anda.", eSex: "Sila pilih jantina.", eHeight: "Sila semak tinggi anda, dalam cm.", eWeight: "Sila semak berat anda, dalam kg.", eSize: "Sila semak ukuran {p}, dalam cm.", eTwo: "Sila isi kedua-dua peha, kiri dan kanan.", eAgree: "Sila tekan kotak persetujuan dahulu.",
       dup: "Nombor ini sudah ada dalam app. Tekan Masuk di bawah untuk membuka app anda.", nogroup: "Link group ini tidak berfungsi. Sila minta link baharu daripada coach.", nokey: "Kod tidak dijumpai. Sila semak semula atau tanya coach anda.", busy: "Ramai sedang mengisi sekarang. Sila cuba lagi dalam 10 minit.", full: "Group ini sudah penuh. Sila tanya coach anda.", net: "Tiada internet. Sila cuba sebentar lagi.", again: "Cuba lagi",
       inH: "Pendaftaran anda berjaya.", inN: "Seterusnya, timbang pada Day {d}. Day {a} dan Day {z} wajib diisi untuk menyertai ranking.", inP: "Tukar telefon nanti? Buka link group ini dan masuk dengan nombor telefon anda.",
       next: "Seterusnya: Day {d}, {n}", inD: "{n} hari lagi", in1: "esok", final: "Yang terakhir bulan ini", starts: "Bermula {d}",
       fillH: "Isi Day {d}", fillP: "Isi sebelum Day {d}. Seminit sahaja.", fillE: "Isi sebelum bulan ini tamat. Seminit sahaja.", fillL: "Hari ini hari terakhir. Seminit sahaja.", doneH: "Day {d} sudah diisi", waitQ: "Nombor anda disimpan dalam telefon. Ia akan dihantar sendiri.", edit: "Betulkan nombor", save: "Simpan", sure: "Betul, simpan", diff: "{p} jauh berbeza dari check-in lalu ({a} kepada {b}). Jika betul, tekan sekali lagi.", wt: "Berat",
-      rank: "Ranking", bw: "Berat", bs: "Ukuran", now: "Bulan ini", prev: "Bulan lalu", mineG: "Group ini", allG: "Semua group", perS: "Pilih Season", perM: "Pilih bulan", by: "Kedudukan mengikut % turun", chg: "Tukar", avgG: "Purata setiap group", you: "anda", nth: "Anda nombor {a} daripada {b}", grats: "Tahniah, {n}", down: "Turun {v} {m}.", cm5: "jumlah 5 ukuran",
-      soon: "Ranking dipaparkan selepas check-in kedua, mulai Day {d}.", empty: "Belum ada nombor untuk ranking ini.", emptyZ: "Ranking akhir dipaparkan selepas ahli mengisi Day {z}.", emptyS: "Belum ada lagi. Isi semua 5 ukuran pada Day {a} dan Day {z}.",
+      rank: "Ranking", bw: "Berat", bs: "Ukuran", now: "Bulan ini", prev: "Bulan lalu", mineG: "Group ini", allG: "Semua group", perS: "Pilih Season", perM: "Pilih bulan", by: "Kedudukan mengikut % turun", chg: "Tukar", avgG: "Purata setiap group", you: "anda", nth: "Anda nombor {a} daripada {b}", grats: "Tahniah, {n}", down: "Turun {v} {m}.", cm5: "jumlah ukuran",
+      soon: "Ranking dipaparkan selepas check-in kedua, mulai Day {d}.", empty: "Belum ada nombor untuk ranking ini.", emptyZ: "Ranking akhir dipaparkan selepas ahli mengisi Day {z}.", emptyS: "Belum ada lagi. Isi semua ukuran pada Day {a} dan Day {z}.",
       one: "Satu lagi check-in untuk menyertai ranking: Day {d}.", 
-      meNone: "Isi Day {a} dan Day {z} untuk menyertai ranking.", need: "Isi Day {d} untuk menyertai ranking. Day {a} dan Day {z} wajib diisi.", must: "Wajib untuk ranking: Day {a} dan Day {z}", fillM: "Wajib untuk ranking.", meNoneS: "Isi semua 5 ukuran pada Day {a} dan Day {z} untuk menyertai ranking ukuran.", meUp: "Bulan ini belum turun lagi. Hanya anda yang melihat mesej ini. Ikut plan coach, dan kita semak semula pada check-in seterusnya.", meOut: "Ranking ini hanya mengira penurunan, jadi anda tidak disenaraikan. Nombor anda tetap direkodkan dan coach menyemaknya seperti biasa.",
+      meNone: "Isi Day {a} dan Day {z} untuk menyertai ranking.", need: "Isi Day {d} untuk menyertai ranking. Day {a} dan Day {z} wajib diisi.", must: "Wajib untuk ranking: Day {a} dan Day {z}", fillM: "Wajib untuk ranking.", meNoneS: "Isi semua ukuran pada Day {a} dan Day {z} untuk menyertai ranking ukuran.", meUp: "Bulan ini belum turun lagi. Hanya anda yang melihat mesej ini. Ikut plan coach, dan kita semak semula pada check-in seterusnya.", meOut: "Ranking ini hanya mengira penurunan, jadi anda tidak disenaraikan. Nombor anda tetap direkodkan dan coach menyemaknya seperti biasa.",
       foot: "Kedudukan mengikut % turun, dikira dari Day {a}. Day {a} dan Day {z} wajib diisi. Ahli yang belum turun tidak disenaraikan.", footA: "Semua group dikira sebulan penuh, mengikut % turun. Untuk group anda, Day {a} dan Day {z} wajib diisi. Ahli yang belum turun tidak disenaraikan.", safe: "Jangan skip makan untuk mengejar ranking. Penurunan yang perlahan lebih mudah dikekalkan.", part: "{a} daripada {b} orang sudah mengisi Day {d}", dayAdd: "Isi Day {d}", dayFix: "Tukar nombor Day {d}", missH: "Isi Day {d}", missP: "Ada nombor untuk hari itu? Tekan di sini, atau tekan Day di atas.", and: " dan ", oldH: "Isi Day yang sudah lepas", oldP: "Pilih bulan dan Day, kemudian isi. Ulang untuk setiap Day yang anda ada. Tidak ingat dengan tepat? Pilih yang paling hampir.", oldM: "Bulan", oldD: "Day berapa", oldW: "Berat ketika itu (kg)", eDate: "Pilih Day dahulu.", oldOk: "Sudah disimpan untuk {d}. Ada lagi? Pilih Day lain.", oldHas: "Day ini sudah ada nombor. Simpan akan menukar nombor itu.", oldL: "Yang sudah ada", closed: "Cabaran group ini sudah ditutup. Graf anda masih ada dalam tab Progress.",
       // groups with their own days: two seasons a month (Kimi, 25 Dec), each with its own ranking
       final_i: "Yang terakhir untuk Season {s}", nextS: "Season {s} bermula Day {d}", meUp_i: "Season ini belum turun lagi. Hanya anda yang melihat mesej ini. Ikut plan coach, dan kita semak semula pada check-in seterusnya.",
       own: "Berat asal program", ownH: "Sudah lama dalam program?", ownP: "Isi berat anda semasa mula-mula menyertai program. App akan mengira jumlah penurunan anda dari hari pertama.", ownW: "Berat asal (kg)", ownM: "Bulan mula", ownY: "Tahun", ownPick: "Pilih", eOwn: "Sila semak berat asal anda, dalam kg.", eOwnM: "Sila pilih bulan dan tahun anda mula. Tidak ingat dengan tepat? Pilih yang paling hampir."
     },
     en: {
-      waist: "Waist", hip: "Hips", chest: "Chest", arm: "Arm", thigh: "Thigh", yes: "Done",
+      waist: "Waist", hip: "Hips", chest: "Chest", arm: "Arm", thighL: "Left thigh", thighR: "Right thigh", yes: "Done",
       jP: "Weigh in on {n} of every month. The ranking uses percentages, so it's fair for every body size.", jStart: "Starts {d}. Add your name now, and your weight on that day.", jMust: "The first Day and the last Day are a must for the ranking.", jMust_i: "The first Day and the last Day of each Season are a must for the ranking.",
       name: "Name", nameP: "Only your short name shows in the ranking.", under: "Who is your coach?", underP: "Type the full name, no short forms.", underPh: "Example: Coach Kimi", eUnder: "Type your coach's full name, for example Coach Kimi. No short forms.", phone: "WhatsApp number", phoneP: "Only your coach sees this. It's also how you get back in if you change phones.", sex: "Sex", f: "Female", m: "Male", height: "Height (cm)",
-      weight: "Weight today (kg)", size: "Add body measurements", opt: "optional", sizeP: "In cm. Waist: at your belly button. Hips: the widest part. You can send without these. Fill in all 5 if you want to join the size ranking.", tip: "Weigh in the morning, before you eat. Use the same scale every time.",
+      weight: "Weight today (kg)", size: "Add body measurements", opt: "optional", sizeP: "In cm. Waist: at your belly button. Hips and thighs: the widest part. You can send without these. Fill in all of them if you want to join the size ranking.", tip: "Weigh in the morning, before you eat. Use the same scale every time.",
       agreekg: "I'm 18 or older. I agree that members of all TPFM coaching groups can see my short name, weight, total measurements and %.", agreepct: "I'm 18 or older. I agree that members of all TPFM coaching groups can see my short name and %.", priv: "What we keep, and how to delete it", preg: "Pregnant or just had a baby? Ask your coach before you join.",
       join: "Send", joinWait: "Sending…", have: "Already have this app? Enter here", as: "Continue as {n}", asNo: "Not {n}? Fill in the form below.",
-      eName: "Fill in your name.", ePhone: "Check your phone number.", eSex: "Choose your sex.", eHeight: "Check your height, in cm.", eWeight: "Check your weight, in kg.", eSize: "Check your {p} measurement, in cm.", eAgree: "Tick the box to agree first.",
+      eName: "Fill in your name.", ePhone: "Check your phone number.", eSex: "Choose your sex.", eHeight: "Check your height, in cm.", eWeight: "Check your weight, in kg.", eSize: "Check your {p} measurement, in cm.", eTwo: "Fill in both thighs, left and right.", eAgree: "Tick the box to agree first.",
       dup: "This number is already in the app. Tap Enter below to open your app.", nogroup: "This group link doesn't work. Ask your coach for a new one.", nokey: "Code not found. Check it, or ask your coach.", busy: "A lot of people are joining right now. Try again in 10 minutes.", full: "This group is full. Ask your coach.", net: "No internet. Try again in a minute.", again: "Try again",
       inH: "You're in.", inN: "Next, weigh in on Day {d}. Day {a} and Day {z} are a must for the ranking.", inP: "Changing phones later? Open this group link and enter with your phone number.",
       next: "Next: Day {d}, {n}", inD: "in {n} days", in1: "tomorrow", final: "The last one this month", starts: "Starts {d}",
       fillH: "Fill in Day {d}", fillP: "Fill it in before Day {d}. It takes a minute.", fillE: "Fill it in before the month ends. It takes a minute.", fillL: "Today is the last day. It takes a minute.", doneH: "Day {d} is done", waitQ: "Your number is saved on your phone. It will send by itself.", edit: "Wrong number? Fix it", save: "Save", sure: "It's right, save", diff: "{p} is very different from last time ({a} to {b}). If it's right, tap again.", wt: "Weight",
-      rank: "Ranking", bw: "Weight", bs: "Size", now: "This month", prev: "Last month", mineG: "This group", allG: "All groups", perS: "Choose a Season", perM: "Choose a month", by: "Places go by % lost", chg: "Change", avgG: "Average per group", you: "you", nth: "You're number {a} of {b}", grats: "Well done, {n}", down: "Down {v} {m}.", cm5: "5 measurements added up",
-      soon: "The ranking starts after the second check-in, from Day {d}.", empty: "No numbers for this ranking yet.", emptyZ: "The final ranking shows once members have done Day {z}.", emptyS: "Nothing yet. It needs all 5 measurements on Day {a} and Day {z}.",
+      rank: "Ranking", bw: "Weight", bs: "Size", now: "This month", prev: "Last month", mineG: "This group", allG: "All groups", perS: "Choose a Season", perM: "Choose a month", by: "Places go by % lost", chg: "Change", avgG: "Average per group", you: "you", nth: "You're number {a} of {b}", grats: "Well done, {n}", down: "Down {v} {m}.", cm5: "measurements added up",
+      soon: "The ranking starts after the second check-in, from Day {d}.", empty: "No numbers for this ranking yet.", emptyZ: "The final ranking shows once members have done Day {z}.", emptyS: "Nothing yet. It needs all the measurements on Day {a} and Day {z}.",
       one: "One more check-in to join the ranking: Day {d}.", 
-      meNone: "Fill in Day {a} and Day {z} to join the ranking.", need: "Fill in Day {d} to join the ranking. Day {a} and Day {z} are a must.", must: "A must for the ranking: Day {a} and Day {z}", fillM: "A must for the ranking.", meNoneS: "Fill in all 5 measurements on Day {a} and Day {z} to join the size ranking.", meUp: "No drop yet this month. Only you see this. Follow your coach's plan and look again at the next check-in.", meOut: "This ranking only counts people losing weight, so you're not listed. Your numbers are still saved, and your coach sees them as usual.",
+      meNone: "Fill in Day {a} and Day {z} to join the ranking.", need: "Fill in Day {d} to join the ranking. Day {a} and Day {z} are a must.", must: "A must for the ranking: Day {a} and Day {z}", fillM: "A must for the ranking.", meNoneS: "Fill in all the measurements on Day {a} and Day {z} to join the size ranking.", meUp: "No drop yet this month. Only you see this. Follow your coach's plan and look again at the next check-in.", meOut: "This ranking only counts people losing weight, so you're not listed. Your numbers are still saved, and your coach sees them as usual.",
       foot: "Ranked by % lost since Day {a}. Day {a} and Day {z} are a must. Anyone not down yet isn't listed.", footA: "All groups are counted over the whole month, by % lost. For your group, Day {a} and Day {z} are a must. Anyone not down yet isn't listed.", safe: "Don't skip meals to climb the ranking. Slow loss is easier to keep.", part: "{a} of {b} people have done Day {d}", dayAdd: "Fill in Day {d}", dayFix: "Change the Day {d} number", missH: "Fill in Day {d}", missP: "Got your numbers from then? Tap here, or tap a Day above.", and: " and ", oldH: "Fill in past days", oldP: "Choose the month and the Day, then fill it in. Repeat for each Day you have. Not sure of the exact day? Choose the closest one.", oldM: "Month", oldD: "Which Day", oldW: "Weight that day (kg)", eDate: "Choose the Day first.", oldOk: "Saved for {d}. Got more? Choose another Day.", oldHas: "This Day already has numbers. Saving will replace them.", oldL: "Already saved", closed: "This group challenge has closed. Your graphs are still in the Progress tab.",
       final_i: "The last one for Season {s}", nextS: "Season {s} starts Day {d}", meUp_i: "No drop yet this season. Only you see this. Follow your coach's plan and look again at the next check-in.",
       own: "Program starting weight", ownH: "Been in the program for a while?", ownP: "Fill in your weight from when you first joined the program. The app works out your total loss since day one.", ownW: "Starting weight (kg)", ownM: "Month you started", ownY: "Year", ownPick: "Choose", eOwn: "Check your starting weight, in kg.", eOwnM: "Choose the month and year you started. Not sure? Choose the closest one."
@@ -54,11 +54,11 @@
   const val = function (id) { return W.num(String($(id).value).replace(",", ".")); };
   const minus = function (v, dp) { return (v < 0 ? "−" : v > 0 ? "+" : "") + Math.abs(v).toFixed(dp == null ? 1 : dp); };
 
-  function numFields(p, old) {   // weight + 5 optional measurements (folded), shared by the join form, the check-in and old numbers
+  function numFields(p, old) {   // weight + optional measurements (folded), shared by the join form, the check-in and old numbers
     return '<label class="f" for="' + p + 'weight">' + t(old ? "oldW" : "weight") + '</label><input id="' + p + 'weight" inputmode="decimal" autocomplete="off">' +
       (old ? "" : '<p class="sm mut" style="margin:8px 0 0">' + t("tip") + "</p>") +
       '<details class="szs" id="' + p + 'sizes"><summary>' + t("size") + ' <span class="mut">(' + t("opt") + ')</span></summary><p class="sm mut" style="margin:8px 0 0">' + t("sizeP") + '</p><div class="grid2">' +
-      B.PARTS.map(function (k) { return '<div><label class="f" for="' + p + k + '">' + t(k) + '</label><input id="' + p + k + '" inputmode="decimal" autocomplete="off"></div>'; }).join("") + "</div></details>";
+      W.SIZES.map(function (k) { return '<div><label class="f" for="' + p + k + '">' + t(k) + '</label><input id="' + p + k + '" inputmode="decimal" autocomplete="off"></div>'; }).join("") + "</div></details>";
   }
   // the weight someone started the program with, for members who were here long before the app (join form + Progress)
   function ownFields(p, w, m) {
@@ -75,17 +75,18 @@
     if (!y || !m || y + "-" + m > W.iso().slice(0, 7)) return { err: t("eOwnM"), id: p + (m ? "y" : "m") };
     return { weight: w, month: y + "-" + m };
   }
-  function openSizes(p) { if (B.PARTS.some(function (k) { return $(p + k).value.trim() !== ""; })) $(p + "sizes").open = true; }   // never hide numbers that are filled in
-  function readNums(p) {   // -> { d } or { err, id }
+  function openSizes(p) { if (W.SIZES.some(function (k) { return $(p + k).value.trim() !== ""; })) $(p + "sizes").open = true; }   // never hide numbers that are filled in
+  function readNums(p, was) {   // was = what is saved for that Day -> { d } or { err, id }
     const d = { weight: val(p + "weight") };
     if (d.weight == null || d.weight < 25 || d.weight > 300) return { err: t("eWeight"), id: p + "weight" };
-    for (let i = 0; i < B.PARTS.length; i++) {
-      const k = B.PARTS[i], v = val(p + k);
+    for (let i = 0; i < W.SIZES.length; i++) {
+      const k = W.SIZES[i], v = val(p + k);
       if (v == null && $(p + k).value.trim() === "") { d[k] = ""; continue; }
       if (v == null || v < 10 || v > 250) { $(p + "sizes").open = true; return { err: t("eSize", { p: t(k).toLowerCase() }), id: p + k }; }
       d[k] = v;
     }
-    return { d: d };
+    if ((d.thighL === "") !== (d.thighR === "")) { $(p + "sizes").open = true; return { err: t("eTwo"), id: p + (d.thighL === "" ? "thighL" : "thighR") }; }   // one side today and both next time would look like a change
+    return { d: W.thigh(d, was) };
   }
 
   // ---------- join (group link) ----------
@@ -225,15 +226,15 @@
   }
   function bindForm(mine) {
     const ws = ctx.data().weekly.filter(function (w) { return !mine || w.date !== mine.date; }).sort(function (a, b) { return a.date < b.date ? -1 : 1; });
-    const last = {}; ["weight"].concat(B.PARTS).forEach(function (k) { ws.forEach(function (w) { if (W.num(w[k]) != null) last[k] = W.num(w[k]); }); });
-    ["weight"].concat(B.PARTS).forEach(function (k) { if (mine && mine[k] != null) { $("r_" + k).value = mine[k]; $("r_" + k).dataset.v0 = String(mine[k]); } if (last[k]) $("r_" + k).placeholder = last[k]; });
-    if (B.PARTS.some(function (k) { return last[k]; })) $("r_sizes").open = true; else openSizes("r_");   // people who measure see the boxes straight away
+    const last = {}; ["weight"].concat(W.SIZES).forEach(function (k) { ws.forEach(function (w) { const v = W.size(w, k); if (v != null) last[k] = v; }); });
+    ["weight"].concat(W.SIZES).forEach(function (k) { const own = mine && W.size(mine, k); if (mine && mine[k] != null) { $("r_" + k).value = mine[k]; $("r_" + k).dataset.v0 = String(mine[k]); } if (own || last[k]) $("r_" + k).placeholder = own || last[k]; });
+    if (W.SIZES.some(function (k) { return last[k]; })) $("r_sizes").open = true; else openSizes("r_");   // people who measure see the boxes straight away
     $("fillBox").ontoggle = function (e) { if (e.target === this) fillOpen = this.open; };
     $("rForm").onsubmit = function (e) {
       e.preventDefault();
-      const out = $("rOut"), r = readNums("r_"); out.className = "saved bad";
+      const out = $("rOut"), r = readNums("r_", mine); out.className = "saved bad";
       if (r.err) { out.textContent = r.err; $(r.id).focus(); return; }
-      const odd = ["weight"].concat(B.PARTS).filter(function (k) { return r.d[k] && last[k] && Math.abs(r.d[k] - last[k]) / last[k] > (k === "weight" ? 0.05 : 0.1); })[0];
+      const odd = ["weight"].concat(W.SIZES).filter(function (k) { return r.d[k] && last[k] && Math.abs(r.d[k] - last[k]) / last[k] > (k === "weight" ? 0.05 : 0.1); })[0];
       const sig = JSON.stringify(r.d);
       if (odd && sure !== sig) { sure = sig; out.textContent = t("diff", { p: odd === "weight" ? t("wt") : t(odd), a: last[odd], b: r.d[odd] }); $("rBtn").textContent = t("sure"); return; }
       sure = ""; $("rBtn").disabled = true; out.className = "saved";
@@ -272,7 +273,7 @@
       if (!fill) return;
       const w = saved(round());
       $("oHas").textContent = w ? t("oldHas") : ""; $("oOut").textContent = "";
-      ["weight"].concat(B.PARTS).forEach(function (k) { $("o_" + k).value = w && w[k] != null ? w[k] : ""; });
+      ["weight"].concat(W.SIZES).forEach(function (k) { const v = w ? W.size(w, k) : null; $("o_" + k).value = w && w[k] != null ? w[k] : ""; $("o_" + k).placeholder = v != null ? v : ""; });
       openSizes("o_");
     };
     paint(false); paintOld = paint;
@@ -283,7 +284,7 @@
       const out = $("oOut"), rd = round(); out.className = "saved bad";
       if (!rd) { out.textContent = t("eDate"); return; }
       const w = saved(rd), date = w ? w.date : rd.from;
-      const r = readNums("o_"); if (r.err) { out.textContent = r.err; $(r.id).focus(); return; }
+      const r = readNums("o_", w); if (r.err) { out.textContent = r.err; $(r.id).focus(); return; }
       $("oBtn").disabled = true; out.className = "saved";
       ctx.send({ action: "weekly", round: true, key: ctx.key(), lang: ctx.lang(), data: Object.assign({ date: date }, r.d) }, out).then(function () { oldOpen = true; oldMsg = t("oldOk", { d: fmt(date) }); justDay = rd.from.slice(0, 7) === W.iso().slice(0, 7) ? rd.day : 0; oldD = 0; render(); oldMsg = ""; justDay = 0; return refresh(); });
     };
